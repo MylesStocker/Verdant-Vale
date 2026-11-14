@@ -6,6 +6,51 @@ actually fits together.
 
 ## Current state
 
+### Mornay equipment and guarded discovery rewards
+
+Sorn now adds Riveted Cutlass (+11 ATK, 420g), Quilted Coat (+7 DEF,
+340g) and Braced Buckler (+5 DEF, 280g); Venn adds Hauler’s Bangle
+(+7 SPD, 450g). These improve ordinary early gear without surpassing Esla’s
+weapon/coat/shield. Her bangle choice gains 2 SPD but loses Fen Mask’s poison
+ward; the party equip target screen now previews stats and ward changes.
+The Crooked Oar also sells repeatable 8g Mushroom Wine.
+
+Four existing wilderness sites now vary their rewards: the wicker-case gremlin
+trades one cup/bottle of wine for Wraithband; the river parcel’s three-symbol
+lock opens to Void Shard; the toad bundle grants Bullet Time; the logging tin
+grants Sapper Charge. Battle groups/safe alternatives and the hidden woodland
+cache remain intact. Wrong lock attempts and missing wine are freely retryable;
+all collection uses existing pickup IDs and version-5 saves. Collected old sites
+remain collected with their original inventory rewards. MQ4’s highest report
+praise now acknowledges exceeding the cautious briefing. No MQ7/story expansion,
+map geometry, NPC schedules, encounter tuning or save-schema changes.
+
+Focused suites 349, 362 and 363 cover rewards, purchases/resale, equipment
+tradeoffs, retries, stale callbacks and save/load. The updated isolated browser
+fixture covers both regional presentations at native/2x size and captures the
+new dialogue, puzzle choices, stock and equipment preview: 586 Chromium checks
+passed with 39 captures; selected final captures were visually inspected. Full
+regression: 299/299 suites passed. Validation: zero errors/six existing warnings;
+syntax and diff checks pass. No new artwork.
+Changes remain unstaged and uncommitted; earlier local work is preserved.
+
+### Expanded dungeon darkness and Torch lighting
+
+Darkness now covers South Ruins floors 1–8 plus floor-3 side rooms (16 maps),
+the 24 inner Sunken Gallery rooms, and all three existing Fen Caverns. Both
+entrance halls stay lit. The horror passages beyond the Drowned Chamber and
+all later distorted depths retain normal presentation. One saved first-arrival
+message notes their inexplicable light, without explaining it or moving a quest.
+The validated boolean defaults false in older v5 saves and resets at checkpoints.
+Torches still cost 5g, show a five-tile opening and last 250 tiles of successful
+walking; unlit radius remains 1.5 tiles. No geography, encounters or camera edits.
+Focused checks and 442 scripted Chromium checks at native/2× pass. All 1,318 grids
+match the task-start snapshot; 1,059 fingerprints and the transition artifact
+match unchanged. Full regression: 300/300 suites pass. Validation has zero errors
+and six existing warnings; all 41 changed/new JavaScript syntax checks and diff
+checks pass. SAVE_VERSION remains 5. Unstaged/uncommitted for review.
+See `DARKNESS_TORCH_PROTOTYPE.md` and `Art/qa/darkness-v2/`.
+
 ### Mornay calendar opportunities and Dayoff supper
 
 Mornay public shops, school and offices now close on Dayoff; continuous services
@@ -30,20 +75,24 @@ See [MEAT_PAW_BOUNTY.md](MEAT_PAW_BOUNTY.md) for mechanics and review evidence.
 
 ### MQ7 — The Missing Practitioner
 
-Voss now offers a separate 175g inquiry after MQ6 completion. Nine connected
-Lantern House maps lie off Shingle Headlands (20,0): a substantial guest-road
-approach, former guesthouse and blocked feeder route. Four required canonical
-fights and one optional supply encounter accompany Neris's voluntary-departure
-story, Rareborn history, Lély's exclusion and Esla's firm rejection of Flame rule.
-Five distinct civilian NPCs stay outside combat. Three v5 quest bindings persist
-stages, victories and optional loot; key scenes require actual Esla availability
-without overriding Fine Needlework or healing Fallen members. The truthful report
-completes MQ7 once; no MQ8, arrest, raid or onward travel activates.
+The common-room cabinet at Lantern House now holds the optional Flame credo
+**NEVER FORGET · NEVER FORGIVE**, reproduced in full in `LORE.md`. Its four
+truths and eightfold path use ordinary paginated reading, explicitly attributed
+to the Unshackled Flame. Reading is repeatable and grants no item, reward, flag
+or quest progress; existing MQ7 progression and Esla requirements are unchanged.
+Creed verification: 306/306 regression suites and 7,307 scripted Chromium checks
+at native/2× pass, including complete text pagination and cabinet access. Title
+and attribution captures were visually inspected. Validation: zero errors/six
+existing warnings; syntax and diff checks pass. No grids, geographic artifacts
+or save fields changed; SAVE_VERSION remains 5. Unstaged/uncommitted.
 
-Story Checkpoint Lab has **MQ7 — Missing Practitioner Ready**. One existing
-regional cell becomes the guest-road entrance; no seams or cameras change.
-See [MQ7 implementation and walkthrough](MQ7_MISSING_PRACTITIONER.md) and
-[verification evidence](Art/qa/lantern-house/README.md). Work remains uncommitted.
+MQ7 keeps its original nine-room Lantern House investigation and adds the twenty-room Shingle Underpass after the water intake. Orren asks for a safe route for residents who want to leave. The cave connects the unused headland at (21,0) to the opposite shore at (22,0), with two returning branches, an optional supply spur and a service shortcut after the boss.
+
+Three rail-bound handcarts respond to sustained ordinary movement, without a tooltip, interaction prompt or spoken solution. Their positions persist through six new defaulted v5 bindings covering carts, expedition briefing/completion and cave supplies. Older completed MQ7 saves remain complete. Darkness uses the existing torch system. Three new random enemies and the Hollowback boss use shared combat; the main passage becomes encounter-free once the far mouth is reached, while optional depths remain dangerous.
+
+Neris supports the prohibited, supremacist Unshackled Flame. Her selective welcome is strained and controlling. Esla rejects her politics; helping residents leave does not endorse the house. Voss knowingly shelters its useful connections. Existing history, private conversation, 175g payment and MQ7 identity remain.
+
+Only two additional regional cells change, both grass to entrance markers; no regional seams, borders, camera policies or tile IDs change. See [the expansion walkthrough](MQ7_MISSING_PRACTITIONER.md) and [current verification evidence](Art/qa/shingle-underpass/README.md). Work remains unstaged and uncommitted.
 
 
 ### South Ruins — post-MQ6 exploration
@@ -2655,3 +2704,22 @@ JavaScript syntax checks, zero validation errors/six existing warnings; 160
 Wildspore and 124 Seed Dart automated browser assertions passed. Native/2×
 menu and message captures inspected. Save version 5 and geographic artifacts
 unchanged. Left unstaged/uncommitted; evidence and exact files in `WILDSPORE.md`.
+
+## 2026-11-07 — Outer scenery border and western river
+
+The regional map is now 41 × 30 (x=-9…31, y=-16…13): 138 new inaccessible,
+encounter-free, unsaveable scenery chunks with neighboring terrain continued.
+The western river extends north from its former (-7,-5) head through sealed
+western scenery and south through the added border. All existing playable grids,
+canal/tunnel connection, structural seams, content and save schema are preserved.
+The eventual river source/coast remains undecided. Current interactive atlas
+regenerated. Exact terrain changes and verification:
+`Art/qa/world-border-expansion/README.md`.
+
+## MQ7 follow-up — payment and Root Well vision
+
+The 175g fee remains deliberately insulting. Esla challenges it, Voss calls the additional work discretionary, and Esla openly loses confidence in Mornay’s officials. The optional Root Well now has a one-time walking vision using the existing white dream space, exact return and a concerned Esla aftermath when she is present. Default-false `lantern_cave_vision_seen` preserves the receipt in v5 saves. No grids, enemies, reward values or dependencies change. Evidence: `Art/qa/shingle-underpass/follow-up.md`.
+
+## Wildseed Tonic
+
+Added a battle consumable that raises one random combat stat (Attack, Defence or Speed) of a chosen living party member by 1–5 points for the current battle. Repeated doses stack; victory, escape and defeat cleanup remove the bonuses. It cannot be used from the field inventory and does not change saved base stats. Existing Greybank guarded supplies, the deep South Ruins vault and Shingle Underpass’s cart-locked Abandoned Siding each include one tonic, using their existing one-time receipts. Existing rewards remain; already claimed caches stay claimed. No maps or shop stock changed. Details and verification: WILDSEED_TONIC.md.

@@ -1,3 +1,54 @@
+# MQ7 expansion — Shingle Underpass
+
+The original investigation remains below as a record of its first implementation. This section supersedes its nine-map-only, five-battle and three-binding limits.
+
+After clearing the water intake, speak with Orren in the orchard. He wants a route for Mara, Ilan and others who need to leave Neris’s influence. He supplies four torches and directs the party one headland east to (21,0), beneath the northern cliff. The isolated passage crosses below the tidal cleft to (22,0). The surface edit is exactly two cells: (21,0) row 4 col 10 and (22,0) row 5 col 9, each grass (0) → entrance (20). Original seams and regional borders remain intact.
+
+## Underground route
+
+Twenty rooms, fourteen on the main course:
+
+1. Salt Mouth — daylight recedes; four spare torches in a dry roll.
+2. Abandoned Haul — first physical cart obstruction.
+3. Root Fork — route choice and a latched service return.
+4. Hanging Roots — narrow route around fallen timber.
+5. Seep Spring — quiet preparation bay and returning side route.
+6. Split Ledge — crossing above a flooded cut.
+7. Crosscut — a second cart obstructs the west-to-east throat.
+8. Dry Cistern — central pool and access to the optional deep spur.
+9. Carriers’ Hall — abandoned masonry in the natural passage.
+10. Flood Gallery — two crossings, a side loop and the service return.
+11. Broken Store — preparation space before the den.
+12. Hollowback Den — visible scripted boss; choose to engage or withdraw.
+13. Wind Chimney — ascent beyond the den.
+14. Eastern Mouth — emerges on the opposite shore and completes the route.
+15. Oil Recess — optional torches, Elixir and Reed Remedy off Root Fork.
+16. Root Well — rejoins Seep Spring.
+17. Blind Run — optional branch from Dry Cistern.
+18. Abandoned Siding — third cart and optional provisions beyond it.
+19. Bone Shelf — optional branch from Flood Gallery.
+20. Black Pool — rejoins Broken Store.
+
+The service route between Root Fork and Flood Gallery opens after Hollowback. The main course stops rolling random encounters once the far mouth is reached; optional branches remain inhabited. Puzzle rooms never interrupt with random battles. Use existing field-menu torches; running out reduces vision but cannot lock a door or prevent retreat.
+
+## Physical puzzle — implementation spoilers
+
+Walk against a cart from the side aligned with its rails and hold for 0.32 seconds. It moves one tile. No tooltip, SPACE hint, dialogue, journal instruction or inspect action identifies this mechanism. Rails, wheels and the visible space beyond provide the environmental cues. The two main carts and optional cart all have accessible far ends, so every allowed position is reversible. Pressure resets on interruptions; cart positions persist, while pressure does not.
+
+## Fauna and politics
+
+Blindstone Crawler is slow and armoured, Glasswing Bat is fast and fragile, and Silt Leech siphons healing then becomes vulnerable when swollen. Hollowback is a large burrowing crustacean: its shell closes before a sweeping party attack, then its underside opens. Defend through the sweep and attack while exposed. It is a boss battle, so choose withdrawal before starting; defeat permits a retry. No rareborn power or stat check solves a cart.
+
+The Flame is prohibited and supremacist. Neris’s past friendship with Esla does not soften her exclusion of Lély or her belief in rareborn authority. Orren and the residents do not all endorse her politics. The opened passage helps people leave; it does not establish an alliance. Voss knowingly avoids investigating the house’s useful connections. Esla and Lély report the facts without pretending they can resolve the situation with their limited authority. Keep the established history and Esla’s personal disclosure private.
+
+## Persistence and completion
+
+The quest retains MQ7 and the existing 175g one-time payment. Nine original rooms and their IDs remain. `lantern_wins` gains bit 5 for Hollowback; six new defaulted version-5 fields cover the three cart offsets, briefing, route completion and three supply receipts. Completed pre-expansion saves remain complete. Stage 5 now includes the expedition before the original politics/private talk/report sequence. No save-version change, commit, push or deployment is part of this work.
+
+Current evidence and exact changed-file inventory: [Shingle Underpass QA](Art/qa/shingle-underpass/README.md).
+
+---
+
 # MQ7 — The Missing Practitioner
 
 ## Scope and baseline
@@ -150,11 +201,20 @@ party availability, quest stage and wins. Stale callbacks are inert. Movement,
 save/load, competing activities and held confirmation are blocked during scenes.
 
 Actual `persistentParty.isAvailable('esla')` is required for briefing, acceptance,
-welcome, history, water demonstration, debate, private talk and report. Fine
+welcome, history, water demonstration, debate, private talk, report, all five
+quest fights and the optional cache. Shared encounter eligibility checks presence
+both at battle start and when authenticating victory; scene callbacks recheck it
+before advancing or granting supplies. Fine
 Needlework is never modified. Guidance directs the player to resolve it and
-reunite at the commercial inn. Exploration, retreat and already-accepted combat
-remain possible while she is away. Fallen presence follows existing availability
+reunite at the commercial inn. Exploration, retreat and repeatable readings
+remain possible while she is away, but an accepted quest cannot advance. The
+active notebook entry states this requirement. Fallen presence follows existing availability
 rules; no scene heals her. Mixed-speaker pages preserve green Esla speech only.
+
+The briefing now lets Esla object to another errand immediately after Greybank,
+while Dreyfuss's death and Garrick's disappearance remain unanswered. At turn-in
+she distinguishes helping Neris from making progress on their original report.
+Voss still defers action; no new quest stage, reward or plot resolution is added.
 
 ## Quick test route
 
@@ -196,10 +256,42 @@ combat attrition for organically levelled parties. There is no claimed exhaustiv
 balance proof. Main-route travel, first-time blind exploration and optional-cache
 value merit a human walkthrough.
 
-Final verification: **290/290 regression suites passed**, 72 changed/new JS
+Original implementation verification: **290/290 regression suites passed**, 72 changed/new JS
 syntax checks passed, validation **0 errors / 6 existing warnings**, all 1,059
 regional fingerprints matched, and the read-only transition audit matched its
 589 fixed-transition artifact. The successful browser run recorded **4,830
 checks and 62 captures**. Nine focused scenario groups include real reunion
 and resumption after Fine Needlework. `git diff --check` and conflict-marker
 review passed. Nothing staged, committed or pushed.
+
+### November 4 follow-up: frustration and required companion
+
+Suite 354 now additionally exercises all five fight prompts and direct starts
+while Esla is away, cache denial after an earned victory, saved absence, actual
+Fine Needlework reunion and resumption, a declined offer revisited without her,
+and the new complaint's speaker styling. Focused checks pass. The existing
+scripted Chromium expedition passes **4,856 checks**, ten battles (five at each
+scale), and 62 captures with zero browser errors. The doubled-size briefing
+capture was visually inspected: the new complaint fits and only Esla's words
+are green. This follow-up uses temporary browser output and does not replace
+the historical QA artifacts above. Full regression: **300/300 suites passed**.
+Validation: **zero errors / six existing warnings**. All three changed JavaScript
+files pass syntax checks, and `git diff --check` passes. SAVE_VERSION remains 5.
+No geographic artifacts needed regeneration because no maps or routes changed.
+
+Changed files for this follow-up only: `lantern-house.js`,
+`content/interactions/lantern-house-dialogue.js`,
+`test/cases/354-lantern-house.test.js`, `MQ7_MISSING_PRACTITIONER.md`,
+`PROJECT_STATUS.md` and `architecture.md`. No grids, transitions, combat tuning,
+save fields or save version changes. Existing unrelated edits are preserved.
+
+Manual check: hear Voss's new briefing and Esla's objection; leave Esla through
+Fine Needlework and attempt a quest fight or report; reunite at the commercial
+inn and verify that the same saved inquiry resumes. A present Fallen Esla still
+counts as accompanying the party, matching the existing quest convention.
+
+## Follow-up: inadequate pay and Root Well vision
+
+The 175g fee is deliberately unchanged. Esla challenges the danger-to-payment mismatch; Voss labels the extra work discretionary, and Esla voices her rapidly dwindling confidence in Mornay. The objection respects older saves without cavern clearance.
+
+The optional Root Well (room 16) now interrupts an actual walking tile crossing at local (7,8) with a one-time white-space vision. It returns to the exact waking position/facing, with a concerned Esla aftermath if she is present. It grants no healing, time advancement, reward or quest progress. A seventh defaulted v5 field, `lantern_cave_vision_seen`, records successful return. See `Art/qa/shingle-underpass/follow-up.md` for evidence.

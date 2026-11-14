@@ -508,6 +508,8 @@ window.addEventListener('keydown', e => {
                 // Combat-only consumable (e.g. Bullet Time): not usable from the
                 // field menu. Do nothing — it is neither consumed nor equipped
                 // here, so it stays in the bag for the next fight.
+              } else if (it.type === 'field') {
+                carriedLight.use(name);
               } else if (isStatusCureItem(it)) {
                 // Same shared status-cure path as combat: clears an active
                 // matching status (if any), else nothing happens. Either way the

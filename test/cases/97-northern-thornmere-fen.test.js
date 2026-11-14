@@ -325,8 +325,8 @@ module.exports = {
     assert.equal(g.run('typeof enterSmugglerFort'), 'function'); assert.equal(g.run('typeof enterFenBrewery'), 'function');
 
     const audit = require('../transition-audit.js');
-    assert.deepEqual(audit.seamReadiness.totals, {"INTENTIONAL_DISCRETE": 4, "BLOCKED": 2502, "ALIGNS": 1568, "BORDER": 162});
-    assert.equal(audit.seamReadiness.edges.length, 4236);
+    assert.deepEqual(audit.seamReadiness.totals, {"INTENTIONAL_DISCRETE": 4, "BLOCKED": 3206, "ALIGNS": 1568, "BORDER": 142});
+    assert.equal(audit.seamReadiness.edges.length, 4920);
     assert.equal(g.run('continuousSeamEntries().length'), 1992); assert.equal(g.run('continuousSeamEntries().length/2'), 996);
     assert.equal(g.run('REGIONAL_LAYOUT.overworld.placements.length'), g.run('Object.keys(REGIONAL_CHUNK_CATALOG).length'));
     assert.equal(g.run('REGIONAL_LAYOUT.overworld.placements.filter(function(p){return mapPlayerAccessible(p.mapId);}).length'), 489);

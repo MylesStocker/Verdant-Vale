@@ -676,7 +676,7 @@ function reportBasinFindings() {
   if (clueCount >= 6) {
     rewardGold = 250; rewardItem = 'Warp Stone';
     pages.push(['He looks at you a moment longer than is comfortable.',
-                '\u201cYou were thorough. I asked for that and still did not quite expect it.\u201d',
+                '\u201cI told you not to linger for the sake of thoroughness. You brought me more than I asked for, and came back to tell it.\u201d',
                 '\u201cA good report. I only wish it frightened me less.\u201d']);
     pages.push(['\u201cTwo hundred and fifty gold \u2014 full field rate, and the hazard line on top of it.\u201d',
                 'He sets a small dark stone beside the coin — smooth, and oddly warm to the touch. “And this. It came up out of the reservoir bed with the rest of it. The file claims the rareborn who cut these could step from one place they knew to another.”',
@@ -969,7 +969,7 @@ function interactCalwickOffice() {
     const elx = player.x - ESLA.x;
     const ely = player.y - ESLA.y;
     if (eslaAvailableAsNpc() && Math.sqrt(elx * elx + ely * ely) < TALK_RADIUS) {
-      const dayBeforeAccord = day % 5 === 4;
+      const dayBeforeDayoff = day % 5 === 4;
       dialogue.name = 'Esla';
       dialogue.callbacks = null;
 
@@ -1069,24 +1069,21 @@ function interactCalwickOffice() {
            '“The fen answered in fungi and beetles and reed-rot, none of which have ever lied to me. Whatever’s wrong up there, it is telling the truth about it. Go and read it back.”'],
         ];
         dialogue.callbacks = [function() { esla_said_basin = true; syncQuestFlagsToWindow(); }];
-      } else if (window.gallery_body_found && !reservoir_report_filed) {
-        // Dreyfuss found, Garrick still missing, the receiver not yet dealt
-        // with. Three variants, random each visit, no one-shot lock.
-        const eslaGalleryBody = [
-          [['“You found him.” Not a question. “Word travels fast between two desks in the same room.”',
-            'She’s quiet for a moment. “Garrick’s still out there. I would like you to go on looking, if you’re able.”'],
-           ['“The thing guarding the lower gallery — I’ve read the notes on it. Three bodies in formation, and at least one of them is unpleasant up close.”',
-            '“Observe before you commit to anything permanent. And come back and file this properly when it’s done. I don’t love loose paperwork any more than I love loose smugglers.”']],
-          [['“Dreyfuss.” She says the name like she’s filing it somewhere specific. “I didn’t know him. I know the shape of this now, though. I’ve seen it before.”',
-            '“Garrick is still unaccounted for. I would rather you found him than the gallery did.”'],
-           ['“Three of them down there, is what I’ve read. Formation fighting is not the same arithmetic as one thing at a time — don’t assume it scales the way you expect.”',
-            '“Whatever happens, come back and tell me properly. Not the short version. The whole thing.”']],
-          [['“So the body was real.” Not quite relief in her voice. Something adjacent to it. “Some part of me was hoping the Supervisor’s sources were wrong.”',
-            '“They weren’t. They rarely are, which is its own kind of disappointing.”'],
-           ['“The receiver, or whatever’s guarding the lower room — I’d go in expecting more than one problem at once. Observe each of them. Don’t guess.”',
-            '“And Garrick is still missing. I haven’t let myself stop hoping about that one yet.”']],
+      } else if (reservoir_quest_started && !reservoir_report_filed) {
+        // Until the report is completed, Esla knows only that both men are
+        // overdue. Private discoveries must not become office knowledge.
+        const eslaMissingObservers = [
+          [['“Still no word from Garrick or Dreyfuss.” She sets down her pen.',
+            '“I keep looking at the basin correspondence as though another reading might put them in it.”'],
+           ['“If you have something to report, take it to the Supervisor. Let us work from what you actually found.”']],
+          [['“Two people overdue, and a desk full of water measurements.”',
+            '“I can tell you what the reeds are doing. I wish I could tell you where those men are.”'],
+           ['“Be careful up there. A missing report is not an instruction to become another one.”']],
+          [['“Has anything come in from Drenwick?” She glances towards the door.',
+            '“No. I would have heard. I keep asking anyway.”'],
+           ['“Bring the whole account to the Supervisor when you can. Guesses travel quickly enough without our help.”']],
         ];
-        dialogue.pages = eslaGalleryBody[Math.floor(Math.random() * eslaGalleryBody.length)];
+        dialogue.pages = eslaMissingObservers[Math.floor(Math.random() * eslaMissingObservers.length)];
       } else if (MainQuest === 4) {
         // Report filed, waiting on whatever else the Supervisor's gating on
         // (deliberately not named — this is her voice, not a spoiler of the
@@ -1204,11 +1201,11 @@ function interactCalwickOffice() {
             '“It never fully stops. You just learn which parts of the quiet to trust.”']],
         ];
         dialogue.pages = eslaRestWeek[Math.floor(Math.random() * eslaRestWeek.length)];
-      } else if (dayBeforeAccord) {
+      } else if (dayBeforeDayoff) {
         dialogue.pages = [
           ['“Today’s the day,” she says quietly.'],
           ['“Ask for that promotion', 'before you leave tonight.'],
-          ['“They’re always most receptive', 'on the eve of Accord Day.”'],
+          ['“They’re always most receptive', 'on the eve of Dayoff.”'],
         ];
       } else if (day % 5 === 0) {
         // ── Dayoff at the inn ────────────────────────────────────────────────
@@ -1332,7 +1329,7 @@ function interactCalwickOffice() {
           ],
         ];
         // Index by WORKDAY, not by raw day % 12: days where day % 5 is 0
-        // (Dayoff, office closed) or 4 (Accord-eve override above) never
+        // (Dayoff, office closed) or 4 (Dayoff-eve override above) never
         // reach this branch, so a plain day-mod rotation would leave variants
         // permanently unreachable. Each 5-day week contributes its three plain
         // office days (day % 5 = 1..3), walking the whole 12-entry list in

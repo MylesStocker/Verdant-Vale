@@ -196,9 +196,9 @@ module.exports = {
     // Regional aggregates include the later Eastern Fens terrain skeleton;
     // the outfall remains scenery-only within that expanded catalogue.
     const audit = require('../transition-audit.js');
-    assert.deepEqual(audit.seamReadiness.totals,{"INTENTIONAL_DISCRETE": 4, "BLOCKED": 2502, "ALIGNS": 1568, "BORDER": 162});
-    assert.equal(audit.seamReadiness.edges.length,4236);
-    assert.equal(g.run('Object.keys(MAP_METADATA).length'),1318);
+    assert.deepEqual(audit.seamReadiness.totals,{"INTENTIONAL_DISCRETE": 4, "BLOCKED": 3206, "ALIGNS": 1568, "BORDER": 142});
+    assert.equal(audit.seamReadiness.edges.length,4920);
+    assert.equal(g.run('Object.keys(MAP_METADATA).length'),1509);
     assert.equal(g.run('Object.keys(REGIONAL_CHUNK_CATALOG).length'),g.run('REGIONAL_LAYOUT.overworld.placements.length'));
     assert.equal(Object.keys(GRID_FP.fingerprints).length,g.run('Object.keys(REGIONAL_CHUNK_CATALOG).length'));
   },

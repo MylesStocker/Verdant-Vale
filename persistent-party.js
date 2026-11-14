@@ -16,6 +16,9 @@ const persistentParty = (() => {
   const eslaRecruitmentEquipment=Object.freeze({weapon:'Dragon Blade',armor:'Shadow Cloak',
     shield:'Mithril Shield',accessory:'Fen Mask'});
   const scalarKeys=['hp','maxHp','atk','def','spd','level','xp'];
+  // Read compatibility for saves from the brief permanent-tonic build.
+  // New tonics never write permanent bonuses.
+  const growthKeys=['maxHp','atk','def','spd'];
   let order=['lely'], characters=[], rewards=[], absences=[], revision=0, battle=null, rewardFailure=null;
   const loads=new WeakMap(),overnightRests=new WeakMap(),availabilityChanges=new WeakMap();
   const fail=()=>{throw new Error('Invalid persistent party state or lifecycle operation');};
@@ -86,10 +89,11 @@ const persistentParty = (() => {
         galleryReceiverEncounter.isLocked())fail();
   };
   const validateCharacter=v=>{
-    const m=record(v,['characterId',...scalarKeys,'statuses','equipment','slitherSpeed']);
+    const m=record(v,['characterId',...scalarKeys,'statuses','equipment','slitherSpeed',...(v&&Object.hasOwn(v,'statBoosts')?['statBoosts']:[])]);
     if(m.characterId==='lely'||!Object.hasOwn(PERSISTENT_CHARACTER_DEFINITIONS,m.characterId))fail();validateStats(m);
     const authored=progression(m.level,m.characterId);
-    if(Object.keys(authored).some(k=>m[k]!==authored[k]))fail();
+    if(Object.hasOwn(m,'statBoosts')){m.statBoosts=record(m.statBoosts,growthKeys);if(!growthKeys.every(k=>safe(m.statBoosts[k])))fail();}
+    if(Object.keys(authored).some(k=>!safe(authored[k]+(m.statBoosts?.[k]||0))||m[k]!==authored[k]+(m.statBoosts?.[k]||0)))fail();
     m.statuses=statusList(m.statuses);m.equipment=equipment(m.equipment);speed(m.slitherSpeed,m.statuses);
     return m;
   };
@@ -305,7 +309,7 @@ const persistentParty = (() => {
       characters=[{...profile,statuses:[],equipment:authoredRecruitment?{...profile.equipment}:from(slots.map(k=>[k,null]))}];order=['lely','esla'];revision++;
       return snapshot();
     },
-    resetForNewGame(){if(arguments.length)fail();idle();order=['lely'];characters=[];rewards=[];absences=[];revision++;return snapshot();},
+    resetForNewGame(){if(arguments.length)fail();idle();carriedLight.reset();order=['lely'];characters=[];rewards=[];absences=[];revision++;return snapshot();},
     resetForStoryCheckpoint(){
       if(arguments.length)fail();order=['lely'];characters=[];rewards=[];absences=[];battle=null;rewardFailure=null;revision++;
       return snapshot();
@@ -327,7 +331,7 @@ const persistentParty = (() => {
             !safe(m.atk+MAX_LEVEL*3)||!safe(m.def+MAX_LEVEL*3)||!safe(m.spd+MAX_LEVEL))fail();
       }
       for(const m of next){if(m.hp===0||!available(m.characterId))continue;m.xp+=r.xp;while(m.level<MAX_LEVEL&&m.xp>=XP_THRESHOLDS[m.level]){
-        const hp=m.hp,oldMax=m.maxHp;m.level++;Object.assign(m,progression(m.level,m.characterId));m.hp=hp===0?0:Math.min(m.maxHp,hp+m.maxHp-oldMax);
+        const hp=m.hp,oldMax=m.maxHp;m.level++;for(const [k,v]of Object.entries(progression(m.level,m.characterId)))m[k]=v+(m.statBoosts?.[k]||0);m.hp=hp===0?0:Math.min(m.maxHp,hp+m.maxHp-oldMax);
       }}
       // The original Lely level-up authority keeps its exact three-roll growth.
       // Eligibility comes from the authenticated HP already committed above.

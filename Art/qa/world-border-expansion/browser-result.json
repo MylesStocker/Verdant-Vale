@@ -1,0 +1,29 @@
+{
+  "checks": [
+    "MQ5 checkpoint",
+    "complete 41 by 30 rectangle",
+    "scenery renders preserve canonical state",
+    "normal render preserves state in continuous mode",
+    "normal render preserves state in legacy mode",
+    "game-data validation",
+    "no browser errors"
+  ],
+  "captures": [
+    "world-before",
+    "world-after",
+    "northwest-border",
+    "northern-fen-border",
+    "river-northern-run",
+    "river-former-head",
+    "river-north-exit",
+    "western-border",
+    "river-southern-exit",
+    "eastern-lakeshore",
+    "eastern-tributary",
+    "southern-pastures",
+    "southern-moraine",
+    "southeastern-valley"
+  ],
+  "errors": [],
+  "ok": true
+}

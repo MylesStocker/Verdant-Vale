@@ -16,8 +16,54 @@ function battle(g,id,outcome='victory'){
 function fallen(g){assert.equal(g.run('saveGame()'),true);g.run('var payload=JSON.parse(localStorage.getItem("verdantVale_save"));payload.party.characters[0].hp=0;localStorage.setItem("verdantVale_save",JSON.stringify(payload));');assert.equal(g.run('loadGame()'),true);g.run('dialogue.open=false');assert.equal(g.run("persistentParty.getActiveMember('esla').hp"),0);}
 function strong(g){g.run('stats.maxHp=400;stats.hp=400;stats.atk=1000;stats.def=80;stats.spd=50');}
 function firstHalf(g,reply=0){strong(g);battle(g,0);save(g);battle(g,1);talk(g,'lantern_neris');dismiss(g);for(let i=0;i<reply;i++)g.press('ArrowDown');g.press('Enter');dismiss(g);assert.equal(g.run('lantern_stage'),3);save(g);talk(g,'lantern_orren');dismiss(g);assert.equal(g.run('lantern_stage'),4);talk(g,'lantern_neris');dismiss(g);assert.equal(g.run('lantern_stage'),5);save(g);}
-function lastHalf(g,reply=0){battle(g,2);battle(g,3);talk(g,'lantern_neris');dismiss(g);for(let i=0;i<reply;i++)g.press('ArrowDown');g.press('Enter');dismiss(g);assert.equal(g.run('lantern_stage'),6);save(g);local(g,'LANTERN_ORCHARD_MAP',112,336);g.press('Enter');dismiss(g);g.press(reply===0?'ArrowUp':'ArrowDown');g.press('Enter');dismiss(g);assert.equal(g.run('lantern_stage'),7);save(g);}
+function lastHalf(g,reply=0){battle(g,2);battle(g,3);talk(g,'lantern_orren');dismiss(g);battle(g,5);local(g,'LANTERN_CAVE_14_MAP',240,80);g.run('lanternHouse.tryDoor()');talk(g,'lantern_neris');dismiss(g);for(let i=0;i<reply;i++)g.press('ArrowDown');g.press('Enter');dismiss(g);assert.equal(g.run('lantern_stage'),6);save(g);local(g,'LANTERN_ORCHARD_MAP',112,336);g.press('Enter');dismiss(g);g.press(reply===0?'ArrowUp':'ArrowDown');g.press('Enter');dismiss(g);assert.equal(g.run('lantern_stage'),7);save(g);}
 function absent(g){g.run("transitionToLocation({mapId:'MORNAY_GATE_INN_MAP',x:240,y:432,state:{inTown:true,currentTownId:'mornay',townBuilding:'mornay_gate_inn'}});fineNeedlework.accept()");dismiss(g);assert.equal(g.run("persistentParty.isAvailable('esla')"),false);}
+function reunite(g){
+ assert.equal(g.run("transitionToLocation({mapId:'MORNAY_GATE_INN_MAP',x:240,y:432,state:{inTown:true,currentTownId:'mornay',townBuilding:'mornay_gate_inn'}})"),true);
+ assert.equal(g.run('fineNeedlework.returnParcel()'),true);
+ assert.equal(g.run("transitionToLocation({mapId:'MORNAY_COMMERCIAL_INN_MAP',x:240,y:432,state:{inTown:true,currentTownId:'mornay',townBuilding:'mornay_commercial_inn'}})"),true);
+ assert.equal(g.run('fineNeedlework.reunite()'),true);
+}
+
+test('Esla objects to another Greybank-style errand in her own green speech',()=>{
+ const g=fresh();talkVoss(g);let objection=false;
+ while(g.run('dialogue.open')){
+  const text=J(g,'dialogue.pages[dialogue.page]').join(' '),p=J(g,'dialoguePagePresentation()');
+  if(/Greybank report|another errand/.test(text)){objection=true;assert.equal(p.speakerId,'esla');assert.equal(p.styleId,'esla_light_green');}
+  if(p.speakerId!=='esla')assert.equal(p.styleId,null);
+  g.press('Enter');
+ }
+ assert.equal(objection,true);g.press('Enter');assert.equal(g.run('lantern_stage'),2);
+ g.run('lantern_stage=7;lantern_wins=15');talkVoss(g);
+ assert.match(J(g,'dialogue.pages').flat().join(' '),/Another report, another fee, and still no answer/);
+ dismiss(g);assert.equal(g.run('lantern_stage'),8);
+});
+
+test('Esla absence blocks every fight and optional cache, including direct starts and saved accepted quests; reunion resumes',()=>{
+ const state=g=>g.run('JSON.stringify({MainQuest,lantern_stage,lantern_wins,lantern_cache_taken,stats,party:persistentParty.serialize()})');
+ for(let id=0;id<5;id++){
+  const g=fresh();accept(g);g.run(`lantern_stage=${id>=2?5:2};lantern_wins=${[0,1,3,7,7][id]}`);absent(g);save(g);
+  const b=J(g,`LANTERN_BATTLES[${id}]`);local(g,b.mapId,b.x*32,b.y*32+32);const before=state(g);
+  assert.equal(g.run(`lanternHouse.eligible(${id})`),false);
+  assert.equal(g.run(`scriptedPartyEncounters.start('lantern_house',${id})`),false,'direct start cannot bypass presence');
+  g.press('Enter');assert.match(J(g,'dialogue.pages').flat().join(' '),/Esla needs to be here/);dismiss(g);
+  assert.equal(g.run('choice.open||canonicalPartyCombat.isActive()'),false);assert.equal(state(g),before,'no progress, rewards or party repair');
+  assert.match(g.run('lanternHouse.note().body'),/Esla must be with you/);
+  reunite(g);strong(g);battle(g,id);assert.ok(g.run(`lantern_wins&(1<<${id})`),'ordinary fight works after reunion');
+ }
+ const g=fresh();accept(g);g.run('lantern_stage=5;lantern_wins=23');absent(g);save(g);local(g,'LANTERN_COPSE_MAP',400,144);
+ const before=state(g);g.press('Enter');dismiss(g);assert.equal(state(g),before,'won cache stays unclaimed without Esla');
+ reunite(g);local(g,'LANTERN_COPSE_MAP',400,144);const n=g.run('stats.items.length');g.press('Enter');dismiss(g);
+ assert.equal(g.run('lantern_cache_taken'),true);assert.equal(g.run('stats.items.length'),n+5);
+});
+
+test('a declined offer cannot be accepted while Esla is away, including after save/load',()=>{
+ const g=fresh();talkVoss(g);dismiss(g);g.press('ArrowDown');g.press('Enter');
+ assert.deepEqual(J(g,'[MainQuest,lantern_stage]'),[6,1]);absent(g);save(g);office(g);talkVoss(g);
+ assert.match(J(g,'dialogue.pages').flat().join(' '),/Esla needs to be here/);dismiss(g);
+ assert.equal(g.run('choice.open'),false);assert.deepEqual(J(g,'[MainQuest,lantern_stage]'),[6,1]);
+ reunite(g);accept(g);
+});
 
 test('MQ6 prerequisite, offer/decline/accept, mandatory stages, truthful report and exactly one payment',()=>{
  const g=fresh();g.run('greybank_stage=3');talkVoss(g);dismiss(g);assert.equal(g.run('greybank_stage'),4);assert.equal(g.run('lantern_stage'),0,'MQ6 completion does not auto-offer MQ7');
@@ -55,7 +101,7 @@ test('canonical encounter receipts: retreat/defeat permit retry, fake wins rejec
 test('all doors walk from reciprocal arrival, save/load and safe returns in both movement modes',()=>{
  for(const legacy of [false,true]){
   const g=fresh();accept(g);g.run(`lantern_stage=7;lantern_wins=31;forceLegacyRegionalView=${legacy}`);
-  for(const d of J(g,'LANTERN_DOORS')){
+  for(const d of J(g,'LANTERN_DOORS.filter(d=>!SHINGLE_CAVE_DOORS.includes(d))')){
    const reverse=J(g,`LANTERN_DOORS.find(d=>d.source===${JSON.stringify(d.target)}&&d.target===${JSON.stringify(d.source)})`);
    local(g,d.source,reverse.x,reverse.y);save(g);const x=(d.col+.5)*32,y=(d.row+.5)*32;
    const candidates=[[x,y+32,'ArrowUp'],[x,y-32,'ArrowDown'],[x+32,y,'ArrowLeft'],[x-32,y,'ArrowRight']];
@@ -77,6 +123,30 @@ test('held input, competing activity, stale callbacks and invalid save receipts 
  const raw=g.run('localStorage.getItem("verdantVale_save")');for(const patch of ['d.lantern_stage=8','d.lantern_wins=8','d.lantern_cache_taken=true','d.lantern_stage=2;d.greybank_stage=3;d.MainQuest=7','d.MainQuest=7']){g.run('var d='+raw+';'+patch+';localStorage.setItem("verdantVale_save",JSON.stringify(d))');const before=g.run('JSON.stringify({stats,player,lantern_stage,lantern_wins})');assert.equal(g.run('loadGame()'),false,patch);assert.equal(g.run('JSON.stringify({stats,player,lantern_stage,lantern_wins})'),before);}
  g.run('var d='+raw+';delete d.lantern_stage;delete d.lantern_wins;delete d.lantern_cache_taken;localStorage.setItem("verdantVale_save",JSON.stringify(d))');assert.equal(g.run('loadGame()'),true);assert.equal(g.run('lantern_stage'),0);
 });
+test('Flame credo is reachable, complete, attributed and repeatable without quest or inventory mutation',()=>{
+ const fs=require('fs'),path=require('path');
+ const normalize=s=>s.replace(/^#{1,6}\s+/gm,'').replace(/\*/g,'').replace(/\s+/g,' ').trim();
+ const lore=fs.readFileSync(path.join(__dirname,'../../LORE.md'),'utf8');
+ const canon=normalize(lore.split('**NEVER FORGET · NEVER FORGIVE**')[1]?.split('\n## The World')[0]||'');
+ assert.ok(canon.startsWith('1. The Truth of Attachment'));assert.ok(canon.endsWith('never ours to forgive.'));
+ const g=fresh();accept(g);g.run('lantern_wins=3');local(g,'LANTERN_HALL_MAP',240,400);
+ walk(g,432,144,'common-room cabinet');
+ const snapshot=()=>g.run('JSON.stringify({stats,party:persistentParty.serialize(),day,flags:QUEST_FLAG_BINDINGS.map(b=>[b.key,b.get()])})');
+ const read=()=>{
+  const before=snapshot();g.press('Enter');assert.equal(g.run('dialogue.open'),true);
+  const pages=J(g,'dialogue.pages'),text=normalize(pages.flat().join(' '));
+  assert.match(text,/tract.*Unshackled Flame/);
+  assert.equal(text.split('NEVER FORGET · NEVER FORGIVE ')[1],canon,'all supplied text survives runtime pagination in canonical order');
+  for(const page of pages){assert.ok(page.length<=3);const p=J(g,'dialoguePagePresentation()');assert.equal(p.speakerId,null);assert.equal(p.styleId,null);g.press('Enter');}
+  assert.equal(g.run('dialogue.open'),false);assert.equal(snapshot(),before);
+ };
+ read();save(g);read();
+ // Optional political reading is not an MQ7 progression gate and remains
+ // readable during a real companion absence, without summoning Esla.
+ absent(g);local(g,'LANTERN_HALL_MAP',432,144);read();
+ assert.equal(g.run("persistentParty.isAvailable('esla')"),false);
+});
+
 test('mandatory history and politics remain separate from optional readings; Esla style and state isolation',()=>{
  const g=fresh();accept(g);g.run('lantern_wins=3');talk(g,'lantern_neris');dismiss(g);g.press('Enter');const before=g.run('JSON.stringify({stats,party:persistentParty.serialize(),day})');
  while(g.run('dialogue.open')){const p=J(g,'dialoguePagePresentation()');assert.equal(p.styleId,p.speakerId==='esla'?'esla_light_green':null);g.press('Enter');}assert.equal(g.run('JSON.stringify({stats,party:persistentParty.serialize(),day})'),before);
@@ -92,7 +162,7 @@ test('regional approach stays post-ferry/post-ambush; sole doorway cannot create
  assert.equal(net.flood('EASTERN_FENS_WIDE_WATER_MAP',1,8)[p],1,'reachable from post-Rise mainland');
  assert.equal(net.flood('MAP3',8,11)[p],0,'cannot bypass ferry');
  assert.equal(net.flood('EASTERN_BANK_MAP',5,8,cut)[p],0,'cannot bypass ambush');
- assert.equal(J(g,'LANTERN_DOORS.filter(d=>!LANTERN_CONTENT_KEYS[d.target])').length,1,'one external return only');
+ assert.equal(J(g,'LANTERN_DOORS.filter(d=>!LANTERN_CONTENT_KEYS[d.target]&&!SHINGLE_CAVE_DOORS.includes(d))').length,1,'one external return only');
  assert.equal(g.run('new Set(LANTERN_NPCS.map(n=>n.id)).size'),5);
  for(const stage of [2,3,4,5,6,7,8]){
   g.run(`lantern_stage=${stage};lantern_wins=${stage>=5?31:3}`);

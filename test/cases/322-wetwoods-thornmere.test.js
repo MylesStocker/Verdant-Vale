@@ -1,4 +1,5 @@
 'use strict';
+const {beforeWorldFillChunks}=require('../fixtures/world-map-infill-history');
 const {beforeRockyChunks,beforeRockyTiles}=require('../fixtures/rocky-beach-history');
 const assert=require('assert/strict');
 const {createContext}=require('../harness');
@@ -8,15 +9,15 @@ const {beforeAccessChunks,beforeAccessEdges}=require('../fixtures/valmere-access
 const before=require('../fixtures/wetwoods-invariants.json');
 const {historicalChunks,historicalTiles}=require('../fixtures/mornay-marker-history');
 module.exports={name:'Wetwoods and Thornmere: scenery-only expansion, unchanged ordinary gameplay/cameras, closed starting routes and coherent freshwater basin',run(){
- const g=createContext(),d=J(g,'({chunks:_REGIONAL_CHUNK_DEFINITIONS,edges:EDGE_TRANSITIONS,tiles:TILE_PROPERTIES})'),byId=new Map(d.chunks.map(c=>[c.mapId,c])),net=graph({...d,chunks:historicalChunks(beforeAccessChunks(beforeRockyChunks(d.chunks))),edges:beforeAccessEdges(d.edges)});
+ const g=createContext(),d=J(g,'({chunks:_REGIONAL_CHUNK_DEFINITIONS,edges:EDGE_TRANSITIONS,tiles:TILE_PROPERTIES})'),byId=new Map(d.chunks.map(c=>[c.mapId,c])),net=graph({...d,chunks:historicalChunks(beforeAccessChunks(beforeRockyChunks(beforeWorldFillChunks(d.chunks)))),edges:beforeAccessEdges(d.edges)});
  assert.equal(sha(historicalTiles(beforeRockyTiles(d.tiles))),before.tileRegistrySha256,'preserve every pre-marker tile definition');
- const historicalById=new Map(historicalChunks(beforeAccessChunks(beforeRockyChunks(d.chunks))).map(c=>[c.mapId,c]));
+ const historicalById=new Map(historicalChunks(beforeAccessChunks(beforeRockyChunks(beforeWorldFillChunks(d.chunks)))).map(c=>[c.mapId,c]));
  // Keep the historical fixture strict while accounting for the later, single
  // approved Reedbank entrance. Normalize a detached copy only, never live grids.
  const reedbank=JSON.parse(JSON.stringify(byId.get('MAINLAND_C22R3_MAP').map));
  assert.equal(reedbank[8][3],54,'the approved village marker is present');reedbank[8][3]=0;
  for(const [id,fp]of Object.entries(before.protectedGrids))assert.equal(sha(id==='MAINLAND_C22R3_MAP'?reedbank:historicalById.get(id).map),fp,id+' preserves every other ordinary gameplay tile');
- assert.deepEqual([Math.min(...d.chunks.map(c=>c.chunkX)),Math.max(...d.chunks.map(c=>c.chunkX)),Math.min(...d.chunks.map(c=>c.chunkY)),Math.max(...d.chunks.map(c=>c.chunkY))],before.bounds,'global camera extent is unchanged and within west/south limits');
+ assert.deepEqual([Math.min(...[...historicalById.values()].map(c=>c.chunkX)),Math.max(...[...historicalById.values()].map(c=>c.chunkX)),Math.min(...[...historicalById.values()].map(c=>c.chunkY)),Math.max(...[...historicalById.values()].map(c=>c.chunkY))],before.bounds,'historical camera extent remains unchanged after approved later scenery additions are removed');
  const cut=net.key('EASTERN_FENS_TRAVELLERS_RISE_MAP',10,7);
  for(const [label,id,x,y,block]of [['early','MAP3',8,11,-1],['ferrySide','EASTERN_BANK_MAP',5,8,cut],['onward','EASTERN_FENS_WIDE_WATER_MAP',1,8,cut]]){
   const seen=net.flood(id,x,y,block),cells=[];
@@ -24,7 +25,7 @@ module.exports={name:'Wetwoods and Thornmere: scenery-only expansion, unchanged 
   assert.deepEqual({count:cells.length,sha256:sha(cells.sort())},before.reachability[label],label+' has exactly the old reachable tiles, not just the same destination maps');
  }
  g.run("storyCheckpointLab.apply('mq5_assignment_ready'); dialogue.open=false");
- const original=new Set(before.originalChunkIds),added=beforeRockyChunks(d.chunks).filter(c=>!original.has(c.mapId));assert.ok(added.length>50,'substantial wooded scenery');
+ const original=new Set(before.originalChunkIds),added=beforeRockyChunks(beforeWorldFillChunks(d.chunks)).filter(c=>!original.has(c.mapId));assert.ok(added.length>50,'substantial wooded scenery');
  const state=g.run('JSON.stringify({world:regionalWorldPosition(),map:mapIdForRef(activeMap),x:player.x,y:player.y})');
  for(const c of added){
   assert.equal(c.playerAccessible,false);assert.equal(c.allowRandomEncounters,false);assert.equal(c.allowSave,false);

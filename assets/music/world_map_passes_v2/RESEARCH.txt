@@ -1,0 +1,73 @@
+EARLY FINAL FANTASY OVERWORLD RESEARCH — COMPOSITIONAL LESSONS
+
+Scope: Final Fantasy I–VI, to improve a new original Verdant Vale proposal.
+This was source-based research, not a fresh listening session. The lessons
+below are creative inferences, not claims that a single formula explains the
+original music. No reference notes or source recordings were incorporated.
+
+I — MAIN THEME / OVERWORLD
+A compact A/B tune can carry a world with a small number of voices. A brisk
+pulse need not mean every part plays fast. The public lead sheet labels the
+piece at quarter=150 and separates contrasting A/B sections.
+Applied here: state an identifiable phrase immediately; let the accompaniment
+provide movement instead of filling the top line with endless notes.
+Source: VGLeadSheets, transcription credited to Jamin Morden.
+https://vgleadsheets.com/assets/sheets/C/Final%20Fantasy%20-%20Overworld.pdf
+
+II — MAIN THEME
+The overworld can express longing without losing melodic identity. This is a
+useful warning against equating serious emotion with anonymous, slow pads.
+Applied here: keep a minor centre and returning semitone tension, but do not
+imitate the bleakness that made the first Verdant Vale drafts too solemn.
+Source: RPGFan, The History of Final Fantasy Music (FFII section).
+https://www.rpgfan.com/feature/final-fantasy-music/
+Additional original-soundtrack review:
+https://www.rpgfan.com/music-review/all-sounds-of-final-fantasy-i-ii-2/
+
+III — ETERNAL WIND
+Square Enix's arranger interview singles out the riff, melody and expressive
+power of few sounds. The lesson is to give the listener something to recognize
+before asking them to appreciate atmosphere or development.
+Applied here: a two-bar call/answer, repeated first-bar rhythm, an independent
+traveling bass figure, then a larger middle and a recognizable return.
+Source: Square Enix, FINAL FANTASY III -Four Souls- Special Release Interview.
+https://eu.finalfantasy.com/topics/232
+(The interview was available through the search index; a direct fetch failed.)
+Public lead-sheet reference:
+https://www.vgleadsheets.com/view/final-fantasy-iii/eternal-wind
+
+IV — MAIN THEME
+The public lead sheet labels a half-time backbeat under quarter=140, with an
+intro and A/B sections. A broad melody and a purposeful underlying pulse can
+coexist. Expansiveness does not require slowing the entire cue down.
+Applied here: the B section gets longer spans and wider register while the
+bass continues moving. The opening melody remains recognizable on return.
+Source: VGLeadSheets, transcription credited to Reil Deil Neil.
+https://www.vgleadsheets.com/assets/sheets/Bass/Final%20Fantasy%20IV%20-%20Main%20Theme%20of%20Final%20Fantasy%20IV.pdf
+
+V — FOUR HEARTS, WITH LATER OVERWORLD CONTRAST
+Four Hearts is the first-world map reference, distinct from simply citing the
+title-track Main Theme of Final Fantasy V. The review describes its use of the
+main motif and effective percussion; the original album also has A New World.
+Applied here: repeated thematic identity and active low-end motion. Avoid the
+more jaunty character because uncomplicated cheerfulness is not the brief.
+Sources: Square Enix original soundtrack track list; RPGFan original review.
+https://www.jp.square-enix.com/music/en/lineup/item/SEMO-00005-6.html
+https://www.rpgfan.com/music-review/final-fantasy-v-original-sound-ver-2/
+
+VI — TERRA'S THEME
+The useful contrast is emotional ambiguity in the melody against a determined,
+moving bass. This is the strongest answer to the brief: the world can feel
+large and the journey purposeful without the music declaring happiness.
+Applied here: minor/modal lead, distinct falling answers, active eighth-note
+bass, soft pulse, a widening central section and a non-final turnaround.
+Source: RPGFan, Final Fantasy VI Original Sound Version review.
+https://www.rpgfan.com/music-review/final-fantasy-vi-original-sound-2/
+Official soundtrack reference:
+https://www.jp.square-enix.com/music/en/lineup/item/SEMO-00007-9.html
+
+WHAT WAS DELIBERATELY NOT BORROWED
+No source melody, chord-by-chord transcription, signature introduction, audio,
+MIDI, samples or soundfont. The reference informed phrase economy, repetition,
+arrangement contrast and the separation of emotional colour from rhythmic
+motion. The new melody was written independently.

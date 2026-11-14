@@ -1,4 +1,6 @@
 'use strict';
+const {beforeWorldFillChunks}=require('../fixtures/world-map-infill-history');
+const {beforeWesternChunks}=require('../fixtures/western-map-history');
 const assert=require('assert/strict');
 const {createContext}=require('../harness');
 const {graph,J}=require('./317-mainland-navigation.test');
@@ -7,7 +9,7 @@ const {beforeGreybankChunks}=require('../fixtures/greybank-history');
 const baseline=require('../../Art/qa/greybank/baseline.json');
 module.exports={name:'Greybank geography: one marker, unchanged seams/progression, connected rooms and canonical river metadata',run(){
  const g=createContext(),d=J(g,'({chunks:_REGIONAL_CHUNK_DEFINITIONS,edges:EDGE_TRANSITIONS,tiles:TILE_PROPERTIES})');
- assert.equal(sha(beforeGreybankChunks(d.chunks)),baseline.chunksSha256,'only reviewed cell and river metadata change');assert.equal(sha(d.edges),baseline.edgesSha256,'no structural seam edits');
+ assert.equal(sha(beforeGreybankChunks(beforeWesternChunks(beforeWorldFillChunks(d.chunks)))),baseline.chunksSha256,'only reviewed cell and river metadata change');assert.equal(sha(d.edges),baseline.edgesSha256,'no structural seam edits');
  const net=graph(d),east=net.flood('EASTERN_FENS_WIDE_WATER_MAP',1,8),early=net.flood('MAP3',8,11);
  assert.equal(east[net.key('MAINLAND_C21R7_MAP',10,7)],1,'mill accessible from post-ferry mainland');assert.equal(early[net.key('MAINLAND_C21R7_MAP',10,7)],0,'no ferry bypass');
  const doors=J(g,'GREYBANK_DOORS');assert.equal(new Set(doors.map(d=>d.source+':'+d.col+','+d.row)).size,doors.length);

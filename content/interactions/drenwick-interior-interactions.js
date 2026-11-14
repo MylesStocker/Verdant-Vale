@@ -290,7 +290,7 @@ function interactDrenwickSchool() {
             accordPanel.pages = [
               // Title page
               ['IMPERIAL INSTRUMENT NO. 7 OF YEAR 700',
-               'On the Harmonisation of Enforcement Standards in Respect of Persistent Heritable Conditions Among the Imperial Subject Population, Together with Provisions for Registry, Oversight, and the Revision of Prior Death Warrants Issued Under Statutes of the Third Year After Century and Thereafter.',
+               'On the Harmonisation of Enforcement Standards in Respect of Persistent Inherent Conditions Among the Imperial Subject Population, Together with Provisions for Registry, Oversight, and the Revision of Prior Death Warrants Issued Under Statutes of the Third Year After Century and Thereafter.',
                'Known commonly as: The Accord of Threads.'],
               // Preamble pt 1
               ['PREAMBLE',

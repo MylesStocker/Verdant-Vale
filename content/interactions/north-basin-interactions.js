@@ -561,7 +561,7 @@ const NORTH_BASIN_MAP_FEATURES = {
       pages: [
         ['A shape on the silt bar that your eye keeps refusing, until it won’t any longer.',
          'A man. Face down where the shallows meet a silt bank, one arm folded under him, the other flung out and clawed deep into the silt.'],
-        ['District greatcoat, sodden black, and raked open across the back. A surveyor’s satchel-strap, empty, torn through. The cold water has kept him better than the months should have.',
+        ['District greatcoat, sodden black, and raked open across the back. A surveyor’s satchel-strap, empty, torn through. The cold water has preserved him. He appears to have been dead only a few days.',
          'You turn back the collar. A laundry-tag, a name inked by someone who once did his washing at home: DREYFUSS.'],
         ['The silt around him is churned wide and dragged, and printed on both sides with something clawed that no boot ever made.',
          'He didn’t lie down here. He was pulled down, and held under, and the water did the rest. One of them answered, and answered the worst way there is.'],

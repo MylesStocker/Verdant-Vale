@@ -160,6 +160,13 @@ function validateMapMetadata() {
 
     if (!m.type || !VALID_TYPES.has(m.type)) addValidationError(GROUP, lbl + ': type "' + m.type + '" is not one of ' + [...VALID_TYPES].join('/') + ' -- breaks locationName()\'s outdoor-map fast path');
 
+    if (m.lightingProfile !== undefined && !Object.hasOwn(MAP_LIGHTING_PROFILES,m.lightingProfile))
+      addValidationError(GROUP, lbl + ': unknown lighting profile');
+
+    if (m.lightingArrivalNotice !== undefined &&
+        (m.lightingArrivalNotice !== 'south_ruins_unexplained' || m.lightingProfile !== undefined))
+      addValidationError(GROUP, lbl + ': invalid or dark lighting-arrival notice');
+
     if (!_isPlainArray(m.items)) addValidationError(GROUP, lbl + ': items is missing or not an array (use [] explicitly if the map has no pickups) -- breaks currentItemList()');
 
     if (m.encounterPool !== null && !_isPlainArray(m.encounterPool))
@@ -167,6 +174,7 @@ function validateMapMetadata() {
     else if (_isPlainArray(m.encounterPool) && m.encounterPool.length === 0)
       addValidationWarning(GROUP, lbl + ': encounterPool is an empty array (use null for "no pool" by convention, not [])');
 
+    if(m.encountersUntilFlag!==undefined&&!QUEST_FLAG_BINDINGS.some(b=>b.key===m.encountersUntilFlag&&typeof b.default==='boolean'))addValidationError(GROUP,lbl+': unknown encounter completion flag');
     if (typeof m.allowRandomEncounters !== 'boolean') addValidationError(GROUP, lbl + ': allowRandomEncounters is not a boolean');
     else if (m.allowRandomEncounters && m.encounterPool === null) addValidationWarning(GROUP, lbl + ': allowRandomEncounters is true but encounterPool is null (falls back to the generic ENEMY_TEMPLATES pool at runtime -- confirm that\'s intended)');
 

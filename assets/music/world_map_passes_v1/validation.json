@@ -1,0 +1,414 @@
+{
+  "midi": [
+    {
+      "file": "01_beyond_the_reedline_v1.mid",
+      "format": 1,
+      "ppq": 480,
+      "trackCount": 7,
+      "tracks": [
+        {
+          "name": "Beyond the Reedline",
+          "notes": 0,
+          "endTick": 61440,
+          "pitchRange": null
+        },
+        {
+          "name": "01 Open horizon - Flute",
+          "notes": 95,
+          "endTick": 61440,
+          "pitchRange": [
+            67,
+            83
+          ]
+        },
+        {
+          "name": "02 Distant answer - English horn",
+          "notes": 36,
+          "endTick": 61440,
+          "pitchRange": [
+            62,
+            74
+          ]
+        },
+        {
+          "name": "03 Footpaths - Harp",
+          "notes": 240,
+          "endTick": 61440,
+          "pitchRange": [
+            60,
+            77
+          ]
+        },
+        {
+          "name": "04 Low crossings - Nylon guitar",
+          "notes": 96,
+          "endTick": 61440,
+          "pitchRange": [
+            53,
+            65
+          ]
+        },
+        {
+          "name": "05 Ground - Acoustic bass",
+          "notes": 64,
+          "endTick": 61440,
+          "pitchRange": [
+            40,
+            57
+          ]
+        },
+        {
+          "name": "06 Wide air - Strings",
+          "notes": 56,
+          "endTick": 61440,
+          "pitchRange": [
+            62,
+            72
+          ]
+        }
+      ],
+      "notes": 587,
+      "durationSeconds": 90.0,
+      "markers": [
+        [
+          0,
+          "LOOP_START"
+        ],
+        [
+          0,
+          "A - Leaving the familiar"
+        ],
+        [
+          15360,
+          "A2 - The horizon opens"
+        ],
+        [
+          30720,
+          "B - The country is older than us"
+        ],
+        [
+          46080,
+          "A3 - Keep walking"
+        ],
+        [
+          61440,
+          "LOOP_END"
+        ]
+      ],
+      "maximumSimultaneousHeldNotes": 8,
+      "noHangingNotes": true,
+      "noSamePitchOverlaps": true,
+      "allTracksShareEnd": true,
+      "sha256": "25581ecc734039e0ab64161551deee48b6087a3cfbe22985dd79efcd870755a0"
+    },
+    {
+      "file": "02_roads_under_grey_sky_v1.mid",
+      "format": 1,
+      "ppq": 480,
+      "trackCount": 7,
+      "tracks": [
+        {
+          "name": "Roads Under Grey Sky",
+          "notes": 0,
+          "endTick": 69120,
+          "pitchRange": null
+        },
+        {
+          "name": "01 Far country - English horn",
+          "notes": 94,
+          "endTick": 69120,
+          "pitchRange": [
+            62,
+            79
+          ]
+        },
+        {
+          "name": "02 River undercurrent - Cello",
+          "notes": 32,
+          "endTick": 69120,
+          "pitchRange": [
+            52,
+            69
+          ]
+        },
+        {
+          "name": "03 Slow water - Harp",
+          "notes": 264,
+          "endTick": 69120,
+          "pitchRange": [
+            59,
+            69
+          ]
+        },
+        {
+          "name": "04 Earth - Contrabass",
+          "notes": 48,
+          "endTick": 69120,
+          "pitchRange": [
+            36,
+            54
+          ]
+        },
+        {
+          "name": "05 Grey sky - Strings",
+          "notes": 48,
+          "endTick": 69120,
+          "pitchRange": [
+            59,
+            71
+          ]
+        },
+        {
+          "name": "06 Distant ridge - French horn",
+          "notes": 6,
+          "endTick": 69120,
+          "pitchRange": [
+            59,
+            59
+          ]
+        }
+      ],
+      "notes": 492,
+      "durationSeconds": 90.0,
+      "markers": [
+        [
+          0,
+          "LOOP_START"
+        ],
+        [
+          0,
+          "A - A country unfolding"
+        ],
+        [
+          17280,
+          "A2 - Distance without triumph"
+        ],
+        [
+          34560,
+          "B - Beneath the surface"
+        ],
+        [
+          51840,
+          "A3 - The road continues"
+        ],
+        [
+          69120,
+          "LOOP_END"
+        ]
+      ],
+      "maximumSimultaneousHeldNotes": 6,
+      "noHangingNotes": true,
+      "noSamePitchOverlaps": true,
+      "allTracksShareEnd": true,
+      "sha256": "146862125c9216b4cc97bc1faba3e9059ea294d13beb11518d09aa494be3d69b"
+    },
+    {
+      "file": "03_unwritten_distance_v1.mid",
+      "format": 1,
+      "ppq": 480,
+      "trackCount": 7,
+      "tracks": [
+        {
+          "name": "Unwritten Distance",
+          "notes": 0,
+          "endTick": 72000,
+          "pitchRange": null
+        },
+        {
+          "name": "01 Unmarked path - Clarinet",
+          "notes": 89,
+          "endTick": 72000,
+          "pitchRange": [
+            66,
+            83
+          ]
+        },
+        {
+          "name": "02 Light at a distance - Flute",
+          "notes": 25,
+          "endTick": 72000,
+          "pitchRange": [
+            64,
+            79
+          ]
+        },
+        {
+          "name": "03 Turning compass - Vibraphone",
+          "notes": 192,
+          "endTick": 72000,
+          "pitchRange": [
+            57,
+            74
+          ]
+        },
+        {
+          "name": "04 Small steps - Pizzicato strings",
+          "notes": 90,
+          "endTick": 72000,
+          "pitchRange": [
+            55,
+            67
+          ]
+        },
+        {
+          "name": "05 Unknown ground - Acoustic bass",
+          "notes": 60,
+          "endTick": 72000,
+          "pitchRange": [
+            40,
+            56
+          ]
+        },
+        {
+          "name": "06 Beyond sight - Strings",
+          "notes": 50,
+          "endTick": 72000,
+          "pitchRange": [
+            61,
+            69
+          ]
+        }
+      ],
+      "notes": 506,
+      "durationSeconds": 90.0,
+      "markers": [
+        [
+          0,
+          "LOOP_START"
+        ],
+        [
+          0,
+          "A - Three steps, then two"
+        ],
+        [
+          14400,
+          "A2 - Paths diverge"
+        ],
+        [
+          28800,
+          "B - A wider uncertainty"
+        ],
+        [
+          43200,
+          "C - Still Water remembered"
+        ],
+        [
+          57600,
+          "A3 - The unfinished map"
+        ],
+        [
+          72000,
+          "LOOP_END"
+        ]
+      ],
+      "maximumSimultaneousHeldNotes": 7,
+      "noHangingNotes": true,
+      "noSamePitchOverlaps": true,
+      "allTracksShareEnd": true,
+      "sha256": "8feea937b70cc3de4f664a36e712b38d13ebc3ef96717bdac93db3b3a5e4ddd2"
+    }
+  ],
+  "audio": [
+    {
+      "file": "01_beyond_the_reedline_v1_preview.wav",
+      "durationSeconds": 90.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "bitDepth": 16,
+      "frames": 3969000,
+      "peakDbFS": -2.0001827379579966,
+      "rmsDbFS": -16.391964791842327,
+      "clippedSamples": 0,
+      "minimumOneSecondRmsDbFS": -23.673492415629653,
+      "dcMean": [
+        4.71334728914714e-09,
+        -1.5993087049634668e-09
+      ],
+      "loopStartFrame": 0,
+      "loopEndFrameExclusive": 3969000,
+      "seamDifferencePcmSteps": [
+        0,
+        0
+      ],
+      "rawSeamDifference": [
+        -0.00038147109444253147,
+        -0.0002834237820934504
+      ],
+      "rawPeak": 0.11583223938941956,
+      "secondThirdPassDifferenceRms": 0.0,
+      "loopMetadata": "WAV smpl forward infinite; start 0, inclusive end 3968999",
+      "source": "Apple built-in GM bank; offline third of three consecutive passes",
+      "processing": "Circular early reflections; DC removal; 3 ms edge correction; -2 dBFS peak; TPDF dither",
+      "listeningReview": "Not performed. Signal checks are not a subjective listening review.",
+      "sha256": "595041156d201693656c078c9b9e83c942eed3ebb9b1087ac106a95ba7da2a6e"
+    },
+    {
+      "file": "02_roads_under_grey_sky_v1_preview.wav",
+      "durationSeconds": 90.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "bitDepth": 16,
+      "frames": 3969000,
+      "peakDbFS": -2.0001827379579966,
+      "rmsDbFS": -17.852722297018715,
+      "clippedSamples": 0,
+      "minimumOneSecondRmsDbFS": -20.574715709748837,
+      "dcMean": [
+        2.1529155643738977e-10,
+        -4.674902368354749e-09
+      ],
+      "loopStartFrame": 0,
+      "loopEndFrameExclusive": 3969000,
+      "seamDifferencePcmSteps": [
+        0,
+        0
+      ],
+      "rawSeamDifference": [
+        2.085696905851364e-05,
+        3.3977965358644724e-05
+      ],
+      "rawPeak": 0.08038713037967682,
+      "secondThirdPassDifferenceRms": 0.0,
+      "loopMetadata": "WAV smpl forward infinite; start 0, inclusive end 3968999",
+      "source": "Apple built-in GM bank; offline third of three consecutive passes",
+      "processing": "Circular early reflections; DC removal; 3 ms edge correction; -2 dBFS peak; TPDF dither",
+      "listeningReview": "Not performed. Signal checks are not a subjective listening review.",
+      "sha256": "3b529fb1b8b3af3f57721e45f843424d7d4a516d27f2c495c43aa3dea4d11832"
+    },
+    {
+      "file": "03_unwritten_distance_v1_preview.wav",
+      "durationSeconds": 90.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "bitDepth": 16,
+      "frames": 3969000,
+      "peakDbFS": -2.0001827379579966,
+      "rmsDbFS": -15.312800340866943,
+      "clippedSamples": 0,
+      "minimumOneSecondRmsDbFS": -21.322605813422438,
+      "dcMean": [
+        4.128984493102797e-09,
+        9.172958101064499e-09
+      ],
+      "loopStartFrame": 0,
+      "loopEndFrameExclusive": 3969000,
+      "seamDifferencePcmSteps": [
+        0,
+        0
+      ],
+      "rawSeamDifference": [
+        -8.850730955600739e-05,
+        -9.71438130363822e-05
+      ],
+      "rawPeak": 0.08595232665538788,
+      "secondThirdPassDifferenceRms": 0.0,
+      "loopMetadata": "WAV smpl forward infinite; start 0, inclusive end 3968999",
+      "source": "Apple built-in GM bank; offline third of three consecutive passes",
+      "processing": "Circular early reflections; DC removal; 3 ms edge correction; -2 dBFS peak; TPDF dither",
+      "listeningReview": "Not performed. Signal checks are not a subjective listening review.",
+      "sha256": "a3a8799a84d31a2744cb759434c1321f70aae0f0b4055bd90cf45cfc9fb6479b"
+    }
+  ],
+  "gameIntegration": "none",
+  "listeningReview": "Not performed; structural and signal verification only."
+}

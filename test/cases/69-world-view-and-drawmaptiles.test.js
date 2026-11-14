@@ -74,11 +74,11 @@ module.exports = {
       const b = JSON.parse(g.run(`JSON.stringify(regionPixelBounds('${regionId}'))`));
       assert.deepEqual(
         { minChunkX: b.minChunkX, minChunkY: b.minChunkY, maxChunkX: b.maxChunkX, maxChunkY: b.maxChunkY },
-        { minChunkX: -8, minChunkY: -15, maxChunkX: 30, maxChunkY: 12 }, 'chunk extents include the Valmere expanse, the Great Fen, and the Southern Moraine');
-      assert.equal(b.leftPx, -4096); assert.equal(b.topPx, -7200);
-      assert.equal(b.rightPx, 31 * CW, 'right px exclusive = column 31 origin');
-      assert.equal(b.bottomPx, 13 * CH, 'bottom px exclusive = row 13 origin');
-      assert.equal(b.widthPx, 19968); assert.equal(b.heightPx, 13440);
+        { minChunkX: -9, minChunkY: -16, maxChunkX: 31, maxChunkY: 13 }, 'chunk extents include the Valmere expanse, the Great Fen, and the Southern Moraine');
+      assert.equal(b.leftPx, -4608); assert.equal(b.topPx, -7680);
+      assert.equal(b.rightPx, 32 * CW, 'right px exclusive = column 32 origin');
+      assert.equal(b.bottomPx, 14 * CH, 'bottom px exclusive = row 14 origin');
+      assert.equal(b.widthPx, 20992); assert.equal(b.heightPx, 14400);
       assert.equal(g.run(`regionPixelBounds('nope')`), null, 'unknown regionId -> null bounds');
     }
 
@@ -86,10 +86,10 @@ module.exports = {
     {
       const center = JSON.parse(g.run(`JSON.stringify(cameraOriginForTarget('${regionId}', 1280, 1440, 512, 480))`));
       assert.deepEqual(center, { camPxX: 1280 - 256, camPxY: 1440 - 240 }, 'centred camera origin');
-      const low = JSON.parse(g.run(`JSON.stringify(cameraOriginForTarget('${regionId}', -4096, -7200, 512, 480))`));
-      assert.deepEqual(low, { camPxX: -4096, camPxY: -7200 }, 'clamped to the top-left edge (now the Valmere expanse rows)');
+      const low = JSON.parse(g.run(`JSON.stringify(cameraOriginForTarget('${regionId}', -4608, -7680, 512, 480))`));
+      assert.deepEqual(low, { camPxX: -4608, camPxY: -7680 }, 'clamped to the top-left edge (now the Valmere expanse rows)');
       const high = JSON.parse(g.run(`JSON.stringify(cameraOriginForTarget('${regionId}', 999999, 999999, 512, 480))`));
-      assert.deepEqual(high, { camPxX: 15872 - 512, camPxY: 6240 - 480 }, 'clamped to bottom-right edge (now the Southern Moraine rows)');
+      assert.deepEqual(high, { camPxX: 16384 - 512, camPxY: 6720 - 480 }, 'clamped to bottom-right edge (now the Southern Moraine rows)');
       for (const v of [center.camPxX, center.camPxY, high.camPxX, high.camPxY])
         assert.ok(Number.isInteger(v), 'camera origin is integer/pixel-aligned');
       assert.equal(g.run(`cameraOriginForTarget('nope', 0, 0, 512, 480)`), null, 'unknown regionId -> null');

@@ -24,13 +24,23 @@ function slotForType(type) {
   return null;
 }
 
+function battleTonicOutcome(statRoll,amountRoll){
+  if(![statRoll,amountRoll].every(n=>Number.isFinite(n)&&n>=0&&n<1))throw Error('Invalid tonic roll');
+  return {stat:['atk','def','spd'][Math.floor(statRoll*3)],amount:1+Math.floor(amountRoll*5),statRoll,amountRoll};
+}
+function battleTonicValid(g){
+  return !!g&&Object.keys(g).length===4&&['stat','amount','statRoll','amountRoll'].every(k=>Object.hasOwn(g,k))&&
+    [g.statRoll,g.amountRoll].every(n=>Number.isFinite(n)&&n>=0&&n<1)&&
+    g.stat===['atk','def','spd'][Math.floor(g.statRoll*3)]&&g.amount===1+Math.floor(g.amountRoll*5);
+}
+function battleTonicLabel(stat){return {atk:'Attack',def:'Defence',spd:'Speed'}[stat];}
 function effectiveAtk(playerStats = stats) {
-  return playerStats.atk + (playerStats.weapon ? playerStats.weapon.bonus : 0);
+  return playerStats.atk + (playerStats.weapon ? playerStats.weapon.bonus : 0) + (playerStats===stats?combat.tonicAtk:0);
 }
 
 function effectiveDef(playerStats = stats, statuses = statusEffects, corrosion = combat.corrosion || 0) {
   return Math.max(0,
-    playerStats.def
+    playerStats.def + (playerStats===stats?combat.tonicDef:0)
     + (playerStats.armor  ? playerStats.armor.bonus  : 0)
     + (playerStats.shield ? playerStats.shield.bonus : 0)
     - (statuses.includes('muddied') ? 1 : 0)
@@ -60,7 +70,7 @@ function effectivePlayerIncomingMitigation(enemyAtk) {
 function effectiveSpd(playerStats = stats, statuses = statusEffects, sampledSpeed = slitherSpd) {
   if (statuses.includes('slither')) return sampledSpeed;
   return Math.max(1,
-    playerStats.spd
+    playerStats.spd + (playerStats===stats?combat.tonicSpd:0)
     + (playerStats.accessory ? playerStats.accessory.bonus : 0)
     - (statuses.includes('muddied') ? 2 : 0)
   );
@@ -184,6 +194,8 @@ if (typeof window !== 'undefined') {
 
 // Returns the short stat label shown next to an item in menus
 function itemStatLabel(item) {
+  if(item.randomStatBoost)return 'Random stat +1–5 (battle)';
+  if(item.type==='field')return 'Field light';
   // Sex-bane reagents (the toad-banes) deliberately show NO stat label \u2014 the
   // display must never reveal what the item does. The knowledge (which bane
   // matches which toad, and to run otherwise) comes from an NPC, not the UI.
@@ -300,6 +312,7 @@ const combat = {
     const enemy = combat.enemy;
     if (enemy) enemy.observeCount = value;
   },
+  tonicAtk:0, tonicDef:0, tonicSpd:0, // Wildseed: transient combat bonuses only
   evadeTurns:        0,     // remaining turns of Bullet Time's heightened evade (0 = none)
   // ── Per-fight enemy-mechanic state (battle-local ONLY; reset by endCombat) ──
   enemyStunTurns:    0,     // Trollbane battle-local heal-lock marker (0 = clear, 1 = rest of combat)
@@ -558,8 +571,9 @@ const combatPlayerState = (() => {
               'escapeUnlocked','messageQueue','cursor','itemCursor','cooldown'].includes(k)))invalid();
     };
     const equipment = (s,slot) => Object.fromEntries(slots.map(k=>[k,s.loadouts[slot][k]===null?null:itemSpec(s.loadouts[slot][k]).item]));
-    const effective = (member,gear,statusList=member.statuses) => {
-      const base=member.definition;
+    const effective = (member,gear,statusList=member.statuses,prospective=0) => {
+      const boost=commandBattle?.effects[member.definition.slot]?.tonic||{atk:0,def:0,spd:0};
+      const base={...member.definition,atk:member.definition.atk+boost.atk+prospective,def:member.definition.def+boost.def+prospective,spd:member.definition.spd+boost.spd+prospective};
       const atk=effectiveAtk({...base,...gear});
       const rawDef=base.def+(gear.armor?.bonus||0)+(gear.shield?.bonus||0);
       const rawSpd=base.spd+(gear.accessory?.bonus||0);
@@ -609,7 +623,7 @@ const combatPlayerState = (() => {
         const spec=type==='item'?itemSpec(Object.getOwnPropertyDescriptor(a,'itemId')?.value):null;
         const keys=type==='resonance'?['type','actorId','techniqueId',resonanceTechnique(Object.getOwnPropertyDescriptor(a,'techniqueId')?.value).target==='all_living_enemies'?'targetIds':'targetId','participantIds']:type==='run'?['type','actorId']:type==='item'?['type','actorId','itemId',...(spec.effect==='damage_all'?[]:['targetId'])]:
           ['attack','observe'].includes(type)?['type','actorId','targetId']:null;
-        if(!keys||spec?.effect==='component')invalid();return dataRecord(a,keys);
+        if(!keys||['component','field'].includes(spec?.effect))invalid();return dataRecord(a,keys);
       });
       const living=members.filter(m=>m.hp>0);
       if(!supplied.length || new Set(supplied.map(a=>a.actorId)).size!==supplied.length ||
@@ -653,7 +667,7 @@ const combatPlayerState = (() => {
         if(!spec || spec.effect!=='damage_all') {
           if(typeof a.targetId!=='string'||!target||target.hp===0||s.unusual.get(target.instanceId)?.departed)invalid();
           const allyTarget=members.includes(target);
-          if(spec ? ['heal','cure','evade','equip','nothing'].includes(spec.effect)!==allyTarget : allyTarget)invalid();
+          if(spec ? ['heal','cure','evade','growth','equip','nothing'].includes(spec.effect)!==allyTarget : allyTarget)invalid();
           if(spec && ['equip','nothing'].includes(spec.effect) && target!==actor)invalid();
         }
         if(a.type==='observe') {
@@ -690,6 +704,8 @@ const combatPlayerState = (() => {
       // whole prospective sum now, before any status/initiative draw or write.
       partyInitiativeWeights(planActors.map(a=>({...a,spd:a.side==='ally' &&
         exactMember(a.actorId).statuses.includes('slither') && ['attack','observe'].includes(a.commandType)?20:a.spd})));
+      const prospectiveGrowth=id=>allyActions.filter(a=>a.type==='item'&&a.targetId===id&&itemSpec(a.itemId).effect==='growth').length*5;
+      partyInitiativeWeights(planActors.map(a=>({...a,spd:a.spd+(a.side==='ally'?prospectiveGrowth(a.actorId):0)})));
       // Cover all possible equipment and mud/cure states before initiative.
       // Effects may change mitigation within this round; no unsafe endpoint is
       // hidden by a minimum-damage clamp or a likely initiative order.
@@ -697,7 +713,7 @@ const combatPlayerState = (() => {
         const gears=[equipment(s,member.definition.slot)],action=allyActions.find(a=>a.actorId===member.instanceId);
         if(action?.type==='item') {const spec=itemSpec(action.itemId);if(spec.effect==='equip')gears.push({...gears[0],[slotForType(spec.item.type)]:spec.item});}
         for(const gear of gears)for(const statusList of [member.statuses,[],['muddied']]) {
-          const p=effective(member,gear,statusList);
+          const p=effective(member,gear,statusList,prospectiveGrowth(member.instanceId));
           for(const enemy of livingEnemies) {
             if(!safe(Math.max(1,p.spd)+Math.max(1,enemy.spd)) || !safe(enemy.def+(enemy.meleeArmor||0)) || !attackNumbersAreSafe(p.atk,enemy.def+(enemy.meleeArmor||0)) ||
                 !attackNumbersAreSafe(enemy.atk,playerIncomingMitigation(enemy.atk,p.def,p.defenseCapBypass)))invalid();
@@ -1004,7 +1020,7 @@ const combatPlayerState = (() => {
             } else {
               const {item,effect}=itemSpec(action.itemId),itemBefore=snapshot(),at=s.inventory.indexOf(action.itemId);
               if(at<0)throw Error('Party committed inventory changed during execution');
-              const consumed=!['equip','nothing'].includes(effect);
+              const consumed=!['equip','nothing'].includes(effect);let growth=null;
               if(effect==='heal') {
                 target.hp+=healingItemAmount(item,target.hp,target.definition.maxHp);
                 if(MUDSLITHER_INFLICTABLE&&item.causesMuddied&&!target.statuses.includes('muddied'))target.statuses.push('muddied');
@@ -1012,6 +1028,10 @@ const combatPlayerState = (() => {
                 const cured=itemCuredStatuses(item);target.statuses=target.statuses.filter(id=>!cured.includes(id));
                 cured.forEach(id=>delete s.statusApplications[target.definition.slot][id]);
                 if(!target.statuses.includes('slither'))delete s.effects[target.definition.slot].slither;
+              }
+              else if(effect==='growth'){
+                growth=battleTonicOutcome(roll(),roll());
+                const f=s.effects[target.definition.slot];f.tonic={atk:0,def:0,spd:0,...f.tonic};f.tonic[growth.stat]+=growth.amount;
               }
               else if(effect==='evade') {s.effects[target.definition.slot].evadeTurns=item.evadeTurns;s.effects[target.definition.slot].evadeAppliedRound=round;}
               else if(effect==='damage')target.hp=Math.max(0,target.hp-offensiveItemDamage(item,target));
@@ -1028,7 +1048,7 @@ const combatPlayerState = (() => {
               // Mismatched reagents/Trollbane still consume; Bait is a no-op.
               if(consumed)s.inventory.splice(at,1);
               const itemAfter=snapshot();
-              events.push({type:effect==='equip'?'equipment':'item',...planned,itemId:action.itemId,effect,consumed,before:itemBefore,after:itemAfter});
+              events.push({type:effect==='equip'?'equipment':'item',...planned,itemId:action.itemId,effect,consumed,before:itemBefore,after:itemAfter,...(growth?{growth}:{})});
               if(effect==='escape'&&itemAllowsEncounterEscape(action.itemId,enemyMembers)){outcome='escape';break;}
               for(const member of roster) {
                 const b=itemBefore.party[member.definition.slot],a=itemAfter.party[member.definition.slot];
@@ -1209,11 +1229,11 @@ const combatPlayerState = (() => {
       return [...counts].map(([itemId,quantity])=>({itemId,quantity}));
     };
     const itemCategory=info=>info.effect==='damage_all'?'all_enemies':['equip','nothing'].includes(info.effect)?'self':
-      ['heal','cure','evade'].includes(info.effect)?'ally':'enemy';
+      ['heal','cure','evade','growth'].includes(info.effect)?'ally':'enemy';
     const itemEntries=s=>{
       const rows=[],counts=new Map(),reservations=new Map(reserved(s).map(r=>[r.itemId,r.quantity]));
       for(const id of s.snapshot.inventory){if(counts.has(id)){rows[counts.get(id)].total++;continue;}
-        const info=commandRounds.itemInfo(id);if(info.effect==='component')continue;counts.set(id,rows.length);rows.push({itemId:id,name:info.item.name,total:1,targeting:itemCategory(info)});}
+        const info=commandRounds.itemInfo(id);if(['component','field'].includes(info.effect))continue;counts.set(id,rows.length);rows.push({itemId:id,name:info.item.name,total:1,targeting:itemCategory(info)});}
       return rows.map(row=>({...row,available:row.total-(reservations.get(row.itemId)||0),usable:row.total>(reservations.get(row.itemId)||0)}));
     };
     const allTargets=s=>s.selection.pendingType==='resonance'&&resonanceTechnique(s.selection.techniqueId).target==='all_living_enemies';
@@ -1971,10 +1991,10 @@ const partyCommandPlayback = (() => {
   const itemKinds=Object.freeze(Object.fromEntries(Object.entries(ITEM_REGISTRY).map(([id,item])=>[id,Object.freeze({
     sexBane:item.sexBane||null,key:item.keyItem===true,slot:gearSlots.includes(item.type)?item.type:null,
     effect:item.escapeEnemyId?'escape':item.sexBane?'reagent':item.type==='potion'?(item.curesPoison||item.curesCursed?'cure':'heal'):
-      item.type==='buff'?'evade':item.type==='throwable'?(item.fuse?'bomb':item.targetsAll?'damage_all':'damage'):
-      item.type==='stun'?'stun':gearSlots.includes(item.type)?'equip':item.type==='bait'?'nothing':item.type==='component'?'component':null,
+      item.type==='buff'?(item.randomStatBoost?'growth':'evade'):item.type==='throwable'?(item.fuse?'bomb':item.targetsAll?'damage_all':'damage'):
+      item.type==='stun'?'stun':gearSlots.includes(item.type)?'equip':item.type==='bait'?'nothing':item.type==='component'?'component':item.type==='field'?'field':null,
     cures:Object.freeze(['poison','cursed'].filter(s=>s==='poison'?item.curesPoison:item.curesCursed)),mud:item.causesMuddied===true,
-    preventsCursed:item.preventsCursed===true,preventsPoison:item.preventsPoison===true,
+    preventsCursed:item.preventsCursed===true,preventsPoison:item.preventsPoison===true,bonus:item.bonus||0,
   })])));
   const fail=()=>{throw new Error('Invalid party command playback history');};
   const safe=n=>Number.isSafeInteger(n)&&n>=0;
@@ -2092,7 +2112,8 @@ const partyCommandPlayback = (() => {
         const gear=s.equipment[slot],f=s.effects[slot];keys(gear,['actorId',...gearSlots]);if(gear.actorId!==m.instanceId)fail();
         for(const k of gearSlots)if(gear[k]!==null&&spec(gear[k]).slot!==k)fail();
         keys(f,['actorId','evadeTurns','evadeAppliedRound','bomb',...(Object.hasOwn(f,'slither')?['slither']:[]),
-          ...(Object.hasOwn(f,'corrosion')?['corrosion']:[])]);
+          ...(Object.hasOwn(f,'corrosion')?['corrosion']:[]),...(Object.hasOwn(f,'tonic')?['tonic']:[])]);
+        if(f.tonic){keys(f.tonic,['atk','def','spd']);if(!Object.values(f.tonic).every(safe))fail();}
         if(f.actorId!==m.instanceId||!safe(f.evadeTurns)||!safe(f.evadeAppliedRound)||f.evadeAppliedRound>maxRound||(f.evadeTurns>0&&f.evadeAppliedRound===0))fail();
         if(Object.hasOwn(f,'corrosion')&&(!safe(f.corrosion)||f.corrosion<1||f.corrosion>6))fail();
         if(f.bomb!==null){keys(f.bomb,['targetId','fuse','damage','ignoresDef','appliedRound']);const b=f.bomb;
@@ -2148,11 +2169,11 @@ const partyCommandPlayback = (() => {
         }
         if(covered.has(a.actorId))fail();covered.add(a.actorId);
         if(kind!=='run'&&kind!=='resonance'&&kind!=='brace'&&info?.effect!=='damage_all'){
-          if(!target||!available(target))fail();const friendly=info&&['heal','cure','evade','equip','nothing'].includes(info.effect);
+          if(!target||!available(target))fail();const friendly=info&&['heal','cure','evade','growth','equip','nothing'].includes(info.effect);
           if(friendly?target.side!==side:target.side===side)fail();
           if(info&&['equip','nothing'].includes(info.effect)&&target!==actor)fail();
         }
-        if(info?.effect==='component')fail();
+        if(['component','field'].includes(info?.effect))fail();
         const cost=side!=='ally'?null:kind==='item'?{itemId:a.itemId,quantity:1}:
           kind==='resonance'&&witnessResonancePlansActor(a,state.resonance)?resonanceTechnique(a.techniqueId).reagentCost:null;
         if(cost)reservations.set(cost.itemId,(reservations.get(cost.itemId)||0)+cost.quantity);
@@ -2166,7 +2187,7 @@ const partyCommandPlayback = (() => {
     commands.sort((a,b)=>a.side===b.side?a.slot-b.slot:a.side==='ally'?-1:1);
     for(const[id,n]of reservations)if(state.inventory.filter(x=>x===id).length<n)fail();
     list(r.events,2);r.events.forEach(e=>{if(!e||!Object.hasOwn(eventKeys,e.type))fail();
-      keys(e,['type',...eventKeys[e.type],...(e.type==='attack'&&Object.hasOwn(e,'brace')?['brace']:[]),
+      keys(e,['type',...eventKeys[e.type],...(e.type==='item'&&e.effect==='growth'?['growth']:[]),...(e.type==='attack'&&Object.hasOwn(e,'brace')?['brace']:[]),
         ...(e.type==='attack'&&Object.hasOwn(e,'accuracy')?['accuracy']:[]),
         ...(['resonance','resonance_damage','resonance_damage_all','resonance_accuracy'].includes(e.type)&&Object.hasOwn(e,'reagent')?['reagent']:[]),
         ...(e.type==='enemy_status'&&Object.hasOwn(e,'slither')?['slither']:[]),...(e.type==='attack'&&Object.hasOwn(e,'armor')?['armor']:[])]);});
@@ -2228,6 +2249,13 @@ const partyCommandPlayback = (() => {
         }
       }else if(info.effect==='cure'){
         t.statuses=t.statuses.filter(s=>!info.cures.includes(s));
+      }else if(info.effect==='growth'){
+        if(!battleTonicValid(e.growth))fail();
+        const f=expected.effects[target.slot];f.tonic={atk:0,def:0,spd:0,...f.tonic};f.tonic[e.growth.stat]+=e.growth.amount;
+        const gear=expected.equipment[target.slot],bonus=k=>gear[k]===null?0:spec(gear[k]).bonus;
+        t.effective.atk=t.atk+bonus('weapon')+f.tonic.atk;
+        t.effective.def=Math.max(0,t.def+bonus('armor')+bonus('shield')+f.tonic.def-(t.statuses.includes('muddied')?1:0)-(f.corrosion||0));
+        t.effective.spd=fenCombat.speed(expected.enemies,t.instanceId,t.statuses.includes('slither')?f.slither.speed:Math.max(1,t.spd+bonus('accessory')+f.tonic.spd-(t.statuses.includes('muddied')?2:0)));
       }else if(info.effect==='evade'){
         const f=e.after.effects[target.slot];if(!f.evadeTurns||f.evadeAppliedRound!==r.round)fail();
         expected.effects[target.slot].evadeTurns=f.evadeTurns;expected.effects[target.slot].evadeAppliedRound=f.evadeAppliedRound;
@@ -2736,7 +2764,7 @@ const FORMATION_NEUTRAL_COMBAT_STATE = Object.freeze({
   isMulholland:false, isPaleSentry:false, isRainfish:false, rainfishRemaining:0,
   isMireToadSpawn:false, mireToadRemaining:0, isDenWraith:false, isSailorBrawl:false,
   isTakomo:false, is23:false, isLenswebSpider:false, pendingLighthouseObjective:null,
-  evadeTurns:0, enemyStunTurns:0, corrosion:0, isSeepSplit:false, seepSplitRemaining:0,
+  tonicAtk:0,tonicDef:0,tonicSpd:0,evadeTurns:0, enemyStunTurns:0, corrosion:0, isSeepSplit:false, seepSplitRemaining:0,
   gullStole:false, gullStolenAmount:0, bombFuse:0, bombDamage:0, bombIgnoresDef:false,
   bombTargetInstanceId:null, bombJustArmed:false,
 });
@@ -2937,7 +2965,7 @@ function validateFormationBasicAttackState(action, extended = false) {
 }
 
 const FORMATION_PLAYER_STATUSES = Object.freeze(['poison','cursed','muddied','slither','burn','dazzled']);
-const FORMATION_EFFECT_FIELDS = Object.freeze(['evadeTurns','bombFuse','bombDamage','bombIgnoresDef','bombTargetInstanceId','bombJustArmed']);
+const FORMATION_EFFECT_FIELDS = Object.freeze(['evadeTurns','bombFuse','bombDamage','bombIgnoresDef','bombTargetInstanceId','bombJustArmed','tonicAtk','tonicDef','tonicSpd']);
 
 // One authored three-member relationship, not a general enemy-special system.
 // Bind once to exact runtime identities; never infer a replacement by slot/name.
@@ -3071,14 +3099,14 @@ function itemAllowsEncounterEscape(itemId, enemies) {
 }
 
 // Components remain visible in the inventory and shops, but have no Item action.
-function battleItemGroups() { return groupItems().filter(({item})=>item.type!=='component'); }
+function battleItemGroups() { return groupItems().filter(({item})=>!['component','field'].includes(item.type)); }
 
 function formationItemDefinition(itemId) {
   if (typeof itemId !== 'string' || !Object.hasOwn(ITEM_REGISTRY,itemId)) throw new Error('Invalid formation item');
   const item = copyFormationData(ITEM_REGISTRY[itemId]);
   const allowed=['name','type','price','bonus','heals','curesPoison','curesCursed','evadeTurns','evadeRate',
     'damage','minDamage','targetsAll','fuse','ignoresDef','impactVerb','stunTurns','sexBane','battleOnly','questItem','keyItem',
-    'causesMuddied','defenseCapBypass','evadeAll','preventsCursed','preventsPoison','escapeEnemyId'];
+    'randomStatBoost','causesMuddied','defenseCapBypass','evadeAll','preventsCursed','preventsPoison','escapeEnemyId'];
   if (Object.keys(item).some(k=>!allowed.includes(k))) throw new Error('Unsupported formation item capability');
   if (item.keyItem || item.name !== itemId) throw new Error('Invalid formation item');
   if ((Object.hasOwn(item,'targetsAll') && (item.targetsAll !== true || item.type !== 'throwable' || item.fuse)) ||
@@ -3087,17 +3115,18 @@ function formationItemDefinition(itemId) {
     throw new Error('Unsupported formation item capability');
   if (item.escapeEnemyId && (itemId !== 'Serpentsmoke' || item.escapeEnemyId !== 'enemy_fen_zolom' || item.type !== 'reagent' || item.battleOnly !== true))
     throw new Error('Unsupported escape item');
+  if(Object.hasOwn(item,'randomStatBoost')&&(item.randomStatBoost!==true||item.type!=='buff'||item.battleOnly!==true))throw Error('Invalid tonic capability');
   const effect = item.escapeEnemyId ? 'escape' : item.sexBane ? 'reagent' : item.type === 'potion' ? (isStatusCureItem(item) ? 'cure' : 'heal') :
-    item.type === 'buff' ? 'evade' : item.type === 'throwable' ? (item.fuse ? 'bomb' : item.targetsAll ? 'damage_all' : 'damage') :
-    item.type === 'stun' ? 'stun' : slotForType(item.type) ? 'equip' : item.type === 'bait' ? 'nothing' : item.type === 'component' ? 'component' : null;
-  if (!effect || effect==='component'&&(Object.keys(item).some(k=>!['name','type','price'].includes(k))||!Number.isSafeInteger(item.price)||item.price<0)) throw new Error('Unsupported formation item');
+    item.type === 'buff' ? (item.randomStatBoost?'growth':'evade') : item.type === 'throwable' ? (item.fuse ? 'bomb' : item.targetsAll ? 'damage_all' : 'damage') :
+    item.type === 'stun' ? 'stun' : slotForType(item.type) ? 'equip' : item.type === 'bait' ? 'nothing' : item.type === 'component' ? 'component' : item.type === 'field' ? 'field' : null;
+  if (!effect || ['component','field'].includes(effect)&&(Object.keys(item).some(k=>!['name','type','price'].includes(k))||!Number.isSafeInteger(item.price)||item.price<0)) throw new Error('Unsupported formation item');
   return {item,effect,targeted:['escape','reagent','bomb','damage','stun'].includes(effect)};
 }
 
 function formationEffectSnapshot() {
   return {evadeTurns:combat.evadeTurns, bombFuse:combat.bombFuse, bombDamage:combat.bombDamage,
     bombIgnoresDef:combat.bombIgnoresDef, bombTargetInstanceId:combat.bombTargetInstanceId,
-    bombJustArmed:combat.bombJustArmed};
+    bombJustArmed:combat.bombJustArmed,tonicAtk:combat.tonicAtk,tonicDef:combat.tonicDef,tonicSpd:combat.tonicSpd};
 }
 function formationCommandSnapshot() {
   const equipment={};
@@ -3115,7 +3144,7 @@ function validateFormationRoundCommand(action) {
   assertSinglePlayerExecution();
   const type = Object.getOwnPropertyDescriptor(action || {},'type')?.value;
   let spec = null;
-  if (type === 'item') {spec = formationItemDefinition(Object.getOwnPropertyDescriptor(action,'itemId')?.value);if(spec.effect==='component')throw Error('Unsupported component Item action');}
+  if (type === 'item') {spec = formationItemDefinition(Object.getOwnPropertyDescriptor(action,'itemId')?.value);if(['component','field'].includes(spec.effect))throw Error('Unsupported component Item action');}
   const targeted = ['attack','observe'].includes(type) || spec?.targeted;
   const keys = type === 'item' ? ['type','itemId',...(targeted ? ['targetInstanceId'] : [])] :
     ['attack','observe'].includes(type) ? ['type','targetInstanceId'] : type === 'run' ? ['type'] : null;
@@ -3134,7 +3163,7 @@ function validateFormationRoundCommand(action) {
   const item = spec ? stats.items.find(item=>item.name === command.itemId) : null;
   if (spec && (!item || JSON.stringify(copyFormationData(item)) !== JSON.stringify(spec.item))) throw new Error('Invalid formation item ownership');
   const effects = formationEffectSnapshot();
-  if (!['evadeTurns','bombFuse','bombDamage'].every(k=>Number.isSafeInteger(effects[k]) && effects[k]>=0) ||
+  if (!['evadeTurns','bombFuse','bombDamage','tonicAtk','tonicDef','tonicSpd'].every(k=>Number.isSafeInteger(effects[k]) && effects[k]>=0) ||
       typeof effects.bombIgnoresDef !== 'boolean' || typeof effects.bombJustArmed !== 'boolean' ||
       effects.bombJustArmed || FORMATION_EFFECT_FIELDS.some(k=>Object.getOwnPropertyDescriptor(combat,k)?.writable!==true) ||
       (effects.bombFuse > 0 ? !findCombatEnemy(effects.bombTargetInstanceId) :
@@ -3144,7 +3173,7 @@ function validateFormationRoundCommand(action) {
   // Establish their representability before any initiative or effect RNG.
   const coordination=formationRounds.coordination();
   if (coordination && round.round > Number.MAX_SAFE_INTEGER-2) throw new Error('Unsafe formation signal round');
-  const extended = !!coordination || type !== 'attack' || statusEffects.length > 0 || effects.evadeTurns > 0 || effects.bombFuse > 0;
+  const extended = !!coordination || type !== 'attack' || statusEffects.length > 0 || effects.evadeTurns > 0 || effects.bombFuse > 0 || effects.tonicAtk>0 || effects.tonicDef>0 || effects.tonicSpd>0;
   if (extended) {
     if (!Number.isSafeInteger(slitherSpd) || slitherSpd < 1 || slitherSpd > 20) throw new Error('Invalid formation speed state');
     for (const slot of ['weapon','armor','shield','accessory']) {
@@ -3171,6 +3200,7 @@ function validateFormationRoundCommand(action) {
     throw new Error('Unsupported formation basic Attack state or action');
   if (type === 'observe' && target.observeCount >= Number.MAX_SAFE_INTEGER) throw new Error('Invalid formation observation progress');
   if (spec) {
+    if(spec.effect==='growth'&&(![combat.tonicAtk,combat.tonicDef,combat.tonicSpd,effectiveAtk(),effectiveDef(),effectiveSpd()].every(n=>Number.isSafeInteger(n+5))||members.some(e=>!formationAttackNumbersAreSafe(effectiveAtk()+5,e.def))))throw Error('Unsafe tonic growth');
     for (const key of ['heals','damage','minDamage','fuse','evadeTurns','stunTurns']) {
       if (Object.hasOwn(item,key) && (!Number.isSafeInteger(item[key]) || item[key]<0)) throw new Error('Unsafe formation item numbers');
     }
@@ -3199,7 +3229,7 @@ function resolveFormationBasicAttackRound(action) {
 function resolveFormationRound(action) {
   const {command,members,target,item,spec,round,escape} = validateFormationRoundCommand(action);
   const targetInstanceId = target ? target.instanceId : 'player';
-  const extended = !!formationRounds.coordination() || command.type !== 'attack' || statusEffects.length > 0 || combat.evadeTurns > 0 || combat.bombFuse > 0;
+  const extended = !!formationRounds.coordination() || command.type !== 'attack' || statusEffects.length > 0 || combat.evadeTurns > 0 || combat.bombFuse > 0 || combat.tonicAtk>0 || combat.tonicDef>0 || combat.tonicSpd>0;
   const before = extended ? formationCommandSnapshot() : null;
   const events = [];
   // Retain the existing command-specific Slither contract: Attack/Observe
@@ -3270,11 +3300,12 @@ function resolveFormationRound(action) {
           continue;
         }
         const before = formationCommandSnapshot();
-        const consumes = !['equip','nothing'].includes(spec.effect);
+        const consumes = !['equip','nothing'].includes(spec.effect);let growth=null;
         if (spec.effect === 'heal') {
           stats.hp += healingItemAmount(item,stats.hp,stats.maxHp);
           if (MUDSLITHER_INFLICTABLE && item.causesMuddied) addStatusEffect('muddied');
         } else if (spec.effect === 'cure') applyStatusCure(item);
+        else if (spec.effect === 'growth') {growth=battleTonicOutcome(Math.random(),Math.random());combat['tonic'+growth.stat[0].toUpperCase()+growth.stat.slice(1)]+=growth.amount;}
         else if (spec.effect === 'evade') {
           combat.evadeTurns=item.evadeTurns; formationRounds.applied('evade',round);
         } else if (spec.effect === 'damage') recipient.hp=Math.max(0,recipient.hp-protect(offensiveItemDamage(item,recipient),recipient));
@@ -3296,7 +3327,7 @@ function resolveFormationRound(action) {
         // non-equippable no-op are retained. No enemy capabilities are added.
         if (consumes) stats.items.splice(stats.items.indexOf(item),1);
         events.push({type:'item',...planned,itemId:command.itemId,effect:spec.effect,consumed:consumes,
-          before,after:formationCommandSnapshot()});
+          before,after:formationCommandSnapshot(),...(growth?{growth}:{})});
         if(spec.effect==='escape'&&itemAllowsEncounterEscape(command.itemId,members))return finish('escape');
       } else if (command.type === 'observe') {
         const count = recipient.observeCount++;
@@ -3554,7 +3585,7 @@ function createFormationCommandPlayback(source) {
   const members = combat.enemies;
   const effects = value => {
     record(value,FORMATION_EFFECT_FIELDS);
-    if (!['evadeTurns','bombFuse','bombDamage'].every(k=>safe(value[k])) ||
+    if (!['evadeTurns','bombFuse','bombDamage','tonicAtk','tonicDef','tonicSpd'].every(k=>safe(value[k])) ||
         typeof value.bombIgnoresDef !== 'boolean' || typeof value.bombJustArmed !== 'boolean' ||
         (value.bombFuse > 0 ? !members.some(e=>e.instanceId===value.bombTargetInstanceId) : value.bombTargetInstanceId !== null)) fail();
   };
@@ -3590,7 +3621,7 @@ function createFormationCommandPlayback(source) {
   const command=result.command;
   let spec=null;
   try { if (command.type==='item') spec=formationItemDefinition(command.itemId); } catch (_) { fail(); }
-  if(spec?.effect==='component')fail();
+  if(['component','field'].includes(spec?.effect))fail();
   const targeted=['attack','observe'].includes(command.type) || !!spec?.targeted;
   const keys=command.type==='item' ? ['type','itemId',...(targeted?['targetInstanceId']:[])] :
     ['attack','observe'].includes(command.type) ? ['type','targetInstanceId'] : command.type==='run' ? ['type'] : null;
@@ -3677,7 +3708,7 @@ function createFormationCommandPlayback(source) {
       if (event.type==='skip' ? event.reason!=='actor_dead' || entity(event.actorId)?.hp!==0 :
           event.reason!=='target_dead' || entity(event.actorId)?.hp<=0 || entity(event.targetId)?.hp!==0) fail();
     } else if (event.type==='item') {
-      checkAction(event,['itemId','effect','consumed','before','after']);
+      checkAction(event,['itemId','effect','consumed','before','after',...(event.effect==='growth'?['growth']:[])]);
       if (command.type!=='item' || event.actorId!=='player' || state.player.hp<=0 || entity(targetId)?.hp<=0 ||
           event.itemId!==command.itemId || event.effect!==spec.effect || !equal(event.before,state)) fail();
       snapshot(event.after);
@@ -3692,7 +3723,8 @@ function createFormationCommandPlayback(source) {
         if (MUDSLITHER_INFLICTABLE && item.causesMuddied && !p.statuses.includes('muddied')) p.statuses.push('muddied');
       } else if (spec.effect==='cure') {
         p.statuses=p.statuses.filter(status=>!itemCuredStatuses(item).includes(status));
-      } else if (spec.effect==='evade') {next.effects.evadeTurns=item.evadeTurns;appliedEvade=true;}
+      } else if (spec.effect==='growth'){if(!battleTonicValid(event.growth))fail();const k='tonic'+event.growth.stat[0].toUpperCase()+event.growth.stat.slice(1);next.effects[k]+=event.growth.amount;}
+      else if (spec.effect==='evade') {next.effects.evadeTurns=item.evadeTurns;appliedEvade=true;}
       else if (spec.effect==='damage') {
         const after=event.after.enemies.find(e=>e.instanceId===targetId).hp;
         let attempted=offensiveItemDamage(item,members.find(e=>e.instanceId===targetId));
@@ -4368,6 +4400,7 @@ function endCombat() {
   // granted nothing and left lighthouse_spider_resolved untouched).
   combat.isLenswebSpider           = false;
   combat.pendingLighthouseObjective = null;
+  combat.tonicAtk=0;combat.tonicDef=0;combat.tonicSpd=0;
   combat.evadeTurns        = 0;
   combat.enemyStunTurns    = 0;     // Trollbane's heal-lock is battle-local — it never carries between fights
   combat.corrosion         = 0;     // acid armor-melt is combat-only — cleared with the fight
@@ -5873,6 +5906,12 @@ function handleCombatAction() {
           ? `Used ${item.name} \u2014 restored ${healed} HP. Legs feel heavy.`
           : `Used ${item.name} \u2014 restored ${healed} HP!`);
       }
+    } else if (item.randomStatBoost) {
+      const growth=battleTonicOutcome(Math.random(),Math.random());
+      combat['tonic'+growth.stat[0].toUpperCase()+growth.stat.slice(1)]+=growth.amount;
+      stats.items.splice(stats.items.indexOf(item),1);
+      combat.itemCursor=Math.min(combat.itemCursor,battleItemGroups().length);
+      msgs.push(`Used ${item.name} — ${battleTonicLabel(growth.stat)} +${growth.amount} for this battle.`);
     } else if (item.type === 'buff') {
       // Consumable combat buff (Bullet Time). Consumed on use; sets the evade
       // buff. The turn is still spent (enemyActs stays true), but that enemy

@@ -3985,6 +3985,41 @@ function drawBattleMeatPaw(cx,cy) {
   ctx.restore();
 }
 
+// Pale cave fauna: opaque pixel silhouettes, no random rendering state.
+function drawBattleBlindstoneCrawler(cx,cy){
+ ctx.save();ctx.translate(Math.round(cx),Math.round(cy));
+ ctx.fillStyle='#273333';for(const x of [-36,-22,15,29]){ctx.fillRect(x,-10,9,26);ctx.fillRect(x-4,12,16,5);}
+ ctx.fillStyle='#64746c';ctx.fillRect(-32,-31,64,39);ctx.fillRect(-22,-41,44,14);
+ ctx.fillStyle='#c3c4a4';ctx.fillRect(-26,-31,52,30);ctx.fillRect(-18,-38,36,8);
+ ctx.fillStyle='#8e9c87';for(const x of [-20,-7,6,19])ctx.fillRect(x,-29,4,27);
+ ctx.fillStyle='#3c514e';ctx.fillRect(-13,-2,26,13);ctx.fillStyle='#dad6b2';ctx.fillRect(-9,4,4,12);ctx.fillRect(5,4,4,12);
+ ctx.restore();
+}
+function drawBattleGlasswingBat(cx,cy){
+ ctx.save();ctx.translate(Math.round(cx),Math.round(cy));
+ ctx.fillStyle='#253448';
+ for(const side of [-1,1]){ctx.save();ctx.scale(side,1);ctx.beginPath();ctx.moveTo(5,-7);ctx.lineTo(53,-37);ctx.lineTo(48,10);ctx.lineTo(33,0);ctx.lineTo(22,16);ctx.closePath();ctx.fill();ctx.fillStyle='#8096ac';ctx.beginPath();ctx.moveTo(10,-5);ctx.lineTo(48,-30);ctx.lineTo(43,3);ctx.lineTo(33,-5);ctx.lineTo(22,9);ctx.closePath();ctx.fill();ctx.fillStyle='#c6d1cc';ctx.fillRect(20,-13,3,19);ctx.fillRect(34,-22,3,17);ctx.restore();ctx.fillStyle='#253448';}
+ ctx.fillStyle='#5d6a76';ctx.fillRect(-9,-19,18,39);ctx.fillRect(-11,-30,6,14);ctx.fillRect(5,-30,6,14);
+ ctx.fillStyle='#dae3cf';ctx.fillRect(-7,-14,4,3);ctx.fillRect(3,-14,4,3);ctx.fillStyle='#1e2a36';ctx.fillRect(-4,-6,8,7);ctx.restore();
+}
+function drawBattleSiltLeech(cx,cy){
+ ctx.save();ctx.translate(Math.round(cx),Math.round(cy));
+ ctx.fillStyle='#232d30';ctx.fillRect(-35,-14,61,30);ctx.fillRect(-24,-29,43,20);ctx.fillRect(17,-35,21,41);
+ ctx.fillStyle='#777368';ctx.fillRect(-29,-11,48,20);ctx.fillRect(-19,-23,36,17);ctx.fillRect(21,-30,12,32);
+ ctx.fillStyle='#a39d85';for(const x of [-22,-12,-2,8])ctx.fillRect(x,-19,3,25);
+ ctx.fillStyle='#34282b';ctx.fillRect(18,-37,23,13);ctx.fillStyle='#ddc5a0';for(const x of [20,26,32,38])ctx.fillRect(x,-35,2,5);
+ ctx.restore();
+}
+function drawBattleHollowback(cx,cy){
+ ctx.save();ctx.translate(Math.round(cx),Math.round(cy));
+ ctx.fillStyle='#242e31';for(const side of [-1,1]){ctx.save();ctx.scale(side,1);for(const y of [-4,11,26]){ctx.fillRect(35,y,28,7);ctx.fillRect(57,y,7,15);}ctx.fillRect(35,-36,25,11);ctx.fillRect(51,-57,23,28);ctx.fillRect(50,-64,7,18);ctx.fillRect(69,-64,7,18);ctx.fillStyle='#9b9f8a';ctx.fillRect(55,-54,15,23);ctx.fillStyle='#242e31';ctx.restore();}
+ ctx.fillStyle='#67796f';ctx.fillRect(-44,-38,88,67);ctx.fillRect(-34,-55,68,27);
+ ctx.fillStyle='#c0c3a6';ctx.fillRect(-37,-35,74,55);ctx.fillRect(-28,-49,56,23);
+ ctx.fillStyle='#8b9c88';for(const x of [-29,-14,1,16,31])ctx.fillRect(x,-31,4,43);
+ ctx.fillStyle='#3b504c';ctx.fillRect(-21,14,42,23);ctx.fillStyle='#e0d6b0';ctx.fillRect(-17,26,8,17);ctx.fillRect(9,26,8,17);
+ ctx.fillStyle='#7b8472';ctx.fillRect(-12,13,24,10);ctx.fillStyle='#202d32';ctx.fillRect(-15,15,5,4);ctx.fillRect(10,15,5,4);ctx.restore();
+}
+
 (function buildEnemySpriteDispatch() {
   const def = (draw, dy, ids) => { for (const id of ids) ENEMY_SPRITE_DISPATCH[id] = { draw, dy }; };
   def(drawBattleShinglebackCrab,60,['enemy_shingleback_crab']);
@@ -4003,6 +4038,10 @@ function drawBattleMeatPaw(cx,cy) {
   def(drawBattleFenRootworm, 60, ['enemy_fen_rootworm']);
   def(drawBattlePeatMaw, 60, ['enemy_peat_bed_maw']);
   def(drawBattleMeatPaw,60,['enemy_meat_paw']);
+  def(drawBattleBlindstoneCrawler,60,['enemy_blindstone_crawler']);
+  def(drawBattleGlasswingBat,0,['enemy_glasswing_bat']);
+  def(drawBattleSiltLeech,60,['enemy_silt_leech']);
+  def(drawBattleHollowback,55,['enemy_hollowback']);
   def(drawBattleWillowVeiledStalker, 60, ['enemy_willow_veiled_stalker']);
   def(drawBattleHollowreedChoker, 60, ['enemy_hollowreed_choker']);
   def(drawBattleBuzzyBeetle, 0, ['enemy_buzzy_beetle']);
@@ -4375,6 +4414,7 @@ function formatFormationBattleEvent(event, playerName, labels) {
       return `${prefix} ${removed.length ? 'Cured: '+removed.join(', ')+'.' : 'No effect.'}`;
     }
     if (event.effect === 'equip') return `${actor} equips ${event.itemId}.`;
+    if (event.effect === 'growth') return `${prefix} ${battleTonicLabel(event.growth.stat)} +${event.growth.amount} for this battle.`;
     if (event.effect === 'evade') return `${prefix} Evasion boosted for ${event.after.effects.evadeTurns} turns.`;
     if (event.effect === 'bomb') return `${prefix} Bomb armed against ${target}.`;
     if (event.effect === 'damage_all') return `${prefix} `+event.before.enemies.filter(e=>e.hp>0).map(e=>{
@@ -4490,6 +4530,18 @@ function drawFormationCombat(view) {
 // ─── Combat Screen ────────────────────────────────────────────────────────────
 function drawBattleBackground() {
   const W = 512;
+  if(SHINGLE_CAVE_MAPS.some(m=>m.id===mapIdForRef(activeMap))){
+    ctx.fillStyle='#10191d';ctx.fillRect(0,0,W,296);
+    for(let i=0;i<12;i++){
+      const x=i*48-16,depth=36+(i*37)%80;
+      ctx.fillStyle=i%2?'#202c30':'#283438';ctx.fillRect(x,0,44,depth);
+      ctx.fillRect(x+8,depth,28,20);ctx.fillRect(x+17,depth+20,10,22);
+    }
+    ctx.fillStyle='#1c2a2d';ctx.fillRect(0,188,W,108);
+    for(let y=194;y<296;y+=14){ctx.fillStyle=y%28?'#29373a':'#233135';ctx.fillRect(0,y,W,2);}
+    ctx.fillStyle='#53605c';for(const [x,y]of [[38,266],[93,282],[243,269],[382,280],[466,264]])ctx.fillRect(x,y,9,2);
+    return;
+  }
   // ── Battle field (y = 0..295) ──────────────────────────────────────────────
 
   // Sky — gradient bands deepening toward zenith

@@ -39,6 +39,7 @@
     check(n<120,'dialogue finishes');render();const p=dialoguePagePresentation();
     check(dialogue.pages[dialogue.page].length<=3,'bounded visual page');ctx.save();ctx.font='14px "Courier New", monospace';check(dialogue.pages[dialogue.page].every(line=>ctx.measureText(line).width<=464),'real Canvas text fits');ctx.restore();
     check(p.speakerId==='esla'?p.styleId==='esla_light_green':p.styleId===null,'speaker styling isolated');
+    if(captureName==='truthful-report'&&dialogue.pages[dialogue.page].join(' ').includes('One hundred and seventy-five'))capture('voss-underpayment',scale);
     if(captureName&&!captured&&(p.speakerId==='esla'||lanternHouse.phase()==='conversation')){capture(captureName,scale);captured=true;}
     press('Enter');
    }
@@ -87,12 +88,42 @@
    door(12,2,'ArrowUp','LANTERN_ORCHARD_MAP');capture('guesthouse',scale);
    door(7,6,'ArrowUp','LANTERN_HALL_MAP');capture('common-room',scale);talk('lantern_neris',scale,'welcome');check(choice.open,'Lely can answer exclusion');press('Enter');close('named-equal',scale);check(lantern_stage===3,'welcome receipt');
    visit('lantern_vena',scale);walk(112,144);press('Enter');close('letters',scale);
+   walk(432,144);const beforeCreed=JSON.stringify({stats,party:persistentParty.serialize(),day,flags:QUEST_FLAG_BINDINGS.map(b=>[b.key,b.get()])});
+   press('Enter');check(dialogue.open,'Flame tract opens from cabinet');
+   check(dialogue.pages.flat().join(' ').includes('The Noble Eightfold Path'),'Flame credo includes its complete path');
+   capture('flame-credo-attribution',scale);press('Enter');capture('flame-credo-title',scale);close(null,scale);
+   check(JSON.stringify({stats,party:persistentParty.serialize(),day,flags:QUEST_FLAG_BINDINGS.map(b=>[b.key,b.get()])})===beforeCreed,'Flame reading changes no persistent state');
    door(12,2,'ArrowUp','LANTERN_BUNKS_MAP');capture('guest-rooms',scale);visit('lantern_mara',scale);visit('lantern_ilan',scale);walk(80,368);press('Enter');close('accord-extract',scale);
    door(7,12,'ArrowDown','LANTERN_HALL_MAP');door(7,12,'ArrowDown','LANTERN_ORCHARD_MAP');talk('lantern_orren',scale,'history');check(lantern_stage===4,'mandatory history');
    door(13,2,'ArrowUp','LANTERN_CHANNEL_MAP');talk('lantern_neris',scale,'tidebound');check(lantern_stage===5,'water route understood');capture('guided-current',scale);battle(2,scale);
    door(3,2,'ArrowUp','LANTERN_BEND_MAP');capture('reed-cut',scale);door(3,2,'ArrowUp','LANTERN_INTAKE_MAP');capture('intake',scale);battle(3,scale);
    door(3,12,'ArrowDown','LANTERN_BEND_MAP');door(12,7,'ArrowRight','LANTERN_COPSE_MAP');capture('old-store',scale);battle(4,scale);walk(400,144);press('Enter');close('supply-cache',scale);check(lantern_cache_taken,'cache collected');
-   door(3,12,'ArrowDown','LANTERN_BEND_MAP');door(2,12,'ArrowDown','LANTERN_CHANNEL_MAP');talk('lantern_neris',scale,'after-intake');check(choice.open,'second Lely response');press('ArrowDown');press('Enter');close('politics',scale);check(lantern_stage===6,'political conversation complete');
+   door(3,12,'ArrowDown','LANTERN_BEND_MAP');door(2,12,'ArrowDown','LANTERN_CHANNEL_MAP');
+   talk('lantern_neris',scale,'route-request');check(lantern_stage===5&&!choice.open,'intake is only midpoint');
+   door(3,12,'ArrowDown','LANTERN_ORCHARD_MAP');talk('lantern_orren',scale,'route-briefing');check(lantern_passage_started,'departure route accepted');
+   // Skip only the overland hike; every underground connection is walked.
+   check(transitionToLocation({mapId:'MAINLAND_C21R0_MAP',x:336,y:176,facing:'up'}),'western mouth fixture');capture('cave-west-mouth',scale);
+   door(10,5,'ArrowUp','LANTERN_CAVE_01_MAP');capture('cave-unlit',scale);
+   press('Escape');menu.itemCursor=groupItems().findIndex(g=>g.name==='Torch');press('Enter');press('Escape');check(carriedLight.serialize().remainingFuel>0,'use supplied torch');
+   for(let n=1;n<=14;n++){
+    if(n===2||n===7){
+     walk(n===7?240:208,n===7?208:240);capture('cart-'+n+'-before',scale);
+     press('Enter');check(!dialogue.open&&!choice.open,'no cart prompt');hold(n===7?'ArrowDown':'ArrowRight',40);
+     check((n===7?lantern_cart_b:lantern_cart_a)===1,'held movement moves cart');capture('cart-'+n+'-after',scale);
+    }
+    capture('underpass-room-'+n,scale);
+    if(n===12)battle(5,scale);
+    const d=SHINGLE_CAVE_DOORS.find(d=>d.source===mapIdForRef(activeMap)&&d.target===(n===14?'MAINLAND_C22R0_MAP':'LANTERN_CAVE_'+String(n+1).padStart(2,'0')+'_MAP'));
+    door(d.col,d.row+1,'ArrowUp',d.target);
+    if(n<14&&carriedLight.serialize().remainingFuel===0){press('Escape');menu.itemCursor=groupItems().findIndex(g=>g.name==='Torch');press('Enter');press('Escape');}
+   }
+   check(lantern_passage_clear,'far mouth completes route');capture('cave-east-mouth',scale);
+   for(const n of [15,16,17,18,19,20]){check(transitionToLocation({mapId:'LANTERN_CAVE_'+n+'_MAP',x:240,y:368}),'optional-room review fixture');capture('underpass-room-'+n,scale);}
+   check(transitionToLocation({mapId:'LANTERN_CAVE_16_MAP',x:240,y:289}),'Root Well vision approach fixture');
+   hold('ArrowUp',1);check(activeMap===DREAM_MAP&&lanternHouse.phase()==='vision','ordinary walking triggers cave vision');capture('root-well-vision',scale);
+   close('root-well-aftermath',scale);check(mapIdForRef(activeMap)==='LANTERN_CAVE_16_MAP'&&lantern_cave_vision_seen,'exact cave return and one-time receipt');
+   check(saveGame()&&loadGame(),'vision receipt survives save/load');
+   check(transitionToLocation({mapId:'LANTERN_CHANNEL_MAP',x:112,y:400}),'return hike fixture');talk('lantern_neris',scale,'after-intake');check(choice.open,'second Lely response');press('ArrowDown');press('Enter');close('politics',scale);check(lantern_stage===6,'political conversation complete');
    door(3,12,'ArrowDown','LANTERN_ORCHARD_MAP');walk(112,336);press('Enter');close('private-bench',scale);press('ArrowDown');press('Enter');close('private-response',scale);check(lantern_stage===7,'private conversation complete');
    check(saveGame()&&loadGame(),'save after mandatory scenes');
    door(7,12,'ArrowDown','LANTERN_GULLY_MAP');door(2,12,'ArrowDown','LANTERN_TRACK_MAP');door(2,12,'ArrowDown','MAINLAND_C20R0_MAP');check(player.x===240&&player.y===144,'safe regional return');
@@ -100,6 +131,10 @@
    check(transitionToLocation({mapId:'MORNAY_OFFICE_MAP',x:144,y:144,state:{inTown:true,currentTownId:'mornay',townBuilding:'mornay_office'}}),'office return fixture');walk(136,80);const gold=stats.gold;press('Enter');close('truthful-report',scale);check(lantern_stage===8&&MainQuest===7&&stats.gold===gold+175,'MQ7 completes once without MQ8');check(saveGame()&&loadGame(),'completed save');
    check(persistentParty.serialize().order.join(',')==='lely,esla','residents never recruited');
   }
+  // Explicit three-enemy art/layout fixture after the complete quest runs.
+  check(transitionToLocation({mapId:'LANTERN_CAVE_03_MAP',x:240,y:368}),'cave fauna review fixture');
+  canonicalPartyCombat.enter({enemies:['enemy_blindstone_crawler','enemy_glasswing_bat','enemy_silt_leech'],escape:'fastest_living'});
+  capture('three-cave-fauna',1);capture('three-cave-fauna',2);
   result.ok=!result.errors.length;
  }catch(e){result.ok=false;result.errors.push(e.stack||String(e));}
  document.getElementById('results').textContent=JSON.stringify(result);

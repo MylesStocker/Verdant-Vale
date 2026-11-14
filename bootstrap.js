@@ -7,6 +7,7 @@
 // ─── New-game startup state ───────────────────────────────────────────────────
 // Do not auto-load saves on startup; loading is explicit (Load Game in the menu).
 // Always begin from the initial game state — the player's house.
+carriedLight.reset();
 if (debugMode) validateGameData();  // non-blocking; only runs when debug is on
 inTown              = true;
 currentTownId       = 'calwick';

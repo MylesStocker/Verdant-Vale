@@ -163,10 +163,10 @@ const SHARED_NPCS = [
          '“I wrote the date down. It’s all I know how to do with a thing I can’t help.”']
       );
       return postMq5CompanionDialogue(pages, 'tomas', [
-        {speakerId:'tomas',lines:['“There you are. Both of you. I wrote ‘Esla leaves Calwick’ this morning. I did not expect the entry to walk back in before the ink dried.”']},
-        {speakerId:'esla',lines:['“You could amend it.”']},
-        {speakerId:'tomas',lines:['“In ink? You know better.”']},
-        {speakerId:'esla',lines:['“Then add: briefly.”']},
+        {speakerId:'tomas',lines:['“Before you give me the road report: have either of you eaten?”']},
+        {speakerId:'esla',lines:['“Is that going in the almanac?”']},
+        {speakerId:'tomas',lines:['“No. That decides how much soup I put on.”']},
+        {speakerId:'esla',lines:['“Two bowls, then. The road can wait that long.”']},
       ]);
     },
     flag_required: null,
@@ -193,9 +193,9 @@ const SHARED_NPCS = [
         ['\u201cThe children leave things behind.',
          'Shoes, mostly. You\u2019d think shoes would be hard to misplace.\u201d',
          '\u201cThey manage it.\u201d'],
-        ['\u201cMs. Vale leaves a list on Fridays.',
-         'I work through it over the weekend and leave a note on what I found.',
-         'We\u2019ve never actually spoken.\u201d'],
+        ['\u201cMs. Vale leaves a list on Dayfour.',
+         'I work through it on Dayoff and leave a note on what I found.',
+         'We barely speak.\u201d'],
       ];
       if (schilling_returned) pages.push(
         ['\u201cThe small one \u2014 Pip \u2014 came in carrying a stuffed bear.\u201d',
@@ -628,7 +628,7 @@ const SHARED_NPCS = [
     spriteType: 'patron',
     dialogue: [
       ['\u201cI served thirty-one years in the Halcyra provincial administration. Taxation records, mostly. Now I am here.\u201d',
-       '\u201cThe archive there has documents going back to the fourth century of the Empire. You can trace the same canal levy through nine hundred years of budget cycles.\u201d',
+       '\u201cThe archive there has documents going back to the fourth century of the Empire. You can trace the same canal levy through seven hundred years of budget cycles.\u201d',
        '\u201cThat\u2019s either impressive or horrifying, depending on your temperament.\u201d'],
       ['\u201cPeople romanticise Halcyra. The grandeur is real \u2014 the avenues, the record halls, the twin statues at the Twin Capitals Gate.\u201d',
        '\u201cBut it is also a city where everything takes three forms in triplicate and nothing moves quickly.\u201d',
@@ -1266,7 +1266,7 @@ const SHARED_NPCS = [
        '\u201cThe aetherrail is what happens when nobody is conscripting your surveyors for fifty years.\u201d'],
       ['\u201cThe resonance work behind the rail came out of Lumina.\u201d',
        '\u201cCapital research, Imperial funding, and \u2014 you can work out where the terminus ended up.\u201d',
-       '\u201cThe Calwick sluice is two hundred years old. The aetherrail is fifty-two.\u201d',
+       '\u201cThe Calwick sluice was last rebuilt two hundred years ago. The aetherrail is fifty-two.\u201d',
        '\u201cSomeone decided which one got the investment. That was a decision a person made.\u201d'],
       ['\u201cI\u2019m not against the rail. I think it\u2019s remarkable.\u201d',
        '\u201cI just notice that remarkable things keep ending up northeast of me.\u201d'],
@@ -1973,7 +1973,7 @@ NPC_ACTIONS.odaProvisionShop = function(npc) {
   dialogue.pages = pages;
   dialogue.callbacks = [function() {
     choice.title   = npc.name;
-    choice.options = ['Buy bait ×5  (30g)', 'Buy 1 bait  (6g)', 'No thank you'];
+    choice.options = ['Buy bait ×5  (30g)', 'Buy 1 bait  (6g)', 'Buy 1 Torch (5g)', 'No thank you'];
     choice.cursor  = 0;
     choice.callbacks = [
       function buyFive() {
@@ -1989,6 +1989,11 @@ NPC_ACTIONS.odaProvisionShop = function(npc) {
           dialogue.pages = [['“One bait. Off you go.”', 'Pocket: ' + stats.gold + 'g.']]; }
         else { dialogue.pages = [['“Six gold, love. Come back when you’ve got it.”']]; }
         dialogue.open = true; dialogue.page = 0;
+      },
+      function buyTorch() {
+        if(npc.map!==currentContentLocationKey()||isDayOff()||Math.hypot(player.x-npc.x,player.y-npc.y)>=TALK_RADIUS)return;
+        if(stats.gold>=ITEM_REGISTRY.Torch.price){stats.gold-=ITEM_REGISTRY.Torch.price;grantItem('Torch');openDialogue(npc.name,[['One Torch. Keep it dry.']]);}
+        else openDialogue(npc.name,[['Five gold for a Torch.']]);
       },
       function leave() {},
     ];

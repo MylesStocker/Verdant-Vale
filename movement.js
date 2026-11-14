@@ -249,6 +249,7 @@ function canWalk(cx, cy) {
     if (!isTileWalkable(tileAt(px, py))) return false;
   }
   if(typeof travellersRiseAmbush!=='undefined'&&travellersRiseAmbush.blocksPosition(cx,cy))return false;
+  if(shingleUnderpass.blocks(cx,cy))return false;
   // Custom-code solid objects (not in SIMPLE_NPCS)
   if (inSluice) {
     if (sluiceFloor === 1 && !SLUICE_CHEST.opened && Math.abs(cx - SLUICE_CHEST.x) < 18 && Math.abs(cy - SLUICE_CHEST.y) < 18) return false;
@@ -426,6 +427,7 @@ function currentLocationAllowsRandomEncounters() {
   const entry = (mapId && typeof mapEntryForId === 'function') ? mapEntryForId(mapId) : null;
   if (!entry || entry.allowRandomEncounters !== true) return false;
   if (typeof mapPlayerAccessible === 'function' && !mapPlayerAccessible(mapId)) return false;
+  if(entry.encountersUntilFlag && QUEST_FLAG_BINDINGS.find(b=>b.key===entry.encountersUntilFlag)?.get()===true)return false;
   return true;
 }
 
@@ -747,6 +749,7 @@ function warnFenZolomArrival() {
 }
 
 function update(deltaSeconds, presentationSeconds = deltaSeconds) {
+  if(dialogue.open||menu.open||choice.open||shop.open||debugMenu.open||warpMenu.open||activityOwnership.conflicts([]).length)shingleUnderpass.reset();
   if (gameRuntimeFailure.isActive()) return;
   if (debugPromisePreview.isOpen()) {debugPromisePreview.update(presentationSeconds);return;}
   if (riverWrestling.isActive()) {riverWrestling.update(deltaSeconds);return;}
@@ -826,6 +829,7 @@ function update(deltaSeconds, presentationSeconds = deltaSeconds) {
   }
 
   if (dialogue.open || menu.open || choice.open || shop.open || debugMenu.open || warpMenu.open) return;
+  if (carriedLight.noticeArrival()) return;
   if (warnFenZolomArrival()) return;
 
   let dx = 0, dy = 0;
@@ -836,9 +840,13 @@ function update(deltaSeconds, presentationSeconds = deltaSeconds) {
 
   if (dx !== 0 && dy !== 0) { dx *= 0.7071; dy *= 0.7071; }
 
+  shingleUnderpass.update(dx,dy,deltaSeconds);
   player.moving = (dx !== 0 || dy !== 0);
 
   if (player.moving) {
+    const lightMapId=mapIdForRef(activeMap);
+    const caveDreamFrom={mapId:lightMapId,x:player.x,y:player.y};
+    let walkedX=0,walkedY=0;
     const dreamStepFrom=regionalPlayerWorldPoint();
     // Edge-based transitions (world-transitions.js's EDGE_TRANSITIONS): when
     // the player is standing in the outermost row/col of the map and pushes
@@ -876,7 +884,10 @@ function update(deltaSeconds, presentationSeconds = deltaSeconds) {
     const seamEngaged = (typeof continuousSeamEngaged === 'function') && continuousSeamEngaged(dx, dy);
 
     if (seamEngaged) {
+      const walkFrom=regionalWorldPosition();
       continuousSeamMove(dx, dy);   // world-aware X-then-Y; each axis once; atomic handoff on standing-point crossing
+      const walkTo=regionalWorldPosition();
+      if(walkFrom&&walkTo&&walkFrom.regionId===walkTo.regionId){walkedX=walkTo.worldPxX-walkFrom.worldPxX;walkedY=walkTo.worldPxY-walkFrom.worldPxY;}
       // fall through to normal walking housekeeping — do NOT return
     } else {
       // Legacy movement. While Continuous View is on, the legacy inset edge
@@ -897,8 +908,8 @@ function update(deltaSeconds, presentationSeconds = deltaSeconds) {
       if      (dx < 0 && curCol <= 0 && !_sup('west'))       edgeTransitioned = tryEdgeTransition('west');
       else if (dx > 0 && curCol >= COLS - 1 && !_sup('east')) edgeTransitioned = tryEdgeTransition('east');
       else if (canWalk(player.x + dx, player.y)) {
-        if (_canonStep) commitRegionalWorldPosition(_canonStep.regionId, _canonStep.worldPxX + dx, _canonStep.worldPxY);
-        else            player.x += dx;
+        if (_canonStep) {if(commitRegionalWorldPosition(_canonStep.regionId, _canonStep.worldPxX + dx, _canonStep.worldPxY))walkedX=dx;}
+        else {player.x += dx;walkedX=dx;}
       }
 
       if (!edgeTransitioned) {
@@ -906,17 +917,18 @@ function update(deltaSeconds, presentationSeconds = deltaSeconds) {
         if      (dy < 0 && curRow <= 0 && !_sup('north'))      edgeTransitioned = tryEdgeTransition('north');
         else if (dy > 0 && curRow >= ROWS - 1 && !_sup('south')) edgeTransitioned = tryEdgeTransition('south');
         else if (canWalk(player.x, player.y + dy)) {
-          if (_canonY) commitRegionalWorldPosition(_canonY.regionId, _canonY.worldPxX, _canonY.worldPxY + dy);
-          else         player.y += dy;
+          if (_canonY) {if(commitRegionalWorldPosition(_canonY.regionId, _canonY.worldPxX, _canonY.worldPxY + dy))walkedY=dy;}
+          else {player.y += dy;walkedY=dy;}
         }
       }
 
-      if (edgeTransitioned) return; // activeMap/player position fully replaced; skip the rest of this frame, same as any other map transition
+      if (edgeTransitioned) {carriedLight.walked(lightMapId,Math.hypot(walkedX,walkedY));return;} // landing displacement is never fuel
     }
 
+    carriedLight.walked(lightMapId,Math.hypot(walkedX,walkedY));
     if(meatPaw.tryTrigger())return;
     // Waking visions interrupt before step damage, encounter RNG or pickups.
-    if(wildernessDreams.tryStep(dreamStepFrom) || greybank.tryVision()) return;
+    if(wildernessDreams.tryStep(dreamStepFrom) || greybank.tryVision() || lanternHouse.tryVision(caveDreamFrom)) return;
 
     player.step++;
     if ((stats.hp>0 || !canonicalPartyCombat.hasMultipleMembers()) && hasStatusEffect('poison') && player.step % 60 === 0)
@@ -1393,6 +1405,7 @@ function update(deltaSeconds, presentationSeconds = deltaSeconds) {
       return;
     }
 
+    if (carriedLight.noticeArrival()) return;
     if (warnFenZolomArrival()) return;
 
     // Random encounters: permitted location AND eligible standing tile.

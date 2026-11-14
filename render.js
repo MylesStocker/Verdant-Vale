@@ -177,7 +177,7 @@ function drawContinuousWorld() {
   // canonical is non-null here; a null/failed plan falls back to the legacy render.
   const canon = (typeof regionalWorldPosition === 'function') ? regionalWorldPosition() : null;
   const plan = canon ? buildContinuousWorldPlanFromWorld(canon.regionId, canon.worldPxX, canon.worldPxY, 512, 480) : null;
-  if (!plan) { drawMapTiles(activeMap); drawActiveMapContent(); return; } // defensive; active map is placed
+  if (!plan) { drawMapTiles(activeMap); drawActiveMapContent(); return {x:player.x,y:player.y}; } // defensive; active map is placed
   const activeId = plan.activeMapId;
 
   ctx.save();
@@ -210,6 +210,7 @@ function drawContinuousWorld() {
   //     the NPC's world-pixel position maps to screen. Read-only.
   if (typeof drawCrossSeamInteractPrompt === 'function') drawCrossSeamInteractPrompt();
   ctx.restore();                                        // back to screen space before UI
+  return {x:canon.worldPxX-plan.camPxX,y:canon.worldPxY-plan.camPxY};
 }
 
 // ─── Render ───────────────────────────────────────────────────────────────────
@@ -277,9 +278,10 @@ function render() {
   }
 
   // ── World (overworld or dungeon) ───────────────────────────────────────────
+  let lightPoint={x:player.x,y:player.y};
   if (continuousWorldViewActive()) {
     // DEBUG continuous scrolling camera (placed overworld maps only).
-    drawContinuousWorld();
+    lightPoint=drawContinuousWorld();
   } else {
     // Legacy path — pixel-identical to before: full-map terrain at origin (0,0),
     // no camera transform, then the active map's content in its exact order.
@@ -307,6 +309,8 @@ function render() {
     ctx.fillRect(0, 0, 512, 480);
   }
 
+  carriedLight.drawOverlay(lightPoint);
+  carriedLight.drawIndicator();
   travellersRiseNight.drawNight();
   drawSeraLioraBreakfastFade();
   drawDialogue();

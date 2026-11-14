@@ -1,0 +1,181 @@
+{
+  "midi": [
+    {
+      "file": "calwick_reeds_remember_v1.mid",
+      "format": 1,
+      "ppq": 480,
+      "trackCount": 7,
+      "tracks": [
+        {
+          "name": "Calwick - Reeds Remember v1",
+          "notes": 0,
+          "endTick": 46080
+        },
+        {
+          "name": "01 Calwick motif - Flute",
+          "notes": 110,
+          "endTick": 46080
+        },
+        {
+          "name": "02 Still Water leitmotif - Oboe",
+          "notes": 43,
+          "endTick": 46080
+        },
+        {
+          "name": "03 Reed weave - Harp",
+          "notes": 192,
+          "endTick": 46080
+        },
+        {
+          "name": "04 Porch pulse - Nylon guitar",
+          "notes": 128,
+          "endTick": 46080
+        },
+        {
+          "name": "05 Ground - Acoustic bass",
+          "notes": 52,
+          "endTick": 46080
+        },
+        {
+          "name": "06 Fen air - Soft strings",
+          "notes": 46,
+          "endTick": 46080
+        }
+      ],
+      "notes": 571,
+      "durationSeconds": 79.999968,
+      "markers": [
+        [
+          0,
+          "LOOP_START"
+        ],
+        [
+          0,
+          "A - Calwick motif"
+        ],
+        [
+          11520,
+          "A variation - quiet Still Water answer"
+        ],
+        [
+          23040,
+          "B - Still Water leitmotif featured"
+        ],
+        [
+          34560,
+          "A return - motifs together"
+        ],
+        [
+          46080,
+          "LOOP_END"
+        ]
+      ],
+      "sha256": "0dc667e235ad7f0c92994d41a6843e63e60e36d14b444481d819a6172c07d38d",
+      "noHangingNotes": true,
+      "noSamePitchOverlaps": true,
+      "allTracksShareEnd": true
+    },
+    {
+      "file": "calwick_motif_v1.mid",
+      "format": 1,
+      "ppq": 480,
+      "trackCount": 2,
+      "tracks": [
+        {
+          "name": "Calwick - Reeds Remember v1",
+          "notes": 0,
+          "endTick": 2880
+        },
+        {
+          "name": "01 Calwick motif - Flute",
+          "notes": 8,
+          "endTick": 2880
+        }
+      ],
+      "notes": 8,
+      "durationSeconds": 4.999998,
+      "markers": [
+        [
+          0,
+          "LOOP_START"
+        ],
+        [
+          0,
+          "01 Calwick motif - Flute"
+        ],
+        [
+          2880,
+          "LOOP_END"
+        ]
+      ],
+      "sha256": "c1b5f19fbe6aa7d914e20bcca401d0863a786f8a5618a0a3ab9cdc1842fe8d51",
+      "noHangingNotes": true,
+      "noSamePitchOverlaps": true,
+      "allTracksShareEnd": true
+    },
+    {
+      "file": "calwick_still_water_leitmotif_v1.mid",
+      "format": 1,
+      "ppq": 480,
+      "trackCount": 2,
+      "tracks": [
+        {
+          "name": "Calwick - Reeds Remember v1",
+          "notes": 0,
+          "endTick": 2880
+        },
+        {
+          "name": "02 Still Water leitmotif - Oboe",
+          "notes": 5,
+          "endTick": 2880
+        }
+      ],
+      "notes": 5,
+      "durationSeconds": 4.999998,
+      "markers": [
+        [
+          0,
+          "LOOP_START"
+        ],
+        [
+          0,
+          "02 Still Water leitmotif - Oboe"
+        ],
+        [
+          2880,
+          "LOOP_END"
+        ]
+      ],
+      "sha256": "c78db7ea0e79e4aa0db7ee7a5e06b5e26b49cf4c24c3eeb238b9f2c830f95218",
+      "noHangingNotes": true,
+      "noSamePitchOverlaps": true,
+      "allTracksShareEnd": true
+    }
+  ],
+  "maximumSimultaneousHeldNotes": 8,
+  "gameIntegration": "none",
+  "listeningReview": "Not performed; structural and rendered-signal checks only.",
+  "audio": {
+    "file": "calwick_reeds_remember_v1_preview.wav",
+    "durationSeconds": 80.0,
+    "sampleRate": 44100,
+    "channels": 2,
+    "bitDepth": 16,
+    "frames": 3528000,
+    "peakDbFS": -2.0001827379579966,
+    "rmsDbFS": -15.987507328388016,
+    "clippedSamples": 0,
+    "minimumOneSecondRmsDbFS": -22.01127865256654,
+    "loopStartFrame": 0,
+    "loopEndFrameExclusive": 3528000,
+    "loopMetadata": "WAV smpl, forward infinite",
+    "seamDifferencePcmSteps": [
+      0,
+      0
+    ],
+    "source": "Apple built-in General MIDI DLS bank, offline rendering; second of two consecutive passes",
+    "processing": "Light periodic room, DC removal, 2 ms sample-boundary correction, peak normalization to -2 dBFS, TPDF dither",
+    "listeningReview": "Not performed; this report is programmatic, not a subjective listening review.",
+    "sha256": "b706e5651da391d64b14d7bc2aeac9d4c34a82ed857efe7722721d0baccadf4f"
+  }
+}

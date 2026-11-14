@@ -64,7 +64,7 @@ function contract(r) {
     slither_sample:['actorId','side','slot','status','round','commandType','roll','speedBefore','speedAfter'],
     delayed_effect_tick:['effect','ownerId','targetId','before','after','attemptedDamage','appliedDamage','hpBefore','hpAfter'],
     outcome:['outcome'],round_end:['roundBefore','roundAfter','outcome','effectsBefore','effectsAfter']};
-  for(const e of r.events){assert.ok(keys[e.type],e.type);assert.deepEqual(sorted(e),['type',...keys[e.type]].sort());}
+  for(const e of r.events){assert.ok(keys[e.type],e.type);assert.deepEqual(sorted(e),['type',...keys[e.type],...(e.type==='item'&&e.effect==='growth'?['growth']:[])].sort());}
   for(const snap of [r.before,r.after]) {
     assert.deepEqual(sorted(snap),['party','enemies','inventory','equipment','effects','escapePolicy','bossLocked'].sort());
     for(const [slot,m]of snap.party.entries()) {
@@ -80,7 +80,7 @@ function contract(r) {
     }
     for(const gear of snap.equipment)assert.deepEqual(sorted(gear),['actorId','weapon','armor','shield','accessory'].sort());
     for(const effect of snap.effects) {
-      assert.deepEqual(sorted(effect),['actorId','evadeTurns','evadeAppliedRound','bomb',...(Object.hasOwn(effect,'slither')?['slither']:[])].sort());
+      assert.deepEqual(sorted(effect),['actorId','evadeTurns','evadeAppliedRound','bomb',...(Object.hasOwn(effect,'slither')?['slither']:[]),...(Object.hasOwn(effect,'tonic')?['tonic']:[])].sort());
       if(effect.slither)assert.deepEqual(sorted(effect.slither),['speed','round','roll','source'].sort());
       if(effect.bomb)assert.deepEqual(sorted(effect.bomb),['targetId','fuse','damage','ignoresDef','appliedRound'].sort());
     }

@@ -1,0 +1,185 @@
+{
+  "item": "Wildseed Tonic",
+  "duration": "current battle only",
+  "stats": [
+    "atk",
+    "def",
+    "spd"
+  ],
+  "amounts": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "target": "chosen living ally (L\u00e9ly in solo battles)",
+  "stacking": true,
+  "regressionExecution": "Original process completed 212 suites then stopped without summary; the remaining 94 suites were run separately.",
+  "regression": {
+    "total": 306,
+    "passed": 304,
+    "failed": 2
+  },
+  "focusedSuites": [
+    146,
+    154,
+    155,
+    171,
+    172,
+    181,
+    182,
+    370
+  ],
+  "focusedTonicChecks": 10,
+  "recipientStatAmountCombinations": 30,
+  "syntaxFiles": 18,
+  "diffCheck": "passed",
+  "browser": {
+    "checks": 90,
+    "captures": 10,
+    "errors": [],
+    "scales": [
+      1,
+      2
+    ],
+    "method": "scripted Chromium keyboard input with Canvas captures; screenshots inspected; not human gameplay"
+  },
+  "validation": {
+    "errors": 0,
+    "warnings": 6,
+    "counts": {
+      "Maps": 1509,
+      "Map metadata": 1509,
+      "Regional layout": 1230,
+      "Regional chunks": 1230,
+      "Camera exclusion": 8,
+      "Continuous seams": 1992,
+      "Continuous content": 1230,
+      "Encounter geography": 1230,
+      "Regional presentation": 2,
+      "Tiles": 362160,
+      "EDGE_TRANSITIONS": 2072,
+      "NPCs": 517,
+      "Items": 176,
+      "Enemies": 283,
+      "Enemy capabilities": 94,
+      "Encounter formations": 124,
+      "Dialogue": 1059,
+      "Save/Flags": 284,
+      "Map Features": 100,
+      "Wilderness dreams": 5,
+      "Pickups": 91,
+      "Chests": 26
+    },
+    "errorList": [],
+    "warningList": [
+      {
+        "group": "Tile Properties",
+        "message": "TILE_PROPERTIES[22] (NOTICE_BOARD): marked isDecorative and also walkable -- confirm intentional (most decorative tiles are meant to block; NOTICE_BOARD is a deliberate, documented exception)"
+      },
+      {
+        "group": "Enemies",
+        "message": "pool_north_fen_zolom[0] (Fen Zolom): atk=65 is unusually high -- confirm this isn't a typo (see BALANCE_REPORT.md for the game's existing tier ranges)"
+      },
+      {
+        "group": "Enemies",
+        "message": "enemy_takomo (Takomo): no dedicated battle sprite -- registered in ENEMY_GENERIC_SPRITE_IDS, so it renders the generic silhouette (drawBattleGenericEnemy()); add an ENEMY_SPRITE_DISPATCH entry if this enemy deserves its own look"
+      },
+      {
+        "group": "Enemies",
+        "message": "enemy pool \"pool_eastern_fens_mornay\" is registered but no MAP_METADATA.encounterPool routes to it -- it is currently unreachable; wire it into a map/floor or remove it (if it is intentional future content, note that where the pool is registered)"
+      },
+      {
+        "group": "Dialogue",
+        "message": "npc.student_a1 page 0 line 0 may exceed dialogue width (549 chars, recommended max ~260) -- will word-wrap, confirm it still reads well split"
+      },
+      {
+        "group": "Dialogue",
+        "message": "npc.apt_desca page 1 line 2 may exceed dialogue width (346 chars, recommended max ~260) -- will word-wrap, confirm it still reads well split"
+      }
+    ]
+  },
+  "saveVersion": 5,
+  "gridDeltas": [],
+  "transitionAudit": "not rerun: no grid or transition changes",
+  "changedFiles": [
+    "PROJECT_STATUS.md",
+    "WILDSEED_TONIC.md",
+    "architecture.md",
+    "combat.js",
+    "data.js",
+    "fen-combat.js",
+    "greybank.js",
+    "items.js",
+    "persistent-party.js",
+    "render-battle.js",
+    "render-party-battle.js",
+    "shingle-underpass.js",
+    "test/cases/146-formation-basic-attack-resolver.test.js",
+    "test/cases/154-formation-command-rounds.test.js",
+    "test/cases/155-formation-four-command-integration.test.js",
+    "test/cases/170-party-command-rounds.test.js",
+    "test/cases/171-party-command-status-hardening.test.js",
+    "test/cases/172-party-command-playback.test.js",
+    "test/cases/351-greybank-mill.test.js",
+    "test/cases/370-wildseed-tonic.test.js",
+    "test/wildseed-browser.html",
+    "test/wildseed-browser.js",
+    "Art/qa/wildseed-tonic/verification.json",
+    "Art/qa/wildseed-tonic/battle-screens/battle-item-1x.png",
+    "Art/qa/wildseed-tonic/battle-screens/battle-item-2x.png",
+    "Art/qa/wildseed-tonic/battle-screens/choose-esla-1x.png",
+    "Art/qa/wildseed-tonic/battle-screens/choose-esla-2x.png",
+    "Art/qa/wildseed-tonic/battle-screens/esla-battle-result-1x.png",
+    "Art/qa/wildseed-tonic/battle-screens/esla-battle-result-2x.png",
+    "Art/qa/wildseed-tonic/battle-screens/field-battle-only-1x.png",
+    "Art/qa/wildseed-tonic/battle-screens/field-battle-only-2x.png",
+    "Art/qa/wildseed-tonic/battle-screens/next-battle-clean-1x.png",
+    "Art/qa/wildseed-tonic/battle-screens/next-battle-clean-2x.png"
+  ],
+  "correctionFiles": [
+    "PROJECT_STATUS.md",
+    "WILDSEED_TONIC.md",
+    "architecture.md",
+    "combat.js",
+    "fen-combat.js",
+    "greybank.js",
+    "input.js",
+    "items.js",
+    "party-field-menu.js",
+    "persistent-party.js",
+    "render-battle.js",
+    "render-party-battle.js",
+    "shingle-underpass.js",
+    "test/cases/146-formation-basic-attack-resolver.test.js",
+    "test/cases/154-formation-command-rounds.test.js",
+    "test/cases/155-formation-four-command-integration.test.js",
+    "test/cases/170-party-command-rounds.test.js",
+    "test/cases/171-party-command-status-hardening.test.js",
+    "test/cases/172-party-command-playback.test.js",
+    "test/cases/370-wildseed-tonic.test.js",
+    "test/wildseed-browser.js"
+  ],
+  "restoredFieldMenus": [
+    "input.js",
+    "party-field-menu.js"
+  ],
+  "supersededEvidence": "screens/ contains the earlier permanent-item screenshots; use battle-screens/ for current behavior",
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "verifiedSuites": 306,
+  "resolvedFailures": [
+    {
+      "suite": 146,
+      "cause": "Static numeric-guard call count needed the new tonic overflow check.",
+      "rerun": "passed (147 checks)"
+    },
+    {
+      "suite": 155,
+      "cause": "Combat item count increased by one for Wildseed Tonic.",
+      "rerun": "passed (40 checks)"
+    }
+  ]
+}

@@ -47,13 +47,16 @@ module.exports = {
       'six kilometres',
       'strawberries',
       'cereal',
-      'Century War',
+      'As a child',
+      'six kilometres in radius, twelve kilometres across',
       'eleven centuries',
       'No measurable weakening',
       'operating mechanism',
       'failed',
       'should not exist',
     ]) assert.ok(text.includes(fact), 'Ariel note states: ' + fact);
+
+    assert.doesNotMatch(text, /fifty years Before Century|Over several decades|disappeared during/);
 
     // Distinct register: one of the actual primers still carries the Imperial heading.
     g.run('accordPanel.open = false; choice.open = false;');

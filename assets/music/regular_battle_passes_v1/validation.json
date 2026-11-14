@@ -1,0 +1,467 @@
+{
+  "description": "Original regular battle alternatives. No game integration.",
+  "midi": [
+    {
+      "file": "01_hold_the_line_v1.mid",
+      "format": 1,
+      "ppq": 480,
+      "trackCount": 8,
+      "tracks": [
+        {
+          "name": "Hold the Line",
+          "notes": 0,
+          "endTick": 76800,
+          "pitchRange": null
+        },
+        {
+          "name": "01 Battle call - Clarinet",
+          "notes": 193,
+          "endTick": 76800,
+          "pitchRange": [
+            66,
+            81
+          ]
+        },
+        {
+          "name": "02 Lift and reply - French horn",
+          "notes": 36,
+          "endTick": 76800,
+          "pitchRange": [
+            49,
+            69
+          ]
+        },
+        {
+          "name": "03 Driving bass - Fingered electric",
+          "notes": 312,
+          "endTick": 76800,
+          "pitchRange": [
+            33,
+            55
+          ]
+        },
+        {
+          "name": "04 Offbeat strings - Pizzicato",
+          "notes": 304,
+          "endTick": 76800,
+          "pitchRange": [
+            61,
+            68
+          ]
+        },
+        {
+          "name": "05 Warm chord engine - Piano",
+          "notes": 152,
+          "endTick": 76800,
+          "pitchRange": [
+            52,
+            59
+          ]
+        },
+        {
+          "name": "06 Sustained horizon - Strings",
+          "notes": 56,
+          "endTick": 76800,
+          "pitchRange": [
+            61,
+            67
+          ]
+        },
+        {
+          "name": "07 Kick and backbeat - Standard kit",
+          "notes": 571,
+          "endTick": 76800,
+          "pitchRange": [
+            36,
+            45
+          ]
+        }
+      ],
+      "notes": 1624,
+      "durationSeconds": 75.0,
+      "markers": [
+        [
+          0,
+          "LOOP_START"
+        ],
+        [
+          0,
+          "A - First strike"
+        ],
+        [
+          15360,
+          "A2 - Stand together"
+        ],
+        [
+          30720,
+          "B - Ground gained"
+        ],
+        [
+          46080,
+          "C - Lower guard, pulse intact"
+        ],
+        [
+          61440,
+          "A3 - Return to the line"
+        ],
+        [
+          76800,
+          "LOOP_END"
+        ]
+      ],
+      "maximumSimultaneousHeldNotes": 10,
+      "noHangingNotes": true,
+      "noSamePitchOverlaps": true,
+      "allTracksShareEnd": true,
+      "sha256": "7e0e435080dc2e1240d6cb583334067dc1d605c9c4eca07da00738756ce0540c"
+    },
+    {
+      "file": "02_quickstep_through_thorns_v1.mid",
+      "format": 1,
+      "ppq": 480,
+      "trackCount": 8,
+      "tracks": [
+        {
+          "name": "Quickstep Through Thorns",
+          "notes": 0,
+          "endTick": 76800,
+          "pitchRange": null
+        },
+        {
+          "name": "01 Nimble call - Marimba",
+          "notes": 201,
+          "endTick": 76800,
+          "pitchRange": [
+            69,
+            84
+          ]
+        },
+        {
+          "name": "02 Low woodwind answer - Clarinet",
+          "notes": 63,
+          "endTick": 76800,
+          "pitchRange": [
+            52,
+            81
+          ]
+        },
+        {
+          "name": "03 Skipping bass - Fingered electric",
+          "notes": 272,
+          "endTick": 76800,
+          "pitchRange": [
+            30,
+            53
+          ]
+        },
+        {
+          "name": "04 Dry offbeats - Muted guitar",
+          "notes": 304,
+          "endTick": 76800,
+          "pitchRange": [
+            52,
+            59
+          ]
+        },
+        {
+          "name": "05 Plucked edges - Pizzicato",
+          "notes": 80,
+          "endTick": 76800,
+          "pitchRange": [
+            60,
+            62
+          ]
+        },
+        {
+          "name": "06 Warm undercurrent - Strings",
+          "notes": 56,
+          "endTick": 76800,
+          "pitchRange": [
+            55,
+            62
+          ]
+        },
+        {
+          "name": "07 Tight kick and rim - Standard kit",
+          "notes": 638,
+          "endTick": 76800,
+          "pitchRange": [
+            36,
+            50
+          ]
+        }
+      ],
+      "notes": 1614,
+      "durationSeconds": 80.0,
+      "markers": [
+        [
+          0,
+          "LOOP_START"
+        ],
+        [
+          0,
+          "A - Duck and weave"
+        ],
+        [
+          15360,
+          "A2 - Close footwork"
+        ],
+        [
+          30720,
+          "B - Woodwind takes the lead"
+        ],
+        [
+          46080,
+          "C - Space in the groove"
+        ],
+        [
+          61440,
+          "A3 - Quickstep return"
+        ],
+        [
+          76800,
+          "LOOP_END"
+        ]
+      ],
+      "maximumSimultaneousHeldNotes": 9,
+      "noHangingNotes": true,
+      "noSamePitchOverlaps": true,
+      "allTracksShareEnd": true,
+      "sha256": "ee698c72d82f4c0fe7c8f81900433a4d5cf73043c0307d2c70fb4fa101ab6174"
+    },
+    {
+      "file": "03_ember_in_the_reeds_v1.mid",
+      "format": 1,
+      "ppq": 480,
+      "trackCount": 8,
+      "tracks": [
+        {
+          "name": "Ember in the Reeds",
+          "notes": 0,
+          "endTick": 69120,
+          "pitchRange": null
+        },
+        {
+          "name": "01 Rolling call - French horn",
+          "notes": 167,
+          "endTick": 69120,
+          "pitchRange": [
+            54,
+            76
+          ]
+        },
+        {
+          "name": "02 Answer over the reeds - Flute",
+          "notes": 80,
+          "endTick": 69120,
+          "pitchRange": [
+            63,
+            81
+          ]
+        },
+        {
+          "name": "03 Low current - Picked electric bass",
+          "notes": 280,
+          "endTick": 69120,
+          "pitchRange": [
+            31,
+            52
+          ]
+        },
+        {
+          "name": "04 Motion - Pizzicato strings",
+          "notes": 276,
+          "endTick": 69120,
+          "pitchRange": [
+            66,
+            76
+          ]
+        },
+        {
+          "name": "05 Held tension - String ensemble",
+          "notes": 72,
+          "endTick": 69120,
+          "pitchRange": [
+            66,
+            72
+          ]
+        },
+        {
+          "name": "06 Lantern sparks - Marimba",
+          "notes": 33,
+          "endTick": 69120,
+          "pitchRange": [
+            79,
+            88
+          ]
+        },
+        {
+          "name": "07 Kick, toms and soft snare - Standard kit",
+          "notes": 530,
+          "endTick": 69120,
+          "pitchRange": [
+            36,
+            45
+          ]
+        }
+      ],
+      "notes": 1438,
+      "durationSeconds": 60.000048,
+      "markers": [
+        [
+          0,
+          "LOOP_START"
+        ],
+        [
+          0,
+          "A - Hold the current"
+        ],
+        [
+          11520,
+          "A2 - Pursuit gathers"
+        ],
+        [
+          23040,
+          "B - Wider flame"
+        ],
+        [
+          34560,
+          "C - Under the reeds"
+        ],
+        [
+          46080,
+          "B2 - Resolve"
+        ],
+        [
+          57600,
+          "A3 - Back into motion"
+        ],
+        [
+          69120,
+          "LOOP_END"
+        ]
+      ],
+      "maximumSimultaneousHeldNotes": 10,
+      "noHangingNotes": true,
+      "noSamePitchOverlaps": true,
+      "allTracksShareEnd": true,
+      "sha256": "b7e4a6a7915b1246ad08b2e0a38da87415e118a36c4cc8f39ded28265a7d8671"
+    }
+  ],
+  "listeningReview": "Not performed. These are structural and signal checks, not a listening review.",
+  "audio": [
+    {
+      "file": "01_hold_the_line_v1_preview.wav",
+      "durationSeconds": 75.0,
+      "midiDurationSeconds": 75.0,
+      "frames": 3307500,
+      "sampleRate": 44100,
+      "channels": 2,
+      "bitDepth": 16,
+      "peakDbFS": -5.358370974522984,
+      "rmsDbFS": -20.597223036305927,
+      "integratedLUFSEstimate": -18.0,
+      "loudnessMethod": "BS.1770 K weighting with 400 ms blocks, 75% overlap, -70 LUFS absolute and -10 LU relative gates. In-house estimate, not certified meter.",
+      "clippedSamples": 0,
+      "minimumOneSecondRmsDbFS": -26.952416381269156,
+      "dcMean": [
+        -3.672258834089191e-09,
+        -1.5131920823885109e-09
+      ],
+      "loopStartFrame": 0,
+      "loopEndFrameExclusive": 3307500,
+      "seamDifferencePcmSteps": [
+        0,
+        0
+      ],
+      "rawSeamDifference": [
+        -0.0002909870818257332,
+        -0.00021541095338761806
+      ],
+      "rawPeak": 0.3005179762840271,
+      "secondThirdPassDifferenceRms": 0.0,
+      "processing": "Periodic 30 Hz high-pass and gentle 6.5 kHz low-pass; short circular room; DC removal; 3 ms seam correction; uniform gain; TPDF dither. No compressor, limiter, ending fade or appended silence.",
+      "loopMetadata": "WAV smpl forward infinite, whole file",
+      "listeningReview": "Not performed. Signal checks do not establish musical taste, subjective balance, or perceptual seamlessness.",
+      "sha256": "c4da7d6b7721b31a3c4e65e735b13d72d7ffa92bcbe0e11a35da5f3c8dbe9e42"
+    },
+    {
+      "file": "02_quickstep_through_thorns_v1_preview.wav",
+      "durationSeconds": 80.0,
+      "midiDurationSeconds": 80.0,
+      "frames": 3528000,
+      "sampleRate": 44100,
+      "channels": 2,
+      "bitDepth": 16,
+      "peakDbFS": -2.3491562815304414,
+      "rmsDbFS": -19.433355115067485,
+      "integratedLUFSEstimate": -18.0,
+      "loudnessMethod": "BS.1770 K weighting with 400 ms blocks, 75% overlap, -70 LUFS absolute and -10 LU relative gates. In-house estimate, not certified meter.",
+      "clippedSamples": 0,
+      "minimumOneSecondRmsDbFS": -21.400392404906906,
+      "dcMean": [
+        -9.601618967899659e-10,
+        -4.6883580906320864e-09
+      ],
+      "loopStartFrame": 0,
+      "loopEndFrameExclusive": 3528000,
+      "seamDifferencePcmSteps": [
+        0,
+        0
+      ],
+      "rawSeamDifference": [
+        0.00010016979649662971,
+        0.00011372868902981281
+      ],
+      "rawPeak": 0.26649799942970276,
+      "secondThirdPassDifferenceRms": 0.0,
+      "processing": "Periodic 30 Hz high-pass and gentle 6.5 kHz low-pass; short circular room; DC removal; 3 ms seam correction; uniform gain; TPDF dither. No compressor, limiter, ending fade or appended silence.",
+      "loopMetadata": "WAV smpl forward infinite, whole file",
+      "listeningReview": "Not performed. Signal checks do not establish musical taste, subjective balance, or perceptual seamlessness.",
+      "sha256": "3d1293a9b2b5518fbc443f01adbbed643950205c4fa34cbad72a803c63303419"
+    },
+    {
+      "file": "03_ember_in_the_reeds_v1_preview.wav",
+      "durationSeconds": 60.00004535147392,
+      "midiDurationSeconds": 60.000048,
+      "frames": 2646002,
+      "sampleRate": 44100,
+      "channels": 2,
+      "bitDepth": 16,
+      "peakDbFS": -4.210575461176525,
+      "rmsDbFS": -20.234620402337868,
+      "integratedLUFSEstimate": -18.0,
+      "loudnessMethod": "BS.1770 K weighting with 400 ms blocks, 75% overlap, -70 LUFS absolute and -10 LU relative gates. In-house estimate, not certified meter.",
+      "clippedSamples": 0,
+      "minimumOneSecondRmsDbFS": -28.078027128124642,
+      "dcMean": [
+        5.939735772828214e-09,
+        -2.018356816009587e-09
+      ],
+      "loopStartFrame": 0,
+      "loopEndFrameExclusive": 2646002,
+      "seamDifferencePcmSteps": [
+        0,
+        0
+      ],
+      "rawSeamDifference": [
+        0.00026799365878105164,
+        0.0003246455453336239
+      ],
+      "rawPeak": 0.2824307084083557,
+      "secondThirdPassDifferenceRms": 0.0,
+      "processing": "Periodic 30 Hz high-pass and gentle 6.5 kHz low-pass; short circular room; DC removal; 3 ms seam correction; uniform gain; TPDF dither. No compressor, limiter, ending fade or appended silence.",
+      "loopMetadata": "WAV smpl forward infinite, whole file",
+      "listeningReview": "Not performed. Signal checks do not establish musical taste, subjective balance, or perceptual seamlessness.",
+      "sha256": "ee1dedc94460baf801574cc1232f04148bfbf14bc7123269cdab9ec95da9e324"
+    }
+  ],
+  "preservation": {
+    "existingFilesCompared": 1415,
+    "changedExistingFiles": [],
+    "gameIntegration": false,
+    "committed": false,
+    "pushed": false,
+    "gameRegressionTests": "Not run: standalone music drafts only."
+  }
+}

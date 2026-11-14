@@ -82,7 +82,7 @@ test('canonical authenticated outcomes only: all encounters escape/defeat/retry;
   strong(g);encounter(g,id);fight(g);assert.equal(g.run('greybank_wins'),prior|(1<<id));assert.equal(g.run(`scriptedPartyEncounters.start('greybank',${id})`),false);
  }
  const g=fresh();accept(g);unlock(g);vision(g);winAll(g);encounter(g,4);fight(g);local(g,'GREYBANK_STORE_MAP',400,368);const before=g.run('stats.items.length');
- for(let i=0;i<3;i++){g.press('Enter');dismiss(g);saved(g);}assert.equal(g.run('stats.items.length'),before+4);assert.equal(g.run('greybank_cache_taken'),true);
+ for(let i=0;i<3;i++){g.press('Enter');dismiss(g);saved(g);}assert.equal(g.run('stats.items.length'),before+5);assert.equal(g.run('greybank_cache_taken'),true);
 });
 test('real Fine Needlework absence remains intact through solo completion; Esla pages retain green',()=>{
  for(const solo of [false,true]){

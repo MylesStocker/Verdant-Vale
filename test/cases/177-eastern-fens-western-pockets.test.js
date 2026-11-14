@@ -7,6 +7,8 @@
 
 const assert = require('assert/strict');
 const { createContext } = require('../harness');
+const {beforeWorldFillChunks}=require('../fixtures/world-map-infill-history');
+const infill=require('../../Art/qa/world-map-infill/added-chunks.json');
 
 // pocket mapId -> { route neighbour it seams to, edge on the pocket side }
 const POCKETS = {
@@ -23,6 +25,9 @@ module.exports = {
   run() {
     const g = context();
     const J = (expr) => JSON.parse(g.run(expr));
+    // Only exclude the exact, metadata/hash-verified scenery additions.
+    beforeWorldFillChunks(J('JSON.stringify(_REGIONAL_CHUNK_DEFINITIONS)'));
+    const infillIds=new Set(infill.addedChunks.map(c=>c.mapId));
 
     // ── Deep Reeds walkable + encounter-eligible; tile eligibility alone does
     //    not create encounters — the chunk-level allowRandomEncounters flag
@@ -44,7 +49,7 @@ module.exports = {
     // tile 127 is still confined to the Eastern Fens plus its directly-seamed
     // siblings the Great Fen, the Valmere expanse, the Eastern Shore, and the
     // Southern Moraine (no sequence break into any other region)
-    assert.deepEqual(J("JSON.stringify(Object.keys(REGIONAL_CHUNK_CATALOG).filter(function(id){return ['Eastern Fens','Great Fen','Valmere','Eastern Shore','Southern Moraine','Wetwoods','Thornmere'].indexOf(REGIONAL_CHUNK_CATALOG[id].region)===-1&&REGIONAL_CHUNK_CATALOG[id].map.some(function(r){return r.includes(127);});}))"), [],
+    assert.deepEqual(J("JSON.stringify(Object.keys(REGIONAL_CHUNK_CATALOG).filter(function(id){return ['Eastern Fens','Great Fen','Valmere','Eastern Shore','Southern Moraine','Wetwoods','Thornmere'].indexOf(REGIONAL_CHUNK_CATALOG[id].region)===-1&&REGIONAL_CHUNK_CATALOG[id].map.some(function(r){return r.includes(127);});}))").filter(id=>!infillIds.has(id)), [],
       'DEEP_REEDS used only inside the Eastern Fens, the Great Fen, the Valmere expanse, the Eastern Shore, Southern Moraine, Wetwoods or Thornmere');
 
     // ── 3 distinct walkable pockets, each a reciprocal single-seam dead-end ────

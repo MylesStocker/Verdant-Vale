@@ -4,6 +4,7 @@ const {createContext}=require('../harness');
 const ROOT=path.join(__dirname,'../..'),checks=[],test=(name,run)=>checks.push({name,run});
 const J=(g,s)=>JSON.parse(g.run('JSON.stringify('+s+')'));
 const ORDINARY=[
+  'enemy_blindstone_crawler','enemy_glasswing_bat','enemy_silt_leech','enemy_hollowback',
   'enemy_folded_seep','enemy_inverted_maw','enemy_knotted_tendril',
   'enemy_manyfold_seep','enemy_hollowed_maw','enemy_nerve_lattice',
   'enemy_shingleback_crab','enemy_storm_gull',
@@ -84,7 +85,7 @@ test('the audit covers every registered production template exactly once and rec
   const text=fs.readFileSync(path.join(ROOT,'ENEMY_CAPABILITY_AUDIT.md'),'utf8');
   const rows=[...text.matchAll(/^\| `(enemy_[^`]+)`[^\n]*\| (ordinary|special capability pending|scripted-only lifecycle|non-production\/debug fixture) \|/gm)]
     .map(match=>({id:match[1],category:match[2]}));
-  assert.equal(rows.length,90);assert.equal(new Set(rows.map(r=>r.id)).size,90);
+  assert.equal(rows.length,94);assert.equal(new Set(rows.map(r=>r.id)).size,94);
   const g=fresh();assert.deepEqual(rows.map(r=>r.id).sort(),J(g,'Object.keys(ENEMY_TEMPLATE_REGISTRY).sort()'));
   assert.deepEqual(rows.filter(r=>r.category==='ordinary').map(r=>r.id).sort(),ORDINARY.slice().sort());
   assert.deepEqual(rows.filter(r=>r.category==='special capability pending').map(r=>r.id).sort(),Object.keys(SPECIAL).sort());
@@ -92,8 +93,8 @@ test('the audit covers every registered production template exactly once and rec
   assert.equal(rows.filter(r=>r.category==='non-production/debug fixture').length,0);
 });
 
-test('all 90 deterministic metadata records are closed, deeply frozen and capability-valid',()=>{
-  const g=fresh();assert.equal(g.run('validateEnemyCapabilityRegistry()'),90);
+test('all 94 deterministic metadata records are closed, deeply frozen and capability-valid',()=>{
+  const g=fresh();assert.equal(g.run('validateEnemyCapabilityRegistry()'),94);
   assert.deepEqual(J(g,'Object.keys(ENEMY_CAPABILITY_REGISTRY)'),J(g,'Object.keys(ENEMY_TEMPLATE_REGISTRY)'));
   for(const id of J(g,'Object.keys(ENEMY_TEMPLATE_REGISTRY)')){
     const metadata=g.run('ENEMY_CAPABILITY_REGISTRY['+JSON.stringify(id)+']');frozen(metadata);

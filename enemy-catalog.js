@@ -110,6 +110,7 @@ const LARGE_BUZZY_BEETLE_TEMPLATE = {
 // automatically picked up by validateEnemies() and the balance report — no
 // second list to maintain anywhere.
 const ENEMY_TEMPLATE_POOLS = [
+  {id:'pool_shingle_underpass',label:'Shingle Underpass',templates:SHINGLE_ENEMY_TEMPLATES},
   ...SOUTH_DEPTH_POOLS.map((templates,i)=>({id:'pool_south_depth_'+(i+1),label:'South Ruins — new depths '+(i*2+1)+'–'+(i*2+2),templates})),
   { id:'pool_rocky_beach', label:'Valmere — Rocky Beach', templates:ROCKY_BEACH_ENEMY_TEMPLATES },
   { id: 'pool_overworld_core',    label: 'Overworld — post-start (MAP2)',      templates: ENEMY_TEMPLATES },
@@ -156,7 +157,10 @@ const MORNAY_REMOVAL_TEMPLATES = [
 const MEAT_PAW_TEMPLATE = {id:'enemy_meat_paw',name:'Meat Paw',hp:1200,maxHp:1200,atk:50,def:18,spd:18,
   vitalStrikes:true,xp:1200,goldMin:0,goldMax:0};
 Object.defineProperty(MEAT_PAW_TEMPLATE, 'isBoss', {value:true});
+const HOLLOWBACK_TEMPLATE={id:'enemy_hollowback',name:'Hollowback',hp:420,maxHp:420,atk:30,def:14,spd:6,xp:280,goldMin:0,goldMax:0,fenTactic:'shell_cycle'};
+Object.defineProperty(HOLLOWBACK_TEMPLATE,'isBoss',{value:true});
 const ENEMY_SCRIPTED_TEMPLATES = [
+  HOLLOWBACK_TEMPLATE,
   MEAT_PAW_TEMPLATE,
   ...MORNAY_REMOVAL_TEMPLATES,
   BRIAR_WARDEN_TEMPLATE, SMUGGLER_GUARD_TEMPLATE, POLWICK_TEMPLATE, ESSA_TEMPLATE,

@@ -1,5 +1,14 @@
 # Enemy capability audit
 
+MQ7’s Shingle Underpass adds four identities: **94 total, 76 ordinary (75 static)**. The three random inhabitants reuse Brace, basic attacks and the shared healing-siphon tactic. Hollowback is a scripted boss with a `shell_cycle` role in the same authenticated tactical reducer: closed shell, telegraphed sweep, exposed underside. Its story victory remains a Lantern House receipt. Suite 191 prepares 228,225 static formations across three party sizes.
+
+| Template | Mechanics | Category |
+| --- | --- | --- |
+| `enemy_blindstone_crawler` | Basic attack, Brace (25%), observation, rewards | ordinary |
+| `enemy_glasswing_bat` | Basic attack, observation, rewards | ordinary |
+| `enemy_silt_leech` | Healing siphon, swollen-body rupture, observation, rewards | ordinary |
+| `enemy_hollowback` | Shell cycle, party sweep, exposed underside, boss escape lock | ordinary |
+
 Meat Paw adds one scripted-location ordinary combat identity: **90 total, 72 ordinary (71 static)**. Its `vital_strikes` capability selects Paw, Claw or Pounce with equal probability, uses normal evasion and ignores armour for the authored HP damage. The canonical solo/party resolver and authenticated replay both enforce it. The no-escape bounty lifecycle and 5000g payment are separate from combat rewards.
 The new depth variants reuse basic attacks, standard observation/rewards and
 existing acid/curse riders. Suite 191 exhausts 186,585 static combinations across

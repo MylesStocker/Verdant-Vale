@@ -18,6 +18,10 @@ const PARTY_COMBAT_ALLY_SPRITES = Object.freeze({
 // The party renderer supports this explicit boss template without changing
 // the Formation renderer's closed set of sprite bounds.
 const PARTY_COMBAT_EXTRA_ENEMY_BOUNDS = Object.freeze({
+  enemy_blindstone_crawler:Object.freeze([-40,-41,41,17]),
+  enemy_glasswing_bat:Object.freeze([-53,-37,53,20]),
+  enemy_silt_leech:Object.freeze([-35,-37,41,16]),
+  enemy_hollowback:Object.freeze([-76,-64,76,43]),
   enemy_mulholland:Object.freeze([-53,-130,53,14]),
 });
 // New ordinary templates keep their established singleton sprite. A conservative
@@ -380,6 +384,7 @@ function formatPartyBattleEvent(view) {
         `The blast deals ${damage.reduce((sum,value)=>sum+value,0)} damage across the enemy group.`}`;
     }
     if(event.effect==='cure')return prefix;
+    if(event.effect==='growth')return `${prefix} ${battleTonicLabel(event.growth.stat)} +${event.growth.amount} for this battle.`;
     if(event.effect==='evade')return `${prefix} Time slows around ${target}.`;
     if(event.effect==='bomb')return `${prefix} The bomb is armed.`;
     if(event.effect==='reagent'&&event.before.enemies.some((e,i)=>e.hp>event.after.enemies[i].hp))return `${prefix} ${target} collapses.`;

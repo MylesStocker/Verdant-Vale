@@ -43,18 +43,18 @@ test('Tomas preserves every existing page before recruitment and appends a membe
   assert.equal(g.run(`MainQuest=5;persistentParty.joinEsla({level:11}).members.length`),2);let after=tomas(g);
   assert.deepEqual(after.slice(0,2).map(page=>page.lines),before);
   assert.deepEqual(after.slice(-4).map(page=>page.speakerId),['tomas','esla','tomas','esla']);
-  assert.match(after.at(-1).lines[0],/add: briefly/);
+  assert.match(after.at(-1).lines[0],/Two bowls, then/);
   g.run('dispatch_delivered=true');after=tomas(g);
-  assert.match(after.at(-5).lines.join(' '),/out to Drenwick|wrote the date down/);assert.match(after.at(-4).lines[0],/There you are/);
+  assert.match(after.at(-5).lines.join(' '),/out to Drenwick|wrote the date down/);assert.match(after.at(-4).lines[0],/have either of you eaten/);
 });
 
 test('Tomas membership branch survives save/load, includes Fallen Esla, and checkpoint reset removes it',()=>{
   const g=fresh();g.run(`storyCheckpointLab.apply('mq5_assignment_ready');dialogue.open=false;completeMq5Assignment();dialogue.open=false;
     saveGame();var saved=JSON.parse(localStorage.getItem('verdantVale_save'));
     saved.party.characters[0].hp=0;localStorage.setItem('verdantVale_save',JSON.stringify(saved));persistentParty.resetForNewGame();loadGame()`);
-  assert.equal(g.run(`persistentParty.getMember('esla').hp`),0);assert.match(tomas(g).at(-1).lines[0],/add: briefly/);
+  assert.equal(g.run(`persistentParty.getMember('esla').hp`),0);assert.match(tomas(g).at(-1).lines[0],/Two bowls, then/);
   assert.equal(g.run(`storyCheckpointLab.apply('mq5_assignment_ready')`),true);assert.equal(g.run(`persistentParty.getMember('esla')`),null);
-  assert.doesNotMatch(tomas(g).flat().join(' '),/There you are/);
+  assert.doesNotMatch(tomas(g).flat().join(' '),/have either of you eaten/);
 });
 
 test('Quickbloom motes anchor deterministically to all three authored ally slots, including zero healing',()=>{

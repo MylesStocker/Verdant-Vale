@@ -1,0 +1,730 @@
+{
+  "scope": "Files added or modified by this expansion relative to the pre-task dirty checkout; not the full git diff. Existing changes within shared files were preserved.",
+  "count": 181,
+  "files": [
+    {
+      "path": "Art/qa/shingle-underpass/README.md",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/added-metadata.json",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/changed-files.json",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/grid-deltas.json",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/accord-extract-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/accord-extract-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/after-intake-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/after-intake-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/cart-2-after-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/cart-2-after-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/cart-2-before-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/cart-2-before-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/cart-7-after-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/cart-7-after-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/cart-7-before-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/cart-7-before-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/cave-east-mouth-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/cave-east-mouth-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/cave-unlit-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/cave-unlit-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/cave-west-mouth-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/cave-west-mouth-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/common-room-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/common-room-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/fight-0-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/fight-0-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/fight-1-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/fight-1-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/fight-2-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/fight-2-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/fight-3-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/fight-3-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/fight-4-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/fight-4-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/fight-5-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/fight-5-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/guest-road-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/guest-road-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/guest-rooms-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/guest-rooms-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/guesthouse-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/guesthouse-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/guided-current-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/guided-current-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/gully-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/gully-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/history-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/history-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/intake-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/intake-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/lantern-sign-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/lantern-sign-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/lantern_ilan-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/lantern_ilan-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/lantern_mara-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/lantern_mara-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/lantern_vena-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/lantern_vena-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/letters-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/letters-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/named-equal-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/named-equal-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/old-store-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/old-store-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/politics-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/politics-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/private-bench-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/private-bench-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/private-response-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/private-response-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/reed-cut-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/reed-cut-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/route-briefing-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/route-briefing-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/route-request-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/route-request-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/supply-cache-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/supply-cache-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/three-cave-fauna-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/three-cave-fauna-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/tidebound-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/tidebound-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/truthful-report-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/truthful-report-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-1-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-1-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-10-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-10-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-11-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-11-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-12-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-12-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-13-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-13-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-14-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-14-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-15-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-15-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-16-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-16-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-17-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-17-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-18-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-18-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-19-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-19-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-2-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-2-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-20-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-20-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-3-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-3-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-4-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-4-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-5-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-5-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-6-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-6-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-7-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-7-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-8-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-8-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-9-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/underpass-room-9-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/voss-assignment-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/voss-assignment-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/welcome-1x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/screens/welcome-2x.png",
+      "status": "added"
+    },
+    {
+      "path": "Art/qa/shingle-underpass/verification.json",
+      "status": "added"
+    },
+    {
+      "path": "ENEMY_CAPABILITY_AUDIT.md",
+      "status": "modified"
+    },
+    {
+      "path": "LORE.md",
+      "status": "modified"
+    },
+    {
+      "path": "MQ7_MISSING_PRACTITIONER.md",
+      "status": "modified"
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "status": "modified"
+    },
+    {
+      "path": "architecture.md",
+      "status": "modified"
+    },
+    {
+      "path": "content/interactions/lantern-house-dialogue.js",
+      "status": "modified"
+    },
+    {
+      "path": "content/maps/lantern-house-maps.js",
+      "status": "modified"
+    },
+    {
+      "path": "content/maps/mainland-maps.js",
+      "status": "modified"
+    },
+    {
+      "path": "content/maps/shingle-underpass-maps.js",
+      "status": "added"
+    },
+    {
+      "path": "continuous-content.js",
+      "status": "modified"
+    },
+    {
+      "path": "data.js",
+      "status": "modified"
+    },
+    {
+      "path": "enemy-catalog.js",
+      "status": "modified"
+    },
+    {
+      "path": "fen-combat.js",
+      "status": "modified"
+    },
+    {
+      "path": "index.html",
+      "status": "modified"
+    },
+    {
+      "path": "lantern-house.js",
+      "status": "modified"
+    },
+    {
+      "path": "movement.js",
+      "status": "modified"
+    },
+    {
+      "path": "quests.js",
+      "status": "modified"
+    },
+    {
+      "path": "render-battle.js",
+      "status": "modified"
+    },
+    {
+      "path": "render-party-battle.js",
+      "status": "modified"
+    },
+    {
+      "path": "save.js",
+      "status": "modified"
+    },
+    {
+      "path": "shingle-underpass.js",
+      "status": "added"
+    },
+    {
+      "path": "test/cases/100-east-causeway.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/101-west-outfall-canal-tunnel.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/102-north-basin-drowned-rim.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/103-north-basin-mirewood.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/104-eastern-reaches-abandoned-farmhouse.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/155-formation-four-command-integration.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/186-enemy-capability-migration.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/187-brace-capability-party-combat.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/188-status-specials-party-combat.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/189-unusual-enemy-capabilities-party-combat.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/191-universal-party-combat-compatibility.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/201-travellers-rise-campsite.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/207-travellers-rise-campfire-night.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/209-eastern-fens-new-terrain-tiles.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/218-mornay-exterior-topology.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/354-lantern-house.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/364-dungeon-lighting-rollout.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/367-world-border-expansion.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/369-shingle-underpass.test.js",
+      "status": "added"
+    },
+    {
+      "path": "test/cases/51-save-binding-registry-migration.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/52-stable-persistence-ids.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/58-regional-content-split.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/98-thornmere-upper-shallows-scenery.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/cases/99-thornmere-canal-head.test.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/fixtures/regional-grid-fingerprints.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/fixtures/shingle-underpass-history.js",
+      "status": "added"
+    },
+    {
+      "path": "test/fixtures/world-border-history.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/lantern-house-browser.js",
+      "status": "modified"
+    },
+    {
+      "path": "test/transition-audit-output.json",
+      "status": "modified"
+    },
+    {
+      "path": "test/transition-audit.js",
+      "status": "modified"
+    },
+    {
+      "path": "validation.js",
+      "status": "modified"
+    }
+  ]
+}

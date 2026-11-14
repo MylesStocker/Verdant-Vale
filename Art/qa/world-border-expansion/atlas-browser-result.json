@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "1230 chunks embedded",
+    "41 by 30 bounds",
+    "no blank terrain",
+    "zoom in",
+    "zoom out",
+    "new corner inspection",
+    "new corner stays scenery",
+    "repeat click unpins",
+    "pan and mouse release",
+    "fit resets after pan",
+    "region zoom",
+    "updated visible chunk count"
+  ],
+  "captures": [
+    "interactive-atlas-canvas"
+  ],
+  "errors": [],
+  "ok": true
+}

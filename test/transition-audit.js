@@ -360,10 +360,10 @@ for(const [i,d] of g.run('FEN_CAVE_DOORS.map(d=>({...d}))').entries()) {
 
 // MQ7 local passages, including the sole regional doorway.
 for(const [i,d] of g.run('LANTERN_DOORS.map(d=>({...d}))').entries()){
- const setup=`lantern_stage=7;lantern_wins=31;transitionToLocation({mapId:${esc(d.source)},x:${(d.col+.5)*32},y:${(d.row+.5)*32},facing:'down'});`;
+ const setup=`lantern_stage=7;lantern_wins=63;lantern_passage_started=true;lantern_cart_a=1;lantern_cart_b=1;lantern_cart_c=1;transitionToLocation({mapId:${esc(d.source)},x:${(d.col+.5)*32},y:${(d.row+.5)*32},facing:'down'});`;
  check(`Lantern House door ${i}: ${d.source} -> ${d.target}`,setup+'lanternHouse.tryDoor();',{group:'lantern-house'});
 }
-g.run('lantern_stage=0;lantern_wins=0;');
+g.run('lantern_stage=0;lantern_wins=0;lantern_passage_started=false;lantern_passage_clear=false;lantern_cart_a=0;lantern_cart_b=0;lantern_cart_c=0;');
 
 // Greybank point doors, using the real dispatcher with cleared-access fixture state.
 for(const [i,d] of g.run('GREYBANK_DOORS.map(d=>({...d}))').entries()) {

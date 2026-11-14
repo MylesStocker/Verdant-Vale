@@ -752,6 +752,13 @@ installed Chromium executable is not discovered. The runner starts a loopback
 server and a fresh temporary profile, then removes only its own profile.
 `VV_BROWSER_OUTPUT=/tmp/verdant-smoke` saves Canvas PNGs for visual review.
 This is automated smoke coverage, not a full manual playthrough.
+The screenshot-filled results element stays hidden to avoid laying out a large
+base64 payload. The runner waits for its isolated browser to exit before removing
+the temporary profile.
+Mornay smoke coverage compares stable resident and room identities against the
+authored roster and documented plan, rather than fixed population/map totals.
+Missing, duplicate, substituted and empty identity sets are negative-tested;
+intentional gameplay quantities and bounded input timeouts remain explicit.
 
 The VM Canvas metric remains deliberately historical to preserve draw recordings;
 it is not a text-fit oracle. Unknown Canvas methods now throw. Reviewed validation

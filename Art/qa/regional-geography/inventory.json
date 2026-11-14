@@ -1,20 +1,515 @@
 {
-  "date": "2026-10-30",
+  "date": "2026-11-07",
   "totals": {
-    "chunks": 1059,
+    "chunks": 1230,
     "explorable": 489,
-    "scenery": 570,
+    "scenery": 741,
     "encounterEnabled": 469,
     "x": [
-      -8,
-      30
+      -9,
+      31
     ],
     "y": [
-      -15,
-      12
+      -16,
+      13
     ]
   },
   "chunks": [
+    {
+      "mapId": "MAINLAND_CN9RN16_MAP",
+      "x": -9,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "57691405e3df08b76a2be7ddba05faf4c3cd2f17ff187019da19750aba8e43b9"
+    },
+    {
+      "mapId": "MAINLAND_CN8RN16_MAP",
+      "x": -8,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "8ac942650c16f78d41f342a6ba9cd18d1ef36cc07927948f6661100bcbaaf379"
+    },
+    {
+      "mapId": "MAINLAND_CN7RN16_MAP",
+      "x": -7,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "794be15257f6216aee98b7b880c60e55500453b3da0223794b68dbc35fef9931"
+    },
+    {
+      "mapId": "MAINLAND_CN6RN16_MAP",
+      "x": -6,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "d385d8220a844ceb2b7e3e444f49002c8b0a75de2459125dd991ad5012c88b5d"
+    },
+    {
+      "mapId": "MAINLAND_CN5RN16_MAP",
+      "x": -5,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "c0c000d7403bb9f186d54188667d2ed473fc44ea4f4068b416e8434d668642f8"
+    },
+    {
+      "mapId": "MAINLAND_CN4RN16_MAP",
+      "x": -4,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "6adc69c7c947994fe8f62d6decd0a6f0c3729c74113c48fd2857317aa4fd1f32"
+    },
+    {
+      "mapId": "MAINLAND_CN3RN16_MAP",
+      "x": -3,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e0089e023abe3147faddcc4bbbabee5037c023a42d7c835b58e98dd05f5fcc2b"
+    },
+    {
+      "mapId": "MAINLAND_CN2RN16_MAP",
+      "x": -2,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "aaaef49446a897da41e52c892f8621d7586226e2613102d9a497230facdd2c51"
+    },
+    {
+      "mapId": "MAINLAND_CN1RN16_MAP",
+      "x": -1,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Long Sedge Plain",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "a69af040e959d9139b2908f88ea288029a0eda5044421e8e2ed32c437760dc6e"
+    },
+    {
+      "mapId": "MAINLAND_C0RN16_MAP",
+      "x": 0,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Long Sedge Plain",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "c7b92a0860c90838c8c209db4310c4f5571d6d6c4d3df6a9b088dbd940ad0000"
+    },
+    {
+      "mapId": "MAINLAND_C1RN16_MAP",
+      "x": 1,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Long Sedge Plain",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "8fac599796a310152be70d53725ac17ea84a88a8f3865b980f9f04c2b419227e"
+    },
+    {
+      "mapId": "MAINLAND_C2RN16_MAP",
+      "x": 2,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Long Sedge Plain",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "78a16661010dd6c6238089baa627500fd26ce1e057d818394be09ad1f6e7d108"
+    },
+    {
+      "mapId": "MAINLAND_C3RN16_MAP",
+      "x": 3,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Long Sedge Plain",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "93b3946777bb9aaa44e5bf287983331fc89bdd04ae8b78f078d46aad654bfff3"
+    },
+    {
+      "mapId": "MAINLAND_C4RN16_MAP",
+      "x": 4,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Long Sedge Plain",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "75426ac93b9caaf7888903d1ada434d1037801ee1ab08692addacf2ddc974a4d"
+    },
+    {
+      "mapId": "MAINLAND_C5RN16_MAP",
+      "x": 5,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Northern Peat Fans",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "a227870339b4ddb373fc0fb7536436f4cdbf80140fb37de032407f44a45fc246"
+    },
+    {
+      "mapId": "MAINLAND_C6RN16_MAP",
+      "x": 6,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Northern Peat Fans",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "b3919aa27813556bc555dd6243c58bd92b3b03c693dbaba24e08931879ab9470"
+    },
+    {
+      "mapId": "MAINLAND_C7RN16_MAP",
+      "x": 7,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Great Fen — Open Water",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "a67ef1836b0de3136287427287018a57bf36f8b8377c17f44e7524d390485939"
+    },
+    {
+      "mapId": "MAINLAND_C8RN16_MAP",
+      "x": 8,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Great Fen — Open Water",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C9RN16_MAP",
+      "x": 9,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Great Fen — Open Water",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C10RN16_MAP",
+      "x": 10,
+      "y": -16,
+      "region": "Great Fen",
+      "name": "Great Fen — Open Water",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C11RN16_MAP",
+      "x": 11,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C12RN16_MAP",
+      "x": 12,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C13RN16_MAP",
+      "x": 13,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C14RN16_MAP",
+      "x": 14,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C15RN16_MAP",
+      "x": 15,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C16RN16_MAP",
+      "x": 16,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C17RN16_MAP",
+      "x": 17,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C18RN16_MAP",
+      "x": 18,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C19RN16_MAP",
+      "x": 19,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C20RN16_MAP",
+      "x": 20,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C21RN16_MAP",
+      "x": 21,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C22RN16_MAP",
+      "x": 22,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C23RN16_MAP",
+      "x": 23,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C24RN16_MAP",
+      "x": 24,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C25RN16_MAP",
+      "x": 25,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C26RN16_MAP",
+      "x": 26,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C27RN16_MAP",
+      "x": 27,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C28RN16_MAP",
+      "x": 28,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C29RN16_MAP",
+      "x": 29,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C30RN16_MAP",
+      "x": 30,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C31RN16_MAP",
+      "x": 31,
+      "y": -16,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_CN9RN15_MAP",
+      "x": -9,
+      "y": -15,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "d44f33323c14eb9a504bf6a659f4cbdea4511bb677a68feec35d26ee119e59f8"
+    },
+    {
+      "mapId": "MAINLAND_CN8RN15_MAP",
+      "x": -8,
+      "y": -15,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "9213cc74222833f5b67ea91f199f8262ed9ea01e0b4ea8a168abfd71bee1a2b2"
+    },
+    {
+      "mapId": "MAINLAND_CN7RN15_MAP",
+      "x": -7,
+      "y": -15,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "4f4aaa234de7394b1a393729d6e75eae716d5fbeb43264429e711f3f889dfd32"
+    },
+    {
+      "mapId": "MAINLAND_CN6RN15_MAP",
+      "x": -6,
+      "y": -15,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "a66128403edfd675a3e77089dd65b8bdebd0b1ac525dc3379875e989d9f96e91"
+    },
     {
       "mapId": "MAINLAND_CN5RN15_MAP",
       "x": -5,
@@ -80,6 +575,28 @@
       "encounters": false,
       "profile": "far",
       "sha256": "312e720bf4a7f3b6d8cb6ebcc6154009474609a77abee441e06804089ddba89c"
+    },
+    {
+      "mapId": "MAINLAND_C1RN15_MAP",
+      "x": 1,
+      "y": -15,
+      "region": "Great Fen",
+      "name": "Long Sedge Plain",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "6dd65bc3d139aebb059561d581fedd0f0a6ad2a4047dd6697136139295b7ee21"
+    },
+    {
+      "mapId": "MAINLAND_C2RN15_MAP",
+      "x": 2,
+      "y": -15,
+      "region": "Great Fen",
+      "name": "Long Sedge Plain",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "2db7e1a82ddf81d46aad2ec6e640b3914c4bebda07efb02c7b00eca05cc6df85"
     },
     {
       "mapId": "MAINLAND_C3RN15_MAP",
@@ -388,6 +905,39 @@
       "encounters": false,
       "profile": "far",
       "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C31RN15_MAP",
+      "x": 31,
+      "y": -15,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_CN9RN14_MAP",
+      "x": -9,
+      "y": -14,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "cc3c920cf519ab372caf49238bca5f8a1ac7cbef36a9870b4204cf41ad3a9f14"
+    },
+    {
+      "mapId": "MAINLAND_CN8RN14_MAP",
+      "x": -8,
+      "y": -14,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "98a6fa04a6509d8bb182aede9f243b39891de607a7062ee4e8590bdc594b9761"
     },
     {
       "mapId": "MAINLAND_CN7RN14_MAP",
@@ -808,6 +1358,28 @@
       "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
     },
     {
+      "mapId": "MAINLAND_C31RN14_MAP",
+      "x": 31,
+      "y": -14,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_CN9RN13_MAP",
+      "x": -9,
+      "y": -13,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "3b6b61fb4f885989e73a4d2fd1ee31aa03f0215b49e8784dc5d3cacb4d1662f3"
+    },
+    {
       "mapId": "MAINLAND_CN8RN13_MAP",
       "x": -8,
       "y": -13,
@@ -816,7 +1388,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "5771b9ff37142539631552088742b21cc781fe2e749d6e145910ea4668b50749"
+      "sha256": "7fd403aa53c58e5ba5efb0d5ff530aa30162cdfa2a3bd602dbea354708ceaafe"
     },
     {
       "mapId": "MAINLAND_CN7RN13_MAP",
@@ -1237,6 +1809,28 @@
       "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
     },
     {
+      "mapId": "MAINLAND_C31RN13_MAP",
+      "x": 31,
+      "y": -13,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_CN9RN12_MAP",
+      "x": -9,
+      "y": -12,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "495b6377b22428aa6b0f5d791813c1a869b82d9887137892d3909055d2753603"
+    },
+    {
       "mapId": "MAINLAND_CN8RN12_MAP",
       "x": -8,
       "y": -12,
@@ -1245,7 +1839,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "e9f6b270788ca6fbbd29ee6725771d8d07b87cb7f89b180c84dec9617a70a0c2"
+      "sha256": "7bc8149b9112f3f04e5306c098e016d0456938dc2c280254f0fbaa94b9e89cc1"
     },
     {
       "mapId": "MAINLAND_CN7RN12_MAP",
@@ -1666,6 +2260,28 @@
       "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
     },
     {
+      "mapId": "MAINLAND_C31RN12_MAP",
+      "x": 31,
+      "y": -12,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_CN9RN11_MAP",
+      "x": -9,
+      "y": -11,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "c160d2cb647e40be0344f0045616177af2916d0e42c7cb0d52bbc34f0aa14509"
+    },
+    {
       "mapId": "MAINLAND_CN8RN11_MAP",
       "x": -8,
       "y": -11,
@@ -1674,7 +2290,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "45b8240ef62bdf354b2a42f8fef109c07b6d0aa4202ee5114d1ef2d5b2bd19cf"
+      "sha256": "549412e310d57ea0c60eb67e93b9b26da74dabe4859077081241ded085efc0e3"
     },
     {
       "mapId": "MAINLAND_CN7RN11_MAP",
@@ -2095,6 +2711,28 @@
       "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
     },
     {
+      "mapId": "MAINLAND_C31RN11_MAP",
+      "x": 31,
+      "y": -11,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_CN9RN10_MAP",
+      "x": -9,
+      "y": -10,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "bb6bbdad42942c988c314b6e8c7c322bf5092266c44c5dcb0d208330e0cd5efe"
+    },
+    {
       "mapId": "MAINLAND_CN8RN10_MAP",
       "x": -8,
       "y": -10,
@@ -2103,7 +2741,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "49281ea02f6f34e6469e2a97c6712adb501bfc5271b3ddc1854a2f650450c1b2"
+      "sha256": "99a76062e4fdba925a79dabc12826f6efb4fb984f2c82850a99ee0acdc07914e"
     },
     {
       "mapId": "MAINLAND_CN7RN10_MAP",
@@ -2524,6 +3162,28 @@
       "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
     },
     {
+      "mapId": "MAINLAND_C31RN10_MAP",
+      "x": 31,
+      "y": -10,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_CN9RN9_MAP",
+      "x": -9,
+      "y": -9,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "017b9b9e368457b77ac79c7ff0f22e00e90fd76584e87926ae03b64f7ec651a6"
+    },
+    {
       "mapId": "MAINLAND_CN8RN9_MAP",
       "x": -8,
       "y": -9,
@@ -2532,7 +3192,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "06fff128b6e8d65bd23fe9ed1a5f58b641e5607c1a1d68c7abbc4195bde0906f"
+      "sha256": "71916c4af11de8c5a7e40cfa31dcaea950c90de4f10b2f301ec9865f5e8bc96c"
     },
     {
       "mapId": "MAINLAND_CN7RN9_MAP",
@@ -2953,6 +3613,28 @@
       "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
     },
     {
+      "mapId": "MAINLAND_C31RN9_MAP",
+      "x": 31,
+      "y": -9,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_CN9RN8_MAP",
+      "x": -9,
+      "y": -8,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "f58245282b9ebd89eb9d915cc96e1633f1bf006a7bb9ad098386bb4858a08d95"
+    },
+    {
       "mapId": "MAINLAND_CN8RN8_MAP",
       "x": -8,
       "y": -8,
@@ -2961,7 +3643,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "96a533401465892196a530126cca051153fb835bd15843549badc98c38dabc29"
+      "sha256": "11b40180b40bee5ed412d6dff67e19601097a8eac27d834745f9c42fb59e6e1a"
     },
     {
       "mapId": "MAINLAND_CN7RN8_MAP",
@@ -3382,6 +4064,28 @@
       "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
     },
     {
+      "mapId": "MAINLAND_C31RN8_MAP",
+      "x": 31,
+      "y": -8,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_CN9RN7_MAP",
+      "x": -9,
+      "y": -7,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "381e76f76a79aadec706bee21280de27136483da60f3360f629d3f5a36e4f285"
+    },
+    {
       "mapId": "MAINLAND_CN8RN7_MAP",
       "x": -8,
       "y": -7,
@@ -3390,7 +4094,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "f23744fe8e0612ca54a9f338b6f3473bdeb6795e21f8ef0bec723dcc0eb13227"
+      "sha256": "ccac958acc37a719e8bcabc3acd2e9de452e4c3a71e573905940e4f258bec09a"
     },
     {
       "mapId": "MAINLAND_CN7RN7_MAP",
@@ -3811,6 +4515,39 @@
       "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
     },
     {
+      "mapId": "MAINLAND_C31RN7_MAP",
+      "x": 31,
+      "y": -7,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_CN9RN6_MAP",
+      "x": -9,
+      "y": -6,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "9b55958236c733be99f1ea4e066adb906e5b086326db2b09c771984ae9d18ca7"
+    },
+    {
+      "mapId": "MAINLAND_CN8RN6_MAP",
+      "x": -8,
+      "y": -6,
+      "region": "Great Fen",
+      "name": "Willow Basin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "709b2727b901568700e6967c433710c06fbd34a2e054ffd342e72b16840037e3"
+    },
+    {
       "mapId": "MAINLAND_CN7RN6_MAP",
       "x": -7,
       "y": -6,
@@ -3819,7 +4556,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "3b6900a92a4920566ad907278a5d1704dc4c511c4bbff8390116921b440233fa"
+      "sha256": "581feb0c62dfc1c8aa14588288e8604facee2339139116d7b7c0b71e7979c3bc"
     },
     {
       "mapId": "MAINLAND_CN6RN6_MAP",
@@ -4229,6 +4966,50 @@
       "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
     },
     {
+      "mapId": "MAINLAND_C31RN6_MAP",
+      "x": 31,
+      "y": -6,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_CN9RN5_MAP",
+      "x": -9,
+      "y": -5,
+      "region": "Great Fen",
+      "name": "Western Wet Meadow",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "152e8469a9faeca4a4ae534fe23b34039d417a2a897dc31b1ea7e940e566e69a"
+    },
+    {
+      "mapId": "MAINLAND_CN8RN5_MAP",
+      "x": -8,
+      "y": -5,
+      "region": "Great Fen",
+      "name": "Western Wet Meadow",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "a78466033f5822c268bfa2a3b4f55b0594cb6cac5ead8cca7952df294ced5d45"
+    },
+    {
+      "mapId": "MAINLAND_CN7RN5_MAP",
+      "x": -7,
+      "y": -5,
+      "region": "Great Fen",
+      "name": "Western Wet Meadow",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "af0fa43aab277db26c04889be92632e21d38cd6d2d44d9573595fd2e764983a4"
+    },
+    {
       "mapId": "MAINLAND_CN6RN5_MAP",
       "x": -6,
       "y": -5,
@@ -4237,7 +5018,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "f5a0b86a70909f9182cb1e7eae6f1b2dc72850c20ac88536ff0c9228cdc3fe75"
+      "sha256": "60579394d9e6a38c8ac8e04a945174bbc0e84c91261ad8606ddc53ad7ce303f7"
     },
     {
       "mapId": "MAINLAND_CN5RN5_MAP",
@@ -4636,6 +5417,28 @@
       "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
     },
     {
+      "mapId": "MAINLAND_C31RN5_MAP",
+      "x": 31,
+      "y": -5,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_CN9RN4_MAP",
+      "x": -9,
+      "y": -4,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e2cd02f4fbc82d11aa430870925372a90382f823b219da7970646e7757edae02"
+    },
+    {
       "mapId": "MAINLAND_CN8RN4_MAP",
       "x": -8,
       "y": -4,
@@ -4655,7 +5458,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "b09756150286c520bf48491f662e8279a944d607802ca07cf01c4868349939e9"
+      "sha256": "185fa058baae4cd27d86afbed4ede0316d15ce43390abbce3e5034fdacfa92e0"
     },
     {
       "mapId": "MAINLAND_CN6RN4_MAP",
@@ -4666,7 +5469,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "40f2e5e020a64c144dd00bc9b7d46571b19073a10fa7f4cbd126887d12fe1256"
+      "sha256": "487791bced114a13afe66de8f7b1187d3fc278279ab96d43c8fccdf46f8a9265"
     },
     {
       "mapId": "MAINLAND_CN5RN4_MAP",
@@ -4677,7 +5480,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "63dffef74e64808cf952c9e46622a318b4846b081b37a70786979df3f47df12f"
+      "sha256": "90aaee708ad1c18dd2d727df349348d5cb7b129815c624e57dceeb216bb0239b"
     },
     {
       "mapId": "MAINLAND_CN4RN4_MAP",
@@ -4688,7 +5491,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "204586312fbd3b1922d13cdd8666951d0a9da460aba684a657d8203c11ca3177"
+      "sha256": "730fbadca83230114e68e7c203b3dd7bee960349dcc137dfe75aebcbd327d12e"
     },
     {
       "mapId": "MAINLAND_CN3RN4_MAP",
@@ -4699,7 +5502,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "2b182297d6a58fa6461ea95af74ea2960a09d2018bcab7c4e309f1de6c3d5afa"
+      "sha256": "c516499797cdfa98c3e399eeef690873a7edc78dab171bc92e7fc2b0f8587725"
     },
     {
       "mapId": "MAINLAND_CN2RN4_MAP",
@@ -4710,7 +5513,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "694f458dffc9b381be71f58200fcdc3a246344be4c4aa0341691857338e3159d"
+      "sha256": "27f33b8e258a1b5b3ee53e15069f503251ada323f898c318cdb0c9934f28960c"
     },
     {
       "mapId": "MAINLAND_CN1RN4_MAP",
@@ -4721,7 +5524,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "6a3fde7537df9d48b1905d74f6d786645ea8864bd6fe299ef1b46a44ed8591e1"
+      "sha256": "3bb73701d9d32766325d78050dacf62e3acaf3ee9e8d44660b8080db21748887"
     },
     {
       "mapId": "GREAT_FEN_ENVELOPE_C0RN4_MAP",
@@ -5065,6 +5868,28 @@
       "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
     },
     {
+      "mapId": "MAINLAND_C31RN4_MAP",
+      "x": 31,
+      "y": -4,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_CN9RN3_MAP",
+      "x": -9,
+      "y": -3,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "56cc9c772edbd61bb3ebcbf241861669b1efb135bdeb6efee777867845b42590"
+    },
+    {
       "mapId": "MAINLAND_CN8RN3_MAP",
       "x": -8,
       "y": -3,
@@ -5095,7 +5920,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "84c0df37642439968d389865bd57506fcc7d9e8444977d4bdf66875581fae0b8"
+      "sha256": "d2a2203f46e4bd587504b2b427752a52999c47e3b8ed84d2e6f1cdee141b81d3"
     },
     {
       "mapId": "MAINLAND_CN5RN3_MAP",
@@ -5106,7 +5931,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "429a2cdb96bd7f1b684e0cb72273785b5c13049535c1fe62fc2c11dd1a4148df"
+      "sha256": "ada29eb940c6f3bf1b0662953be8eef50614c2278ce2d7acde7f1e6ef5db9bc6"
     },
     {
       "mapId": "MAINLAND_CN4RN3_MAP",
@@ -5117,7 +5942,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "a56186433483722cabb1cb7d2cfddfcaae1b36ed5a9682eacce095f7f856e133"
+      "sha256": "b5a343d4d9f0f15b8a83ba71e9f7a11a3d930ed003d49352cc97dcf9b832241a"
     },
     {
       "mapId": "MAINLAND_CN3RN3_MAP",
@@ -5128,7 +5953,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "eec859876cea6d213ec98ee9326caa8e67c29b4a7dbf89548f599368ff20660d"
+      "sha256": "c555ac212d81599af8ca1956cfe63afed577551d49c8d4a86acefcbad768147b"
     },
     {
       "mapId": "MAINLAND_CN2RN3_MAP",
@@ -5139,7 +5964,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "87c77ddcceed7f5a36cbe76e1138e19f0a65b5235b4bc361fffd2ce2ab544e9a"
+      "sha256": "244fd8226a275c222b2d30aeb918d50bc18a76c57b06e9fcc7566862850e50cf"
     },
     {
       "mapId": "MAINLAND_CN1RN3_MAP",
@@ -5150,7 +5975,18 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "80fc5a831ccc09dc1de840fab4e87a68d70db309395cab9445174e681c318aa1"
+      "sha256": "605033b3bcf8597f3f20b0ed429c05df148b96fcb8d6673ba814d5fe0f259a2a"
+    },
+    {
+      "mapId": "MAINLAND_C0RN3_MAP",
+      "x": 0,
+      "y": -3,
+      "region": "North Basin",
+      "name": "North Basin — Reservoir Fen Margin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "bab85a7f9ed5fc422db927f8d3e95c69a915e902b070a2ab582b9a014923917d"
     },
     {
       "mapId": "GREAT_FEN_ENVELOPE_C1RN3_MAP",
@@ -5483,6 +6319,28 @@
       "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
     },
     {
+      "mapId": "MAINLAND_C31RN3_MAP",
+      "x": 31,
+      "y": -3,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_CN9RN2_MAP",
+      "x": -9,
+      "y": -2,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "64c3c79c0ea0b5dc92c6e7ada38774bf7e96df3fe321d31c9d7c513dc4200ed8"
+    },
+    {
       "mapId": "MAINLAND_CN8RN2_MAP",
       "x": -8,
       "y": -2,
@@ -5569,6 +6427,28 @@
       "encounters": false,
       "profile": "far",
       "sha256": "0794c0db9c8c14cdb2c5462fdde24a897df2ddb362c24860166b5fc63daf84a8"
+    },
+    {
+      "mapId": "MAINLAND_C0RN2_MAP",
+      "x": 0,
+      "y": -2,
+      "region": "North Basin",
+      "name": "North Basin — Reservoir Fen Margin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "f16d5b2b04b0e09ec4f8060894de7cb246ba68a60714d57e56c092c052d5ad38"
+    },
+    {
+      "mapId": "MAINLAND_C1RN2_MAP",
+      "x": 1,
+      "y": -2,
+      "region": "North Basin",
+      "name": "North Basin — Reservoir Fen Margin",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "b044a97edc1ed2b516aa5c5d4f66a344cd68f9e908f095610a524cfd636bb1d7"
     },
     {
       "mapId": "GREAT_FEN_ENVELOPE_C2RN2_MAP",
@@ -5888,6 +6768,28 @@
       "encounters": false,
       "profile": "far",
       "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_C31RN2_MAP",
+      "x": 31,
+      "y": -2,
+      "region": "Valmere",
+      "name": "Open Valmere",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e15bd709184c4e19309fff63c658ab693dff1a144d731be955c1fbd4877d9b68"
+    },
+    {
+      "mapId": "MAINLAND_CN9RN1_MAP",
+      "x": -9,
+      "y": -1,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "fec96d5562eba75fe77e8817ed230103b314bb81d061629e2ca9e145cb12010f"
     },
     {
       "mapId": "MAINLAND_CN8RN1_MAP",
@@ -6306,6 +7208,39 @@
       "encounters": false,
       "profile": "far",
       "sha256": "0b7388a21365311248c50183ab1a71d90bdeb6ab64d1486f5c15d1913e8782e3"
+    },
+    {
+      "mapId": "MAINLAND_C30RN1_MAP",
+      "x": 30,
+      "y": -1,
+      "region": "Eastern Mainland",
+      "name": "Valmere — Eastern Wooded Shore",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "9156667351ada97d331f98a1e1962c70a5dc6e618eca0f32031e8ca574ff955a"
+    },
+    {
+      "mapId": "MAINLAND_C31RN1_MAP",
+      "x": 31,
+      "y": -1,
+      "region": "Eastern Mainland",
+      "name": "Valmere — Eastern Wooded Shore",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "8da5653c751826e2bcd2bbe5f52b75c54e76d79b242ea9c959f6a9d7ec652df3"
+    },
+    {
+      "mapId": "MAINLAND_CN9R0_MAP",
+      "x": -9,
+      "y": 0,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "6969c322be967bada259194a76ca1e43bbc6b39d0bfe11854e3bb10376a02ad8"
     },
     {
       "mapId": "MAINLAND_CN8R0_MAP",
@@ -6737,6 +7672,28 @@
       "sha256": "034d066edf456b168d96cc833eed43953f4bfae51a2b09c18cbc3c5e5448e9cd"
     },
     {
+      "mapId": "MAINLAND_C31R0_MAP",
+      "x": 31,
+      "y": 0,
+      "region": "Eastern Mainland",
+      "name": "Eastern Wooded Hills",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "71d57db50282958ffb0d642b9f035bc781ce302e0816826de80e92f25f09f531"
+    },
+    {
+      "mapId": "MAINLAND_CN9R1_MAP",
+      "x": -9,
+      "y": 1,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "8a98369068bc5013bfb133fc631b8f64bab5aa83343485360331b9a6e29cea91"
+    },
+    {
       "mapId": "MAINLAND_CN8R1_MAP",
       "x": -8,
       "y": 1,
@@ -7164,6 +8121,28 @@
       "encounters": false,
       "profile": "far",
       "sha256": "05b8f95d3582ded758c7ee890b9c907bbe1bd8693e69b97773fedf1a9d97e5dd"
+    },
+    {
+      "mapId": "MAINLAND_C31R1_MAP",
+      "x": 31,
+      "y": 1,
+      "region": "Eastern Mainland",
+      "name": "Eastern Wooded Hills",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "d2f18404242972eb2ceb6e8f4c2d6a0ea4e29998cb2a2325ee3ea9f85d07d7cb"
+    },
+    {
+      "mapId": "MAINLAND_CN9R2_MAP",
+      "x": -9,
+      "y": 2,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "17a841ee33544d3c57cfb377ffc464c45ecf10f579f723d395baa5e7a6eef142"
     },
     {
       "mapId": "MAINLAND_CN8R2_MAP",
@@ -7595,6 +8574,28 @@
       "sha256": "b6e4c82b278b096b6ee2fc0fea9cdec8445a36ebb700785d9933234c17b296a9"
     },
     {
+      "mapId": "MAINLAND_C31R2_MAP",
+      "x": 31,
+      "y": 2,
+      "region": "Eastern Mainland",
+      "name": "Eastern Wooded Hills",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "a85d6996464255f193f37ea07f749e825d909c9d9bb6554f1afc9a8fad1c37d7"
+    },
+    {
+      "mapId": "MAINLAND_CN9R3_MAP",
+      "x": -9,
+      "y": 3,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "0fc5fc1e4e608123d4f546073a2e42abdd1a3a33a32b9522bd449efbfae9d951"
+    },
+    {
       "mapId": "MAINLAND_CN8R3_MAP",
       "x": -8,
       "y": 3,
@@ -7658,7 +8659,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "321f7d4cfa133f3c76cff40910dfe8218ddbbb29cdd74210d9e1cc2c1580a65e"
+      "sha256": "c6e8df094e181889c9e61e91e176aa0f2de9c1069f097fafb450138c433b05a4"
     },
     {
       "mapId": "MAINLAND_CN2R3_MAP",
@@ -7669,7 +8670,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "e5e8f90e6cb3a14fa42380bdb004a77dca18314603f3abc2fa05028caf9f3a56"
+      "sha256": "57539bfb00315d32afb80b1155102bb76aee0ae7d2048a0d271c8bff79d625aa"
     },
     {
       "mapId": "MAINLAND_CN1R3_MAP",
@@ -7680,7 +8681,7 @@
       "accessible": false,
       "encounters": false,
       "profile": "far",
-      "sha256": "0c99b4af76ee98d840c8e9aabba54a4d975872a0668d537956032d1d391988d3"
+      "sha256": "9c50cf59ce181c4852d19767869e1521d89873f3bdecfe4f1963d74066b78f8b"
     },
     {
       "mapId": "MAP_N2",
@@ -8022,6 +9023,28 @@
       "encounters": false,
       "profile": "far",
       "sha256": "bbc15d6aeeb0e463c10d4946ab1afa8754b89e9b4622c069773e1ea219037c08"
+    },
+    {
+      "mapId": "MAINLAND_C31R3_MAP",
+      "x": 31,
+      "y": 3,
+      "region": "Eastern Mainland",
+      "name": "Eastern Wooded Hills",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "053c8848edac492402fc1d56f098ceb73e68283f30bab976ed66140cf138b6c1"
+    },
+    {
+      "mapId": "MAINLAND_CN9R4_MAP",
+      "x": -9,
+      "y": 4,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "32bb8e49a748eee8646176398cfcc45a5639480e2f1e586e4e0f5e803c8878f4"
     },
     {
       "mapId": "MAINLAND_CN8R4_MAP",
@@ -8442,6 +9465,39 @@
       "sha256": "53637b3da9f67ab34e670e6c880da345fa3098d2997b8323c634943147ba753d"
     },
     {
+      "mapId": "MAINLAND_C30R4_MAP",
+      "x": 30,
+      "y": 4,
+      "region": "Eastern Mainland",
+      "name": "Eastern Wooded Hills",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "2f7ae4bc34d6cc79fff347a02d540e616a78187a5eb138614210cebb54a6d456"
+    },
+    {
+      "mapId": "MAINLAND_C31R4_MAP",
+      "x": 31,
+      "y": 4,
+      "region": "Eastern Mainland",
+      "name": "Eastern Wooded Hills",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "eb55011b7b6b85369a77c19017e902fe3f000d20e91d652f785858dad5c9d797"
+    },
+    {
+      "mapId": "MAINLAND_CN9R5_MAP",
+      "x": -9,
+      "y": 5,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "59806f5572bd86fa41c7bea6e83db295736becde58f3aedf33609b4f1b58368d"
+    },
+    {
       "mapId": "MAINLAND_CN8R5_MAP",
       "x": -8,
       "y": 5,
@@ -8858,6 +9914,39 @@
       "encounters": false,
       "profile": "far",
       "sha256": "8c10e5316623bbe37aedce48064eaddd018f110b779b4c56fa0d90d58e53db49"
+    },
+    {
+      "mapId": "MAINLAND_C30R5_MAP",
+      "x": 30,
+      "y": 5,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e9f2e295168b30e7dbf20b33c590b47821f27e5210cf5dd34487748dee46fcb6"
+    },
+    {
+      "mapId": "MAINLAND_C31R5_MAP",
+      "x": 31,
+      "y": 5,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "f1309395e9f36e151aba53e3522211616ae040a6c0eaa7ac9b919db0ced17fad"
+    },
+    {
+      "mapId": "MAINLAND_CN9R6_MAP",
+      "x": -9,
+      "y": 6,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e93cab1137a203064a54bb27bdfa7d832e466f76f8d085a7757e2b710928979c"
     },
     {
       "mapId": "MAINLAND_CN8R6_MAP",
@@ -9289,6 +10378,28 @@
       "sha256": "670ca18d0756bad9f38d836a9cf7d1379080213bb1d4ce2da95d0cf35c13616d"
     },
     {
+      "mapId": "MAINLAND_C31R6_MAP",
+      "x": 31,
+      "y": 6,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e7a65c4fd27ab7062b8852a5200d55108e180dc141d013b31487d580a9253d80"
+    },
+    {
+      "mapId": "MAINLAND_CN9R7_MAP",
+      "x": -9,
+      "y": 7,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "4cbf528383615de06cfb55847a431ef4090894d9cb03ec3154d05df93a6d8d3c"
+    },
+    {
       "mapId": "MAINLAND_CN8R7_MAP",
       "x": -8,
       "y": 7,
@@ -9716,6 +10827,28 @@
       "encounters": false,
       "profile": "far",
       "sha256": "787aa100252b94a91788abb80b40a8d81587aeb1a78ca8f2997fc4ae00cf3437"
+    },
+    {
+      "mapId": "MAINLAND_C31R7_MAP",
+      "x": 31,
+      "y": 7,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "bf5ed182609b563d1488a854bae7fde4003aeeeb7aec7426d42952d145f40573"
+    },
+    {
+      "mapId": "MAINLAND_CN9R8_MAP",
+      "x": -9,
+      "y": 8,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "d2ffabb1e2bf4bdb8c52f33b984b0e19ef8f77c2a38a16da5603a6717157af55"
     },
     {
       "mapId": "MAINLAND_CN8R8_MAP",
@@ -10147,6 +11280,28 @@
       "sha256": "74d8cdfb2ba0a028f6ec84f2f3b103136bef7f54e2f58fe37b566d83df1413b8"
     },
     {
+      "mapId": "MAINLAND_C31R8_MAP",
+      "x": 31,
+      "y": 8,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "41d9353170ebfe96a70e8f8e7199409596efc461900475949ac65e4ef34bd9de"
+    },
+    {
+      "mapId": "MAINLAND_CN9R9_MAP",
+      "x": -9,
+      "y": 9,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "b08975170c02098c3c644bec4673fdbcdf0e5a29e164387930e7ca41d0e07a3e"
+    },
+    {
       "mapId": "MAINLAND_CN8R9_MAP",
       "x": -8,
       "y": 9,
@@ -10576,6 +11731,28 @@
       "sha256": "9f317b4e2606784943b0c83017a5d9a0ea82660a3a2686e4f79c621b51862f97"
     },
     {
+      "mapId": "MAINLAND_C31R9_MAP",
+      "x": 31,
+      "y": 9,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "992a9824670c02b33bcecee20ccc51bfd3f2c44eeb50a380678703dd2d381f2a"
+    },
+    {
+      "mapId": "MAINLAND_CN9R10_MAP",
+      "x": -9,
+      "y": 10,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "7a4fa37efed786f0dc207262987fa268572433af1c995038c905b16f0463cd58"
+    },
+    {
       "mapId": "MAINLAND_CN8R10_MAP",
       "x": -8,
       "y": 10,
@@ -10796,6 +11973,17 @@
       "sha256": "8b0a1d33b7da0450cd4aac748cefde90c0bd9fba102649105b36b242f815cbfd"
     },
     {
+      "mapId": "MAINLAND_C12R10_MAP",
+      "x": 12,
+      "y": 10,
+      "region": "Southern Moraine",
+      "name": "Kettle Country",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "da7837ca7f0af5100d8a8b63f2a8d3f8b1f947102e57c71eeaac5edad160f450"
+    },
+    {
       "mapId": "MAINLAND_C13R10_MAP",
       "x": 13,
       "y": 10,
@@ -10981,6 +12169,39 @@
       "encounters": false,
       "profile": "far",
       "sha256": "4812cc40da400a2eb90c3d99e05fa3af7b26bb735464a14ef6ac410524985fc5"
+    },
+    {
+      "mapId": "MAINLAND_C30R10_MAP",
+      "x": 30,
+      "y": 10,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "03b7de0d7382a7dcb486bacbeefd46a74b61ce1027cee43455eee8597dfdb8ab"
+    },
+    {
+      "mapId": "MAINLAND_C31R10_MAP",
+      "x": 31,
+      "y": 10,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "6caba8e6db9bd6d890ac2d867fc6f7aad5786f3b80c2cdeaecfb3f5cb0975e5b"
+    },
+    {
+      "mapId": "MAINLAND_CN9R11_MAP",
+      "x": -9,
+      "y": 11,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "bdf8bad4efb1c0d4026733b3b4ae4d5a42f3bb0153dccc3afcbb05ac473255cb"
     },
     {
       "mapId": "MAINLAND_CN8R11_MAP",
@@ -11203,6 +12424,28 @@
       "sha256": "be1f9e6c1a65aeca7099ba5c4c5f5eb3f37b118fcf53585e2791e4c3265d8f96"
     },
     {
+      "mapId": "MAINLAND_C12R11_MAP",
+      "x": 12,
+      "y": 11,
+      "region": "Southern Countryside",
+      "name": "Southern Mixed Woods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "a35c577732af781bfcb30119f70d746f43f9c014a0665c4a07996992fc5cfddf"
+    },
+    {
+      "mapId": "MAINLAND_C13R11_MAP",
+      "x": 13,
+      "y": 11,
+      "region": "Southern Moraine",
+      "name": "Kettle Country",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "d4a95d1909ef306c6286a564c728e2fad5760f0bc180bc675d8adff04cefd357"
+    },
+    {
       "mapId": "MAINLAND_C14R11_MAP",
       "x": 14,
       "y": 11,
@@ -11379,6 +12622,39 @@
       "sha256": "bc0e1477b32c9534b9ec6239e99c8f6d3a3d860c167a0121bac5cfbbb2fc0897"
     },
     {
+      "mapId": "MAINLAND_C30R11_MAP",
+      "x": 30,
+      "y": 11,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e0f249e7fa4224cfc011af5d1b12b2e2c6dc23d0cac8b5f2bdb1f9da442a283c"
+    },
+    {
+      "mapId": "MAINLAND_C31R11_MAP",
+      "x": 31,
+      "y": 11,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "76edf734f793f64c662c74303203ccfe8fafab8142c6adba6262ab3bce5e000f"
+    },
+    {
+      "mapId": "MAINLAND_CN9R12_MAP",
+      "x": -9,
+      "y": 12,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "3bd65d3f2e0e8ef9f44040a03683edae230e6f0cda8fd95ca5ebe5ff205b65af"
+    },
+    {
       "mapId": "MAINLAND_CN8R12_MAP",
       "x": -8,
       "y": 12,
@@ -11467,6 +12743,39 @@
       "sha256": "9d6470cdfaa9c000cae7f45fbe42013d04f0a08ec49f83244cd0d566a1e4b255"
     },
     {
+      "mapId": "MAINLAND_C0R12_MAP",
+      "x": 0,
+      "y": 12,
+      "region": "Southern Countryside",
+      "name": "Pasture Hollows",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "5495b6a61d350312f7febaaa8b2de63855e5c7cacbf48d405f326e56d4495ed3"
+    },
+    {
+      "mapId": "MAINLAND_C1R12_MAP",
+      "x": 1,
+      "y": 12,
+      "region": "Southern Countryside",
+      "name": "Pasture Hollows",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "891f3f56a81f5f8d7bacc86929db03b60d2b4c3c4edb4e216cd22ae604f54e37"
+    },
+    {
+      "mapId": "MAINLAND_C2R12_MAP",
+      "x": 2,
+      "y": 12,
+      "region": "Southern Countryside",
+      "name": "Pasture Hollows",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "45f7a73461d711114b540e77aae3cb201361ba3f1727e1238a22ec3caf6a6263"
+    },
+    {
       "mapId": "MAINLAND_C3R12_MAP",
       "x": 3,
       "y": 12,
@@ -11544,6 +12853,72 @@
       "sha256": "d0728c6e688e52f1b871ab5933a090f7612e64aa541c974ab59a309dd0908afd"
     },
     {
+      "mapId": "MAINLAND_C10R12_MAP",
+      "x": 10,
+      "y": 12,
+      "region": "Southern Countryside",
+      "name": "Southern Mixed Woods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "0dd202eb88741dad8244b01a1bffa1d1e8a1c033a219bd602d31ff339c8f0250"
+    },
+    {
+      "mapId": "MAINLAND_C11R12_MAP",
+      "x": 11,
+      "y": 12,
+      "region": "Southern Countryside",
+      "name": "Southern Mixed Woods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "9d0f8aa158fa7c6694d4f3e3ed78c0db1272adab61109f5c8f6d43f61acfd1d7"
+    },
+    {
+      "mapId": "MAINLAND_C12R12_MAP",
+      "x": 12,
+      "y": 12,
+      "region": "Southern Countryside",
+      "name": "Southern Mixed Woods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "b557d75ae7b1f04b95e085565d38a9bb76b529095322b90222b665a7996b2df9"
+    },
+    {
+      "mapId": "MAINLAND_C13R12_MAP",
+      "x": 13,
+      "y": 12,
+      "region": "Southern Moraine",
+      "name": "Kettle Country",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "a6e2f39355f9def1e95777d8ce97432b859e51f97f2cccd8eb7f2b82e8c48ca7"
+    },
+    {
+      "mapId": "MAINLAND_C14R12_MAP",
+      "x": 14,
+      "y": 12,
+      "region": "Southern Moraine",
+      "name": "Kettle Country",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "c0d3bd67f9081d4c6b883e078c24439909c46e0d2f7c43f0840abe3ce8ef37a4"
+    },
+    {
+      "mapId": "MAINLAND_C15R12_MAP",
+      "x": 15,
+      "y": 12,
+      "region": "Southern Moraine",
+      "name": "Kettle Country",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "da5e06995ad60371743a222bdb6fc9ceb7d527e2c82e580109b28a4f3e74e93a"
+    },
+    {
       "mapId": "MAINLAND_C16R12_MAP",
       "x": 16,
       "y": 12,
@@ -11610,6 +12985,28 @@
       "sha256": "86efa6243a3bd71d3ff2c8952b628f8d4ca250e2adc11432a82d56b45bf14858"
     },
     {
+      "mapId": "MAINLAND_C22R12_MAP",
+      "x": 22,
+      "y": 12,
+      "region": "Southern Moraine",
+      "name": "Wooded Moraine",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "c7755a78781a7cadb30695085204ac85dbf21bca9098d9fe0100a01c99dcc375"
+    },
+    {
+      "mapId": "MAINLAND_C23R12_MAP",
+      "x": 23,
+      "y": 12,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "dae5fadbf0ec8e563e822178aaa1f9163f273802eda9f45af424e277801f12b8"
+    },
+    {
       "mapId": "MAINLAND_C24R12_MAP",
       "x": 24,
       "y": 12,
@@ -11663,6 +13060,490 @@
       "encounters": false,
       "profile": "far",
       "sha256": "432710b67123dc76c797a85e5fe9885f381859b3f52ee1c35407bfde3368b61d"
+    },
+    {
+      "mapId": "MAINLAND_C29R12_MAP",
+      "x": 29,
+      "y": 12,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "13214d3d08dc51ddaaa29adfe9c3eb4970946cd4def897352569fd0e0e817fe8"
+    },
+    {
+      "mapId": "MAINLAND_C30R12_MAP",
+      "x": 30,
+      "y": 12,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "acca7113e3d1becb6ef76c73b6e4f56f56626aad5ccf41a553e90bf4d87deba6"
+    },
+    {
+      "mapId": "MAINLAND_C31R12_MAP",
+      "x": 31,
+      "y": 12,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "0380ca3e3166910d7370c85407bbbcf027069867005105bdddd99423c796a7cd"
+    },
+    {
+      "mapId": "MAINLAND_CN9R13_MAP",
+      "x": -9,
+      "y": 13,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "d3b12da6a3775f1257cfdba8bead88d7d27963867bed8e4109bb4a6504782d93"
+    },
+    {
+      "mapId": "MAINLAND_CN8R13_MAP",
+      "x": -8,
+      "y": 13,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "de3e53dcbf33b34cb42d9e00345cc16213ab2244f39087e35654ca61f32e5693"
+    },
+    {
+      "mapId": "MAINLAND_CN7R13_MAP",
+      "x": -7,
+      "y": 13,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "fa1a38321fab8a8ab23dcaeb1689d10d2eb1bc5c1b883f27eec0a6d183e47780"
+    },
+    {
+      "mapId": "MAINLAND_CN6R13_MAP",
+      "x": -6,
+      "y": 13,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "cca02e039a7c4a3ce174e7456352603efe148bfba36614c6bc6e06d1773ec8f1"
+    },
+    {
+      "mapId": "MAINLAND_CN5R13_MAP",
+      "x": -5,
+      "y": 13,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "31780d45b5e57bd150fe6579e08de66c39645ea67d70610e415ed77a70f76307"
+    },
+    {
+      "mapId": "MAINLAND_CN4R13_MAP",
+      "x": -4,
+      "y": 13,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "a369b610a5ef50fa4f23212b804859824be948127baaade056f4d348b916538c"
+    },
+    {
+      "mapId": "MAINLAND_CN3R13_MAP",
+      "x": -3,
+      "y": 13,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "a167154a090fa4fc9ba64efdea79f8c9acb9573b3b8b283909c89d323a441942"
+    },
+    {
+      "mapId": "MAINLAND_CN2R13_MAP",
+      "x": -2,
+      "y": 13,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "978823855799c8f31f1d99edf4495560b47eff18e74818f8e377357ba017fabd"
+    },
+    {
+      "mapId": "MAINLAND_CN1R13_MAP",
+      "x": -1,
+      "y": 13,
+      "region": "Wetwoods",
+      "name": "Wetwoods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "6dc6233022ba234748b6716e9af4a265d71498a5d13cd03be7975e2473c6a335"
+    },
+    {
+      "mapId": "MAINLAND_C0R13_MAP",
+      "x": 0,
+      "y": 13,
+      "region": "Southern Countryside",
+      "name": "Pasture Hollows",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "c81459570900f970aa0aac43c8e1ef9762a0ad3703c16ea1753e96fb973a7e3f"
+    },
+    {
+      "mapId": "MAINLAND_C1R13_MAP",
+      "x": 1,
+      "y": 13,
+      "region": "Southern Countryside",
+      "name": "Pasture Hollows",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "ed90c25663ddecdbbf6d426731fc3470f69eb2e3832c88909f6a2cf133b45545"
+    },
+    {
+      "mapId": "MAINLAND_C2R13_MAP",
+      "x": 2,
+      "y": 13,
+      "region": "Southern Countryside",
+      "name": "Pasture Hollows",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "f1cc590daa3a032aa28871b76ba00f5fb1cb551053bc63bf24c269004cd6efe9"
+    },
+    {
+      "mapId": "MAINLAND_C3R13_MAP",
+      "x": 3,
+      "y": 13,
+      "region": "Southern Countryside",
+      "name": "Pasture Hollows",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "6a448a58ae0414ebb829a7618539a72378219ad7d7dc8479e9ea5b687dfb2f66"
+    },
+    {
+      "mapId": "MAINLAND_C4R13_MAP",
+      "x": 4,
+      "y": 13,
+      "region": "Southern Countryside",
+      "name": "Southern Mixed Woods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "1638c86cdc1e327bacf8d6c5454933815fdcb3892d2cd1eee66cb021edc4f914"
+    },
+    {
+      "mapId": "MAINLAND_C5R13_MAP",
+      "x": 5,
+      "y": 13,
+      "region": "Southern Countryside",
+      "name": "Southern Mixed Woods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "46f37bbe5149f740b9549a78588fa606b761438b35ccd18b13a1c3224e51c0de"
+    },
+    {
+      "mapId": "MAINLAND_C6R13_MAP",
+      "x": 6,
+      "y": 13,
+      "region": "Southern Countryside",
+      "name": "Southern Mixed Woods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "02442849ac28e84d0c717de1a21effbdfaadd885f640489834a4f3037fc8f68d"
+    },
+    {
+      "mapId": "MAINLAND_C7R13_MAP",
+      "x": 7,
+      "y": 13,
+      "region": "Southern Countryside",
+      "name": "Southern Mixed Woods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "a32a40b5a16ed77ba62e121614be373ab6416844034b171757b7394e4867a36d"
+    },
+    {
+      "mapId": "MAINLAND_C8R13_MAP",
+      "x": 8,
+      "y": 13,
+      "region": "Southern Countryside",
+      "name": "Southern Mixed Woods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "b4caa99edfb3a46f4c6298031a04cca4bb3db3fa9718d9ca638a675989f1d130"
+    },
+    {
+      "mapId": "MAINLAND_C9R13_MAP",
+      "x": 9,
+      "y": 13,
+      "region": "Southern Countryside",
+      "name": "Southern Mixed Woods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "d7bd1a1d909d2785a4fcf2b4cc45685240c3eec6786becc48b32278f3457563a"
+    },
+    {
+      "mapId": "MAINLAND_C10R13_MAP",
+      "x": 10,
+      "y": 13,
+      "region": "Southern Countryside",
+      "name": "Southern Mixed Woods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e3c9607b5fe6eb5055eddf5409d37686b608ae26c8545e39abfb91b468b7ac3c"
+    },
+    {
+      "mapId": "MAINLAND_C11R13_MAP",
+      "x": 11,
+      "y": 13,
+      "region": "Southern Countryside",
+      "name": "Southern Mixed Woods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "5ccee71d4df04a16eaf666cc09f55e88f347afdb93476ae0e3573b1d07a68c87"
+    },
+    {
+      "mapId": "MAINLAND_C12R13_MAP",
+      "x": 12,
+      "y": 13,
+      "region": "Southern Countryside",
+      "name": "Southern Mixed Woods",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e7c173e75287c82fe3dcacb0b658873cd55178b6c79f72d7abbc6ea288e999f1"
+    },
+    {
+      "mapId": "MAINLAND_C13R13_MAP",
+      "x": 13,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "Kettle Country",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "5ddb1186ab2f0c69e81ff17c488e753337a12afadd7c6e279c8750b75ae8c128"
+    },
+    {
+      "mapId": "MAINLAND_C14R13_MAP",
+      "x": 14,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "Kettle Country",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "8befaee2ea79834ace3329ae1b9f0375d7d635169633529d6295fd6172c21c94"
+    },
+    {
+      "mapId": "MAINLAND_C15R13_MAP",
+      "x": 15,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "Kettle Country",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "6e0db636cce92a4bd36249619c0a9e2173bfeda8ea093fc2bbf9d2634350d0af"
+    },
+    {
+      "mapId": "MAINLAND_C16R13_MAP",
+      "x": 16,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "Kettle Country",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "f69e86f6697f5aa5d182bbcf0231265520550ed25744403dbe4cc61105dc9041"
+    },
+    {
+      "mapId": "MAINLAND_C17R13_MAP",
+      "x": 17,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "Kettle Country",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "75798a8371c6de8c3223fa3fec5a84d4c6c6d7864b349db3a17d36bc09bcc649"
+    },
+    {
+      "mapId": "MAINLAND_C18R13_MAP",
+      "x": 18,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "Kettle Country",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "819c4958a1028d0806142072897b58871f790a0df9d2941b2ace50ae56bba851"
+    },
+    {
+      "mapId": "MAINLAND_C19R13_MAP",
+      "x": 19,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "Kettle Country",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "5cb93efed2d19f95d82abcd183b004d34727b2b9277e7f5f69f71672021900e9"
+    },
+    {
+      "mapId": "MAINLAND_C20R13_MAP",
+      "x": 20,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "Wooded Moraine",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "790700f2e772e773e7b0f41377569665399949fb197453202801687e949df2b2"
+    },
+    {
+      "mapId": "MAINLAND_C21R13_MAP",
+      "x": 21,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "Wooded Moraine",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "c0e80cc5e080d19f06989369e7c2c42d3d0b98c13580b3e473d73322026d3071"
+    },
+    {
+      "mapId": "MAINLAND_C22R13_MAP",
+      "x": 22,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "Wooded Moraine",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "96d41d621321f7783fb78a4e4cf0d913fe3c4b101de40993cb98522201db6cae"
+    },
+    {
+      "mapId": "MAINLAND_C23R13_MAP",
+      "x": 23,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "ed1db55910d275bb07fe622c69fc10125b573e43874e493d1184dcd17d8a1adc"
+    },
+    {
+      "mapId": "MAINLAND_C24R13_MAP",
+      "x": 24,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "1c3d7527ca4cf8ca6a180db523813f761745403b02aeb0f81da83580559240eb"
+    },
+    {
+      "mapId": "MAINLAND_C25R13_MAP",
+      "x": 25,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "5149b834a0f91547be5343961aa1d9683b0556dede40085007fc1e618184c62d"
+    },
+    {
+      "mapId": "MAINLAND_C26R13_MAP",
+      "x": 26,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "fa6bfe80ad8bc2da1f4a6af75a2e8680d25c16bf04558aef0971922337b3151c"
+    },
+    {
+      "mapId": "MAINLAND_C27R13_MAP",
+      "x": 27,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "e218395b9a00ada9529e779d331fa1cf261645e27301c554a29c889e95a832ff"
+    },
+    {
+      "mapId": "MAINLAND_C28R13_MAP",
+      "x": 28,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "6413804cdb5dc0f42cb62e23b09dd1bae10218d346eeed26c2359b864f9a0a64"
+    },
+    {
+      "mapId": "MAINLAND_C29R13_MAP",
+      "x": 29,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "5186a1f9952f0db99d1c2d364c39938be2542b8f5a06e413b9a5d2cdd6285357"
+    },
+    {
+      "mapId": "MAINLAND_C30R13_MAP",
+      "x": 30,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "cc963cfbeaa9375f573b357d433820cd27c2a344ac28c3dd297367700a6524b8"
+    },
+    {
+      "mapId": "MAINLAND_C31R13_MAP",
+      "x": 31,
+      "y": 13,
+      "region": "Southern Moraine",
+      "name": "CHAMBERI RIVER — Upper Valley",
+      "accessible": false,
+      "encounters": false,
+      "profile": "far",
+      "sha256": "7639c1300254570ba03d2a4f6794430f6d0268fd8cf7e7bfa9c5057c26836e22"
     }
   ]
 }

@@ -56,7 +56,9 @@ const partyFieldMenu = (() => {
       else if(key==='n'||key==='N'){e.preventDefault();menu.screen='notebook';menu.notebookOffset=0;menu.notebookCursor=0;}
       else if(confirm){
         const groups=groupItems(),entry=groups[menu.itemCursor],extra=menu.itemCursor-groups.length;
-        if(entry){
+        if(entry && entry.item.type==='field'){
+          carriedLight.use(entry.name);clampMain();
+        }else if(entry){
           const valid=persistentParty.fieldItemTargets(entry.name);
           if(valid.length){pendingItem=entry.name;targetId=valid[0];menu.screen='partyTarget';}
         }else if(extra===0){menu.screen='saveConfirm';menu.saveCursor=0;}
@@ -147,6 +149,16 @@ function drawPartyFieldMenu() {
     v.members.forEach((m,i)=>row(m,108+i*54,m.characterId===v.selectedTargetId,v.validTargets.includes(m.characterId)));
     text('Select a character.',CX,302,'#8aacaa',13);
     text('In bag: '+v.inventory.filter(id=>id===v.pendingItem).length,CX,328,'#6a9898',12);
+    const item=ITEM_REGISTRY[v.pendingItem],target=v.members.find(m=>m.characterId===v.selectedTargetId);
+    if(target&&['weapon','armor','shield','accessory'].includes(item?.type)){
+      const preview=persistentParty.previewEquipment(target.characterId,v.pendingItem);
+      text(['atk','def','spd'].map(k=>k.toUpperCase()+' '+target.effective[k]+' → '+preview.effective[k]).join('  '),CX,354,'#9ab8aa',11);
+      const old=ITEM_REGISTRY[target.equipment[item.type]],changes=[];
+      for(const [property,label]of [['preventsPoison','poison'],['preventsCursed','curse']]){
+        if(!!old?.[property]!==!!item[property])changes.push((item[property]?'Gain ':'Lose ')+label+' ward');
+      }
+      if(changes.length)text(changes.join(' · '),CX,378,'#c8a840',11);
+    }
     hint('↑↓ select · ENTER confirm · B / ESC back');return;
   }
   text('◀ '+selected.name.toUpperCase()+' '+(selectedIndex+1)+'/'+v.members.length+' ▶',CX,76,'#e0e8e0',15,true);
@@ -170,7 +182,7 @@ function drawPartyFieldMenu() {
   text('● '+v.gold+' g',CX,296,'#c8a830',11,true);text('Day '+day,CX+260,296,'#8a9aac',11);
   rule(304);label('ITEMS',320);
   const groups=groupItems(),extras=['[ Save Game ]','[ Load Game ]','[ Unequip ]','[ Status ]'];
-  const entries=[...groups.map(g=>({label:g.name+(g.count>1?' '+g.count:''),enabled:persistentParty.fieldItemTargets(g.name).length>0})),...extras.map(label=>({label,enabled:true}))];
+  const entries=[...groups.map(g=>({label:g.name+(g.count>1?' '+g.count:''),enabled:g.item.type==='field'?carriedLight.canUse(g.name):persistentParty.fieldItemTargets(g.name).length>0})),...extras.map(label=>({label,enabled:true}))];
   const offset=Math.min(menu.scrollOffset,Math.max(0,entries.length-4));
   entries.slice(offset,offset+4).forEach((r,i)=>listRow(fit(r.label,42),341+i*21,offset+i===menu.itemCursor,r.enabled));
   scroll(offset,entries.length,335);

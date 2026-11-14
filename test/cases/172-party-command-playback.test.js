@@ -113,9 +113,9 @@ test('Burn ticks in owner-slot order once, before Bomb and round completion',()=
   equal(reel.frames.filter(f=>f.currentEvent?.type==='delayed_effect_tick').map(f=>f.currentEvent.attemptedDamage),[5,10]);
 });
 test('zero-HP starting members retain slots and collect no commands',()=>{const {reel}=fixture({allies:3,party:[{hp:0},{},{}]});assert.equal(reel.frames[0].party[0].defeated,true);assert.ok(reel.order.every(a=>a.actorId!==reel.frames[0].party[0].instanceId));});
-for(const [effect,items]of Object.entries(ITEM_MATRIX))if(!['unavailable_key','component'].includes(effect))for(const id of items)test('complete authored item playback '+id,()=>{
-  const friendly=['heal','cure','evade','equip','nothing'].includes(effect);
-  fixture({inventory:[id],party:[{hp:20,statuses:['poison','cursed']},{}]},[['item',0,effect==='damage_all'?null:friendly?'a0':0,id],['observe',1,1]],null,[...HIT,...HIT]);
+for(const [effect,items]of Object.entries(ITEM_MATRIX))if(!['unavailable_key','component','field'].includes(effect))for(const id of items)test('complete authored item playback '+id,()=>{
+  const friendly=['heal','cure','evade','growth','equip','nothing'].includes(effect);
+  fixture({inventory:[id],party:[{hp:20,statuses:['poison','cursed']},{}]},[['item',0,effect==='damage_all'?null:friendly?'a0':0,id],['observe',1,1]],null,[...(effect==='growth'?[.4,.6]:[]),...HIT,...HIT]);
 });
 test('returned structures are detached from source objects; reads do not rerun any combat authority',()=>{
   const {g,reel}=fixture(),before=JSON.stringify(reel),source=g.run('result'),seen=new Set();

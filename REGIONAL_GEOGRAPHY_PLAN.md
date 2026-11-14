@@ -204,3 +204,79 @@ unchanged. See Art/qa/wilderness-discoveries/README.md for the full inventory.
 ## CHAMBERI RIVER and Greybank Mill
 
 The previously unnamed southern river is the **CHAMBERI RIVER**. Its established southeastern-to-northern course and tributaries remain unchanged. Greybank Mill enters from the north bank of the valley tributary at chunk (21,7), local (10,7); the single grass cell becomes an existing entrance tile. Arrival back is local (368,240), facing east, off the trigger. Its six discrete maps return only to that marker. No seams, camera bounds, early access, Drenwick canal or western river cells change. See MQ6_GREYBANK_MILL.md and Art/qa/greybank/grid-deltas.json.
+
+## Western meadow / Wetwoods blend and canal exit — 2026-11-06
+
+The scenery belt between Western Wet Meadow and Wetwoods now uses irregular
+reed openings and tree clusters that continue across chunk edges. Only existing
+scenery terrain changes; every placement-enabled map, structural seam, access
+permission, encounter table and camera policy remains unchanged.
+
+The Drenwick canal re-emerges from a west-facing masonry tunnel in chunk
+**(-2,3), local col 13 / row 5**. Water runs west from local col 12 along row 5
+and opens into the existing western river in **(-3,3)**. A low wooded rock ridge
+frames the portal. The eastern West Outfall portal, Blocked Path, and underground
+stretch retain their existing geography. Both portals share the existing static
+boat-scale art; this adds no entrance, interaction, player crossing or state.
+The western river remains separate from the CHAMBERI RIVER and Valmere outlet.
+
+Exactly **17 existing scenery grids / 1,249 cells** change; all other 1,042
+regional grids are byte-equivalent to this task's starting checkout. The
+[exact cell record](Art/qa/western-map-refinement/grid-deltas.json) and
+[Canvas captures / verification](Art/qa/western-map-refinement/README.md) record
+the change. Only those 17 fingerprints and generated atlas terrain artifacts
+change. No tile ID, map ID, save payload or SAVE_VERSION 5 change.
+
+
+## Complete rectangular scenery coverage (2026-11-06)
+
+The later request to fill every remaining void supersedes the earlier sparse-window
+policy for this local rectangle. Columns are x = -8…30; rows are y = -15…12,
+with decreasing y north. All 39 × 28 coordinates now have authored terrain.
+
+Exactly **33 new scenery-only chunks / 7,920 tiles** fill the missing coordinates.
+All **1,059 existing chunk records**, including grids and metadata, are unchanged.
+The new northern/western fen, eastern hills/shore and southern countryside/moraine
+continue the immediately adjoining terrain. Every edge adjoining an old chunk
+matches its tile runs; where two old neighbors disagree at a shared corner, the
+new corner matches one of them. Terrain contours continue across new-to-new edges.
+
+The three chunks **(0,-3), (0,-2), (1,-2)** complete the northern reservoir with
+irregular reed shelves and narrow wooded banks. They contain respectively
+**160, 220 and 161 water tiles out of 240**; all their water connects to the
+existing North Basin. This does not connect the reservoir to the western river
+or alter sluices, ferry routes or the existing Great Fen.
+
+All additions are inaccessible, encounter-free and unsaveable; no NPC, item,
+quest, interaction, entrance, landmark or persistent state is added. The old
+489 placement-enabled and 469 encounter-enabled chunks, all structural seams,
+tile properties, camera bounds and SAVE_VERSION 5 are unchanged. The catalogue
+now has **1,092 regional chunks / 1,351 total maps**, including 603 scenery chunks.
+
+[Verification, exact added records, before/after renders and manual checklist](Art/qa/world-map-infill/README.md).
+
+## One-chunk exterior scenery ring (2026-11-07)
+
+The current authored rectangle is now **41 × 30 chunks**, columns **-9…31**,
+rows **-16…13**. The **138 new chunks / 33,120 tiles** form exactly one exterior
+ring around the previous complete rectangle. All additions remain scenery-only:
+no content, entrances, crossings, encounters, access or persistent state.
+They continue adjacent fen, Valmere water, woodland, pasture and moraine terrain.
+
+The western river now continues from its former head at **(-7,-5)** northwest
+through sealed scenery and then north in column **-8**, exiting the new northern
+edge. It also continues across the new southern row at the existing **(-4,12) /
+(-3,12)** outlet. Its old water footprint, row-3 canal/tunnel connection, and
+separation from the fen reservoir and CHAMBERI RIVER remain intact. Other existing
+edge waterways are continued separately. No highland source, coast destination,
+or flow direction is canonized by this temporary extension.
+
+Exactly **12 pre-existing scenery grids / 1,131 cells** change for the northern
+river and banks; every other pre-existing record, all 489 placement-enabled grids,
+all structural transitions, camera policies, tile definitions and SAVE_VERSION 5
+remain unchanged. Current totals: **1,230 regional chunks / 1,489 maps**, including
+**741 scenery** and the same **469 encounter-enabled** chunks.
+
+[Evidence, exact deltas and verification](Art/qa/world-border-expansion/README.md).
+The current [interactive atlas](Art/qa/claude-visual-atlas/overworld-atlas.html)
+is regenerated; historical atlas artifacts are retained.

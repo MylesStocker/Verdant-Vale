@@ -385,10 +385,10 @@ test('formation numeric guard has only resolver and Receiver pre-entry callers; 
   const name='formationAttackNumbersAreSafe';
   for(const file of files) {
     const source=fs.readFileSync(path.join(ROOT,file),'utf8');
-    assert.equal((source.match(new RegExp('\\b'+name+'\\b','g'))||[]).length,file==='combat.js'?3:file==='gallery-receiver.js'?2:0,file);
+    assert.equal((source.match(new RegExp('\\b'+name+'\\b','g'))||[]).length,file==='combat.js'?4:file==='gallery-receiver.js'?2:0,file);
   }
   const g=fresh();
-  assert.equal((g.run('validateFormationRoundCommand.toString()').match(/formationAttackNumbersAreSafe\(/g)||[]).length,2);
+  assert.equal((g.run('validateFormationRoundCommand.toString()').match(/formationAttackNumbersAreSafe\(/g)||[]).length,3);
   assert.match(g.run('resolveFormationBasicAttackRound.toString()'),/return resolveFormationRound\(action\)/);
   for(const fn of ['rollAttackDamage','handleCombatAction','createFormationRoundPlayback','projectFormationPlaybackFrame']) {
     assert.doesNotMatch(g.run(fn+'.toString()'),/formationAttackNumbersAreSafe/);

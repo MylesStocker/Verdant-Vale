@@ -3,7 +3,7 @@
 // Battle-local tactical mechanics. This pure reducer is also run by playback
 // authentication: recorded effects are evidence, never instructions to execute.
 // No world, save, inventory, RNG, DOM or canonical-party writes live here.
-const FEN_TACTICS = Object.freeze(['false_lights','marked_lunge','bell_chorus','reed_snare','blood_siphon']);
+const FEN_TACTICS = Object.freeze(['false_lights','marked_lunge','bell_chorus','reed_snare','blood_siphon','shell_cycle']);
 const fenCombat = (() => {
   const clone = value => value===null||typeof value!=='object'?value:Array.isArray(value)?[...value].map(clone):
     {...Object.fromEntries(Object.entries(value).map(([key,v])=>[key,clone(v)]))};
@@ -20,7 +20,7 @@ const fenCombat = (() => {
     for(const m of state.party){
       const gear=state.equipment[m.slot],effect=state.effects[m.slot];
       const raw=m.statuses.includes('slither')?effect.slither.speed:
-        Math.max(1,m.spd+(gear.accessory?ITEM_REGISTRY[gear.accessory]?.bonus||0:0)-(m.statuses.includes('muddied')?2:0));
+        Math.max(1,m.spd+(effect.tonic?.spd||0)+(gear.accessory?ITEM_REGISTRY[gear.accessory]?.bonus||0:0)-(m.statuses.includes('muddied')?2:0));
       m.effective.spd=speed(state.enemies,m.instanceId,raw);
     }
   };
@@ -71,7 +71,12 @@ const fenCombat = (() => {
       if(pair&&(!living(actor)||!living(state.enemies.find(e=>e.instanceId===pair.partnerId)))){
         u.mode='rest';u.partnerId=null;say('Witchlight Chorus breaks. The surviving creature wastes its turn.');
       }else if(!living(actor))return null;
-      else if(role==='false_lights'){
+      else if(role==='shell_cycle'){
+        if(u.mode==='charge'){
+          for(const m of state.party.filter(living))hit(actor,m,Math.floor(actor.atk*1.25),'Stone Rake');
+          u.mode='rest';say('Hollowback lifts its shell clear of the ground. Its pale underside is exposed.');
+        }else{u.mode='charge';say('Hollowback clamps its shell shut. Its foreclaws dig in: a sweeping strike is coming.');}
+      }else if(role==='false_lights'){
         if(!u.observed&&round%2===1){if(target){dazzled(target);say(`False Lights dazzle ${target.name}.`);}}
         else handled=false;
       }else if(role==='marked_lunge'){
@@ -114,6 +119,12 @@ const fenCombat = (() => {
         }
         const dealt=old.hp-e.hp;
         if(dealt>0){
+          if(e.fenTactic==='shell_cycle'){
+            const before=e.hp,extra=Math.floor(dealt/2);
+            if(u.mode==='charge'&&e.hp>0){e.hp+=extra;say(`The closed shell turns aside ${extra} damage.`);}
+            if(u.mode==='rest'){e.hp=Math.max(0,e.hp-extra);say(`The exposed underside takes ${before-e.hp} extra damage.`);}
+            if(e.hp!==before)hits.push({targetId:e.instanceId,hpBefore:before,hpAfter:e.hp});
+          }
           if(u.exposed){const before=e.hp;e.hp=Math.max(0,e.hp-dealt);u.exposed=false;hits.push({targetId:e.instanceId,hpBefore:before,hpAfter:e.hp});say(`True Light: ${before-e.hp} extra damage!`);}
           if(u.mode==='swollen'){
             const before=e.hp;e.hp=Math.max(0,e.hp-50);u.mode='idle';u.targetId=null;u.cooldown=round+2;
@@ -151,6 +162,10 @@ const fenCombat = (() => {
 
 
 const GREAT_FEN_OBSERVATIONS = Object.freeze({
+  enemy_hollowback:['Its shell closes before a sweeping claw strike against everyone.','After the strike its underside opens. Defend through the sweep, then attack.'],
+  enemy_silt_leech:['It watches one person for healing and siphons half the restored HP.','Hit its swollen body to rupture it.'],
+  enemy_blindstone_crawler:['A pale blind crawler, slow and heavily armoured.','Its folded legs brace the shell; save your strongest blows for when it opens.'],
+  enemy_glasswing_bat:['Its thin wings shiver like glass. Fast, but fragile.','A clean hit will do more than a long exchange of blows.'],
   enemy_peatback:['A stone-backed brute buried in peat. Slow and durable.','Its companions are usually the more urgent threat.'],
   enemy_drownlight:['Only the dark centre casts a reflection. True Light found!','False Lights cease. Next damaging hit doubles; defeat grants 50% extra XP.'],
   enemy_blackbriar_hound:['It watches one person, then lunges the following round.','Hamstring hits hard and slows its victim. Heal them or finish the hound first.'],

@@ -1,5 +1,23 @@
 # Architecture
 
+## Carried light prototype
+
+`carried-light.js` owns exploration light source/fractional movement fuel. The `dark` profile is
+explicitly authored on South Ruins floors 1–8 and side rooms, inner Gallery
+rooms and Fen Caverns. Both entrance halls and horror sections remain lit. Accepted input displacement
+is charged before landing transitions; normally lit maps and activity owners
+pause consumption. Render receives the actual transformed sprite position and
+draws darkness after world hints, before UI, without RNG or gameplay writes.
+Torch is a shared `field` consumable, excluded by combat Item authorities.
+The optional v5 `carriedLight` save record is preflighted atomically; omitted old
+records default to unlit. New game/checkpoint resets use the same owner, while
+Labs and story contexts preserve it. The horror maps instead declare the known
+`lightingArrivalNotice: 'south_ruins_unexplained'`; the idle movement update calls
+`carriedLight.noticeArrival()` before processing walking. Its single validated
+v5 boolean `south_ruins_unexplained_light_seen` defaults false in old saves and
+resets through checkpoint bindings. Rendering and placement never discover it.
+See `DARKNESS_TORCH_PROTOTYPE.md`.
+
 ## Mornay calendar
 
 `mornay-calendar.js` owns the Dayoff supper-request quest and notebook projection;
@@ -15,29 +33,15 @@ and notebook are read-only projections. See MORNAY_CALENDAR.md for exact windows
 
 ## MQ7 — Lantern House
 
-`lantern-house.js` owns an eight-stage offered/active/completed investigation,
-point doors, repeatable readings and transient dialogue/choice sessions.
-`content/maps/lantern-house-maps.js` owns nine discrete grids and 18 directed
-reciprocal passages; the sole regional entrance is Shingle Headlands (20,0),
-local (7,3). No regional camera or seam changes. Actor records live in
-`content/npcs/lantern-house-npcs.js`; authored speech is separate in
-`content/interactions/lantern-house-dialogue.js`. Neris has one stage-derived
-location, never a duplicate actor or party slot.
+`lantern-house.js` owns the existing eight-stage investigation, origin-bound conversations, point doors and authenticated battle eligibility. The original nine grids remain in `content/maps/lantern-house-maps.js`; `content/maps/shingle-underpass-maps.js` adds twenty discrete dark rooms and 48 directed connections. Together the quest has 66 directed doors. Two new regional markers are at (21,0) local (10,4) and (22,0) local (9,5); the original guest road remains at (20,0) local (7,3).
 
-Three lexical v5 bindings (`lantern_stage`, `lantern_wins`, `lantern_cache_taken`)
-own all persistence. Stage doubles as mandatory narrative and payment receipt.
-Live/save-candidate invariants reject impossible combinations. Old v5 fields
-default to zero/false. `scriptedPartyEncounters` authenticates the five existing
-enemy formations and is the only production victory-bit writer. Shared combat
-owns stats, inventory, XP, gold, defeat recovery and escape.
+`shingle-underpass.js` owns movement pressure, cart collision/drawing and candidate-state invariants. Collision queries and rendering never move objects. Holding cardinal movement against a centred cart for 0.32 seconds advances it one tile along its authored rail. Releasing input, a modal or a changed map/contact resets pressure. Both ends of all rails are accessible. Cart positions are lexical v5 bindings, not mutable grids. Save load validates candidate cart placement before commit; invalid coordinates fail atomically.
 
-Activity ownership, input, movement and saving respect the transient scene lock.
-Callback generations plus origin, progress and availability checks prevent replay.
-Central scenes require actual available Esla, including a present Fallen member;
-no scene joins, summons or heals her. Her field sprite is a checked temporary
-projection; speaker pages own her green speech. The MQ7-ready checkpoint resets
-all transient state and installs completed MQ6 without granting a second fee.
-See MQ7_MISSING_PRACTITIONER.md for progression, narrative and verification.
+The existing `lantern_stage`, `lantern_wins`, `lantern_cache_taken` bindings retain their meaning. The victory mask now permits bit 5 for Hollowback. Six defaulted fields add `lantern_passage_started`, `lantern_passage_clear`, `lantern_cave_supplies` and `lantern_cart_a/b/c`. Old completed saves do not replay the new middle; in-progress stage 5 saves receive the expedition. `scriptedPartyEncounters` remains the sole victory writer. Reaching the far mouth with Esla after the authenticated boss win completes the passage. Stage 5 requires this before the existing debate and private conversation.
+
+Cave maps use `lightingProfile:'dark'` and ordinary encounter pools. Puzzle rooms, supply recess and boss room are always safe from random encounters. The optional boolean `encountersUntilFlag` catalog property disables encounters after a validated completion binding; no runtime metadata mutation or map-specific encounter dispatcher is used. The main route uses `lantern_passage_clear`; optional rooms keep encounters. The `shell_cycle` tactic extends the shared pure combat reducer and its replay authentication, with closed-shell mitigation, a telegraphed sweep and extra damage while exposed. Three random fauna and Hollowback have authored sprites and measured bounds.
+
+Esla’s actual availability is required for briefing, quest scenes, boss receipt and far-mouth completion; exploration, supplies and retreat stay possible while she is away. No scene summons or heals her. Scene generations reject stale callbacks and the MQ7 checkpoint resets transient cart pressure. SAVE_VERSION remains 5. See MQ7_MISSING_PRACTITIONER.md for the route and review checklist.
 
 
 ## South Ruins — post-MQ6 depths
@@ -5346,8 +5350,8 @@ map, verifies all floor components, old geometry/cameras and progression cuts.
 
 ### Expanded-wilderness discoveries
 
-`content/wilderness-discoveries.js` defines one-time examine pickups and three
-scripted-inspect caches; authored `itemSetId` bindings resolve through
+`content/wilderness-discoveries.js` defines one-time examine pickups, three
+combat caches, a wine exchange and a small lock puzzle; `itemSetId` bindings resolve through
 `_REGIONAL_ITEM_SETS` before pickup registry construction. `wilderness-discoveries.js`
 owns active-physical-map choices and checks canonical regional coordinates.
 The `wilderness_discovery` formation in `scriptedPartyEncounters` uses existing
@@ -5356,6 +5360,25 @@ once and marks its stable pickup ID; escape/defeat do neither. Two peaceful
 alternatives grant smaller supplies and consume the same pickup. The repeatable
 bootmark clue uses MAP_FEATURES; the hidden dead-end uses WORLD_HOLLOW terrain.
 No new persistent authority or save fields; version 5 collected IDs suffice.
+
+Two discoveries additionally use the same scripted-inspect dispatcher for a
+wine exchange and a three-symbol lock. Combat `eligible()` remains battle-only;
+the broader availability check is private to inspection. Choice callbacks
+recheck physical map/proximity, the pickup ID, current menu, attempt serial and
+inventory-array identity (invalidating callbacks captured before load).
+Trades consume exactly one carried cup/bottle at reward time, preferring cups;
+cases/equipped bottles are never taken. Lock progress exists only in the current
+choice chain: leaving or a mistake resets it without consuming anything. No
+partial-puzzle fields are saved. Old collected IDs cannot grant replacement loot.
+
+Mornay stock adds four ordinary registry items through the existing shops and
+canonical equipment/save authorities. The party target renderer reads
+`persistentParty.previewEquipment()` for before/after stats and compares the
+replaced slot’s poison/curse protection flags for visible tradeoff text. Rendering
+does not equip, mutate inventory or create a second stat authority. Esla’s
+existing equipment definitions are unchanged. The Crooked Oar’s repeatable wine
+purchase uses the ordinary shop controller, avoiding a one-off quest-item lock.
+
 
 ### Meat Paw bounty
 
@@ -5442,3 +5465,15 @@ snapshots may contain an effect due to expire at the current boundary; before
 and after round snapshots may not. Older results without spores retain their
 existing shapes. Shared Strain exempts the application round, then recovers
 3 → 2 → 1 → 0 over three full rounds. See `WILDSPORE.md`.
+
+### MQ7 Root Well vision follow-up
+
+`lanternHouse.tryVision(from)` observes actual tile crossings into cave 16 local (7,8), before encounter RNG. Its existing scene ownership and `enterDream/exitDream` gateway lock movement, save/load and competing activities until return. The generation token and exact restored origin guard completion. `lantern_cave_vision_seen` is a default-false lexical v5 binding written on successful return, independent of quest progression. Reset exits an interrupted white scene and invalidates its callback. Aftermath includes Esla only when present. No time, healing or reward is granted. This receipt supplements the six expedition fields described above.
+
+### Wildseed Tonic battle boost
+
+Wildseed Tonic uses the existing battle-only `buff` item category with the explicit `randomStatBoost` capability. The battle Item menu selects a living ally (solo combat targets Lély). On successful execution, two uniform draws select Attack/Defence/Speed and 1–5 points. The bonus lasts until that battle ends; repeated doses stack. Field use is disabled. Selection, cancellation, rendering and playback never roll or consume it. A dead target cancels the action and retains the bottle.
+
+Party combat owns bonuses in optional `effects[slot].tonic` records, separate from immutable member definitions. Effective-stat calculation and Fen speed refresh include them; item history carries the exact stat, amount and two rolls for deterministic validation and replay. Legacy singleton/formation combat uses `combat.tonicAtk/tonicDef/tonicSpd`, reset by ordinary combat cleanup and checkpoint reset. Speed affects subsequent initiative calculations; Slither retains its existing speed override. No tonic writes base stats or permanent progression.
+
+SAVE_VERSION remains 5. Existing optional companion `statBoosts` records from the earlier permanent implementation remain readable and are preserved by level-up, but the corrected item has no writer for them. Existing rewards and receipt IDs remain unchanged. See WILDSEED_TONIC.md for placements and verification.

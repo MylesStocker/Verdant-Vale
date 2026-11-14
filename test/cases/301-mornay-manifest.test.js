@@ -3,6 +3,7 @@ const assert = require('assert/strict');
 const fs = require('fs');
 const path = require('path');
 const {createContext} = require('../harness');
+const {sameIds,readPlan,expectedRoomMaps}=require('../fixtures/mornay-smoke-contract');
 const J = (g, expression) => JSON.parse(g.run('JSON.stringify('+expression+')'));
 function fresh(legacy=false) {
   const g=createContext();g.press('Enter');g.press('Enter');
@@ -68,16 +69,19 @@ module.exports={
   J,fresh,place,until,dismiss,reachable,talk,openService,seed,
   run(){
     const g=fresh(),residents=J(g,'MORNAY_RESIDENTS'),npcs=J(g,'MORNAY_NPCS'),rooms=J(g,'MORNAY_BUILDINGS');
-    const plan=fs.readFileSync(path.join(__dirname,'../../MORNAY_TOWN_PLAN.md'),'utf8').split('## Complete roster')[1].split('\n## ')[0];
-    const planIds=Array.from(plan.matchAll(/^\| `(mornay_[a-z_]+)` \|/gm),m=>m[1]);
-    assert.equal(planIds.length,311);assert.deepEqual(residents.map(n=>n.id).sort(),planIds.sort());
-    assert.equal(new Set(residents.map(n=>n.id)).size,311);assert.equal(new Set(residents.map(n=>n.name)).size,311);
-    const exteriors=new Set(J(g,'MORNAY_TOWN_MAP_IDS'));
-    assert.equal(residents.filter(n=>exteriors.has(n.mapId)).length,96);
-    assert.equal(residents.filter(n=>!exteriors.has(n.mapId)).length,215);
-    assert.equal(rooms.length,75);assert.equal(new Set(rooms.map(b=>b.id)).size,75);assert.equal(new Set(rooms.map(b=>b.mapId)).size,75);
-    assert.equal(new Set(rooms.filter(b=>exteriors.has(b.sourceMapId)).map(b=>b.id)).size,26);
-    assert.equal(g.run('Object.keys(MAP_REGISTRY).length'),1318);
+    const plan=readPlan(fs.readFileSync(path.join(__dirname,'../../MORNAY_TOWN_PLAN.md'),'utf8'));
+    sameIds(residents.map(n=>n.id),plan.residents.map(n=>n.id),'Documented resident identities');
+    sameIds(residents.map(n=>n.name),plan.residents.map(n=>n.name),'Distinct documented resident names');
+    sameIds(npcs.map(n=>n.id),residents.map(n=>n.id),'Runtime resident identities');
+    const exteriorIds=J(g,'MORNAY_TOWN_MAP_IDS');
+    for(const r of plan.residents)assert.equal(residents.find(n=>n.id===r.id).mapId,r.mapId,r.id+' documented workday location');
+    sameIds(rooms.map(b=>b.mapId),expectedRoomMaps(plan,exteriorIds),'Documented room coverage');
+    assert.equal(new Set(rooms.map(b=>b.id)).size,rooms.length,'unique building identities');
+    const allMaps=new Set([...exteriorIds,...rooms.map(b=>b.mapId)]);
+    for(const b of rooms)assert.ok(allMaps.has(b.sourceMapId),b.id+' registered parent');
+    // Registration consistency, not a content census: documented identities
+    // above guard Mornay omissions; transition/fingerprint suites guard the world.
+    sameIds(J(g,'Object.keys(MAP_REGISTRY)'),J(g,'Object.keys(MAP_CATALOG)'),'Catalog/compatibility registry consistency');
     for(const r of residents){
       const runtime=npcs.filter(n=>n.id===r.id);assert.equal(runtime.length,1,r.id);
       assert.equal(g.run(`SIMPLE_NPCS.filter(n=>n.id===${JSON.stringify(r.id)}).length`),1,r.id+' no registry overwrite');

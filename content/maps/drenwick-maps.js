@@ -665,8 +665,8 @@ const DRENWICK_REGIONAL_CHUNK_DEFINITIONS = [
   //     cell is col 4; the static OUTDOOR_MAP_DECOR body
   //     (drawWestOutfallCanalTunnelBody) shows that water continuing into darkness.
   //   • Beyond the tunnel portal the canal continues UNDERGROUND, beneath/behind the
-  //     Blocked Path, westward toward the coast. If land west of the Blocked Path is
-  //     ever authored the canal may re-emerge there; that is future scope.
+  //     Blocked Path, re-emerging at the west-facing portal in chunk (-2,3),
+  //     local col 13 / row 5, then joining the western river in chunk (-3,3).
   //
   // Border contract (agrees with all four neighbours; none of their grids change):
   //   north row 0  = all TREE (matches NORTH_BASIN_SW_MAP south edge, all TREE)
@@ -701,6 +701,6 @@ const DRENWICK_REGIONAL_CHUNK_DEFINITIONS = [
     displayName: 'West Outfall', region: 'Drenwick Fens', contentKey: 'drenwick_west_outfall',
     presentation: 'continuous', encounterProfileId: 'far',
     allowRandomEncounters: false, allowSave: false, playerAccessible: false,
-    notes: 'Scenery-only canal settling ground; the canal enters a boat-scale tunnel through the western hill ridge and continues underground toward the coast. Inaccessible: no seam/border/transition, fail-closed at the shared placement authority. No items, NPCs, encounters, or interactions.' },
+    notes: 'Scenery-only canal settling ground; the canal enters a boat-scale tunnel through the western hill ridge, re-emerges in chunk (-2,3), and joins the western river in chunk (-3,3). Inaccessible: no seam/border/transition, fail-closed at the shared placement authority. No items, NPCs, encounters, or interactions.' },
 ];
 window.DRENWICK_REGIONAL_CHUNK_DEFINITIONS = DRENWICK_REGIONAL_CHUNK_DEFINITIONS;

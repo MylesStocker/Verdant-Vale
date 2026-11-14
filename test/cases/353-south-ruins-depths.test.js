@@ -3,7 +3,7 @@ const assert=require('assert/strict'),crypto=require('crypto');
 const {createContext}=require('../harness');
 const {J,dismiss}=require('./301-mornay-manifest.test');
 const {fight}=require('./333-struck-entry-expedition.test');
-function setup(g){g.run("storyCheckpointLab.apply('mq5_mornay_report_ready');mq5_report_delivered=true;MainQuest=6;greybank_stage=4;greybank_wins=15;greybank_vision_seen=true;dialogue.open=false;choice.open=false;");}
+function setup(g){g.run("storyCheckpointLab.apply('mq5_mornay_report_ready');mq5_report_delivered=true;MainQuest=6;greybank_stage=4;greybank_wins=15;greybank_vision_seen=true;south_ruins_unexplained_light_seen=true;dialogue.open=false;choice.open=false;");}
 function place(g,id,x,y,state={}){assert.equal(g.run(`transitionToLocation({mapId:${JSON.stringify(id)},x:${x},y:${y},state:${JSON.stringify(state)},cooldown:true})`),true);g.run('combat.cooldown=100000;dialogue.open=false');}
 // Real held movement, with a tile-centre BFS that excludes all other triggers.
 // Stop immediately upon a transition so held input cannot shift the landing.

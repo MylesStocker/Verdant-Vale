@@ -49,7 +49,21 @@
    canvas.style.width=512*scale+'px';canvas.style.height=480*scale+'px';
    for(const d of WILDERNESS_DISCOVERIES){
     place(d);check(!PICKUP_REGISTRY[d.id].picked,'site starts available');
-    if(!d.enemies){
+    if(d.tradeItems){
+     press(' ');if(!legacy)capture('gremlin-wine-request',scale);dismiss();press('Enter');
+     check(!PICKUP_REGISTRY[d.id].picked,'no wine leaves trade available');dismiss();
+     grantItem('Mushroom Wine');press(' ');dismiss();if(!legacy)capture('gremlin-trade-choice',scale);press('Enter');
+     check(PICKUP_REGISTRY[d.id].picked&&stats.items.some(i=>i.name==='Wraithband'),'wine exchange awards band');
+     if(!legacy)capture('gremlin-trade-reward',scale);dismiss();
+    }else if(d.puzzle){
+     press(' ');if(!legacy)capture('river-lock-clue',scale);dismiss();press('Enter');
+     if(!legacy)capture('river-lock-choices',scale);press('Enter');dismiss();
+     check(!PICKUP_REGISTRY[d.id].picked,'wrong first catch does not consume parcel');
+     press(' ');dismiss();press('Enter');
+     for(const n of [2,0,1]){for(let j=0;j<n;j++)press('ArrowDown');press('Enter');}
+     check(PICKUP_REGISTRY[d.id].picked,'riverbed-to-sky order opens parcel');
+     if(!legacy)capture('river-lock-reward',scale);dismiss();
+    }else if(!d.enemies){
      if(d.col===10&&d.row===9&&!legacy){walk(10,10);capture('grass-supply',scale);walk(10,9);}
      press(' ');dismiss();check(PICKUP_REGISTRY[d.id].picked,'examine collects '+d.id);
     }else{
@@ -75,6 +89,24 @@
    walk(5,5);walk(5,4);if(!legacy)capture('hidden-cache',scale);walk(4,4);
    press(' ');dismiss();check(PICKUP_REGISTRY[d.id].picked,'hidden cache taken');
    check(saveGame()&&loadGame(),'save inside hidden pocket');dialogue.open=false;walk(5,8);check(regionalInvariantErrors().length===0,'walk back through trees');
+  }
+  // Fixture-backed rendering/input checks for the revised ordinary shops and
+  // actual recruited Esla's equipment tradeoff, at native and doubled scale.
+  for(const scale of [1,2]){
+   check(storyCheckpointLab.apply('mq5_assignment_ready'),'gear checkpoint');dialogue.open=false;choice.open=false;debugMode=true;
+   persistentParty.joinEsla({level:11});stats.gold=2000;stats.items=[];worldToastTimer=0;
+   canvas.style.width=512*scale+'px';canvas.style.height=480*scale+'px';
+   for(const [id,name] of [['workgear','Riveted Cutlass'],['chandler','Hauler’s Bangle'],['fleck_tavern','Mushroom Wine']]){
+    const stock=MORNAY_SHOPS[id];shop.open=true;shop.screen='buy';shop.title=stock.label;shop.stock=stock.stock;
+    shop.cursor=stock.stock.findIndex(it=>it.name===name);capture(id+'-stock',scale);press('Enter');
+    check(stats.items.some(it=>it.name===name),'real buy input '+name);shop.open=false;
+   }
+   menu.open=true;menu.screen='main';menu.itemCursor=groupItems().findIndex(g=>g.name==='Hauler’s Bangle');
+   press('Enter');press('ArrowDown');check(partyFieldMenu.getView().selectedTargetId==='esla','select actual Esla target');
+   check(persistentParty.getMember('esla').equipment.accessory==='Fen Mask','preview retains mask');
+   capture('esla-bangle-tradeoff',scale);press('Enter');
+   check(persistentParty.getMember('esla').equipment.accessory==='Hauler’s Bangle','equip chosen bangle');
+   check(stats.items.some(i=>i.name==='Fen Mask'),'old poison ward returns to inventory');menu.open=false;
   }
   const bounds=regionPixelBounds('overworld'),scale=4/32;
   canvas.width=Math.round(bounds.widthPx*scale);canvas.height=Math.round(bounds.heightPx*scale);

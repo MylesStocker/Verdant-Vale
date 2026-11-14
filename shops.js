@@ -7,7 +7,7 @@
 // travelling salesman applies a shop-only premium to equipment; canonical item
 // values remain the authority for inventory, rewards, pickups, and resale.
 const MERCHANT_STOCK = [
-  'Potion', 'Iron Sword', 'Leather Armor', 'Steel Sword', 'Iron Shield', 'Swift Bangle', 'Throwing Knife',
+  'Potion', 'Iron Sword', 'Leather Armor', 'Steel Sword', 'Iron Shield', 'Swift Bangle', 'Throwing Knife', 'Torch',
 ].map(createItem);
 
 const TRAVELLER_EQUIPMENT_TYPES = ['weapon', 'armor', 'shield', 'accessory'];
@@ -27,12 +27,12 @@ const TRAVELLER_STOCK = [
 // The fishing rod is deliberately absent: its registered identity is a quest item.
 const MORNAY_SHOPS = Object.freeze({
   hidden_supplies:Object.freeze({id:'mornay_hidden_supplies',label:'HENRIC’S PRIVATE STOCK',stock:['Serpentsmoke','Trollbane','Reed Remedy'].map(createItem)}),
-  fleck_tavern:Object.freeze({id:'mornay_fleck_tavern',label:'THE CROOKED OAR',stock:['Smoked Lake Fish'].map(createItem)}),
+  fleck_tavern:Object.freeze({id:'mornay_fleck_tavern',label:'THE CROOKED OAR',stock:['Smoked Lake Fish','Mushroom Wine'].map(createItem)}),
   fleck_smoker:Object.freeze({id:'mornay_fleck_smoker',label:'NERYS SMOKEHOUSE',stock:['Smoked Lake Fish','Bait'].map(createItem)}),
   provisioner: Object.freeze({id:'mornay_provisioner',label:'KELM PROVISIONS',stock:['Potion','Bait'].map(createItem)}),
   apothecary: Object.freeze({id:'mornay_apothecary',label:'STERN APOTHECARY',stock:['Potion','Elixir','Reed Remedy','Amethyst Dust','Dart Seed'].map(createItem)}),
-  workgear: Object.freeze({id:'mornay_workgear',label:'SORN WORK GEAR',stock:['Bronze Knife','Leather Armor','Iron Shield','Iron Sword','Fen Cowl'].map(createItem)}),
-  chandler: Object.freeze({id:'mornay_chandler',label:'VENN CHANDLERY',stock:['Bait','Throwing Knife','Leather Armor','Swift Bangle'].map(createItem)})
+  workgear: Object.freeze({id:'mornay_workgear',label:'SORN WORK GEAR',stock:['Bronze Knife','Leather Armor','Iron Shield','Iron Sword','Fen Cowl','Riveted Cutlass','Quilted Coat','Braced Buckler'].map(createItem)}),
+  chandler: Object.freeze({id:'mornay_chandler',label:'VENN CHANDLERY',stock:['Bait','Throwing Knife','Leather Armor','Swift Bangle','Hauler’s Bangle'].map(createItem)})
 });
 
 // ─── Shop registry ────────────────────────────────────────────────────────────

@@ -130,7 +130,7 @@ const greybank=(()=>{
    if(!begin('inspection'))return false;
    if(!won(4))say([[null,'Creatures still guard the repair chest.']]);
    else if(greybank_cache_taken)say([[null,'Only the oiled wrapping remains.']]);
-   else say([[null,'A sealed repair chest contains 2 Elixirs and 2 Sapper Charges.']],()=>{if(!greybank_cache_taken&&won(4)){stats.items.push(...['Elixir','Elixir','Sapper Charge','Sapper Charge'].map(createItem));greybank_cache_taken=true;}});
+   else say([[null,'A sealed repair chest contains 2 Elixirs, 2 Sapper Charges and a Wildseed Tonic. Its label promises a battle boost: one random combat stat, 1–5 points until the fight ends.']],()=>{if(!greybank_cache_taken&&won(4)){stats.items.push(...['Elixir','Elixir','Sapper Charge','Sapper Charge','Wildseed Tonic'].map(createItem));greybank_cache_taken=true;}});
    return true;
   }
   const details={GREYBANK_MAIN_MAP:[2.5,3.5,'The loaded cart carries sacks stamped PUBLIC RELIEF. A fresh private tally is nailed over the delivery list.'],GREYBANK_UPPER_MAP:[4.5,4.5,'Meal dust on the belts. The worn bearings need grease. Someone has left a tin ready for the next shift.'],GREYBANK_STORE_MAP:[3.5,9.5,'Distribution proceeds: Marit Voss, one quarter; operating partners, three quarters. Hold stock for higher drought price. Workers’ wages: deferred.'],GREYBANK_WHEEL_MAP:[2.5,3.5,'A worker’s tools, neatly wrapped against spray. The pit opens onto the valley waterway feeding the CHAMBERI RIVER.']};

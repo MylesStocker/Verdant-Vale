@@ -18,6 +18,9 @@ let MainQuest            = 0;    // tracks player progress through the main stor
 
 let meat_paw_stage=0; // 0 unaccepted, 1 hunting, 2 cleared, 3 paid
 let lantern_stage=0, lantern_wins=0, lantern_cache_taken=false;
+let lantern_passage_started=false, lantern_passage_clear=false, lantern_cave_supplies=0;
+let lantern_cart_a=0, lantern_cart_b=0, lantern_cart_c=0;
+let lantern_cave_vision_seen=false;
 let greybank_stage=0, greybank_wins=0, greybank_vision_seen=false, greybank_cache_taken=false;
 let mq5_report_delivered = false; // MQ5 resolution; does not start the next mission.
 

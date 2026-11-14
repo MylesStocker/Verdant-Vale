@@ -1,4 +1,6 @@
 'use strict';
+const {beforeWorldFillChunks}=require('../fixtures/world-map-infill-history');
+const {beforeWesternChunks}=require('../fixtures/western-map-history');
 const assert=require('assert/strict');
 const {createContext}=require('../harness');
 const {sha}=require('../regional-atlas');
@@ -9,13 +11,13 @@ const {J,held}=require('./317-mainland-navigation.test');
 const T=require('./341-great-fen-tactics.test');
 module.exports={name:'Rocky Beach: exclusive standing-tile encounters, unchanged geography, controls, saves and both combat engines',run(){
  const g=createContext(),d=J(g,'({chunks:_REGIONAL_CHUNK_DEFINITIONS,edges:EDGE_TRANSITIONS,tiles:TILE_PROPERTIES})');
- assert.equal(sha(beforeRockyChunks(d.chunks)),before.chunksSha256,'all grids/metadata outside reviewed beach cells unchanged');
+ assert.equal(sha(beforeRockyChunks(beforeWesternChunks(beforeWorldFillChunks(d.chunks)))),before.chunksSha256,'all grids/metadata outside reviewed beach cells unchanged');
  assert.equal(sha(beforeRockyTiles(d.tiles)),before.tilesSha256,'all old terrain properties unchanged');
  assert.equal(sha(d.edges),before.edgesSha256,'every seam and progression boundary unchanged');
  assert.equal(g.run('ROCKY_BEACH'),134);assert.equal(g.run('window.ROCKY_BEACH'),134);
  const byId=new Map(d.chunks.map(c=>[c.mapId,c]));
  assert.equal(new Set(cells.map(v=>[v.mapId,v.row,v.col].join(':'))).size,cells.length);
- assert.equal(d.chunks.reduce((n,c)=>n+c.map.flat().filter(t=>t===134).length,0),cells.length);
+ assert.equal(beforeWorldFillChunks(d.chunks).reduce((n,c)=>n+c.map.flat().filter(t=>t===134).length,0),cells.length);
  for(const a of cells){
   assert.ok(d.tiles[a.fromTile].walkable&&d.tiles[a.fromTile].encounterEligible,'no opened barriers or newly dangerous safe ground');
   if(a.row===0||a.row===14||a.col===0||a.col===15)assert.ok([88,128].includes(a.fromTile),'only existing gravel/stone shore continues across seams');

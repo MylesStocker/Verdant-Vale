@@ -989,10 +989,54 @@ const MORNAY_ROOM_FIXTURES = Object.freeze({
   ...Object.fromEntries(Array.from({length:20},(_,i)=>['mornay_south_rows_unit_'+(i+5),[
     {kind:'homebed',col:i%2?10:6,row:8},{kind:'dresser',col:i%2?6:10,row:8},
     {kind:'table',col:i%2?10:6,row:11},{kind:'stove',col:i%2?6:10,row:11}]])),
-  "mornay_glyn_home": [{"kind":"homebed","col":3,"row":5},{"kind":"homebed","col":4,"row":5},{"kind":"dresser","col":11,"row":5},{"kind":"stove","col":3,"row":10},{"kind":"table","col":10,"row":9},{"kind":"supply","col":12,"row":10}],
-  "mornay_reed_home": [{"kind":"homebed","col":11,"row":5},{"kind":"dresser","col":10,"row":5},{"kind":"stove","col":3,"row":5},{"kind":"bench","col":4,"row":9},{"kind":"supply","col":12,"row":10}],
-  "mornay_pate_home": [{"kind":"homebed","col":3,"row":5},{"kind":"homebed","col":4,"row":5},{"kind":"dresser","col":11,"row":5},{"kind":"stove","col":3,"row":10},{"kind":"table","col":10,"row":9},{"kind":"supply","col":12,"row":10}],
-  "mornay_rann_home": [{"kind":"homebed","col":11,"row":5},{"kind":"dresser","col":10,"row":5},{"kind":"stove","col":3,"row":5},{"kind":"table","col":4,"row":9},{"kind":"supply","col":12,"row":10}],
+  // Family sleeping alcove, a child’s reading desk and Harlis’s existing supper table.
+  "mornay_glyn_home": [
+    {kind:'homebed',col:3,row:5},
+    {kind:'homebed',col:4,row:5},
+    {kind:'dresser',col:5,row:5},
+    {kind:'desk',col:11,row:5},
+    {kind:'desk',col:4,row:8},
+    {kind:'stove',col:3,row:10},
+    {kind:'supply',col:2,row:10},
+    {kind:'table',col:10,row:9},
+    {kind:'supply',col:12,row:10}
+  ],
+  // Net work and deliveries within reach of Ilven’s original chair; kitchen by the stove.
+  "mornay_reed_home": [
+    {kind:'homebed',col:11,row:5},
+    {kind:'dresser',col:10,row:5},
+    {kind:'stove',col:3,row:5},
+    {kind:'supply',col:4,row:5},
+    {kind:'table',col:3,row:6},
+    {kind:'bench',col:4,row:9},
+    {kind:'bench',col:3,row:9},
+    {kind:'cargo',col:2,row:9},
+    {kind:'supply',col:3,row:8}
+  ],
+  // A grouped preparation/washing corner leaves Hollis’s supper table and guests clear.
+  "mornay_pate_home": [
+    {kind:'homebed',col:3,row:5},
+    {kind:'homebed',col:4,row:5},
+    {kind:'dresser',col:5,row:5},
+    {kind:'stove',col:3,row:10},
+    {kind:'table',col:3,row:9},
+    {kind:'supply',col:2,row:10},
+    {kind:'tub',col:2,row:11},
+    {kind:'table',col:10,row:9},
+    {kind:'supply',col:12,row:10}
+  ],
+  // Separate sewing benches and cloth storage, with the original two work positions clear.
+  "mornay_rann_home": [
+    {kind:'homebed',col:11,row:5},
+    {kind:'dresser',col:10,row:5},
+    {kind:'stove',col:3,row:5},
+    {kind:'table',col:3,row:6},
+    {kind:'bench',col:4,row:9},
+    {kind:'supply',col:3,row:9},
+    {kind:'bench',col:10,row:8},
+    {kind:'supply',col:12,row:8},
+    {kind:'cargo',col:12,row:10}
+  ],
   "mornay_vale_home": [{"kind":"homebed","col":3,"row":4},{"kind":"dresser","col":5,"row":3},{"kind":"cabinet","col":12,"row":3},{"kind":"desk","col":11,"row":5},{"kind":"table","col":4,"row":9},{"kind":"stove","col":12,"row":11},{"kind":"table","col":10,"row":10}],
   "mornay_dane_home": [{"kind":"homebed","col":4,"row":4},{"kind":"dresser","col":5,"row":3},{"kind":"cabinet","col":12,"row":3},{"kind":"desk","col":10,"row":5},{"kind":"desk","col":4,"row":9},{"kind":"stove","col":12,"row":11},{"kind":"cabinet","col":12,"row":8}],
   "mornay_court_unit_1": [{"kind":"homebed","col":4,"row":6},{"kind":"homebed","col":5,"row":6},{"kind":"stove","col":10,"row":6},{"kind":"table","col":9,"row":9},{"kind":"dresser","col":4,"row":11}],

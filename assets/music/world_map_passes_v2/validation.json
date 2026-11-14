@@ -1,0 +1,188 @@
+{
+  "midi": [
+    {
+      "file": "01_the_unfolding_road_v2.mid",
+      "format": 1,
+      "ppq": 480,
+      "trackCount": 9,
+      "tracks": [
+        {
+          "name": "The Unfolding Road",
+          "notes": 0,
+          "endTick": 76800,
+          "pitchRange": null
+        },
+        {
+          "name": "01 Road-call hook - Flute",
+          "notes": 196,
+          "endTick": 76800,
+          "pitchRange": [
+            71,
+            86
+          ]
+        },
+        {
+          "name": "02 Answering voice - Clarinet",
+          "notes": 55,
+          "endTick": 76800,
+          "pitchRange": [
+            67,
+            79
+          ]
+        },
+        {
+          "name": "03 Moving ground - Fingered bass",
+          "notes": 312,
+          "endTick": 76800,
+          "pitchRange": [
+            36,
+            59
+          ]
+        },
+        {
+          "name": "04 Crosswinds - Harp",
+          "notes": 160,
+          "endTick": 76800,
+          "pitchRange": [
+            60,
+            78
+          ]
+        },
+        {
+          "name": "05 Footfall chords - Pizzicato",
+          "notes": 160,
+          "endTick": 76800,
+          "pitchRange": [
+            54,
+            69
+          ]
+        },
+        {
+          "name": "06 Horizon - Strings",
+          "notes": 54,
+          "endTick": 76800,
+          "pitchRange": [
+            63,
+            78
+          ]
+        },
+        {
+          "name": "07 Distant ridge - French horn",
+          "notes": 26,
+          "endTick": 76800,
+          "pitchRange": [
+            57,
+            71
+          ]
+        },
+        {
+          "name": "08 Walking pulse - Soft percussion",
+          "notes": 414,
+          "endTick": 76800,
+          "pitchRange": [
+            37,
+            70
+          ]
+        }
+      ],
+      "notes": 1377,
+      "durationSeconds": 90.0,
+      "markers": [
+        [
+          0,
+          "LOOP_START"
+        ],
+        [
+          0,
+          "A - The road calls"
+        ],
+        [
+          15360,
+          "A2 - An answer beyond the hills"
+        ],
+        [
+          30720,
+          "B - The horizon opens"
+        ],
+        [
+          46080,
+          "C - The road turns"
+        ],
+        [
+          61440,
+          "A3 - Forward, with the world behind us"
+        ],
+        [
+          76800,
+          "LOOP_END"
+        ]
+      ],
+      "maximumSimultaneousHeldNotes": 10,
+      "noHangingNotes": true,
+      "noSamePitchOverlaps": true,
+      "allTracksShareEnd": true,
+      "sha256": "6550f134bcd5b1c5df54dbfbb53600d3d5a136b7bc281689f6a1200e0d38dc12",
+      "noteOnCount": 1377,
+      "noteOffCount": 1377
+    }
+  ],
+  "audio": [
+    {
+      "file": "01_the_unfolding_road_v2_preview.wav",
+      "durationSeconds": 90.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "bitDepth": 16,
+      "frames": 3969000,
+      "peakDbFS": -2.0001827379579966,
+      "rmsDbFS": -13.331280862045551,
+      "clippedSamples": 0,
+      "minimumOneSecondRmsDbFS": -21.006633992053327,
+      "dcMean": [
+        3.6061335703262787e-09,
+        4.121295508944318e-09
+      ],
+      "loopStartFrame": 0,
+      "loopEndFrameExclusive": 3969000,
+      "seamDifferencePcmSteps": [
+        0,
+        0
+      ],
+      "rawSeamDifference": [
+        0.00024146540090441704,
+        -7.73740466684103e-05
+      ],
+      "rawPeak": 0.20236466825008392,
+      "secondThirdPassDifferenceRms": 0.0,
+      "loopMetadata": "WAV smpl forward infinite; start 0, inclusive end 3968999",
+      "source": "Apple built-in GM bank; offline third of three consecutive passes",
+      "processing": "Circular early reflections; DC removal; 3 ms edge correction; -2 dBFS peak; TPDF dither",
+      "listeningReview": "Not performed. Signal checks are not a subjective listening review.",
+      "sha256": "471c66a62b9c87e4c3987b04ee2ccad6344f2690c0373a6022eb9f45e8829e89",
+      "start100msRmsDbFS": -15.047670098664831,
+      "end100msRmsDbFS": -31.434095660152384,
+      "loopAdjacentPcmSteps": {
+        "left": [
+          -2,
+          0,
+          -104
+        ],
+        "right": [
+          -3,
+          0,
+          -65
+        ]
+      }
+    }
+  ],
+  "gameIntegration": "none",
+  "listeningReview": "Not performed. Structural and rendered-signal checks only.",
+  "preservation": {
+    "existingMusicFilesChecked": 26,
+    "allHashesUnchanged": true,
+    "onlyNewProposalDirectoryWritten": true,
+    "gameCodeChanges": false,
+    "committed": false,
+    "deployed": false
+  }
+}

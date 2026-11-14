@@ -1,4 +1,10 @@
 'use strict';
+const SHINGLE_ENEMY_TEMPLATES=[
+ {id:'enemy_blindstone_crawler',name:'Blindstone Crawler',hp:100,maxHp:100,atk:26,def:13,spd:5,xp:65,goldMin:8,goldMax:15,defendChance:.25},
+ {id:'enemy_glasswing_bat',name:'Glasswing Bat',hp:55,maxHp:55,atk:25,def:3,spd:25,xp:55,goldMin:6,goldMax:12},
+ {id:'enemy_silt_leech',name:'Silt Leech',hp:85,maxHp:85,atk:23,def:5,spd:11,xp:65,goldMin:8,goldMax:15,fenTactic:'blood_siphon'},
+];
+
 
 // ─── Levelling ────────────────────────────────────────────────────────────────
 // Cumulative XP required to reach each level; index = current level when
@@ -91,7 +97,7 @@ const SOUTH_DEPTH_POOLS=[SOUTH_DEPTH_ENEMIES.slice(0,3),[SOUTH_DEPTH_ENEMIES[1],
 const SOUTH_DEPTH_CHESTS=[
  {id:'chest_south_depth_2',mapId:'SOUTH_DEPTH_2_2_MAP',x:12.5*TILE,y:11.5*TILE,opened:false,gold:1000,rewards:[['Dragon Blade',1],['Elixir',3]]},
  {id:'chest_south_depth_4',mapId:'SOUTH_DEPTH_4_4_MAP',x:3.5*TILE,y:11.5*TILE,opened:false,gold:1600,rewards:[['Resonant Targe',1],['Amethyst Bangle',1],['Elixir',4]]},
- {id:'chest_south_depth_6',mapId:'SOUTH_DEPTH_VAULT_MAP',x:12.5*TILE,y:11.5*TILE,opened:false,gold:3000,rewards:[['Fen Mask',1],['Void Shard',5],['Elixir',6]]},
+ {id:'chest_south_depth_6',mapId:'SOUTH_DEPTH_VAULT_MAP',x:12.5*TILE,y:11.5*TILE,opened:false,gold:3000,rewards:[['Fen Mask',1],['Void Shard',5],['Elixir',6],['Wildseed Tonic',1]]},
 ];
 
 // Rainfish — scripted encounter only (Still Water quest, MAP3_N1 bog-edge danger zone).
@@ -1593,120 +1599,120 @@ const MAP_CATALOG = {
   },
   DUNGEON_MAP: {
     id: 'DUNGEON_MAP', map: DUNGEON_MAP, displayName: 'South Ruins', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON_ITEMS, encounterPool: DUNGEON_ENEMY_TEMPLATES,
+    type: 'dungeon', items: DUNGEON_ITEMS, encounterPool: DUNGEON_ENEMY_TEMPLATES, lightingProfile:'dark',
     allowRandomEncounters: true, allowSave: true,
     notes: 'dungeonFloor 1. Pool selection at runtime still branches on inDungeon+dungeonFloor (combat.js), not this metadata entry -- see the note at the top of this table.',
   },
   DUNGEON2_MAP: {
     id: 'DUNGEON2_MAP', map: DUNGEON2_MAP, displayName: 'South Ruins \u2014 Lower', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON2_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: DUNGEON2_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true,
     notes: 'dungeonFloor 2.',
   },
   DUNGEON3_MAP: {
     id: 'DUNGEON3_MAP', map: DUNGEON3_MAP, displayName: 'South Ruins \u2014 Deep', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON3_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: DUNGEON3_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true,
     notes: 'dungeonFloor 3 (hub); floor 3 shares DUNGEON2_ENEMY_TEMPLATES with floors 2, 4, and 5 (combat.js).',
   },
   DUNGEON3_TL_MAP: {
     id: 'DUNGEON3_TL_MAP', map: DUNGEON3_TL_MAP, displayName: 'South Ruins \u2014 Deep, West Wing', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON3_TL_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: DUNGEON3_TL_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 3 sub-room.',
   },
   DUNGEON3_TR_MAP: {
     id: 'DUNGEON3_TR_MAP', map: DUNGEON3_TR_MAP, displayName: 'South Ruins \u2014 Deep, East Wing', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON3_TR_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: DUNGEON3_TR_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 3 sub-room.',
   },
   DUNGEON3_ML_MAP: {
     id: 'DUNGEON3_ML_MAP', map: DUNGEON3_ML_MAP, displayName: 'South Ruins \u2014 Deep, Left Gallery', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON3_ML_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: DUNGEON3_ML_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 3 sub-room.',
   },
   DUNGEON3_MC_MAP: {
     id: 'DUNGEON3_MC_MAP', map: DUNGEON3_MC_MAP, displayName: 'South Ruins \u2014 Deep, Crossing', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON3_MC_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: DUNGEON3_MC_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 3 sub-room.',
   },
   DUNGEON3_MR_MAP: {
     id: 'DUNGEON3_MR_MAP', map: DUNGEON3_MR_MAP, displayName: 'South Ruins \u2014 Deep, Right Gallery', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON3_MR_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: DUNGEON3_MR_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 3 sub-room.',
   },
   DUNGEON3_BL_MAP: {
     id: 'DUNGEON3_BL_MAP', map: DUNGEON3_BL_MAP, displayName: 'South Ruins \u2014 Deep, Lower West', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON3_BL_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: DUNGEON3_BL_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 3 sub-room.',
   },
   DUNGEON3_BC_MAP: {
     id: 'DUNGEON3_BC_MAP', map: DUNGEON3_BC_MAP, displayName: 'South Ruins \u2014 Deep, Lower Hall', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON3_BC_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: DUNGEON3_BC_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 3 sub-room.',
   },
   DUNGEON3_BR_MAP: {
     id: 'DUNGEON3_BR_MAP', map: DUNGEON3_BR_MAP, displayName: 'South Ruins \u2014 Deep, Descent Chamber', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON3_BR_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: DUNGEON3_BR_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 3 sub-room.',
   },
   DUNGEON4_MAP: {
     id: 'DUNGEON4_MAP', map: DUNGEON4_MAP, displayName: 'South Ruins \u2014 Deeper', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON4_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: DUNGEON4_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 4.',
   },
   DUNGEON5_MAP: {
     id: 'DUNGEON5_MAP', map: DUNGEON5_MAP, displayName: 'South Ruins \u2014 Lowest', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON5_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: DUNGEON5_ITEMS, encounterPool: DUNGEON2_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 5.',
   },
   DUNGEON6_MAP: {
     id: 'DUNGEON6_MAP', map: DUNGEON6_MAP, displayName: 'South Ruins \u2014 The Deep', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON6_ITEMS, encounterPool: DUNGEON6_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: DUNGEON6_ITEMS, encounterPool: DUNGEON6_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 6.',
   },
   DUNGEON7_MAP: {
     id: 'DUNGEON7_MAP', map: DUNGEON7_MAP, displayName: 'South Ruins \u2014 Catacombs', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON7_ITEMS, encounterPool: DUNGEON6_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: DUNGEON7_ITEMS, encounterPool: DUNGEON6_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 7.',
   },
   DUNGEON8_MAP: {
     id: 'DUNGEON8_MAP', map: DUNGEON8_MAP, displayName: 'South Ruins \u2014 The Drowned Chamber', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON8_ITEMS, encounterPool: DUNGEON8_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: DUNGEON8_ITEMS, encounterPool: DUNGEON8_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 8.',
   },
   DUNGEON8_WEST_MAP: {
     id: 'DUNGEON8_WEST_MAP', map: DUNGEON8_WEST_MAP, displayName: 'South Ruins \u2014 West Passage', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON8_WEST_ITEMS, encounterPool: DUNGEON_HORROR_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingArrivalNotice:'south_ruins_unexplained', items: DUNGEON8_WEST_ITEMS, encounterPool: DUNGEON_HORROR_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 9.',
   },
   DUNGEON8_EAST_MAP: {
     id: 'DUNGEON8_EAST_MAP', map: DUNGEON8_EAST_MAP, displayName: 'South Ruins \u2014 East Passage', region: 'South Ruins',
-    type: 'dungeon', items: DUNGEON8_EAST_ITEMS, encounterPool: DUNGEON_HORROR_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingArrivalNotice:'south_ruins_unexplained', items: DUNGEON8_EAST_ITEMS, encounterPool: DUNGEON_HORROR_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 10.',
   },
   DUNGEON8_WEST_LOWER_MAP: {
     id: 'DUNGEON8_WEST_LOWER_MAP', map: DUNGEON8_WEST_LOWER_MAP, displayName: 'South Ruins \u2014 West Passage, Below', region: 'South Ruins',
-    type: 'dungeon', items: [], encounterPool: DUNGEON_HORROR_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingArrivalNotice:'south_ruins_unexplained', items: [], encounterPool: DUNGEON_HORROR_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 11. One raw chamber below the West Horror Branch, reached by the tendon descent.',
   },
   DUNGEON8_EAST_LOWER_MAP: {
     id: 'DUNGEON8_EAST_LOWER_MAP', map: DUNGEON8_EAST_LOWER_MAP, displayName: 'South Ruins \u2014 East Passage, Below', region: 'South Ruins',
-    type: 'dungeon', items: [], encounterPool: DUNGEON_HORROR_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingArrivalNotice:'south_ruins_unexplained', items: [], encounterPool: DUNGEON_HORROR_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 12. One raw chamber below the East Horror Branch, reached by the tendon descent.',
   },
   DUNGEON8_WEST_LOWER2_MAP: {
     id: 'DUNGEON8_WEST_LOWER2_MAP', map: DUNGEON8_WEST_LOWER2_MAP, displayName: 'South Ruins \u2014 West Passage, Deeper', region: 'South Ruins',
-    type: 'dungeon', items: [], encounterPool: DUNGEON_HORROR_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingArrivalNotice:'south_ruins_unexplained', items: [], encounterPool: DUNGEON_HORROR_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 13. Two raw chambers below the West Horror Branch, reached by a second tendon descent.',
   },
   DUNGEON8_EAST_LOWER2_MAP: {
     id: 'DUNGEON8_EAST_LOWER2_MAP', map: DUNGEON8_EAST_LOWER2_MAP, displayName: 'South Ruins \u2014 East Passage, Deeper', region: 'South Ruins',
-    type: 'dungeon', items: [], encounterPool: DUNGEON_HORROR_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingArrivalNotice:'south_ruins_unexplained', items: [], encounterPool: DUNGEON_HORROR_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: true, notes: 'dungeonFloor 14. Two raw chambers below the East Horror Branch, reached by a second tendon descent.',
   },
   DUNGEON8_EAST_SECRET_MAP: {
     id: 'DUNGEON8_EAST_SECRET_MAP', map: DUNGEON8_EAST_SECRET_MAP, displayName: 'South Ruins \u2014 Hidden Vault', region: 'South Ruins',
-    type: 'dungeon', items: [], encounterPool: null,
+    type: 'dungeon', lightingArrivalNotice:'south_ruins_unexplained', items: [], encounterPool: null,
     allowRandomEncounters: false, allowSave: true, notes: 'dungeonFloor 15. Concealed treasure vault reached only through the disguised wall at DUNGEON8_EAST_LOWER2_MAP (r8 c1). Deliberately encounter-free; holds the secret EvadeAll chest.',
   },
 
@@ -1862,7 +1868,7 @@ for (const b of MORNAY_BUILDINGS) {
 }
 
 // The 24 additional Sunken Gallery rooms (maps.js's 5×5 grid) all share the
-// entrance hall's profile: a dungeon-type map in the North Basin region, the
+// entrance hall's encounter/save profile, but opt into darkness: North Basin, the
 // same Pale Drowned / Silt Hag encounter pool, no items, and no saving. Added
 // as ordinary catalog entries in a loop (rather than 24 near-identical literals)
 // BEFORE the compatibility views are derived, so they appear in MAP_REGISTRY /
@@ -1871,7 +1877,7 @@ for (const cell of window.SUNKEN_GALLERY_GRID_CELLS) {
   const id = 'SUNKEN_GALLERY_' + cell;
   MAP_CATALOG[id] = {
     id: id, map: window[id], displayName: 'Sunken Gallery', region: 'North Basin',
-    type: 'dungeon', items: [], encounterPool: SUNKEN_GALLERY_ENEMY_TEMPLATES,
+    type: 'dungeon', lightingProfile:'dark', items: [], encounterPool: SUNKEN_GALLERY_ENEMY_TEMPLATES,
     allowRandomEncounters: true, allowSave: false,
     // Same Gallery location MODE as the entrance hall — so the EDGE_TRANSITIONS
     // seams joining these rooms continue inSunkenGallery (see tryEdgeTransition()).
@@ -1893,12 +1899,13 @@ for (const def of MAINLAND_REGIONAL_CHUNK_DEFINITIONS)
   MAP_CATALOG[def.mapId] = _regionalChunkCatalogEntry(def.mapId);
 for (const def of FEN_RUIN_REGIONAL_CHUNK_DEFINITIONS)
   MAP_CATALOG[def.mapId] = _regionalChunkCatalogEntry(def.mapId);
+for(const def of SHINGLE_CAVE_MAPS) MAP_CATALOG[def.id]={id:def.id,map:def.map,displayName:def.name,region:'Shingle Headlands',type:'interior',lightingProfile:'dark',items:[],encounterPool:def.quiet?null:SHINGLE_ENEMY_TEMPLATES,allowRandomEncounters:!def.quiet,allowSave:true,...(!def.optional&&!def.quiet?{encountersUntilFlag:'lantern_passage_clear'}:{})};
 for(const def of LANTERN_MAPS) MAP_CATALOG[def.id]={id:def.id,map:def.map,displayName:def.name,region:'Shingle Headlands',type:def.indoor?'interior':'outdoor',items:[],encounterPool:null,allowRandomEncounters:false,allowSave:true};
 for(const def of GREYBANK_MAPS) MAP_CATALOG[def.id]={id:def.id,map:def.map,displayName:def.name,region:'CHAMBERI RIVER',type:def.id==='GREYBANK_YARD_MAP'?'outdoor':'interior',items:[],encounterPool:null,allowRandomEncounters:false,allowSave:true};
 for (const def of FEN_CAVE_MAPS)
   MAP_CATALOG[def.id] = {id:def.id,map:def.map,displayName:def.name,region:'Great Fen',
-    type:'interior',items:[],encounterPool:null,allowRandomEncounters:false,allowSave:true};
-for(const def of SOUTH_DEPTH_MAPS) MAP_CATALOG[def.id]={id:def.id,map:def.map,displayName:def.name,region:'South Ruins',type:'dungeon',items:[],encounterPool:def.vault?null:SOUTH_DEPTH_POOLS[Math.floor((def.level-1)/2)],allowRandomEncounters:!def.vault,allowSave:true};
+    type:'interior',lightingProfile:'dark',items:[],encounterPool:null,allowRandomEncounters:false,allowSave:true};
+for(const def of SOUTH_DEPTH_MAPS) MAP_CATALOG[def.id]={id:def.id,map:def.map,displayName:def.name,region:'South Ruins',type:'dungeon',lightingArrivalNotice:'south_ruins_unexplained',items:[],encounterPool:def.vault?null:SOUTH_DEPTH_POOLS[Math.floor((def.level-1)/2)],allowRandomEncounters:!def.vault,allowSave:true};
 window.MAP_CATALOG = MAP_CATALOG;
 
 // ─── Derived compatibility views + canonical helpers ─────────────────────────

@@ -21,9 +21,11 @@ async function main(){
     const address='http://127.0.0.1:'+server.address().port+'/test/'+page;
     const output=await new Promise((resolve,reject)=>{
       const child=spawn(browser,['--headless','--disable-gpu','--no-first-run','--user-data-dir='+temporary,'--dump-dom','--virtual-time-budget=30000',address]);
-      let stdout='',stderr='';child.stdout.on('data',d=>stdout+=d);child.stderr.on('data',d=>stderr+=d);
-      const timeout=setTimeout(()=>{child.kill();reject(Error('Browser smoke timed out'));},60000);
-      child.on('error',reject);child.on('close',code=>{clearTimeout(timeout);code?reject(Error(stderr)):resolve(stdout);});
+      let stdout='',stderr='',timedOut=false;child.stdout.on('data',d=>stdout+=d);child.stderr.on('data',d=>stderr+=d);
+      // Wait for the owned browser to exit before removing its temporary profile.
+      const timeout=setTimeout(()=>{timedOut=true;child.kill('SIGKILL');},60000);
+      child.on('error',error=>{clearTimeout(timeout);reject(error);});
+      child.on('close',code=>{clearTimeout(timeout);timedOut?reject(Error('Browser smoke timed out')):code?reject(Error(stderr)):resolve(stdout);});
     });
     const match=output.match(/<pre id="results">([\s\S]*?)<\/pre>/);
     if(!match||match[1]==='RUNNING')throw Error('Browser did not finish the smoke suite');
@@ -32,6 +34,6 @@ async function main(){
     if(outputDir){fs.mkdirSync(outputDir,{recursive:true});for(const capture of result.captures)fs.writeFileSync(path.join(outputDir,capture.name+'.png'),Buffer.from(capture.png.split(',')[1],'base64'));}
     console.log(JSON.stringify({...result,captures:result.captures.map(c=>c.name)},null,2));
     if(!result.ok)throw Error('Browser smoke failed');
-  }finally{server.close();fs.rmSync(temporary,{recursive:true,force:true});}
+  }finally{server.close();fs.rmSync(temporary,{recursive:true,force:true,maxRetries:5,retryDelay:100});}
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

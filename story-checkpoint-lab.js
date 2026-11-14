@@ -149,7 +149,7 @@ const storyCheckpointLab=(()=>{
     canonicalPartyCombat.resetForStoryCheckpoint();scriptedPartyEncounters.resetForStoryCheckpoint();
     formationCombatLab.resetForStoryCheckpoint();partyCombatLab.resetForStoryCheckpoint();
     galleryReceiverEncounter.resetForStoryCheckpoint();resetCombatForStoryCheckpoint();
-    persistentParty.resetForStoryCheckpoint();resetFishingForStoryCheckpoint();
+    persistentParty.resetForStoryCheckpoint();carriedLight.reset();resetFishingForStoryCheckpoint();
     dialogue.open=false;dialogue.page=0;dialogue.pages=[];dialogue.name='';dialogue.triggerEncounterId=null;
     dialogue.callbacks=null;dialogue.styleId=null;dialogue.presentation='box';dialogue.portraitId=null;dialogue.portraitSide=null;
     dialogue.pageSpeakers=null;dialogue._speakerPagesFor=null;

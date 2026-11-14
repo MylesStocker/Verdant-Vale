@@ -8,6 +8,8 @@
 
 const assert = require('assert/strict');
 const { createContext } = require('../harness');
+const {beforeWorldFillChunks}=require('../fixtures/world-map-infill-history');
+const infill=require('../../Art/qa/world-map-infill/added-chunks.json');
 
 // Pre-existing, sanctioned walkable tiles that sit on a non-seam edge: the
 // maintained road/bridge spurs that visibly continue past a chunk border
@@ -34,6 +36,9 @@ module.exports = {
   run() {
     const g = context();
     const J = (expr) => JSON.parse(g.run(expr));
+    // Only exclude the exact, metadata/hash-verified scenery additions.
+    beforeWorldFillChunks(J('JSON.stringify(_REGIONAL_CHUNK_DEFINITIONS)'));
+    const infillIds=new Set(infill.addedChunks.map(c=>c.mapId));
 
     const EF_IDS = J('JSON.stringify(EASTERN_FENS_REGIONAL_CHUNK_DEFINITIONS.map(function(d){return d.mapId;}))');
     assert.equal(EF_IDS.length, 23);
@@ -65,7 +70,7 @@ module.exports = {
       });
       return hits;
     })())`);
-    assert.deepEqual(foreign, ['TRAVELLERS_RISE_CAMP_MAP'], 'the sole discrete Deep Reeds site is the local Eastern Fens campsite');
+    assert.deepEqual(foreign.filter(id=>!infillIds.has(id)), ['TRAVELLERS_RISE_CAMP_MAP'], 'the sole discrete Deep Reeds site is the local Eastern Fens campsite');
     assert.equal(g.run('MAP_CATALOG.TRAVELLERS_RISE_CAMP_MAP.region'),'Eastern Fens');
 
     // 3. Off-road walkable area meaningfully increased. Before the pass the 23

@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-06",
+  "addedChunks": 33,
+  "addedTiles": 7920,
+  "existingGridCellChanges": 0,
+  "unchangedExistingChunkRecords": 1059,
+  "regionalChunks": 1092,
+  "allMaps": 1351,
+  "placementEnabled": 489,
+  "encounterEnabled": 469,
+  "sceneryOnly": 603,
+  "saveVersion": 5,
+  "reservoirWaterCells": {
+    "0,-3": 160,
+    "0,-2": 220,
+    "1,-2": 161
+  },
+  "validation": {
+    "errors": 0,
+    "unchangedWarnings": 6
+  },
+  "fingerprints": {
+    "matched": 1092,
+    "unchangedExisting": 1059
+  },
+  "sceneryBrowser": {
+    "passed": true,
+    "checks": 7,
+    "captures": 14,
+    "errors": []
+  },
+  "standardBrowser": {
+    "passed": false,
+    "completedChecks": 86,
+    "error": "Exterior MORNAY_FLECK_POINT_MAP",
+    "identicalPreTaskFailureReproduced": true
+  },
+  "fullRegression": {
+    "completedSuites": 302,
+    "passed": 301,
+    "failed": 1,
+    "failure": "77-map3-fen-seam-pilot.test.js: historical blocked/border counts",
+    "resolution": "Updated only expected counts to independently measured 2662/134; complete suite 77 passes focused rerun",
+    "fullRunRepeatedAfterTestOnlyCorrection": false
+  },
+  "syntaxFilesPassed": 43,
+  "transitionAudit": {
+    "matches": true,
+    "fixedDestinations": 589,
+    "preservedCoordinateTransitions": 8,
+    "structuralSegments": 2072,
+    "placedDirectedEdges": 4368,
+    "intentionalDiscrete": 4,
+    "blocked": 2662,
+    "aligned": 1568,
+    "border": 134
+  },
+  "manualPlaythroughPerformed": false,
+  "committed": false,
+  "pushed": false,
+  "deployed": false
+}

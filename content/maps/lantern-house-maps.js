@@ -43,9 +43,9 @@ const LANTERN_MAPS=(()=>{
  for(const d of defs)for(const [kind,col,row]of LANTERN_FIXTURES[d.key]||[])d.map[row][col]=TABLE;
  return Object.freeze(defs.map(Object.freeze));
 })();
-const LANTERN_CONTENT_KEYS=Object.freeze(Object.fromEntries(LANTERN_MAPS.map(m=>[m.id,m.contentKey])));
+const LANTERN_CONTENT_KEYS=Object.freeze(Object.fromEntries([...LANTERN_MAPS,...SHINGLE_CAVE_MAPS].map(m=>[m.id,m.contentKey])));
 const LANTERN_DOORS=(()=>{
- const doors=[];
+ const doors=[...SHINGLE_CAVE_DOORS];
  // South exits and north entrances, with landings off all trigger cells.
  doors.push({source:'MAINLAND_C20R0_MAP',col:7,row:3,target:'LANTERN_TRACK_MAP',x:80,y:400,facing:'up'});
  doors.push({source:'LANTERN_TRACK_MAP',col:2,row:13,target:'MAINLAND_C20R0_MAP',x:240,y:144,facing:'down'});

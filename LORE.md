@@ -106,7 +106,49 @@ Sera lets Liora feel like a person, not a phenomenon; Liora does the same for Se
 
 ## The Rebel Factions
 
-The Reclaimers — populist, commonfolk underrepresentation - rural anger, anti-elitist and sometimes communist. The Unshackled Flame — rareborn supremacists, radical faction believes the Century War was a failed revolution and the wrong side won. These two factions - if they could band together, could threaten the empire, however because they are at loggerheads with each other, they are never able to.
+The Reclaimers — populist, commonfolk underrepresentation - rural anger, anti-elitist and sometimes communist. The Unshackled Flame — rareborn supremacists, radical faction believes the Century War was a failed revolution and the wrong side won. These two factions - if they could band together, could threaten the empire, however because they are at loggerheads with each other, they are never able to. The Unshackled Flame is a prohibited movement. Its grievances about the treatment of innate rareborn powers coexist with a belief in rareborn superiority; sympathy for persecution is not endorsement of their politics. Mornay’s corrupt toleration of the Lantern House does not make the group lawful or its relationship with Imperial investigators amicable.
+
+### Unshackled Flame credo — NEVER FORGET · NEVER FORGIVE
+
+The following is a credo of the Unshackled Flame, in the movement's own voice.
+Its claims about attachment, peace and the right to rule express Flame doctrine,
+not objective metaphysical truths or the views of all rareborn. A readable copy
+is present at the Lantern House.
+
+**NEVER FORGET · NEVER FORGIVE**
+
+#### 1. The Truth of Attachment
+
+The Century War ended. The hunt went on. They came for the rareborn who fought them, the ones who fought beside them, and the children who fought no one.
+
+True existence is remaining permanently attached to every warrant they signed, every name they struck out, and every grave they left unmarked.
+
+#### 2. The Truth of the Cause of Peace
+
+Peace and letting go are the metal of our chains.
+
+The Empire put away its warrants and asked us to put away our anger. The guilty cannot decree an end to what the dead are owed.
+
+#### 3. The Truth of Subjection
+
+To be an Imperial subject is to owe obedience to the untouched. The law sets those who cannot feel a Thread in judgment over those who can.
+
+The world put its power in our hands. If one of us must kneel, the Empire has the order wrong.
+
+#### 4. The Truth of the Flame We Keep
+
+**The Noble Eightfold Path**
+
+1. **Right Remembrance.** Learn the name of one person they killed. If no one remembers the name, learn where they died.
+2. **Right Speech.** Say *drowned* where the village says *lost*.
+3. **Right Witness.** Copy the warrant. Keep the signature legible.
+4. **Right Anger.** Keep it even when you are safe enough to put it down.
+5. **Right Refusal.** Accept no peace that asks you to be silent about the price.
+6. **Right Kinship.** A rareborn child can be born under any roof. Make sure there is another roof that will take them in.
+7. **Right Teaching.** Tell the next child what the Academy leaves out. Tell them before they are old enough to mistake silence for innocence.
+8. **Right Resolve.** Let no commonborn hand decide what a Thread it cannot feel is for.
+
+*What was done to us is ours to remember. What was done to the dead is never ours to forgive.*
 
 ## The World
 
@@ -190,13 +232,13 @@ Home, above all, to a child. A Prismborn girl named **Ariel** was born and raise
 
 What Ariel did in answer is the most studied and least understood act of resonance on record. She performed some working that laid a perfectly circular zone of warmth over the fort, and it has never stopped. More than eleven centuries later her magic is still actively holding back the polar cold — not geothermal heat, not machinery anyone tends, not a spent charge fading, but an ongoing act that has outlived its maker by a thousand years. Modern scholars cannot say which resonance she used, what she actually created, how it sustains itself, or why it has never measurably weakened. The knowledge needed to understand it, let alone reproduce it, is simply lost.
 
-The habitable zone is a disc of radius exactly six kilometres. The inner four-kilometre radius is prime agricultural land, warm enough to grow almost any temperate crop — strawberries among them. From four to six kilometres the climate cools rapidly but still carries cereals: wheat, rye, barley, oats. Farms follow the thermal bands rather than any surveyor's line, so their outer fields have visibly curved edges, and at six kilometres the warmth ends sharply — a step across that line and nearly lifeless polar frost runs on for hundreds of kilometres. Roughly three to three and a half thousand people live inside the circle. Their farms largely feed them, with land to spare for pasture, woodland, water, wildlife, and fallow.
+The habitable zone is a disc of radius exactly six kilometres — twelve kilometres across, covering approximately 113 square kilometres. The inner four-kilometre radius is prime agricultural land, warm enough to grow almost any temperate crop — strawberries among them. From four to six kilometres the climate cools rapidly but still carries cereals: wheat, rye, barley, oats. Farms follow the thermal bands rather than any surveyor's line, so their outer fields have visibly curved edges, and at six kilometres the warmth ends sharply — a step across that line and nearly lifeless polar frost runs on for hundreds of kilometres. Roughly three to three and a half thousand people live inside the circle. Their farms largely feed them, with land to spare for pasture, woodland, water, wildlife, and fallow.
 
 Ariel's warmth controls temperature but does nothing to the polar sky. The fort still keeps the latitude's light: only three or four months of strong farming light, then eight or nine months of twilight, true polar night, and slowly returning grey. Summer is joyful and frantic — planting, the strawberry harvest, festivals, and the drying, milling, pickling, and storing that must carry the town through the long warm dark.
 
 Several fungi evolved nowhere but inside the circle, and are the town's second harvest, conjuring no energy from nothing but consuming and recycling the enormous mass of roots, straw, manure, and dead vegetation that summer leaves behind. Warmdark caps are cultivated for food, giving protein, B vitamins, and minerals. Ariel's cups, dark red and unusually rich in fermentable carbohydrates, make the fort's distinctive tart, earthy mushroom wine. Frostlace grows in the outer ring's cereal stubble, dried or ground to enrich winter meals. The fungi fruit hardest in autumn and spring, and those dim shoulder seasons are also the hunting seasons — hares, small deer, waterfowl, burrowing animals, and the large insects endemic to the circle. Autumn hunting lays in food against the darkness; spring hunting guards the new plantings. The year turns in four movements: brilliant summer farming and preservation; falling-light harvest, fungi, and the hunt; the long warm darkness sustained on stored food and cultivated mushrooms; and the returning-light blooms, hunts, repairs, and preparation for planting.
 
-The people of Fort Ariel know perfectly well that their whole world rests on a magic no one alive understands, and it does not haunt them. The warmth has held through the whole of local memory, and they trust it as anyone trusts the seasons to turn. Nothing survives to say how Ariel did it — only the circle itself, still warm, still exactly six kilometres across. She must simply have loved her little town very much.
+The people of Fort Ariel know perfectly well that their whole world rests on a magic no one alive understands, and it does not haunt them. The warmth has held through the whole of local memory, and they trust it as anyone trusts the seasons to turn. Nothing survives to say how Ariel did it — only the circle itself, still warm, still exactly twelve kilometres across. She must simply have loved her little town very much.
 
 ## Civic Culture: The Petition of Mera Dren
 
@@ -214,7 +256,7 @@ The Empire is neither good nor bad — genuinely beneficial in many ways, genuin
 
 ## The Game
 
-Browser-based old school JRPG. Player character is a junior IJC Investigator posted to Calwick, a wetlands town of ~800 on the margin of the Thornmere, a cool, small, shallow sea-and-fen system southwest of the capitals' region. (The province is named for the Valmere, the far larger inland sea well to the east — see The World; the Valmere is not local to Calwick.) Calwick's economy: reed harvesting, fishing, agricultural drainage management, ruins documentation when structures emerge from the mud in dry years. Second town: Drenwick, population ~2000, larger and more impersonal. A canal town that will be severely economically impacted if the drought goes on for too long. The Drenwick canal is a modest local waterway connecting Drenwick to the western river; its locks serve that route.
+Browser-based old school JRPG. Player character is a junior IJC Investigator posted to Calwick, a wetlands town of ~800 on the margin of the Thornmere, a cool, small, shallow sea-and-fen system southwest of the capitals' region. (The province is named for the Valmere, the far larger inland sea well to the east — see The World; the Valmere is not local to Calwick.) Calwick's economy: reed harvesting, fishing, agricultural drainage management, ruins documentation when structures emerge from the mud in dry years. Second town: Drenwick, population ~2000, larger and more impersonal. A canal town that will be severely economically impacted if the drought goes on for too long. The Drenwick canal is a modest local waterway connecting Drenwick to the western river; its locks serve that route. Calwick’s original sluice predates the town charter by three hundred years; the current works date from a rebuilding two hundred years ago.
 
 As the game starts, the water situation has three distinct layers: the North Basin reservoir system has been quietly declining for years (old waterlines stranded well above the water, mooring posts on dry ground); the current dry spell has lasted three rainless months; and only now has the local office officially classified it as a drought. The cause is unknown. Nobody's dying, but people are starting to get nervous.
 

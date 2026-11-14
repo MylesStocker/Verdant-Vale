@@ -1,0 +1,23 @@
+"use strict";
+const assert=require('assert/strict'),fs=require('fs'),path=require('path');
+const {createContext}=require('../harness');
+const {sameIds,readPlan,expectedRoomMaps}=require('../fixtures/mornay-smoke-contract');
+module.exports={name:'Browser smoke coverage contracts reject omissions, duplicates and wrong identities without fixed totals',run(){
+  const plan=readPlan(fs.readFileSync(path.join(__dirname,'../../MORNAY_TOWN_PLAN.md'),'utf8'));
+  const g=createContext(),residents=JSON.parse(g.run('JSON.stringify(MORNAY_RESIDENTS)'));
+  const ids=residents.map(r=>r.id),planned=plan.residents.map(r=>r.id);
+  assert.equal(sameIds(ids,planned,'roster'),true);
+  assert.throws(()=>sameIds(ids.slice(1),planned,'roster'),/missing/);
+  assert.throws(()=>sameIds([...ids,ids[0]],planned,'roster'),/duplicate/);
+  assert.throws(()=>sameIds(['invented',...ids.slice(1)],planned,'roster'),/missing.*unexpected/);
+  assert.throws(()=>sameIds([],[],'roster'),/empty/);
+  assert.throws(()=>readPlan('## Complete roster\nNo rows'),/empty/);
+  const ambient=residents.filter(r=>!r.service).map(r=>r.id);
+  assert.throws(()=>sameIds(ambient.slice(1),ambient,'rendered dialogue'),/missing/);
+  assert.throws(()=>sameIds([...ambient,residents.find(r=>r.service).id],ambient,'rendered dialogue'),/unexpected/);
+  const rooms=JSON.parse(g.run('JSON.stringify(MORNAY_BUILDINGS.map(b=>b.mapId))'));
+  const expected=expectedRoomMaps(plan,JSON.parse(g.run('JSON.stringify(MORNAY_TOWN_MAP_IDS)')));
+  assert.equal(sameIds(rooms,expected,'rooms'),true);
+  assert.throws(()=>sameIds(rooms.filter(id=>id!=='MORNAY_SOUTH_ROWS_ATTIC_MAP'),expected,'rooms'),/missing/);
+  assert.throws(()=>sameIds(rooms.filter(id=>id!=='MORNAY_FLECK_CELLAR_MAP'),expected,'rooms'),/missing/);
+}};

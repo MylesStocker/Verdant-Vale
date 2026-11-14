@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "checks": 250,
+  "captures": [
+    "entrance-unlit-1x",
+    "torch-items-1x",
+    "central-floor-lit-1x",
+    "menu-pauses-1x",
+    "lower-floor-normal-1x",
+    "load-dialogue-1x",
+    "normal-combat-1x",
+    "low-fuel-1x",
+    "burned-out-1x",
+    "unlit-conversation-1x",
+    "retreated-unlit-1x",
+    "entrance-unlit-2x",
+    "torch-items-2x",
+    "central-floor-lit-2x",
+    "menu-pauses-2x",
+    "lower-floor-normal-2x",
+    "load-dialogue-2x",
+    "normal-combat-2x",
+    "low-fuel-2x",
+    "burned-out-2x",
+    "unlit-conversation-2x",
+    "retreated-unlit-2x"
+  ],
+  "errors": [],
+  "method": "Scripted Chromium: DOM key events, authored geometry/combat, checkpoint and inventory fixtures; deterministic encounter RNG; suppressed extra random encounters during endurance walk."
+}

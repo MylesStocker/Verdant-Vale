@@ -279,6 +279,16 @@ function drawThornmereStoneBody() {
 // visible neighbouring scenery. Static only: no prompt, interaction, transition,
 // state read, or private animation. The water band uses drawWater()'s shared tick
 // frame and palette, keeping the shimmer synchronized with the surface canal.
+// The matching west-facing exit opens onto the western river in chunk (-2,3).
+// Reuse the existing masonry/water art at local col 13, with no interaction.
+function drawWesternRiverCanalTunnelBody() {
+  ctx.save();
+  ctx.translate(17 * TILE, 0);
+  ctx.scale(-1, 1);
+  drawWestOutfallCanalTunnelBody();
+  ctx.restore();
+}
+
 function drawWestOutfallCanalTunnelBody() {
   const faceX = 4 * TILE;             // east face of the western ridge
   const cy = Math.round(5.5 * TILE);  // exact centre of the row-5 canal

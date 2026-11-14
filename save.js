@@ -143,6 +143,7 @@ const QUEST_FLAG_BINDINGS = [
   win('upper_reach_seen', false),
   win('basin_chamber_seen', false),
   win('sunken_gallery_seen', false),
+  lex('south_ruins_unexplained_light_seen', false, () => south_ruins_unexplained_light_seen, v => { south_ruins_unexplained_light_seen=v; }),
   win('basin_chamber_exits', 0),          // window-native COUNTER (not a boolean)
   win('basin_chamber_dream_done', false),
   // Optional wilderness visions: missing fields in existing v5 saves default false.
@@ -165,6 +166,13 @@ const QUEST_FLAG_BINDINGS = [
   win('gallery_clue_stair', false),
   win('gallery_body_found', false),
   // ── Back to lexical (the Sunken Gallery report + Fourteenth File progression) ─
+  lex('lantern_passage_started',false,()=>lantern_passage_started,v=>{lantern_passage_started=v;}),
+  lex('lantern_passage_clear',false,()=>lantern_passage_clear,v=>{lantern_passage_clear=v;}),
+  lex('lantern_cave_supplies',0,()=>lantern_cave_supplies,v=>{lantern_cave_supplies=v;}),
+  lex('lantern_cart_a',0,()=>lantern_cart_a,v=>{lantern_cart_a=v;}),
+  lex('lantern_cart_b',0,()=>lantern_cart_b,v=>{lantern_cart_b=v;}),
+  lex('lantern_cart_c',0,()=>lantern_cart_c,v=>{lantern_cart_c=v;}),
+  lex('lantern_cave_vision_seen',false,()=>lantern_cave_vision_seen,v=>{lantern_cave_vision_seen=v;}),
   lex('lantern_stage',0,()=>lantern_stage,v=>{lantern_stage=v;}),
   lex('lantern_wins',0,()=>lantern_wins,v=>{lantern_wins=v;}),
   lex('lantern_cache_taken',false,()=>lantern_cache_taken,v=>{lantern_cache_taken=v;}),
@@ -449,6 +457,7 @@ function saveGame() {
   // The same pure invariant is used by offer/objective/reward eligibility,
   // load preflight, and validateGameData().
   if(mornayCalendar.invariantErrors().length||mornayJobs.invariantErrors().length||twoJorans.invariantErrors().length||struckEntry.invariantErrors().length)return false;
+  if(shingleUnderpass.blocks(player.x,player.y))return false;
   if(meatPaw.invariantErrors().length||mornayReport.invariantErrors().length||greybank.invariantErrors().length||lanternHouse.invariantErrors().length)return false;
   if(fineNeedlework.invariantErrors().length)return false;
   const lighthouseErrors = lighthouseQuestInvariantErrors();
@@ -484,6 +493,7 @@ function saveGame() {
   const data = {
     version: SAVE_VERSION,
     party: persistentParty.serialize(),
+    carriedLight: carriedLight.serialize(),
     slitherSpd,
     // ── Player (facing only; position lives in `location`) ────────────────
     player:     { facing: player.facing },
@@ -669,6 +679,9 @@ function loadGame() {
     return false;
   }
 
+  let lightLoad;
+  try { lightLoad=carriedLight.prepareLoad(data.carriedLight); }
+  catch(error){console.warn('[loadGame] invalid carried light; state retained');return false;}
   let partyLoad;
   try { partyLoad = persistentParty.prepareLoad(data.party, data.stats, data.statusEffects, data.slitherSpd); }
   catch (error) { console.warn('[loadGame] invalid version-5 party payload — leaving running state and save untouched.'); return false; }
@@ -702,8 +715,11 @@ function loadGame() {
     return false;
   }
 
+  if(!shingleUnderpass.placementValid(loc.mapId,loc.player.x,loc.player.y,data))return false;
+
   // ── COMMIT (everything below mutates runtime state) ───────────────────────
   persistentParty.commitLoad(partyLoad);
+  carriedLight.commitLoad(lightLoad);shingleUnderpass.reset();
   if (combatPlayerState.hasParty()) combatPlayerState.clear(); // never resume preparation
   // Clear the Upper Reach / Sunken Gallery "visited today" markers
   // (movement.js) unconditionally on a committed load. They are deliberately

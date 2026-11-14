@@ -1,0 +1,137 @@
+{
+  "date": "2026-11-12",
+  "scope": "MQ7 Shingle Underpass expansion",
+  "branch": "main",
+  "regression": {
+    "command": "node test/run.js",
+    "total": 305,
+    "passed": 305,
+    "failed": 0
+  },
+  "javascriptSyntax": {
+    "files": 45,
+    "errors": 0
+  },
+  "browser": {
+    "checks": 6983,
+    "screenshots": 124,
+    "errors": [],
+    "scales": [
+      1,
+      2
+    ],
+    "battles": [
+      {
+        "scale": 1,
+        "id": 0,
+        "rounds": 2,
+        "hp": 120,
+        "esla": 71
+      },
+      {
+        "scale": 1,
+        "id": 1,
+        "rounds": 4,
+        "hp": 120,
+        "esla": 40
+      },
+      {
+        "scale": 1,
+        "id": 2,
+        "rounds": 5,
+        "hp": 120,
+        "esla": 36
+      },
+      {
+        "scale": 1,
+        "id": 3,
+        "rounds": 7,
+        "hp": 120,
+        "esla": 35
+      },
+      {
+        "scale": 1,
+        "id": 4,
+        "rounds": 2,
+        "hp": 120,
+        "esla": 69
+      },
+      {
+        "scale": 1,
+        "id": 5,
+        "rounds": 9,
+        "hp": 88,
+        "esla": 16
+      },
+      {
+        "scale": 2,
+        "id": 0,
+        "rounds": 2,
+        "hp": 120,
+        "esla": 71
+      },
+      {
+        "scale": 2,
+        "id": 1,
+        "rounds": 4,
+        "hp": 120,
+        "esla": 40
+      },
+      {
+        "scale": 2,
+        "id": 2,
+        "rounds": 5,
+        "hp": 120,
+        "esla": 36
+      },
+      {
+        "scale": 2,
+        "id": 3,
+        "rounds": 7,
+        "hp": 120,
+        "esla": 35
+      },
+      {
+        "scale": 2,
+        "id": 4,
+        "rounds": 2,
+        "hp": 120,
+        "esla": 69
+      },
+      {
+        "scale": 2,
+        "id": 5,
+        "rounds": 9,
+        "hp": 88,
+        "esla": 16
+      }
+    ],
+    "method": "Scripted Chromium with real DOM keyboard events and Canvas; authored MQ7 checkpoint. Random encounters disabled for deterministic quest walkthrough and tested separately through ordinary movement."
+  },
+  "validation": {
+    "errors": 0,
+    "existingWarnings": 6,
+    "maps": 1509,
+    "regionalChunks": 1230,
+    "enemyTemplates": 94
+  },
+  "transitionAudit": {
+    "artifactMatches": true,
+    "fixedTransitions": 637,
+    "preservedCoordinateTransitions": 8,
+    "edgeSegments": 2072,
+    "houseDoors": 42,
+    "resetIsolation": "pass"
+  },
+  "regionalFingerprints": {
+    "checked": 1230,
+    "mismatches": 0
+  },
+  "combatFormationPreparations": 228225,
+  "saveVersion": 5,
+  "unexpectedBaselineChanges": [],
+  "gitDiffCheck": "pass",
+  "committed": false,
+  "pushed": false,
+  "deployed": false
+}

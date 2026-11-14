@@ -1,0 +1,16 @@
+[
+  {
+    "mapId": "MAINLAND_C21R0_MAP",
+    "col": 10,
+    "row": 4,
+    "fromTile": 0,
+    "toTile": 20
+  },
+  {
+    "mapId": "MAINLAND_C22R0_MAP",
+    "col": 9,
+    "row": 5,
+    "fromTile": 0,
+    "toTile": 20
+  }
+]

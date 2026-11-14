@@ -68,6 +68,8 @@ function outdoorContentKeyInfo(mapId) {
 // read canonical story/location state but never mutate it. Player-relative
 // hints/prompts are NOT here — they stay in the active-only draw functions.
 const OUTDOOR_MAP_DECOR = {
+  MAINLAND_C21R0_MAP: function(){shingleUnderpass.drawEntry(10,4);},
+  MAINLAND_C22R0_MAP: function(){shingleUnderpass.drawEntry(9,5);},
   MAINLAND_C20R0_MAP: function(){if(typeof lanternHouse!=='undefined')lanternHouse.drawEntry();},
   MAINLAND_C21R7_MAP: function(){if(typeof greybank!=='undefined')greybank.drawEntry();},
   GREAT_FEN_C8RN3_MAP: function(){if(typeof struckEntry!=='undefined')struckEntry.drawEntry();},
@@ -76,6 +78,7 @@ const OUTDOOR_MAP_DECOR = {
   // Scenery-only West Outfall canal tunnel. This is its production draw path,
   // exactly once per frame whenever the inaccessible chunk is a visible neighbour.
   DRENWICK_WEST_OUTFALL_MAP: function () { if (typeof drawWestOutfallCanalTunnelBody === 'function') drawWestOutfallCanalTunnelBody(); },
+  MAINLAND_CN2R3_MAP: function () { if (typeof drawWesternRiverCanalTunnelBody === 'function') drawWesternRiverCanalTunnelBody(); },
   EAST_CAUSEWAY_MAP: function () { if (typeof drawCausewayFerryBody === 'function') drawCausewayFerryBody('EAST_CAUSEWAY_MAP'); },
   EASTERN_BANK_MAP: function () { if (typeof drawCausewayFerryBody === 'function') drawCausewayFerryBody('EASTERN_BANK_MAP'); },
 };

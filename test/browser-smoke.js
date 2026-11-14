@@ -11,6 +11,12 @@
     for(const source of sources)await new Promise((resolve,reject)=>{
       const script=document.createElement('script');script.src='../'+source;script.onload=resolve;script.onerror=()=>reject(Error('Script load: '+source));document.body.append(script);
     });
+    const planResponse=await fetch('../MORNAY_TOWN_PLAN.md');
+    check(planResponse.ok,'Documented Mornay roster loads');
+    const plan=mornaySmokeContract.readPlan(await planResponse.text()),sameIds=mornaySmokeContract.sameIds;
+    check(sameIds(MORNAY_RESIDENTS.map(n=>n.id),plan.residents.map(n=>n.id),'Authored roster'),'Authored residents match documented identities');
+    check(sameIds(MORNAY_NPCS.map(n=>n.id),MORNAY_RESIDENTS.map(n=>n.id),'Runtime roster'),'Every authored resident has exactly one runtime NPC');
+    check(sameIds(MORNAY_BUILDINGS.map(b=>b.mapId),mornaySmokeContract.expectedRoomMaps(plan,MORNAY_TOWN_MAP_IDS),'Mornay rooms'),'Every documented home and room is registered');
     check(ctx.measureText('WWWWWW').width>ctx.measureText('i').width,'Real browser font measurements');
     check(storyCheckpointLab.apply('mq5_assignment_ready'),'Production MQ5 checkpoint loads');
     dialogue.open=false;completeMq5Assignment();dialogue.open=false;
@@ -38,7 +44,7 @@
       result.captures.push({name:'esla-dialogue-'+scale+'x',png:canvas.toDataURL()});
       dialogue.page=1;render();check(dialoguePagePresentation().styleId===null,'Default speaker style restored @'+scale);dialogue.open=false;
       toggleMenu();render();result.captures.push({name:'party-sheet-'+scale+'x',png:canvas.toDataURL()});
-      check(menu.open&&partyFieldMenu.getView().members.length===2,'Real party sheet renders @'+scale);toggleMenu();
+      check(menu.open&&sameIds(partyFieldMenu.getView().members.map(m=>m.characterId),['lely','esla'],'MQ5 party sheet'),'Real party sheet renders @'+scale);toggleMenu();
       placeAtLocation('EAST_CAUSEWAY_MAP',10.5*TILE,8.5*TILE);check(crossCausewayFerry(),'Ferry starts @'+scale);
       const before=persisted(),view=JSON.stringify(waterTravelController.getView());render();render();
       check(persisted()===before&&JSON.stringify(waterTravelController.getView())===view,'Repeated renders are inert @'+scale);
@@ -94,6 +100,19 @@
     };
     const closeDialogue=()=>{let count=0;while(dialogue.open&&count++<60){render();press('Enter');}check(!dialogue.open,'Dialogue closes through input');};
     const townState=id=>({inTown:true,currentTownId:'mornay',townBuilding:mornayRoomForMap(id)?.id||null});
+    // Use a registered public entrance, never an arbitrary walkable fallback.
+    // Exterior landing geometry is the ordinary discrete-town movement contract.
+    const placeMornay=(mapId,label)=>{
+      const room=mornayRoomForMap(mapId);let arrival;
+      if(room){const entry=mornayInteriorEntrance(room);arrival={x:(entry.col+.5)*TILE,y:(entry.arrivalRow+.5)*TILE,facing:entry.facing};}
+      else {
+        const entries={south:{x:7.5*TILE,y:13.5*TILE,facing:'up'},north:{x:7.5*TILE,y:1.5*TILE,facing:'down'},west:{x:1.5*TILE,y:7.5*TILE,facing:'right'},east:{x:14.5*TILE,y:7.5*TILE,facing:'left'}};
+        const side=Object.keys(entries).find(side=>mornayTownNeighbor(mapId,side));
+        check(!!side,'Registered street entrance '+mapId);arrival=entries[side];
+      }
+      check(transitionToLocation({mapId,...arrival,state:townState(mapId)}),label);
+      check(canWalk(player.x,player.y,9),'Safe public arrival '+mapId);
+    };
     const capture=name=>{
       render();const pixels=document.createElement('canvas'),scale=canvas.getBoundingClientRect().width/canvas.width;
       pixels.width=canvas.width*scale;pixels.height=canvas.height*scale;
@@ -117,13 +136,16 @@
       for(const [x,y,,key]of path.reverse())walkUntil(key,()=>Math.abs(player.x-x)<2&&Math.abs(player.y-y)<2,'Walk '+label);
     };
     const talk=id=>{
-      const n=MORNAY_NPCS.find(n=>n.id===id),mapId=[...MORNAY_TOWN_MAP_IDS,...MORNAY_BUILDINGS.map(b=>b.mapId)].find(id=>mornayContentKey(id)===n.map);
-      check(transitionToLocation({mapId,x:240,y:432,facing:'up',state:townState(mapId)}),'Reach '+id);
+      const n=MORNAY_NPCS.find(n=>n.id===id);check(!!n,'Conversation resident '+id);
+      const mapId=[...MORNAY_TOWN_MAP_IDS,...MORNAY_BUILDINGS.map(b=>b.mapId)].find(id=>mornayContentKey(id)===n.map);
+      placeMornay(mapId,'Reach '+id);
       walkTo((x,y)=>SIMPLE_NPCS.find(n=>n.map===currentContentLocationKey()&&Math.hypot(x-n.x,y-n.y)<TALK_RADIUS)?.id===id,'conversation '+id);
-      press(' ');check(dialogue.open&&dialogue.name===n.name,'Input conversation '+id);
+      press(' ');check(dialogue.open&&(dialogue.name===n.name||(!dialogue.name&&dialoguePagePresentation().speakerId===id)),'Input conversation '+id);
     };
     const inert=()=>JSON.stringify({quest:MainQuest,flags:QUEST_FLAG_BINDINGS.map(b=>[b.key,b.get()]),stats,party:persistentParty.serialize(),day});
     for(const scale of [1,2]){
+      check(storyCheckpointLab.apply('mq5_mornay_report_ready'),'Fresh coherent MQ5 report state @'+scale);
+      day=1;worldToastTimer=0; // Workday: ordinary doors/services are intentionally closed on Dayoff.
       canvas.style.width=512*scale+'px';canvas.style.height=480*scale+'px';
       check(canvas.getBoundingClientRect().width===512*scale,'Mornay browser size '+512*scale+'x'+480*scale);
       for(const legacy of [false,true])for(const [gate,x]of [['WEST',240],['EAST',272]]){
@@ -141,12 +163,12 @@
       check(debugWarpToDestination('town:mornay_west_gate').success,'Debug Mornay arrival');closeDialogue();
       walkUntil('ArrowDown',()=>!inTown,'Ordinary exit after debug warp @'+scale);
       for(const id of MORNAY_TOWN_MAP_IDS){
-        check(transitionToLocation({mapId:id,x:240,y:432,facing:'up',state:townState(id)}),'Exterior '+id);
+        placeMornay(id,'Exterior '+id);
         for(let i=0;i<120;i++)update();check(!combat.active,'No random town battle '+id);
         capture(id.toLowerCase()+'-'+scale+'x');
       }
       for(const b of MORNAY_BUILDINGS){
-        check(transitionToLocation({mapId:b.sourceMapId,x:240,y:432,facing:'up',state:townState(b.sourceMapId)}),'Door approach '+b.id);
+        placeMornay(b.sourceMapId,'Door approach '+b.id);
         walkTo((x,y)=>x===(b.returnCol+.5)*TILE&&y===(b.returnRow+.5)*TILE,'entrance '+b.id);
         walkUntil(b.facing==='up'?'ArrowDown':'ArrowUp',()=>mapIdForRef(activeMap)===b.mapId,'Input door entry '+b.id);
         check(player.y===(b.returnRow<b.doorRow?48:432)&&player.facing===(b.returnRow<b.doorRow?'down':'up'),'Door orientation '+b.id);
@@ -170,7 +192,7 @@
       check(stats.hp===hp+7&&stats.gold===gold-7,'Operational infirmary treatment');closeDialogue();
       // All new lines are measured in the real font after the production
       // pagination/speaker preprocessing; no fixed-width harness approximation.
-      const before=inert();let measured=0;
+      const before=inert(),measured=[];
       for(const npc of MORNAY_NPCS){
         if(npc.service)continue;
         dialogue.name=npc.name;setNpcDialoguePages(npc);dialogue.open=true;dialogue.page=0;
@@ -178,10 +200,11 @@
         ctx.fillText=function(text,x,y,...rest){const m=this.measureText(text),left=this.textAlign==='right'?x-m.width:this.textAlign==='center'?x-m.width/2:x;draws.push({left,right:left+m.width,top:y-m.actualBoundingBoxAscent,bottom:y+m.actualBoundingBoxDescent});return original.call(this,text,x,y,...rest);};
         try{drawDialogue();for(let page=1;page<dialogue.pages.length;page++){dialogue.page=page;drawDialogue();}}
         finally{ctx.fillText=original;dialogue.open=false;}
-        check(draws.length>0&&draws.every(d=>d.left>=0&&d.right<=512&&d.top>=0&&d.bottom<=480),'Mornay dialogue fits '+npc.id+' @'+scale);measured++;
+        check(draws.length>0&&draws.every(d=>d.left>=0&&d.right<=512&&d.top>=0&&d.bottom<=480),'Mornay dialogue fits '+npc.id+' @'+scale);measured.push(npc.id);
       }
-      check(measured===293&&inert()===before,'Ambient dialogue and presentation mutate no game state @'+scale);
-      for(const id of ['mornay_bram_fen','mornay_tavi_rusk','mornay_nessa_quill','mornay_yara_kelm','mornay_jessa_nair','mornay_marit_voss','mornay_edrin_saye','mornay_oren_teal','mornay_benna_lark','mornay_nevin_brack','mornay_otrin_wren']){
+      check(sameIds(measured,MORNAY_RESIDENTS.filter(r=>!r.service).map(r=>r.id),'Measured ambient dialogue'),'Every authored ambient resident measured @'+scale);
+      check(inert()===before,'Ambient dialogue and presentation mutate no game state @'+scale);
+      for(const id of ['mornay_bram_fen','mornay_tavi_rusk','mornay_nessa_quill','mornay_yara_kelm','mornay_jessa_nair','mornay_edrin_saye','mornay_oren_teal','mornay_benna_lark','mornay_nevin_brack','mornay_otrin_wren']){
         talk(id);capture(id+'-dialogue-'+scale+'x');
         if(id==='mornay_yara_kelm'){
           while(dialogue.open&&dialoguePagePresentation().speakerId!=='esla'){render();press('Enter');}
@@ -216,19 +239,36 @@
         day=dayValue;
         for(const key of ['south_rows_unit_5','south_rows_unit_9']){
           const b=MORNAY_BUILDINGS.find(b=>b.key===key);
-          check(transitionToLocation({mapId:b.mapId,x:240,y:432,state:townState(b.mapId)}),'Scheduled home '+key);
+          placeMornay(b.mapId,'Scheduled home '+key);
           capture(key+'-day-'+dayValue+'-'+scale+'x');
         }
       }
-      for(const id of ['mornay_marit_voss','mornay_corven_dace','mornay_maura_dell']){
-        talk(id);const before=inert();let esla=false;
-        while(dialogue.open){
-          render();if(dialoguePagePresentation().speakerId==='esla'){
-            check(dialoguePagePresentation().styleId==='esla_light_green','Office anger uses Esla green');
-            if(!esla)capture(id+'-esla-'+scale+'x');esla=true;
-          }press('Enter');
+      day=1;
+      // Marit now owns an actual MQ5 audience, then a separate optional MQ6 offer.
+      // Check those transitions explicitly instead of treating her as inert flavour.
+      const reportState=()=>JSON.stringify({quest:MainQuest,flags:QUEST_FLAG_BINDINGS.filter(b=>b.key!=='mq5_report_delivered').map(b=>[b.key,b.get()]),stats,party:persistentParty.serialize(),day});
+      const beforeReport=reportState();check(!mq5_report_delivered&&mornayReport.eligible(),'MQ5 audience ready @'+scale);
+      talk('mornay_marit_voss');check(mornayReport.isActive(),'Marit starts the real report audience');let esla=false,pages=0;
+      while(dialogue.open){
+        check(pages++<100,'Report dialogue terminates');render();check(!mq5_report_delivered,'Report waits for final acknowledgement');
+        if(dialoguePagePresentation().speakerId==='esla'){
+          check(dialoguePagePresentation().styleId==='esla_light_green','Report uses Esla green');
+          if(!esla)capture('mornay_marit_voss-esla-'+scale+'x');esla=true;
+        }press('Enter');
+      }
+      check(esla&&mq5_report_delivered&&!mornayReport.isActive()&&reportState()===beforeReport,'Report completes once without other state changes @'+scale);
+      talk('mornay_marit_voss');check(!mornayReport.isActive()&&greybank_stage===1,'Repeat talk offers the separate Greybank commission');
+      closeDialogue();check(choice.open&&choice.options.includes('Not yet'),'Commission can be declined');
+      const beforeDecline=inert();
+      for(let i=0;i<choice.options.indexOf('Not yet');i++)press('ArrowDown');press('Enter');
+      check(!choice.open&&MainQuest===5&&inert()===beforeDecline,'Declining does not start MQ6 @'+scale);
+      for(const id of ['mornay_corven_dace','mornay_maura_dell']){
+        const before=inert(),resident=MORNAY_RESIDENTS.find(r=>r.id===id);
+        for(let repeat=0;repeat<2;repeat++){
+          talk(id);check(dialogue.pages.flat().join(' ').includes(resident.deliveredText||resident.reportText),'Current office response '+id);
+          capture(id+'-dialogue-'+scale+'x');closeDialogue();
+          check(inert()===before,'Repeatable office conversation '+id);
         }
-        check(esla&&inert()===before,'Repeatable dead-end conversation '+id);
       }
       for(const town of ['calwick','drenwick']){enterTownAt(town,'south');capture('compatibility-'+town+'-'+scale+'x');check(canWalk(player.x,player.y,9),'Earlier town arrival remains walkable '+town);}
     }

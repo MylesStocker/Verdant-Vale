@@ -6,79 +6,79 @@
 
 // Once the reservoir assignment makes Garrick and Dreyfuss's disappearance
 // official, all three Drenwick office staff react to the passing calendar.
-// This is derived entirely from the existing saved `day`, assignment, and body
-// flags: it adds no parallel timer or mutable dialogue state.
+// Knowledge follows the completed basin report, not private body discovery.
+// Existing saved day, assignment and report flags need no additional state.
 function drenwickObserverConcernPages(staffId) {
   if (!reservoir_quest_started) return [];
-  const bodyFound = !!window.gallery_body_found;
+  const deathReported = reservoir_report_filed && !!window.gallery_body_found;
   const phase = day > 20 ? 3 : day > 15 ? 2 : day > 10 ? 1 : 0;
 
   const lines = {
     veth: [
-      bodyFound
+      deathReported
         ? ['“Dreyfuss is accounted for. I dislike the phrase, but it is accurate.”',
            '“Garrick remains overdue. If you find him, word comes here as well as Calwick.”']
         : ['“Garrick and Dreyfuss are overdue. I am still using that word.”',
            '“If you find either man, word comes here as well as Calwick.”'],
-      bodyFound
+      deathReported
         ? ['“Dreyfuss’s death rules out the comforting explanations.”',
            '“Garrick has now missed too many chances to report. I do not think delay explains him.”']
         : ['“Neither Garrick nor Dreyfuss has used a checkpoint, packet boat, or district post.”',
            '“Two careful men do not miss that many chances by accident.”'],
-      bodyFound
+      deathReported
         ? ['“Dreyfuss was pulled under. Garrick walked the same ground and has given us nothing since.”',
            '“At this point, waiting is a decision. I dislike the decision and have nobody qualified to replace it.”']
-        : ['“By now I expect the basin kept Garrick and Dreyfuss from reporting. I no longer expect mere weather did it.”',
+        : ['“Garrick and Dreyfuss are still unaccounted for. I need to know what has kept them from reporting.”',
            '“We have nobody qualified to follow them. That is the fact under all the paperwork.”'],
-      bodyFound
+      deathReported
         ? ['“Dreyfuss has a body and Garrick does not. After day twenty, that is the only distinction the basin has allowed us.”',
            '“I no longer expect Garrick to walk through that door. I keep his file open because expectation is not evidence.”']
-        : ['“Day twenty passed without Garrick or Dreyfuss. A field party missing that long is not delayed.”',
-           '“The basin has them until somebody proves otherwise. The files stay open because paper permits a courtesy that facts do not.”'],
+        : ['“Day twenty passed without word from Garrick or Dreyfuss. I cannot tell you where either man is.”',
+           '“The files stay open. Worry is not evidence, however much of it we have.”'],
     ],
     holt: [
-      bodyFound
+      deathReported
         ? ['“Dreyfuss can be entered as located, deceased. Garrick is still an open field file.”',
            '“One box filled, one blank. It is a poor use for the word progress.”']
         : ['“Garrick and Dreyfuss are both past their reporting dates.”',
            '“The register calls that overdue. The register does not have a column for how worried the clerk is.”'],
-      bodyFound
+      deathReported
         ? ['“I initialed the posting that sent Dreyfuss out. Now I am preparing the line that says he did not return.”',
            '“Garrick’s line is still blank. I check it every morning as though that could alter it.”']
         : ['“I have checked Garrick and Dreyfuss against every incoming packet twice.”',
            '“Nothing was misfiled. I had hoped something was misfiled.”'],
-      bodyFound
+      deathReported
         ? ['“Dreyfuss is a closed life and an unfinished file. Garrick is neither.”',
            '“The distinction used to feel important. It is getting harder to defend.”']
         : ['“There are procedures for a late report and procedures for a recovered body.”',
            '“Garrick and Dreyfuss have given me neither. The space between those procedures is where they are now.”'],
-      bodyFound
+      deathReported
         ? ['“After day twenty I stopped leaving Garrick’s file on the incoming shelf.”',
            '“Dreyfuss has an ending I can enter. Garrick has only the absence of one. I expect that is what I will keep.”']
         : ['“Day twenty passed. I moved both files from overdue to unresolved.”',
-           '“Unresolved means we have no ending to enter. It does not mean I believe Garrick and Dreyfuss are still coming back.”'],
+           '“Unresolved means we still do not know where Garrick and Dreyfuss are. I keep checking the incoming packets.”'],
     ],
     sable: [
-      bodyFound
+      deathReported
         ? ['“Dreyfuss’s coat hook is empty now. Nobody has said who cleared it.”',
            '“Garrick’s is still occupied. Nobody has decided whether hope requires leaving it that way.”']
         : ['“Garrick and Dreyfuss left their wet coats here before they took the basin issue.”',
            '“Their hooks are still occupied. It has been long enough that everybody notices and nobody moves them.”'],
-      bodyFound
+      deathReported
         ? ['“Dreyfuss died on an assignment this office issued. Garrick remains somewhere beyond its reach.”',
            '“We continue opening on schedule. Routine is useful until it begins to look like avoidance.”']
         : ['“Veth still calls Garrick and Dreyfuss overdue. Holt still checks the packet basket.”',
            '“I have stopped asking whether anything came in. Their faces answer before they speak.”'],
-      bodyFound
+      deathReported
         ? ['“Finding Dreyfuss did not make Garrick’s absence smaller. It gave it a shape.”',
            '“One man was killed there. We are waiting for the basin to tell us whether it kept the other.”']
         : ['“Garrick and Dreyfuss went into the basin and the office has received only silence.”',
-           '“There comes a point when silence is itself the report. I think we passed it.”'],
-      bodyFound
+           '“I keep wondering which road they took, and whether anyone has seen them.”'],
+      deathReported
         ? ['“Dreyfuss is dead. After day twenty, nobody here says Garrick is merely missing unless a form requires it.”',
            '“We keep his desk because clearing it would be a declaration. Leaving it has become one too.”']
-        : ['“After day twenty, ‘missing’ is the courteous word for Garrick and Dreyfuss.”',
-           '“Their desks remain as they left them. We maintain them for the same reason we maintain graves.”'],
+        : ['“After day twenty, we still have no word of Garrick or Dreyfuss.”',
+           '“Their desks remain as they left them. I wish we knew whether to send help, and where.”'],
     ],
   };
   return [lines[staffId][phase]];

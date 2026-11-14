@@ -1,10 +1,12 @@
 'use strict';
+const {beforeWorldFillChunks}=require('../fixtures/world-map-infill-history');
 const {beforeRockyChunks,beforeRockyTiles}=require('../fixtures/rocky-beach-history');
 const assert = require('assert/strict');
 const {createContext} = require('../harness');
 const {sha} = require('../regional-atlas');
 const {J} = require('./317-mainland-navigation.test');
 const before = require('../fixtures/valmere-shore-invariants.json');
+const {beforeWesternChunks} = require('../fixtures/western-map-history');
 const {beforeAccessChunks,beforeAccessEdges,opened}=require('../fixtures/valmere-access-history');
 const {historicalChunks,historicalTiles} = require('../fixtures/mornay-marker-history');
 
@@ -14,7 +16,7 @@ module.exports = {name: 'Valmere shoreline: scenery-only coves preserve Mornay, 
   const changed = new Set(before.changedIds);
   // The later Reedbank village changes exactly one tile and its descriptive
   // note. Prove those values, then compare detached copies to the old fixture.
-  const historical=historicalChunks(beforeAccessChunks(beforeRockyChunks(d.chunks)));
+  const historical=historicalChunks(beforeAccessChunks(beforeRockyChunks(beforeWesternChunks(beforeWorldFillChunks(d.chunks)))));
   // The subsequent Great Fen encounter pass changes only the profile on these
   // existing accessible wilderness chunks. Prove the new assignment before
   // restoring its historical value on the detached snapshot for this audit.

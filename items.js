@@ -12,6 +12,8 @@
 // Inscriptions (type 'inscription') are lore text, never enter the inventory,
 // and are intentionally not registered.
 const ITEM_REGISTRY = {
+  'Torch': {name:'Torch',type:'field',price:5},
+  'Wildseed Tonic': {name:'Wildseed Tonic',type:'buff',randomStatBoost:true,battleOnly:true,price:0},
   // Starting issue (not sold by either shop)
   'Bronze Knife':  { name: 'Bronze Knife',  type: 'weapon',    bonus: 2,  price: 80  },
   // Cutaway profiles only: ordinary equipment, no canonical grants or stock.
@@ -33,6 +35,13 @@ const ITEM_REGISTRY = {
   'Shadow Cloak':   { name: 'Shadow Cloak',   type: 'armor',     bonus: 8,  price: 560 },
   'Mithril Shield': { name: 'Mithril Shield', type: 'shield',    bonus: 6,  price: 440 },
   'Wraithband':     { name: 'Wraithband',     type: 'accessory', bonus: 4,  price: 400 },
+  // Mornay work gear improves the early kit without replacing Esla's issued
+  // weapon, coat or shield. The plain bangle trades Fen Mask's poison ward
+  // (or Amethyst Bangle's curse ward) for more speed; it grants no protection.
+  'Riveted Cutlass': { name:'Riveted Cutlass', type:'weapon', bonus:11, price:420 },
+  'Quilted Coat': { name:'Quilted Coat', type:'armor', bonus:7, price:340 },
+  'Braced Buckler': { name:'Braced Buckler', type:'shield', bonus:5, price:280 },
+  'Hauler’s Bangle': { name:'Hauler’s Bangle', type:'accessory', bonus:7, price:450 },
   // Chest-only items (not sold in any shop)
   'Warden Blade':   { name: 'Warden Blade',   type: 'weapon',    bonus: 10, price: 440 },
   // One combat use strikes every living enemy: 60 minus DEF, floored at 50.
