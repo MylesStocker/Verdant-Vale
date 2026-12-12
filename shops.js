@@ -48,3 +48,33 @@ const SHOP_REGISTRY = {
 window.MERCHANT_STOCK  = MERCHANT_STOCK;
 window.TRAVELLER_STOCK = TRAVELLER_STOCK;
 window.SHOP_REGISTRY   = SHOP_REGISTRY;
+
+// Repeatable quantity choice for small dialogue-run vendors. No stock, quantity
+// or callback state is persisted; the final purchase rechecks the actual seller.
+const quantityPurchase=(()=>{
+  let active=null;
+  const nearby=npc=>npc.map===currentContentLocationKey()&&Math.hypot(player.x-npc.x,player.y-npc.y)<TALK_RADIUS;
+  function paint(){
+    const a=active;if(!a)return;
+    choice.title=a.item.name+' · ←/→ quantity';choice.cursor=0;
+    choice.options=['Buy '+a.quantity+' — '+a.quantity*a.item.price+'g','Back'];
+    choice.callbacks=[()=>{
+      if(active!==a||choice.callbacks!==a.callbacks||!nearby(a.npc))return;active=null;
+      const cost=a.quantity*a.item.price;
+      if(stats.gold<cost)openDialogue(a.npc.name,[['“You are short of coin for that many.”']],[a.back]);
+      else {
+        stats.gold-=cost;for(let i=0;i<a.quantity;i++)grantItem(a.item.name);
+        openDialogue(a.npc.name,[[`Bought ${a.quantity} ${a.item.name}. Paid ${cost}g.`]],[a.back]);
+      }
+    },()=>{if(active!==a)return;active=null;if(nearby(a.npc))a.back();}];
+    a.callbacks=choice.callbacks;choice.open=true;
+  }
+  return Object.freeze({
+    open(npc,name,back){const item=ITEM_REGISTRY[name];if(!nearby(npc)||!item||!Number.isSafeInteger(item.price)||item.price<=0)return false;
+      active={npc,item,back,quantity:1};paint();return true;},
+    cancel(){active=null;},
+    handleInput(key){if(!active||!choice.open||choice.callbacks!==active.callbacks)return false;
+      if(!['ArrowLeft','ArrowRight','a','d','A','D'].includes(key))return false;
+      active.quantity=Math.max(1,Math.min(99,active.quantity+(['ArrowRight','d','D'].includes(key)?1:-1)));paint();return true;},
+  });
+})();

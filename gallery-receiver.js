@@ -82,12 +82,16 @@ const galleryReceiverEncounter = (() => {
       endCombat();
       gallery_receiver_defeated = true;
       syncQuestFlagsToWindow();
+      const reward=GALLERY_RECEIVER_TEMPLATES[0],levels=[];
+      stats.xp+=reward.xp; stats.gold+=reward.goldMin;
+      checkLevelUp(levels);
       show([
         ['The larger creature collapses across the foot of the stair.'],
         ['Beneath the folds of its throat, something catches the light: a bronze bridle, driven through the bone and grown over by centuries of flesh.'],
         ['The smaller creatures carry matching thorns at the bases of their skulls. Fine black filaments trail from all three bodies into seams in the old floor.'],
         ['They were not guarding the way in.'],
         ['They were guarding the way out.'],
+        [`Received ${reward.xp} XP and ${reward.goldMin} gold.`], ...levels.map(line=>[line]),
       ], () => { encounter=null; reconcileFormationLabKeys(); });
     } else if (view.phase === 'defeat') {
       if (stats.hp !== 0) throw new Error('Invalid Receiver defeat');

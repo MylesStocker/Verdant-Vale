@@ -22,6 +22,9 @@ module.exports={
   assert.equal(g.run('Math.hypot(player.x-soupMerta.x,player.y-soupMerta.y)<TALK_RADIUS'),true);
   g.run('stats.hp=8;stats.maxHp=20;statusEffects=["poison","muddied"];');
   g.press('Enter');
+    assert.equal(g.run('dialogue.open'),true,'Merta speaks before offering soup');
+    assert.equal(g.run('choice.open'),false);
+    g.press('Enter');
   assert.equal(g.run('choice.open'),true,'ordinary Enter reaches Merta in new position');
   assert.match(g.run('choice.options[0]'),/Sour Mushroom Soup/);
   g.press('Enter');

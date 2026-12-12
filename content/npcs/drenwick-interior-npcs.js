@@ -4,12 +4,19 @@
 // NPC objects moved verbatim from npcs.js SIMPLE_NPCS by the regional-content-split.
 // Loaded BEFORE npcs.js, which spreads these arrays (plus SHARED_NPCS) into SIMPLE_NPCS.
 
-// Once the reservoir assignment makes Garrick and Dreyfuss's disappearance
-// official, all three Drenwick office staff react to the passing calendar.
+// Garrick and Dreyfuss’s absence leads ordinary office conversations from the
+// first visit. Once assigned, concern also follows the passing calendar.
 // Knowledge follows the completed basin report, not private body discovery.
 // Existing saved day, assignment and report flags need no additional state.
 function drenwickObserverConcernPages(staffId) {
-  if (!reservoir_quest_started) return [];
+  if (!reservoir_quest_started) return [{
+    veth:['“There are six people on this office’s staff. Garrick and Dreyfuss are missing. That is a third of us.”',
+      '“If you hear either name on the road, come straight here. We need something firmer than another empty packet.”'],
+    holt:['“Six names on the staff sheet. Two chairs empty, and no word from Garrick or Dreyfuss.”',
+      '“I check every incoming packet before I do anything else. The accounts can wait five minutes.”'],
+    sable:['“Garrick and Dreyfuss are our colleagues. There are only six of us; this office cannot pretend not to notice two missing.”',
+      '“We keep asking the posts whether either man has passed through. Nobody has an answer.”'],
+  }[staffId]];
   const deathReported = reservoir_report_filed && !!window.gallery_body_found;
   const phase = day > 20 ? 3 : day > 15 ? 2 : day > 10 ? 1 : 0;
 
@@ -139,6 +146,7 @@ const DRENWICK_INTERIOR_NPCS = [
     spriteType: 'clerk',
     get dialogue() {
       if (day % 5 === 0) return postMq5CompanionDialogue([
+        ...drenwickObserverConcernPages('veth'),
         ['He’s out of uniform, which takes a moment to register.',
          '“Investigator. Sit if you like.',
          'The district can’t object — it’s shut.”'],
@@ -162,7 +170,7 @@ const DRENWICK_INTERIOR_NPCS = [
          '\u201cI don\u2019t read them closely, but they\u2019re clean.\u201d'],
       ];
       if (fort_quest_stage >= 6 && smugglers_dead && smugglers_execution_day === 0) pages.push(
-        ['\u201cThe district received a report on the fen post south of town.\u201d',
+        ['\u201cThe district received a report on the old fort south of town.\u201d',
          '\u201cTwo dead. You handled it before it reached us.\u201d'],
         ['\u201cPolwick was on our books. Registered rareborn, Empire employed \u2014 not many of those out this far.\u201d',
          'He checks something against a ledger without elaborating.'],
@@ -172,7 +180,7 @@ const DRENWICK_INTERIOR_NPCS = [
          '\u201cBut I appreciate that it came through the correct channel.\u201d']
       );
       else if (fort_quest_stage >= 6 && smugglers_execution_day > 0 && day < smugglers_execution_day) pages.push(
-        ['\u201cThe district received a report on the fen post south of town.\u201d',
+        ['\u201cThe district received a report on the old fort south of town.\u201d',
          '\u201cIt\u2019s been flagged for priority review.\u201d'],
         ['\u201cPolwick, if it\u2019s the name I\u2019m thinking of \u2014 registered rareborn, Empire employed.',
          'Not many of those out this far.\u201d',
@@ -181,7 +189,7 @@ const DRENWICK_INTERIOR_NPCS = [
          '\u201cBut I appreciate that it came through the correct channel.\u201d']
       );
       else if (fort_quest_stage >= 6 && smugglers_execution_day > 0 && day >= smugglers_execution_day) pages.push(
-        ['\u201cThe fen post matter is closed.\u201d',
+        ['\u201cThe old fort matter is closed.\u201d',
          '\u201cThe district doesn\u2019t send people out for a clerical error.\u201d'],
         ['\u201cPolwick was registered rareborn, Empire employed.',
          'Whatever he thought the smuggling covered \u2014 the drought, the pay, whatever it was \u2014 it didn\u2019t.\u201d'],
@@ -196,7 +204,7 @@ const DRENWICK_INTERIOR_NPCS = [
         ['\u201cThat road is properly open again.',
          'We had patrol requests backed up.\u201d']
       );
-      pages.push(...drenwickObserverConcernPages('veth'));
+      pages.unshift(...drenwickObserverConcernPages('veth'));
       return postMq5CompanionDialogue(pages, 'veth', [
         {speakerId:'veth',lines:['“Calwick’s escalation reached this desk. It says the matter exceeded both offices.”']},
         {speakerId:'esla',lines:[mq5_report_delivered ? '“Mornay has the request and Lély’s account now. No people have been assigned.”' : '“That is accurate. Mornay gets the sealed report and our firsthand account.”']},
@@ -221,6 +229,7 @@ const DRENWICK_INTERIOR_NPCS = [
     spriteType: 'clerk',
     get dialogue() {
       if (day % 5 === 0) return postMq5CompanionDialogue([
+        ...drenwickObserverConcernPages('holt'),
         ['\u201cThe batch is still open. The countersignature still hasn\u2019t come.\u201d',
          '\u201cBut it is Dayoff.',
          'So today, that is somebody else\u2019s tragedy.\u201d'],
@@ -237,16 +246,7 @@ const DRENWICK_INTERIOR_NPCS = [
         ['\u201cIf the countersignature arrives after the period closes, it doesn\u2019t retroactively close the period.\u201d',
          '\u201cI\u2019ve explained this. I\u2019ll explain it again.\u201d'],
       ];
-      // Ordinary office context before the reservoir assignment: both of the
-      // district office's field investigators happen to be away at the same
-      // time. Deliberately ambient -- no quest flag, and no foreshadowing of
-      // what actually became of Garrick and Dreyfuss (that is the later,
-      // reservoir_quest_started-gated material below).
-      if (!reservoir_quest_started) pages.push(
-        ['\u201cBoth our field investigators are out at once this week \u2014 field assignments, the far side of the district.\u201d',
-         '\u201cSo it\u2019s the officer and me minding the desks. Come to see a field man and you\u2019ve come on the wrong week.\u201d']
-      );
-      pages.push(...drenwickObserverConcernPages('holt'));
+      pages.unshift(...drenwickObserverConcernPages('holt'));
       return postMq5CompanionDialogue(pages, 'holt', [
         {speakerId:'holt',lines:['“Garrick and Dreyfuss are still open in our field ledger. Now your names are on the outward register.”']},
         {speakerId:'esla',lines:['“Ours have a destination and a return line. Keep both blank until we earn them.”']},
@@ -275,6 +275,8 @@ const DRENWICK_INTERIOR_NPCS = [
         ['\u201cFirst impression of Drenwick: the canal is bigger than the maps suggest.\u201d',
          '\u201cThe streets are quieter than the canal. I\u2019d stay another day to see if it opens up.\u201d'],
       ];
+      pages.push(['“Thornbacks? Put your sword away when one curls up. Those spines turn a close strike aside, then catch you on the way back.”'],
+        ['“Throw a knife or a sapper’s charge instead. You can buy throwing knives in Calwick. Look a creature over before swinging; anything with that sort of guard wants you close.”']);
       // Inn-rumor seeding for the MQ4 assignment -- travellers carry talk.
       if (reservoir_quest_started) pages.push(
         ['\u201cCoachman on the east road had a story. The basin office north of here keeps two observers on the books \u2014 Garrick and Dreyfuss, he named them.\u201d',
@@ -349,6 +351,7 @@ const DRENWICK_INTERIOR_NPCS = [
     spriteType: 'clerk',
     get dialogue() {
       if (day % 5 === 0) return postMq5CompanionDialogue([
+        ...drenwickObserverConcernPages('sable'),
         ['\u201cYes. Even this desk takes the fifth day.\u201d',
          '\u201cThe Registry\u2019s northeast office doesn\u2019t answer on Dayoff either.',
          'I checked once, early in the posting. Only once.\u201d'],
@@ -367,7 +370,7 @@ const DRENWICK_INTERIOR_NPCS = [
         ['\u201cRareborn dispersal in the wetland settlements is difficult to reach.\u201d',
          '\u201cWe have outstanding compliance checks in four outlying sites. Getting there is the issue, not the filing.\u201d'],
       ];
-      pages.push(...drenwickObserverConcernPages('sable'));
+      pages.unshift(...drenwickObserverConcernPages('sable'));
       return postMq5CompanionDialogue(pages, 'sable', [
         {speakerId:'sable',lines:['“Officer Jonbur. Calwick has finally sent its Registration Officer into the field.”']},
         {speakerId:'esla',lines:['“Temporarily. Try not to reorganize the district before I get back.”']},

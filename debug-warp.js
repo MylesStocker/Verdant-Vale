@@ -307,13 +307,13 @@ function getDebugWarpDestinations() {
   return all;
 }
 
-// Player-facing warp destinations (the Warp Stone reward). A curated subset of
-// the full catalog: towns and outdoor/overworld only — never interiors, dungeon
-// floors, or special maps — and never the disabled scenery/water chunks the debug
-// menu greys out. Same destination objects, so debugWarpToDestination() handles
-// them unchanged.
+// One safe landing per main town. Old saves can also prove a visit by a
+// delivery made in town. A journey between towns never unlocks its endpoint.
 function getPlayerWarpDestinations() {
-  return getDebugWarpDestinations().filter((d) => (d.category === 'town' || d.category === 'outdoor') && !d.disabled);
+  const ids=['town:calwick_south'];
+  if(warp_town_visits&1 || dispatch_delivered || (inTown&&currentTownId==='drenwick'))ids.push('town:drenwick_civic');
+  if(warp_town_visits&2 || mq5_report_delivered || (inTown&&currentTownId==='mornay'))ids.push('town:mornay_west_gate');
+  return ids.map(debugDestinationById);
 }
 
 function debugDestinationById(destinationId) {

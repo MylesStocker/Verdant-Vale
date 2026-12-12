@@ -17,8 +17,7 @@ It has no attack variance, critical roll or ordinary Attack evasion roll. It
 uses the same defensive/capability path as Null/Rainbow, not the projectile Item
 or melee path. No new elemental resistance model is introduced.
 
-Level-11 Esla has 16 base Attack plus 12 from the recruitment Dragon Blade:
-28 effective Attack. Against a plain enemy with the following defence,
+Level-11 Esla has 28 effective Attack, including 12 from her Reed Sabre. Against a plain enemy with the following defence,
 her noncritical Attack varies over `max(1, round(28 * [0.8,1.2) - defence))`.
 
 | Enemy defence | Noncritical Attack range | Seed Dart |

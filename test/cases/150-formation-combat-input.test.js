@@ -3,7 +3,7 @@
 const assert=require('assert/strict');
 const fs=require('fs');
 const path=require('path');
-const {createContext,scriptOrderFromIndexHtml}=require('../harness');
+const {createContext,scriptOrderFromIndexHtml}=require('../fixtures/historical-combat-context');
 const ROOT=path.join(__dirname,'../..');
 const INPUT=fs.readFileSync(path.join(ROOT,'input.js'),'utf8');
 const checks=[];

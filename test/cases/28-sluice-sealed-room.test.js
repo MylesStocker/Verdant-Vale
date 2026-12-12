@@ -73,14 +73,14 @@ module.exports = {
     const topNames = g.run('JSON.stringify(currentEncounterPool().map(t => t.name).sort())');
     assert.equal(topNames, JSON.stringify(['Marsh Wisp', 'Sluice Slime']), 'top floor is Marsh Wisp + Sluice Slime');
     assert.equal(g.run("currentEncounterPool().some(t => t.name === 'Briar Hound')"), false, 'no Briar Hound in the sluice (it is a Vale creature)');
-    // The Sluice Slime is on par with the Marsh Wisp: same easy tier, distinct id.
+    // The Slime remains the gentle exception; the Wisp now threatens starter armour.
     const wisp  = JSON.parse(g.run("JSON.stringify(SLUICE_TOP_ENEMY_TEMPLATES.find(t => t.name === 'Marsh Wisp'))"));
     const slime = JSON.parse(g.run("JSON.stringify(SLUICE_TOP_ENEMY_TEMPLATES.find(t => t.name === 'Sluice Slime'))"));
     assert.ok(slime, 'Sluice Slime exists in the top-floor pool');
     assert.equal(slime.id, 'enemy_sluice_slime', 'Sluice Slime has its stable id');
     assert.notEqual(wisp.id, slime.id, 'the two top-floor enemies have distinct ids');
-    assert.equal(slime.atk, wisp.atk, 'Sluice Slime hits as softly as the Marsh Wisp');
-    assert.ok(Math.abs(slime.hp - wisp.hp) <= 4, 'Sluice Slime HP is within a first-fight margin of the Marsh Wisp');
+    assert.ok(slime.atk < wisp.atk, 'Sluice Slime hits more softly than the Marsh Wisp');
+    assert.ok(slime.hp < wisp.hp, 'Sluice Slime is less durable than the strengthened Marsh Wisp');
     assert.ok(slime.hp <= 16, 'Sluice Slime is low-HP (easy tier)');
     assert.equal(g.run("!!ENEMY_SPRITE_DISPATCH['enemy_sluice_slime']"), true, 'Sluice Slime has a dedicated battle sprite (id-keyed)');
     assert.equal(g.run("window.ENEMY_TEMPLATE_REGISTRY['enemy_sluice_slime'] === SLUICE_TOP_ENEMY_TEMPLATES[1]"), true, 'Sluice Slime is in the enemy registry');

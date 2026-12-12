@@ -482,9 +482,9 @@ const LIGHTHOUSE_TABLE   = { x: 5.5 * TILE, y: 5.5 * TILE };
 const LIGHTHOUSE_CABINET = { x: 5.5 * TILE, y: 7.5 * TILE };
 const LIGHTHOUSE_LENS    = { x: 8.5 * TILE, y: 5.5 * TILE };
 const LIGHTHOUSE_BED     = { x: 9.5 * TILE, y: 7.5 * TILE };
-// First-floor (Landing 1) warped drawer — searchable furniture on the 3×3 landing
-// footprint (r7 c8 floor cell), holds one Sapper Charge once (lighthouse_drawer_looted).
-const LIGHTHOUSE_DRAWER  = { x: 8.5 * TILE, y: 7.5 * TILE };
+// Landing 1 wall lamp — its hollow bracket conceals the existing one-time charge.
+// East wall beside the upper step. Retains lighthouse_drawer_looted for save compatibility.
+const LIGHTHOUSE_WALL_LAMP = { x: 9 * TILE + 4, y: 6.5 * TILE };
 
 // ── Regional chunk definitions (Thornmere) ───────────────────────────────────
 // Authored authority for this file's placed regional chunks. data.js merges the

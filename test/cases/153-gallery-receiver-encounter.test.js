@@ -238,12 +238,12 @@ test('canonical render/input reuse the immutable session and one resolution per 
   g.press('Escape');assert.equal(view(g).phase,'awaiting_action');
 });
 
-test('victory/reveal finalize once, grant no reward, retain HP and allow exploration and exit',()=>{
+test('victory/reveal finalize once, award the encounter purse and XP and allow exploration and exit',()=>{
   const g=fresh();enter(g);const xp=g.run('stats.xp'),gold=g.run('stats.gold'),items=J(g,'stats.items');
   g.run(`applyKillRewards=()=>{throw Error('no formation reward');};`);win(g);
   assert.equal(g.run('galleryReceiverEncounter.getView().collapsed'),true);
   assert.equal(g.run('combat.mode'),null);assert.equal(view(g),null);assert.equal(g.run('combat.active'),false);
-  assert.equal(g.run('stats.xp'),xp);assert.equal(g.run('stats.gold'),gold);assert.deepEqual(J(g,'stats.items'),items);
+  assert.equal(g.run('stats.xp'),xp+500);assert.equal(g.run('stats.gold'),gold+500);assert.deepEqual(J(g,'stats.items'),items);
   assert.match(g.run('dialogue.pages.flat().join(" ")'),/bronze bridle.*matching thorns.*guarding the way out/s);
   const hp=g.run('stats.hp');closeDialogue(g);assert.equal(g.run('galleryReceiverEncounter.isLocked()'),false);
   assert.equal(g.run('stats.hp'),hp);assert.equal(g.run('galleryReceiverEncounter.getView()'),null);
@@ -309,6 +309,10 @@ for(const [clues,gold,item] of [[0,20,null],[1,75,null],[3,150,'Elixir'],[6,250,
     const g=fresh();g.run(`window.gallery_body_found=true;gallery_receiver_defeated=true;MainQuest=3;stats.items=[];stats.gold=0;
       ['satchel','notebook','visitor','survey','silt','gauge','reliefs','stair'].forEach((s,i)=>window['gallery_clue_'+s]=i<${clues});reportBasinFindings();var rewardCallback=dialogue.callbacks[0];`);
     closeDialogue(g);g.run('rewardCallback();reportBasinFindings();');
+    assert.deepEqual(J(g,'[stats.gold,basin_pay_slip,stats.items.length]'),[0,gold,0]);
+    g.run("day=1;debugWarpToDestination('interior:calwick_office');saveGame();basin_pay_slip=0;loadGame();var petra=SIMPLE_NPCS.find(n=>n.id==='petra');player.x=petra.x;player.y=petra.y+20;interactCalwickOffice();var redeem=dialogue.callbacks[0]");
+    closeDialogue(g);g.run('redeem()');
+    assert.equal(g.run('basin_pay_slip'),0);
     assert.equal(g.run('stats.gold'),gold);assert.equal(g.run('MainQuest'),4);assert.equal(g.run('reservoir_report_filed'),true);
     if(item)assert.equal(g.run('stats.items.filter(i=>i.name==='+JSON.stringify(item)+').length'),1);
   });
@@ -318,7 +322,7 @@ test('body-gated Receiver victory permits the remaining MQ4 report progression',
   const g=fresh();g.run('MainQuest=3;stats.gold=0;');enter(g);win(g);closeDialogue(g);
   g.run('reportBasinFindings();');closeDialogue(g);
   assert.deepEqual(J(g,'[window.gallery_body_found,gallery_receiver_defeated,reservoir_report_filed,MainQuest,stats.gold]'),
-    [true,true,true,4,20]);
+    [true,true,true,4,500]);
 });
 
 test('armed player Warp Stone cannot bypass the ambush; debug warp remains available',()=>{
@@ -337,7 +341,7 @@ test('only the two Labs, Receiver and private persistent bridge initialize forma
       file==='combat.js'?2:['formation-lab.js','party-combat-lab.js','gallery-receiver.js'].includes(file)?1:0,file);
   }
   const source=fs.readFileSync(path.join(__dirname,'../../gallery-receiver.js'),'utf8');
-  assert.doesNotMatch(source,/Math\.random|applyKillRewards\(|stats\.hp\s*=|\.xp\s*\+=|\.gold\s*\+=|formationCombatLab\.(start|runOperation|exit)/);
+  assert.doesNotMatch(source,/Math\.random|applyKillRewards\(|stats\.hp\s*=|formationCombatLab\.(start|runOperation|exit)/);
 });
 
 test('ordinary singleton victory hands off without duplicate rewards or altered residue rules',()=>{

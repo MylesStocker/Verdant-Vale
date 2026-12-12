@@ -1,0 +1,25 @@
+{
+  "method": "Built-in image_gen",
+  "type": "photorealistic concept references; not 3D renders",
+  "images": {
+    "wide.png": {
+      "width": 1672,
+      "height": 941,
+      "sha256": "e0182847bb29fcdba465c541b4995f26906922ed45578a0ee25bcd8321af0e33"
+    },
+    "close-up.png": {
+      "width": 1672,
+      "height": 941,
+      "sha256": "87c73903e3056bd7a800790a7ec6919669f82751f0a3f259d5e34fc1169e3177"
+    }
+  },
+  "existing_files_verified_unchanged": 1655,
+  "existing_files_changed": [],
+  "source_reference_unchanged": true,
+  "visual_inspection": "Both generated stills inspected in tool output; user approval pending",
+  "animation_created": false,
+  "game_files_changed": false,
+  "regression": "Not rerun for image-only additions",
+  "committed": false,
+  "pushed": false
+}

@@ -14,7 +14,7 @@ module.exports={
   g.run('ctx.measureText=function(text){return {width:String(text).length*7}}');
   g.run('openDialogue("",[[]]);setSpeakerDialoguePages([{speakerId:"esla",lines:["“Yes.” She sets down her pen. “Go on.”"]}]);tick=32');
   let rows=paint(g,0),runs=body(rows);
-  assert.deepEqual(runs.map(r=>[r.text,r.color]),[['“Yes.”','#a8e89c'],[' She sets down her pen. ','#ccd8cc'],['“Go on.”','#a8e89c']]);
+  assert.deepEqual(runs.map(r=>[r.text,r.color]),[['“Yes.”','#a8e89c'],[' She sets down her pen. ','#92999f'],['“Go on.”','#a8e89c']]);
   assert.equal(rows.find(r=>r.text==='Esla').color,'#8ac8d8');
   assert.equal(rows.find(r=>r.text==='[ close ]').color,'#8ac8d8');
   g.run('ctx.font=DIALOGUE_TEXT_STYLES.esla_light_green.bodyFont');
@@ -33,26 +33,26 @@ module.exports={
    rows=paint(g,i);runs=body(rows);const speaker=g.run('dialoguePagePresentation().speakerId');
    if(speaker==='esla'){
     for(const run of runs){
-     if(run.text.includes('She folds the map.')){assert.equal(run.color,'#ccd8cc');foundNarration=true;}
+     if(run.text.includes('She folds the map.')){assert.equal(run.color,'#92999f');foundNarration=true;}
      else assert.equal(run.color,'#a8e89c',run.text);
     }
     if(i>0&&runs.some(r=>r.text.startsWith('forward')))foundContinuation=true;
    }
-   if(speaker===null)assert.ok(runs.every(r=>r.color==='#ccd8cc'),'null speaker never infers Esla from quotes');
-   if(speaker==='sera')assert.ok(runs.every(r=>r.color==='#40243f'),'other authored style unchanged');
+   if(speaker===null)assert.ok(runs.every(r=>r.color==='#92999f'),'null speaker never infers Esla from quotes');
+   if(speaker==='sera'){assert.ok(runs.some(r=>r.color==='#40243f'),'Sera speech retains its colour');assert.ok(runs.some(r=>r.color==='#6c6669'),'Sera narration is grey on her light box');}
   }
   assert.ok(foundContinuation);assert.ok(foundNarration);
   // Quotation context can also cross adjacent Esla authored pages.
   g.run('openDialogue("",[[]]);setSpeakerDialoguePages([{speakerId:"esla",lines:["“Not finished"]},{speakerId:"esla",lines:["yet.” She nods."]}]);tick=32');
   paint(g,0);runs=body(paint(g,1));
-  assert.deepEqual(runs.map(r=>[r.text,r.color]),[['yet.”','#a8e89c'],[' She nods.','#ccd8cc']]);
+  assert.deepEqual(runs.map(r=>[r.text,r.color]),[['yet.”','#a8e89c'],[' She nods.','#92999f']]);
   const before=g.run('JSON.stringify({dialogue,flags:QUEST_FLAG_BINDINGS.map(b=>b.get()),day,player,party:persistentParty.serialize()})');
   paint(g,1);paint(g,0);paint(g,1);
   assert.equal(g.run('JSON.stringify({dialogue,flags:QUEST_FLAG_BINDINGS.map(b=>b.get()),day,player,party:persistentParty.serialize()})'),before,'repeated rendering does not alter dialogue or gameplay state');
   // The helper derives paint data without changing frozen authored inputs.
   const authored=Object.freeze(['“Hello.” She nods.']);
   const beforeHelper=JSON.stringify(authored);
-  g.run('eslaDialogueVisualRuns('+JSON.stringify(authored)+',[['+JSON.stringify(authored[0])+']])');
+  g.run('dialogueVisualRuns('+JSON.stringify(authored)+',[['+JSON.stringify(authored[0])+']],DIALOGUE_TEXT_STYLES.esla_light_green)');
   assert.equal(JSON.stringify(authored),beforeHelper);
  }
 };

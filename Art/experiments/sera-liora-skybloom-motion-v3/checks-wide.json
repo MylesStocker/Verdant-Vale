@@ -1,0 +1,86 @@
+{
+  "mode": "wide",
+  "renderer": {
+    "renderer": "webgl inverse displacement",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "periodSeconds": 3,
+    "note": "Visible upper-body sway, rigid head translation and hair motion. Hands and feet pinned; heads intentionally move."
+  },
+  "frames": 72,
+  "fps": 24,
+  "checks": "Protected anchors unchanged in wide and close views; torso/hair actually move; disabled motion static; all 72 reverse-order renders deterministic",
+  "samples": [
+    {
+      "frame": 18,
+      "protectedChangedPixels": {
+        "linkedHands": 0,
+        "railHand": 0,
+        "architecture": 0,
+        "canopyLeft": 0,
+        "canopyRight": 0,
+        "feet": 0
+      },
+      "torsoChangedPixels": 3698,
+      "hairChangedPixels": 1417
+    },
+    {
+      "frame": 36,
+      "protectedChangedPixels": {
+        "linkedHands": 0,
+        "railHand": 0,
+        "architecture": 0,
+        "canopyLeft": 0,
+        "canopyRight": 0,
+        "feet": 0
+      },
+      "torsoChangedPixels": 1582,
+      "hairChangedPixels": 1465
+    },
+    {
+      "frame": 54,
+      "protectedChangedPixels": {
+        "linkedHands": 0,
+        "railHand": 0,
+        "architecture": 0,
+        "canopyLeft": 0,
+        "canopyRight": 0,
+        "feet": 0
+      },
+      "torsoChangedPixels": 3736,
+      "hairChangedPixels": 1467
+    },
+    {
+      "frame": 71,
+      "protectedChangedPixels": {
+        "linkedHands": 0,
+        "railHand": 0,
+        "architecture": 0,
+        "canopyLeft": 0,
+        "canopyRight": 0,
+        "feet": 0
+      },
+      "torsoChangedPixels": 3408,
+      "hairChangedPixels": 1314
+    }
+  ],
+  "framesWithHeadMotion": [
+    {
+      "frame": 18,
+      "changedFacePixels": 3036
+    },
+    {
+      "frame": 36,
+      "changedFacePixels": 1641
+    },
+    {
+      "frame": 54,
+      "changedFacePixels": 3084
+    },
+    {
+      "frame": 71,
+      "changedFacePixels": 2789
+    }
+  ],
+  "distinctCharacterOnlyFrames": 72
+}

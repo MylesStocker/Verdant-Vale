@@ -29,7 +29,7 @@
   capture('southern-pastures',-16,150,80,45,.5);
   capture('southern-moraine',144,135,128,60,.25);
   capture('southeastern-valley',336,150,160,45,.25);
-  check(Object.keys(REGIONAL_CHUNK_CATALOG).length===1230,'complete 41 by 30 rectangle');
+  check(Object.keys(REGIONAL_CHUNK_CATALOG).length===1692,'complete 47 by 36 rectangle');
   check(JSON.stringify({world:regionalWorldPosition(),x:player.x,y:player.y,map:mapIdForRef(activeMap)})===original,'scenery renders preserve canonical state');
   for(const legacy of [false,true]){forceLegacyRegionalView=legacy;render();check(JSON.stringify({world:regionalWorldPosition(),x:player.x,y:player.y,map:mapIdForRef(activeMap)})===original,'normal render preserves state in '+(legacy?'legacy':'continuous')+' mode');}
   check(validateGameData().errors===0,'game-data validation');check(result.errors.length===0,'no browser errors');result.ok=true;

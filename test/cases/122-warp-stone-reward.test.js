@@ -28,6 +28,10 @@ module.exports = {
       g2.run('window.gallery_body_found=true;gallery_receiver_defeated=true;reservoir_report_filed=false; stats.items=[]; stats.gold=0; dialogue.open=false;');
       g2.run('reportBasinFindings();');
       for (let i = 0; i < 40; i++) g2.press('Enter');
+      assert.equal(g2.run('stats.gold'),0,'filing issues a slip without paying');
+      g2.run("debugWarpToDestination('interior:calwick_office');var clerk=SIMPLE_NPCS.find(n=>n.id==='petra');player.x=clerk.x;player.y=clerk.y+20;day=1;interactCalwickOffice()");
+      assert.equal(g2.run('dialogue.name'),'Petra');
+      while(g2.run('dialogue.open'))g2.press('Enter');
       return g2;
     }
     const thorough = fileReport(['gallery_clue_satchel','gallery_clue_notebook','gallery_clue_visitor','gallery_clue_survey','gallery_clue_silt','gallery_clue_gauge']); // 6 clues
@@ -42,10 +46,16 @@ module.exports = {
     assert.equal(g.run("getSpecialItemInspectAction('Warp Stone')"), 'warp', 'inspecting the Warp Stone triggers the warp action');
     assert.equal(g.run("getSpecialItemInspectAction('Letter from Netto')"), null, 'ordinary special items have no action (they read)');
     const cats = JSON.parse(g.run("JSON.stringify(Array.from(new Set(getPlayerWarpDestinations().map(function(d){return d.category;}))).sort())"));
-    assert.deepEqual(cats, ['outdoor', 'town'], 'player warp offers only towns + overworld');
+    assert.deepEqual(cats, ['town'], 'player warp offers main towns only');
     assert.equal(g.run("getPlayerWarpDestinations().some(function(d){return d.disabled;})"), false, 'no disabled scenery chunks are offered');
     assert.ok(g.run("getPlayerWarpDestinations().length < getDebugWarpDestinations().length"), 'it is a curated subset of the debug catalog');
 
+    const ids=()=>JSON.parse(g.run('JSON.stringify(getPlayerWarpDestinations().map(d=>d.id))'));
+    assert.deepEqual(ids(),['town:calwick_south']);
+    g.run("enterTownAt('drenwick','south');enterTown();saveGame();warp_town_visits=0;loadGame()");
+    assert.deepEqual(ids(),['town:calwick_south','town:drenwick_civic']);
+    g.run("enterTownAt('mornay','east_gate');enterTown()");
+    assert.deepEqual(ids(),['town:calwick_south','town:drenwick_civic','town:mornay_west_gate']);
     // ── 4. Inspecting it in the notebook opens the player warp menu. ─────────
     g.run("stats.items=[]; grantItem('Warp Stone'); stats.items[0].questItem=true; stats.items[0].keyItem=true;");
     const notes = JSON.parse(g.run('JSON.stringify(getActiveQuestNotes())'));

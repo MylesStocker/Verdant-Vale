@@ -2,7 +2,7 @@
 const assert=require('assert/strict');
 const {createContext}=require('../harness');
 const {sha}=require('../regional-atlas');
-const {beforeWorldBorderChunks,beforeWorldBorderMetadata}=require('../fixtures/world-border-history');
+const {beforeThreeChunkExpansion,beforeWorldBorderChunks,beforeWorldBorderMetadata}=require('../fixtures/world-border-history');
 const before=require('../fixtures/world-border-before.json');
 const {beforeShingleChunks}=require('../fixtures/shingle-underpass-history');
 const manifest=require('../../Art/qa/world-border-expansion/added-chunks.json');
@@ -22,9 +22,10 @@ module.exports={name:'World border: exact 41 by 30 scenery ring, preserved world
  assert.equal(sha(d.edges),before.edgesSha256,'structural graph unchanged');
  assert.equal(sha(d.tiles),before.tilesSha256,'tile properties and IDs unchanged');
  assert.equal(sha(beforeWorldBorderMetadata(d.metadata,d.chunks)),before.metadataSha256,'all preexisting runtime metadata unchanged');
+ d.chunks=beforeThreeChunkExpansion(d.chunks);
  const oldById=new Map(old.map(c=>[c.mapId,c])),added=d.chunks.filter(c=>!oldById.has(c.mapId));
  assert.equal(old.length,1092);assert.equal(added.length,138);assert.equal(d.chunks.length,1230);
- assert.equal(J('Object.keys(MAP_CATALOG).length'),1509);
+ assert.equal(J('Object.keys(MAP_CATALOG).length'),1978);
  assert.equal(d.chunks.filter(c=>c.playerAccessible!==false).length,489);
  assert.equal(d.chunks.filter(c=>c.allowRandomEncounters!==false).length,469);
  const at=new Map(d.chunks.map(c=>[c.chunkX+','+c.chunkY,c]));assert.equal(at.size,1230);

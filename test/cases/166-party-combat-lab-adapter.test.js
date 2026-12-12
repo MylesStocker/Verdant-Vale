@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('assert/strict'),fs=require('fs'),path=require('path');
-const {createContext,scriptOrderFromIndexHtml}=require('../harness');
+const {createContext,scriptOrderFromIndexHtml}=require('../fixtures/historical-combat-context');
 const ROOT=path.join(__dirname,'../..'),checks=[],test=(name,run)=>checks.push({name,run}),HIT=[0.5,0.99,0.99];
 const J=(g,s)=>JSON.parse(g.run('JSON.stringify('+s+')'));
 const view=g=>J(g,'partyCombatLab.getView()');

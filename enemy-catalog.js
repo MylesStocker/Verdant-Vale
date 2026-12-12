@@ -40,26 +40,26 @@ const PALE_SENTRY_TEMPLATE = {
 };
 
 // ─── MQ5 road: Travellers' Rise ambush ───────────────────────────────────────
-// Scripted-only fixed formation. The humans are dangerous support; the
-// conditioned Hollow owns roughly half the formation's HP and retains the
-// ordinary Hollow's established Brace capability.
+// Tuned for level-9 Lély and level-11 Esla in the best pre-ferry field gear.
+// The Highwayman is quick, the Handler is the softer target, and the Hollow
+// is slow and can Brace. Only the two humans carry coin.
 const ROAD_IMPOSTOR_TEMPLATE = {
-  id:'enemy_road_impostor',name:'Highwayman',hp:58,maxHp:58,atk:19,def:7,spd:11,
-  xp:45,goldMin:10,goldMax:18,
+  id:'enemy_road_impostor',name:'Highwayman',hp:96,maxHp:96,atk:31,def:8,spd:17,
+  xp:300,goldMin:180,goldMax:180,
 };
 const BRIDLED_HOLLOW_TEMPLATE = {
-  id:'enemy_bridled_hollow',name:'Bridled Hollow',hp:120,maxHp:120,atk:25,def:12,spd:7,
-  xp:120,goldMin:0,goldMax:0,defendChance:0.20,
+  id:'enemy_bridled_hollow',name:'Bridled Hollow',hp:176,maxHp:176,atk:39,def:22,spd:8,
+  xp:650,goldMin:0,goldMax:0,defendChance:0.20,
 };
 const FEN_HANDLER_TEMPLATE = {
-  id:'enemy_fen_handler',name:'Fen Handler',hp:62,maxHp:62,atk:20,def:8,spd:10,
-  xp:50,goldMin:12,goldMax:22,
+  id:'enemy_fen_handler',name:'Fen Handler',hp:80,maxHp:80,atk:30,def:8,spd:14,
+  xp:250,goldMin:120,goldMax:120,
 };
 
 // Gallery formation boss stats. Coordination is owned by formationRounds below.
-// No per-member awards: the report remains the reward.
+// The leader carries the fixed victory reward for the whole encounter.
 const GALLERY_RECEIVER_TEMPLATES = [
-  {id:'enemy_gallery_receiver', name:'The Receiver', hp:300, maxHp:300, atk:36, def:12, spd:6, xp:0, goldMin:0, goldMax:0},
+  {id:'enemy_gallery_receiver', name:'The Receiver', hp:300, maxHp:300, atk:36, def:12, spd:6, xp:500, goldMin:500, goldMax:500},
   {id:'enemy_gallery_caller', name:'The Caller', hp:105, maxHp:105, atk:30, def:6, spd:14, xp:0, goldMin:0, goldMax:0},
   {id:'enemy_gallery_keeper', name:'The Keeper', hp:135, maxHp:135, atk:28, def:10, spd:8, xp:0, goldMin:0, goldMax:0},
 ];

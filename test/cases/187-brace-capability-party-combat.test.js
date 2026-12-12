@@ -36,7 +36,8 @@ const hit=()=>[.5,.99,.99],guardHit=()=>[.5,.99];
 // N-1 initiative draws and the exact execution suffix supplied by each test.
 function round(g,body,{braceSlots=[0,1,2],order='allies',targetRoll=0}={}){
   const v=view(g),allies=v.party.filter(m=>m.hp>0),enemies=v.enemies.filter(m=>m.hp>0),prefix=[];
-  for(const e of enemies){const eligible=e.defendChance>0&&v.allyActions.some(a=>a.type==='attack'&&a.targetId===e.instanceId);
+  for(const e of enemies){if(e.id==='enemy_bone_guard')prefix.push(.99); // Decline Throw Bone, then test ordinary Brace.
+    const eligible=e.defendChance>0&&v.allyActions.some(a=>a.type==='attack'&&a.targetId===e.instanceId);
     const selected=eligible&&braceSlots.includes(e.slot);if(eligible)prefix.push(selected?0:.99);
     if(!selected&&allies.length>1)prefix.push(targetRoll);}
   const initiative=Array(allies.length+enemies.length-1).fill(order==='allies'?0:.999999);
@@ -97,18 +98,18 @@ test('duplicate enemies make independent Brace/Attack decisions and exact target
 });
 test('every migrated template executes and renders all historical frames without RNG or live writes',()=>{
   for(const id of Object.keys(BRACERS)){
-    const g=fresh();enter(g,[id]);draft(g);draft(g);const r=round(g,[...guardHit(),...guardHit()]);assert.equal(g.run('used.length'),7,id);
+    const g=fresh();enter(g,[id]);draft(g);draft(g);const r=round(g,[...guardHit(),...guardHit()]);assert.equal(g.run('used.length'),id==='enemy_bone_guard'?8:7,id);
     while(view(g).phase==='playback'){
       const before=state(g),calls=g.run('calls');g.run('drawPartyBattle(canonicalPartyCombat.getView())');assert.equal(state(g),before,id);assert.equal(g.run('calls'),calls,id);input(g,'confirm');
     }
     assert.equal(r.events.filter(e=>e.type==='brace').length,1,id);assert.equal(r.after.enemies[0].braced,false,id);
   }
   const g=fresh(3);enter(g,['enemy_bone_guard','enemy_hollow','enemy_tomb_sentry']);for(let i=0;i<3;i++)draft(g,'attack',i);
-  const r=round(g,[...guardHit(),...guardHit(),...guardHit()]);assert.equal(r.events.filter(e=>e.type==='brace').length,3);assert.equal(g.run('used.length'),14);
+  const r=round(g,[...guardHit(),...guardHit(),...guardHit()]);assert.equal(r.events.filter(e=>e.type==='brace').length,3);assert.equal(g.run('used.length'),15);
 });
 test('legacy probability boundary is strict and an Item-only exchange cannot choose Brace',()=>{
   for(const [id,chance]of Object.entries(BRACERS)){
-    const g=fresh(1);enter(g,[id]);draft(g);const tape=[chance,0,...hit(),...hit()];
+    const g=fresh(1);enter(g,[id]);draft(g);const tape=[...(id==='enemy_bone_guard'?[.99]:[]),chance,0,...hit(),...hit()];
     g.run('var tape='+JSON.stringify(tape)+',used=[];Math.random=()=>{calls++;if(used.length===tape.length)throw Error("extra RNG");const x=tape[used.length];used.push(x);return x;}');input(g,'confirm');
     assert.deepEqual(J(g,'used'),tape,id);assert.equal(J(g,'__braceResult').command.enemyActions[0].brace.selected,false,id);
   }
@@ -124,7 +125,7 @@ test('mixed ordinary/bracing formation keeps ordinary target selection and skips
 test('protection is exchange-wide before and after the scheduled slot, including critical damage but no Curse or evasion',()=>{
   const results=[];
   for(const order of ['allies','enemies']){const g=fresh(1);g.run('stats.atk=20;statusEffects=["cursed"]');enter(g,['enemy_bone_guard']);draft(g);
-    const r=round(g,[.5,0],{order}),e=r.events.find(e=>e.type==='attack');assert.equal(g.run('used.length'),4);
+    const r=round(g,[.5,0],{order}),e=r.events.find(e=>e.type==='attack');assert.equal(g.run('used.length'),5);
     assert.equal(e.brace.unmodifiedDamage,20);assert.equal(e.brace.rolledCritical,true);assert.equal(e.attemptedDamage,10);assert.equal(e.critical,false);assert.equal(e.evaded,false);
     assert.ok(!r.events.some(e=>e.type==='curse_check'));results.push(r.after.enemies[0].hp);
   }assert.deepEqual(results,[36,36]);

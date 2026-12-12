@@ -16,6 +16,11 @@ const ITEM_REGISTRY = {
   'Wildseed Tonic': {name:'Wildseed Tonic',type:'buff',randomStatBoost:true,battleOnly:true,price:0},
   // Starting issue (not sold by either shop)
   'Bronze Knife':  { name: 'Bronze Knife',  type: 'weapon',    bonus: 2,  price: 80  },
+  // Esla brings these from Calwick. They keep the value and combat effects of her original kit.
+  'Reed Sabre': {name:'Reed Sabre',type:'weapon',bonus:12,price:700},
+  'Waxed Field Coat': {name:'Waxed Field Coat',type:'armor',bonus:8,price:560},
+  'Willow Buckler': {name:'Willow Buckler',type:'shield',bonus:6,price:440},
+  'Charcoal Veil': {name:'Charcoal Veil',type:'accessory',bonus:5,price:800,preventsPoison:true},
   // Cutaway profiles only: ordinary equipment, no canonical grants or stock.
   'Fine Sabre': { name:'Fine Sabre', type:'weapon', bonus:28, price:0 },
   'Balanced Staff': { name:'Balanced Staff', type:'weapon', bonus:26, price:0 },
@@ -36,7 +41,7 @@ const ITEM_REGISTRY = {
   'Mithril Shield': { name: 'Mithril Shield', type: 'shield',    bonus: 6,  price: 440 },
   'Wraithband':     { name: 'Wraithband',     type: 'accessory', bonus: 4,  price: 400 },
   // Mornay work gear improves the early kit without replacing Esla's issued
-  // weapon, coat or shield. The plain bangle trades Fen Mask's poison ward
+  // weapon, coat or shield. The plain bangle trades an equipped poison ward
   // (or Amethyst Bangle's curse ward) for more speed; it grants no protection.
   'Riveted Cutlass': { name:'Riveted Cutlass', type:'weapon', bonus:11, price:420 },
   'Quilted Coat': { name:'Quilted Coat', type:'armor', bonus:7, price:340 },
@@ -149,6 +154,11 @@ const ITEM_REGISTRY = {
   // never inferred from questItem — the mushroom wines above stay ordinary.)
   'Thank-You Note':    { name: 'Thank-You Note',    type: 'accessory', bonus: 0, price: 0, questItem: true, keyItem: true },
   'Schilling':         { name: 'Schilling',         type: 'accessory', bonus: 0, price: 0, questItem: true, keyItem: true },
+  'Toastmaster’s Cuff': {name:'Toastmaster’s Cuff',type:'accessory',bonus:8,price:800,preventsCursed:true},
+  ...Object.fromEntries(['Estate Cup','Estate Knife','Estate Fork','Estate Spoon','Vennick Codicil'].map(name=>[
+    name,{name,type:'accessory',bonus:0,price:0,questItem:true,keyItem:true}
+  ])),
+  ...Object.fromEntries(['Fenmark Mailbag','Fenmark Sealed Letter','Fenmark Delivery Receipt'].map(name=>[name,{name,type:'accessory',bonus:0,price:0,questItem:true,keyItem:true}])),
   'Hoist Inspection Packet': {name:'Hoist Inspection Packet',type:'accessory',bonus:0,price:0,questItem:true,keyItem:true},
   'Third Lock Towpath Tally': {name:'Third Lock Towpath Tally',type:'accessory',bonus:0,price:0,questItem:true,keyItem:true},
   'Carved Canal Boat': {name:'Carved Canal Boat',type:'accessory',bonus:0,price:0,questItem:true,keyItem:true},

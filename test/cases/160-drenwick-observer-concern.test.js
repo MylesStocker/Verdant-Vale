@@ -28,7 +28,10 @@ module.exports = {
     g.run('day=9;reservoir_quest_started=false;window.gallery_body_found=false;');
     for (const id of ids) {
       const ordinary = g.run(`SIMPLE_NPCS.find(function(n){return n.id===${JSON.stringify(id)};}).dialogue.flat().join(' ')`);
-      assert.doesNotMatch(ordinary, /Garrick|Dreyfuss/, id + ' does not announce the missing-observer case before MQ4');
+      assert.match(ordinary, /Garrick/);
+      assert.match(ordinary, /Dreyfuss/);
+      assert.match(ordinary, /six/i, id + ' acknowledges two absent colleagues out of six before MQ4');
+      assert.doesNotMatch(ordinary, /Dreyfuss.*(?:dead|death|deceased)/i);
     }
 
     for (const id of ids) {

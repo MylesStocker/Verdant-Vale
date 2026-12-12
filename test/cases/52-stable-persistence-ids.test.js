@@ -102,29 +102,20 @@ module.exports = {
     G('startSailorBrawlCombat();');
     assert.equal(G('combat.enemy.id'), 'enemy_kolm', 'Kolm clone preserves id (name != id)');
     assert.equal(G('combat.enemy.name'), 'Kolm', 'Kolm display name unchanged');
-    // A random encounter: force a known pool, stub RNG to avoid the 23/donkey
-    // overrides, and confirm the drawn enemy carries a real pool-template id.
-    G('window.__rnd = Math.random; Math.random = function(){ return 0.5; };');
-    try {
-      // Place on a valid walkable dungeon tile (the later save/load round-trip
-      // validates placement; the new-game spawn is a house tile, not a dungeon one).
-      G('resetLocationState(); inTown=false; inDungeon=true; dungeonFloor=1; activeMap=DUNGEON_MAP; inSluice=false; inMireVault=false; sentry_quest_started=false; player.x=7.5*TILE; player.y=9.5*TILE;');
-      G('startCombat();');
-      assert.equal(G("DUNGEON_ENEMY_TEMPLATES.some(function(t){return t.id===combat.enemy.id;})"), true, 'random encounter enemy has a real pool-template id');
-      assert.equal(G('/^enemy_[a-z0-9_]+$/.test(combat.enemy.id)'), true, 'random encounter enemy id is valid format');
-    } finally {
-      G('Math.random = window.__rnd; delete window.__rnd;');
+    G('endCombat();');
+    // Dungeon pools with ruins actions now use the shared controller even solo.
+    // Each identity probe starts idle in its own context, never over a live fight.
+    for(const roll of [0.5,0]) {
+      const h=createContext();h.press('Enter');h.press('Enter');
+      h.run(`debugWarpToDestination('dungeon:f1',7,9);Math.random=(()=>{let n=0;return()=>n++<2?${roll}:.5})();startCombat()`);
+      assert.equal(h.run('canonicalPartyCombat.isActive()'),true);
+      const enemy=JSON.parse(h.run('JSON.stringify(canonicalPartyCombat.getView().enemies[0])'));
+      assert.match(enemy.id,/^enemy_[a-z0-9_]+$/);
+      if(roll===0){assert.equal(enemy.id,'enemy_23');assert.equal(enemy.name,'23');}
+      else assert.equal(h.run('DUNGEON_ENEMY_TEMPLATES.some(t=>t.id==='+JSON.stringify(enemy.id)+')'),true,
+        'random encounter preserves the pool template identity');
     }
-    // The inline 1/256 "23" secret carries its stable id.
-    G('window.__rnd = Math.random; Math.random = function(){ return 0; };');
-    try {
-      G('inDungeon=true; dungeonFloor=1; inSluice=false; inMireVault=false;');
-      G('startCombat();');
-      assert.equal(G('combat.enemy.id'), 'enemy_23', 'the inline "23" secret enemy carries its stable id');
-      assert.equal(G('combat.enemy.name'), '23', '"23" display name unchanged');
-    } finally {
-      G('Math.random = window.__rnd; delete window.__rnd;');
-    }
+    G("debugWarpToDestination('dungeon:f1',7,9)");
 
     // ── B. Pickup persistence independent of array order ────────────────────
     // Collect two NON-FIRST pickups, save, REVERSE their arrays, reset, load,

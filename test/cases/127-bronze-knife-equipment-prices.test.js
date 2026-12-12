@@ -19,6 +19,10 @@ module.exports = {
 
     const expectedPositiveEquipmentPrices = {
       'Bronze Knife': 80,
+      'Reed Sabre': 700,
+      'Waxed Field Coat': 560,
+      'Willow Buckler': 440,
+      'Charcoal Veil': 800,
       'Iron Sword': 160,
       'Leather Armor': 120,
       'Steel Sword': 300,
@@ -38,6 +42,7 @@ module.exports = {
       'Fen Mask': 800,
       'Fen Cowl': 240,
       'Amethyst Bangle': 800,
+      'Toastmaster’s Cuff': 800,
     };
     const actualPositiveEquipmentPrices = JSON.parse(g.run(`JSON.stringify(
       Object.fromEntries(Object.values(ITEM_REGISTRY)

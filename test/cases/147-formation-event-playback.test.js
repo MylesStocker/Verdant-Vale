@@ -4,7 +4,7 @@ const assert=require('assert/strict');
 const fs=require('fs');
 const path=require('path');
 const {execFileSync}=require('child_process');
-const {createContext}=require('../harness');
+const {createContext}=require('../fixtures/historical-combat-context');
 const ROOT=path.join(__dirname,'../..');
 const checks=[];
 const test=(name,run)=>checks.push({name,run});

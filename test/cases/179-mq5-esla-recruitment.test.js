@@ -71,8 +71,8 @@ test('canonical completion recruits level 11 using authored progression, with te
  before.stats.items.push(...Array.from({length:10},()=>({name:'Dart Seed',type:'component',price:4})));
  assert.deepEqual(after,before);assert.deepEqual(J(g,'persistentParty.serialize().order'),['lely','esla']);
  const e=J(g,'persistentParty.getMember("esla")');assert.equal(e.slot,1);assert.equal(e.level,11);
- assert.deepEqual([e.hp,e.maxHp,e.atk,e.def,e.spd],[80,80,16,7,11]);assert.equal(e.xp,g.run('XP_THRESHOLDS[10]'));
- assert.deepEqual(e.statuses,[]);assert.deepEqual(e.equipment,{weapon:'Dragon Blade',armor:'Shadow Cloak',shield:'Mithril Shield',accessory:'Fen Mask'});
+ assert.deepEqual([e.hp,e.maxHp,e.atk,e.def,e.spd],[80,80,16,7,11]);assert.equal(e.xp,29200);
+ assert.deepEqual(e.statuses,[]);assert.deepEqual(e.equipment,{weapon:'Reed Sabre',armor:'Waxed Field Coat',shield:'Willow Buckler',accessory:'Charcoal Veil'});
  assert.equal(g.run('persistentParty.getMember("lely").slot'),0);assert.equal(g.run('combatPlayerState.hasParty()'),false);assert.equal(g.run('combatEnemyInstanceSequence'),0);
  g.run('combatPlayerState.initialize([{characterId:"fixture_a",slot:0,name:"A",hp:1,maxHp:1,atk:1,def:1,spd:1,statuses:[]},{characterId:"fixture_b",slot:1,name:"B",hp:1,maxHp:1,atk:1,def:1,spd:1,statuses:[]}])');
  assert.deepEqual(J(g,'combatPlayerState.getView().members.map(m=>m.instanceId)'),['combat_party_1','combat_party_2']);
@@ -82,6 +82,13 @@ test('repeat conversation and repeated completion cannot reset Esla or replay re
  seed(g,'payload.party.characters[0].hp=17;payload.party.characters[0].statuses=["cursed"]');const before=state(g);
  g.run('supervisorDialogueBody()');assert.equal(g.run('dialogue.callbacks'),null);assert.doesNotMatch(g.run('dialogue.pages.flat().join(" ")'),/I am going with her|I had meant to ask/);
  g.run('finishDialogue()');assert.equal(g.run('completeMq5Assignment()'),false);assert.equal(state(g),before);
+});
+test('older saves keep the previous kit through load and repeat recruitment',()=>{
+ const g=fresh();ready(g);assign(g);
+ const old={weapon:'Dragon Blade',armor:'Shadow Cloak',shield:'Mithril Shield',accessory:'Fen Mask'};
+ seed(g,'payload.party.characters[0].equipment='+JSON.stringify(old));g.run('persistentParty.joinEsla({level:11})');
+ assert.deepEqual(J(g,'persistentParty.getMember("esla").equipment'),old);
+ assert.equal(g.run("stats.items.some(i=>i.name==='Reed Sabre')"),false);
 });
 test('an already populated roster is never reset when finishing the assignment',()=>{
  const g=fresh();ready(g);g.run('persistentParty.joinEsla();');seed(g,'payload.party.characters[0].hp=1;payload.party.characters[0].statuses=["poison"]');
@@ -105,7 +112,7 @@ test('conflicting detached combat preparation prevents both recruitment and adva
 test('Calwick office and Dayoff NPC drawing, interactions and collision follow membership',()=>{
  for(const inn of [false,true]){
   const g=fresh();g.run(`inTown=true;currentTownId='calwick';townBuilding='${inn?'inn':'office'}';day=${inn?10:7};netto_letter_received=true;var pos=${inn?'ESLA_DAYOFF':'ESLA'};player.x=pos.x;player.y=pos.y;`);
-  g.run('handleInteract()');assert.equal(g.run('dialogue.name'),'Esla');assert.equal(g.run('dialogue.open'),true);g.run('dialogue.open=false;dialogue.callbacks=null');
+  g.run('handleInteract()');if(!inn){assert.equal(g.run('choice.open'),true);g.press('Enter');}assert.equal(g.run('dialogue.name'),'Esla');assert.equal(g.run('dialogue.open'),true);g.run('dialogue.open=false;dialogue.callbacks=null');
   // Isolate only the existing authored footprint from map floor/other props.
   assert.equal(g.run('canWalk(pos.x,pos.y)'),false);
   g.run('var figureCalls=0;drawEslaFigure=()=>figureCalls++;drawEslaSprite()');assert.equal(g.run('figureCalls'),1);
@@ -124,10 +131,10 @@ test('journal and ferry authorization change at completion, with no new flag or 
  assert.notEqual(g.run('SIMPLE_NPCS.find(n=>n.id==="causeway_ferry_operator").map'),null);
  assert.equal(g.run('QUEST_FLAG_SCHEMA.some(k=>/esla.*join|recruit/i.test(k))'),false);
 });
-test('recruitment automatically replaces the unchanged solo menu with the canonical member menu',()=>{
+test('recruitment automatically replaces the solo menu with the canonical member menu',()=>{
  const g=fresh();record(g);g.run('menu.open=true;');assert.doesNotMatch(paint(g).join(' '),/Esla|Equipment|Status|CHARACTERS/);
- g.run('menu.open=false');ready(g);assign(g);g.press('m');let text=paint(g);assert.ok(text.includes('◀ LÉLY 1/2 ▶'));assert.ok(text.some(s=>/^Lv\. /.test(s)));assert.equal(text.includes('ESLA'),false);
- g.press('ArrowRight');text=paint(g);assert.ok(text.includes('◀ ESLA 2/2 ▶'));assert.ok(text.includes('Lv. 11'));
+ g.run('menu.open=false');ready(g);assign(g);g.press('m');let text=paint(g);assert.ok(text.includes('LÉLY 1/2'));assert.ok(text.some(s=>/^Lv\. /.test(s)));assert.equal(text.includes('ESLA'),false);
+ g.press('r');text=paint(g);assert.ok(text.includes('ESLA 2/2'));assert.ok(text.includes('Lv. 11'));
  extra(g,2);assert.equal(g.run('menu.screen'),'partyUnequip');assert.equal(g.run('partyFieldMenu.getView().selectedId'),'esla');
  g.press('b');extra(g,3);assert.equal(g.run('menu.screen'),'partyStatus');assert.ok(paint(g).includes('Lv. 11'));
 });

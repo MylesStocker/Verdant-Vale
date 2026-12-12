@@ -96,7 +96,7 @@ function polwickLighthouseDialogue(npc) {
       ['Polwick takes the gem and holds it toward the nearest slit of daylight.',
        '“Still clean. Better than I expected from that place.”'],
       ['“I know who’ll move it.” He pockets the stone.',
-       '“Four hundred. Your share of the proceeds, paid early because you took the risk.”'],
+       '“Eight hundred. Your share of the proceeds, paid early because you took the risk.”'],
       ['He counts the coin into your hand.',
        '“Pleasure doing business with someone who understands quiet work.”'],
     ];
@@ -113,7 +113,7 @@ function polwickLighthouseDialogue(npc) {
     dialogue.pages = [
       ['“The gem’s in the abandoned lighthouse in Thornmere Shallows.”',
        '“Find the loose stone behind the old lens frame. The recess should still be sound, assuming the things from the shallows haven’t torn the inside apart.”'],
-      ['“Bring it here. I sell it, you get four hundred as your share. Simple arrangement.”'],
+      ['“Bring it here. I sell it, you get eight hundred as your share. Simple arrangement.”'],
     ];
     dialogue.callbacks = null;
     dialogue.open = true;
@@ -137,7 +137,7 @@ function polwickLighthouseDialogue(npc) {
        '“The lighthouse is abandoned now. There’s a loose stone behind the old lens frame; the recess behind it should still hold the gem.”'],
       ['“Problem is, unpleasant creatures have come out of the shallows and made the place theirs.”',
        '“You recover the gem. I find the buyer.”'],
-      ['“Four hundred gold to you — your share of the profits.”',
+      ['“Eight hundred gold to you — your share of the profits.”',
        '“Enough for the risk, and enough that neither of us needs to discuss who owned it first.”'],
     ];
     dialogue.callbacks = [function () {
@@ -150,7 +150,7 @@ function polwickLighthouseDialogue(npc) {
           dialogue.name = 'Polwick';
           dialogue.pages = [
             ['“Good. Abandoned lighthouse, Thornmere Shallows. Loose stone behind the old lens frame. Find the stashed gem and bring it back here.”'],
-            ['“I handle the sale. Four hundred is your share. Whatever is living inside the lighthouse is your part of the arrangement.”'],
+            ['“I handle the sale. Eight hundred is your share. Whatever is living inside the lighthouse is your part of the arrangement.”'],
           ];
           dialogue.callbacks = null;
           dialogue.open = true;
@@ -1083,18 +1083,18 @@ function interactLighthouseInterior() {
   }
 
   if (activeMap === LIGHTHOUSE_LANDING_1_MAP) {
-    if (nearPlayer(LIGHTHOUSE_DRAWER.x, LIGHTHOUSE_DRAWER.y, TALK_RADIUS * 1.5)) {
+    if (nearPlayer(LIGHTHOUSE_WALL_LAMP.x, LIGHTHOUSE_WALL_LAMP.y, TALK_RADIUS * 1.5)) {
       if (!lighthouse_drawer_looted) {
         lighthouse_drawer_looted = true;
         grantItem('Sapper Charge');
         syncQuestFlagsToWindow();
-        openLighthouseDialogue('Warped Drawer', [
-          ['The swollen drawer grinds open. Packed in oiled cloth, forgotten by whoever last held this floor: a sapper’s demolition charge.'],
+        openLighthouseDialogue('Wall Lamp', [
+          ['The lamp is cold. A loose brass plate behind its wick slides aside; someone has tucked an oilcloth-wrapped demolition charge into the hollow bracket.'],
           ['Found: Sapper Charge.'],
         ]);
       } else {
-        openLighthouseDialogue('Warped Drawer', [
-          ['The drawer hangs open and empty.'],
+        openLighthouseDialogue('Wall Lamp', [
+          ['An empty recess lies behind the lamp’s loose brass plate.'],
         ]);
       }
       return true;

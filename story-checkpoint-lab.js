@@ -30,6 +30,13 @@ const STORY_CHECKPOINT_ASSIGNMENT = Object.freeze({
   location:Object.freeze({mapId:'OFFICE_MAP',x:12*TILE,y:3.25*TILE,facing:'up',
     state:Object.freeze({inTown:true,currentTownId:'calwick',townBuilding:'office'})}),
 });
+const STORY_CHECKPOINT_LANTERN = Object.freeze({
+  ...STORY_CHECKPOINT_ASSIGNMENT,id:'mq7_lantern_house_ready',label:'MQ7 — Missing Practitioner Ready',party:'mq5',
+  flags:Object.freeze({...STORY_CHECKPOINT_ASSIGNMENT.flags,MainQuest:6,mq5_report_delivered:true,
+    travellers_rise_ambush_complete:true,travellers_rise_ambush_paid:false,travellers_rise_ambush_payment:0,travellers_rise_camp_stage:2,
+    greybank_stage:4,greybank_wins:15,greybank_vision_seen:true}),
+  location:Object.freeze({mapId:'MORNAY_OFFICE_MAP',x:4.5*TILE,y:4.5*TILE,facing:'up',state:Object.freeze({inTown:true,currentTownId:'mornay',townBuilding:'mornay_office'})}),
+});
 const STORY_CHECKPOINTS = Object.freeze([STORY_CHECKPOINT_ASSIGNMENT,Object.freeze({
   ...STORY_CHECKPOINT_ASSIGNMENT,
   id:'mq5_campfire_ready',label:'MQ5 — Campfire Ready',party:'mq5',
@@ -46,12 +53,14 @@ const STORY_CHECKPOINTS = Object.freeze([STORY_CHECKPOINT_ASSIGNMENT,Object.free
     travellers_rise_ambush_payment:0,travellers_rise_camp_stage:2}),
   location:Object.freeze({mapId:'MORNAY_OFFICE_MAP',x:4.5*TILE,y:4.5*TILE,
     facing:'up',state:Object.freeze({inTown:true,currentTownId:'mornay',townBuilding:'mornay_office'})}),
-}),Object.freeze({
-  ...STORY_CHECKPOINT_ASSIGNMENT,id:'mq7_lantern_house_ready',label:'MQ7 — Missing Practitioner Ready',party:'mq5',
-  flags:Object.freeze({...STORY_CHECKPOINT_ASSIGNMENT.flags,MainQuest:6,mq5_report_delivered:true,
-    travellers_rise_ambush_complete:true,travellers_rise_ambush_paid:false,travellers_rise_ambush_payment:0,travellers_rise_camp_stage:2,
-    greybank_stage:4,greybank_wins:15,greybank_vision_seen:true}),
-  location:Object.freeze({mapId:'MORNAY_OFFICE_MAP',x:4.5*TILE,y:4.5*TILE,facing:'up',state:Object.freeze({inTown:true,currentTownId:'mornay',townBuilding:'mornay_office'})}),
+}), STORY_CHECKPOINT_LANTERN, Object.freeze({
+  ...STORY_CHECKPOINT_LANTERN,
+  id:'terms_of_the_will_ready',label:'Terms of the Will',
+  flags:Object.freeze({...STORY_CHECKPOINT_LANTERN.flags, MainQuest:7, lantern_stage:8,
+    lantern_wins:47, lantern_passage_started:true, lantern_passage_clear:true,
+    lantern_cart_a:1, lantern_cart_b:1, lantern_cart_c:1}),
+  location:Object.freeze({mapId:'MORNAY_SOUTH_UPPER_EAST_MAP',x:7.5*TILE,y:6*TILE,
+    facing:'up',state:Object.freeze({inTown:true,currentTownId:'mornay',townBuilding:null})}),
 })]);
 
 const storyCheckpointLab=(()=>{
@@ -111,14 +120,22 @@ const storyCheckpointLab=(()=>{
     for(const [key,flag] of Object.entries(value.flags)){
       if(!QUEST_FLAG_SCHEMA.includes(key))fail('unknown quest flag '+key);flags[key]=flag;
     }
-    if(!['solo','mq5'].includes(value.party)||flags.MainQuest!==(value.id==='mq7_lantern_house_ready'?6:value.party==='mq5'?5:4)||flags.sera_liora_opening_complete!==true||flags.gallery_receiver_defeated!==true||
+    const estateReady = value.id === 'terms_of_the_will_ready';
+    const reportDelivered = estateReady || value.id === 'mq7_lantern_house_ready';
+    const expectedMainQuest = estateReady ? 7 : reportDelivered ? 6 : value.party === 'mq5' ? 5 : 4;
+    if(!['solo','mq5'].includes(value.party)||flags.MainQuest!==expectedMainQuest||flags.sera_liora_opening_complete!==true||flags.gallery_receiver_defeated!==true||
         flags.reservoir_report_filed!==true||flags.gallery_body_found!==true)fail('contradictory MQ5 checkpoint');
     if(value.party==='mq5'){
       // Validate the same authored profile used by real MQ5 recruitment before reset.
       persistentParty.eslaRecruitmentProfile(11);
       if(flags.travellers_rise_ambush_complete!==true||flags.travellers_rise_ambush_paid!==false||
-          flags.travellers_rise_ambush_payment!==0||!!flags.mq5_report_delivered!==(value.id==='mq7_lantern_house_ready')||
-          !(['mq5_mornay_report_ready','mq7_lantern_house_ready'].includes(value.id)
+          flags.travellers_rise_ambush_payment!==0||!!flags.mq5_report_delivered!==reportDelivered||
+          !(estateReady
+            ? flags.travellers_rise_camp_stage===2 && value.location.mapId===MORNAY_JOB_BOARD.mapId &&
+              value.location.x===MORNAY_JOB_BOARD.x*TILE && value.location.y===(MORNAY_JOB_BOARD.y+.5)*TILE &&
+              value.location.state.inTown===true && value.location.state.currentTownId==='mornay' &&
+              value.location.state.townBuilding===null && flags.lantern_stage===8 && flags.lantern_passage_clear===true
+            : ['mq5_mornay_report_ready','mq7_lantern_house_ready'].includes(value.id)
             ? flags.travellers_rise_camp_stage===2&&value.location.mapId==='MORNAY_OFFICE_MAP'&&
               value.location.x===4.5*TILE&&value.location.y===4.5*TILE&&
               value.location.state.inTown===true&&value.location.state.currentTownId==='mornay'&&value.location.state.townBuilding==='mornay_office'
@@ -127,7 +144,7 @@ const storyCheckpointLab=(()=>{
     }else if(flags.travellers_rise_ambush_complete||flags.travellers_rise_camp_stage!==0)fail('premature ambush progress');
     if(travellersRiseAmbushInvariantErrors({...flags,party:{order:value.party==='mq5'?['lely','esla']:['lely']}}).length)fail('invalid ambush state');
     if(greybank.invariantErrors(flags).length||lanternHouse.invariantErrors(flags).length)fail('invalid later assignment state');
-    if(value.id==='mq7_lantern_house_ready'&&flags.greybank_stage!==4)fail('incomplete MQ6 checkpoint');
+    if(reportDelivered&&flags.greybank_stage!==4)fail('incomplete MQ6 checkpoint');
     if(lighthouseQuestInvariantErrors(flags).length)fail('invalid lighthouse route');
     const location=closed(value.location,['mapId','x','y','facing','state']);
     if(mapIdForRef(mapRefForId(location.mapId))!==location.mapId)fail('unknown map');
@@ -140,6 +157,9 @@ const storyCheckpointLab=(()=>{
     if(typeof mq5AssignmentCutscene!=='undefined')mq5AssignmentCutscene.reset();
     greybank.reset();
     lanternHouse.reset();
+    estateFurniture.resetPressure();
+    estateChimneyVision.reset();
+    toastEstate.reset();
     meatPaw.reset();
     mornayReport.reset();
     fineNeedlework.reset();

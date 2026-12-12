@@ -195,7 +195,7 @@ if (typeof window !== 'undefined') {
 // Returns the short stat label shown next to an item in menus
 function itemStatLabel(item) {
   if(item.randomStatBoost)return 'Random stat +1–5 (battle)';
-  if(item.type==='field')return 'Field light';
+  if(item.type==='field')return item.name==='Relight Torch'?'Costs 20 steps of light':'Field light';
   // Sex-bane reagents (the toad-banes) deliberately show NO stat label \u2014 the
   // display must never reveal what the item does. The knowledge (which bane
   // matches which toad, and to run otherwise) comes from an NPC, not the UI.
@@ -206,8 +206,8 @@ function itemStatLabel(item) {
   if (item.escapeEnemyId) return 'Escape Fen Zolom';
   if (item.type === 'buff' && item.evadeRate)      return `Evade ${Math.round(item.evadeRate * 100)}% \u00b7 ${item.evadeTurns}t`;
   if (item.type === 'throwable') {
-    const damage = item.minDamage !== undefined ? `${item.minDamage}-${item.damage}` : item.damage;
-    return item.fuse ? `DMG ${damage} · ${item.fuse}t fuse` : `DMG ${damage}${item.targetsAll ? ' · all' : ''}`;
+    const kind=item.name==='Void Shard'?'Null':item.ignoresDef?'Piercing':'Physical';
+    return `Damages ${item.targetsAll?'all enemies':'1 enemy'} · ${kind}`;
   }
   if (MUDSLITHER_INFLICTABLE && item.causesMuddied && item.type === 'potion') return `HP  +${item.heals} \u2022 muddies`;
   if (item.questItem && item.type === 'potion')    return `HP  +${item.heals} \u2022 quest`;
@@ -475,8 +475,8 @@ const combatPlayerState = (() => {
         combat.enemies.some((enemy,slot) => !formationBasicStatsValid(enemy) || enemy.hp === 0 ||
           enemy.slot !== slot || typeof enemy.instanceId !== 'string')) fail();
     const state = Object.getOwnPropertyDescriptors(combat);
-    if (!partyPreparationBookkeepingIsNeutral(state,persistent) ||
-        array(state.messageQueue?.value).length || (!persistent && completedSingleVictoryReceipt !== null)) fail();
+    if (!partyPreparationBookkeepingIsNeutral(state,persistent,handoff) ||
+        array(state.messageQueue?.value).length) fail();
     const round = formationRounds.getView();
     if (round && (round.completedRounds || round.awaitingPlayback || round.outcome !== 'ongoing')) fail();
     const candidates = array(descriptors).map(record);
@@ -563,9 +563,9 @@ const combatPlayerState = (() => {
       validateInactiveCombatPreparation(handoff||commandBattle?.handoff);
       if((sessionState&&(!allowSession||sessionState.commandSet!=='standard')) || galleryReceiverEncounter.isLocked() || formationCombatLab.isOpen() ||
           (partyCombatLab.isActive()&&!(allowSession&&sessionState?.commandSet==='standard')) ||
-          debugMenu.open || (!persistent&&completedSingleVictoryReceipt!==null))invalid();
+          debugMenu.open)invalid();
       const fields=Object.getOwnPropertyDescriptors(combat);
-      if(!partyPreparationBookkeepingIsNeutral(fields,persistent) ||
+      if(!partyPreparationBookkeepingIsNeutral(fields,persistent,handoff) ||
           array(fields.messageQueue?.value).length || Reflect.ownKeys(fields).some(k=>
             ![...Object.keys(FORMATION_NEUTRAL_COMBAT_STATE),'mode','active','enemy','enemies','observeCount',
               'escapeUnlocked','messageQueue','cursor','itemCursor','cooldown'].includes(k)))invalid();
@@ -679,13 +679,20 @@ const combatPlayerState = (() => {
 
       }
       for(const [id,count]of reserved)if(s.inventory.filter(item=>item===id).length<count)invalid();
-      const suppliedEnemies=array(command.enemyActions).map(a=>dataRecord(a,['actorId','targetId',...(Object.hasOwn(a||{},'brace')?['brace']:[])]));
+      const suppliedEnemies=array(command.enemyActions).map(a=>dataRecord(a,['actorId','targetId',...(Object.hasOwn(a||{},'brace')?['brace']:[]),...(Object.hasOwn(a||{},'ruins')?['ruins']:[])]));
       const livingEnemies=enemyData.filter(e=>e.hp>0&&!s.unusual.get(e.instanceId)?.departed);
       if(suppliedEnemies.length!==livingEnemies.length || new Set(suppliedEnemies.map(a=>a.actorId)).size!==suppliedEnemies.length ||
           suppliedEnemies.some(a=>typeof a.actorId!=='string'||!livingEnemies.some(e=>e.instanceId===a.actorId)))invalid();
       const enemyActions=livingEnemies.map(e=>suppliedEnemies.find(a=>a.actorId===e.instanceId));
       for(const a of enemyActions){
-        const e=livingEnemies.find(e=>e.instanceId===a.actorId),eligible=e.defendChance>0&&allyActions.some(c=>c.type==='attack'&&c.targetId===a.actorId);
+        const e=livingEnemies.find(e=>e.instanceId===a.actorId),ruins=s.mechanics.get(e.instanceId)?.ruins_action;
+        if(Object.hasOwn(a,'ruins')!==(!preview&&!!ruins))invalid();
+        if(a.ruins){
+          const r=dataRecord(a.ruins,['chance','roll','selected']);
+          if(r.chance!==ruins.chance||!Number.isFinite(r.roll)||r.roll<0||r.roll>=1||r.selected!==(r.roll<r.chance))invalid();
+          a.ruins=r;
+        }
+        const eligible=!a.ruins?.selected&&e.defendChance>0&&allyActions.some(c=>c.type==='attack'&&c.targetId===a.actorId);
         if(Object.hasOwn(a,'brace')!==(!preview&&eligible))invalid();
         if(a.brace){
           const b=dataRecord(a.brace,['chance','roll','selected']);
@@ -815,6 +822,7 @@ const combatPlayerState = (() => {
         try {
           // Legacy Brace is an exchange-wide decision, not an initiative-timed
           // buff. Only committed melee targets roll; items/Observe/Run do not.
+          for(const action of enemyActions)if(action.ruins)events.push({type:'ruins_action_check',actorId:action.actorId,...action.ruins});
           for(const action of enemyActions)if(action.brace){
             if(action.brace.selected)s.braced.add(action.actorId);
             events.push({type:'brace_check',actorId:action.actorId,...action.brace,before:false,after:action.brace.selected});
@@ -861,6 +869,17 @@ const combatPlayerState = (() => {
             if(tech?.target==='living_enemy'&&!available(target)){events.push({type:'cancel',...planned,reason:'target_departed'});continue;}
             if(!ally(actor)&&s.unusual.get(actor.instanceId)?.suppressedRound===round){
               events.push({type:'skip',...planned,reason:'trollbane'});continue;}
+            if(!ally(actor)&&enemyActions.find(a=>a.actorId===actor.instanceId)?.ruins?.selected){
+              const role=s.mechanics.get(actor.instanceId).ruins_action.role,t=values(target),hpBefore=target.hp,
+                damageRoll=role==='throw_bone'?roll():null,evasionRoll=role==='throw_bone'?roll():null,
+                chance=role==='throw_bone'?resonanceAccuracyEvasion(t.evadeAll?1:Math.max(evadeChance(actor.spd,t.spd,false),
+                  s.effects[target.definition.slot].evadeTurns>0?BULLET_TIME_EVADE_RATE:0),s.accuracyEffects.get(actor.instanceId)):0,
+                attemptedDamage=role==='throw_bone'?10+Math.floor(damageRoll*11):0,evaded=role==='throw_bone'&&evasionRoll<chance;
+              target.hp=Math.max(0,hpBefore-(evaded?0:attemptedDamage));
+              events.push({type:'ruins_action',...planned,role,damageRoll,evasionRoll,chance,attemptedDamage,evaded,
+                hpBefore,hpAfter:target.hp,appliedDamage:hpBefore-target.hp});
+              fenStep('after',actor.instanceId,{previous:fenBefore});recoverGold();outcome=terminal();if(outcome!=='ongoing')break;continue;
+            }
             if(!ally(actor)&&s.mechanics.get(actor.instanceId)?.vital_strikes){
               const strikeRoll=roll(),evasionRoll=roll(),t=values(target),
                 chance=resonanceAccuracyEvasion(t.evadeAll?1:Math.max(evadeChance(actor.spd,t.spd,false),
@@ -1318,15 +1337,17 @@ const combatPlayerState = (() => {
       s.allyActions=copyFormationData(actions);s.phase='resolving';let stage='targets',targetDraws=0,braceDraws=0;
       try{
         for(const enemy of enemies){
-          let brace=null;
-          if(enemy.defendChance>0&&actions.some(a=>a.type==='attack'&&a.targetId===enemy.instanceId)){
+          let ruins=null,brace=null;
+          const trick=canonicalEnemyMechanicProfile(ENEMY_TEMPLATE_REGISTRY[enemy.id]).ruins_action;
+          if(trick){const roll=Math.random();if(!Number.isFinite(roll)||roll<0||roll>=1)throw Error('Invalid ruins action RNG');bound();ruins={chance:trick.chance,roll,selected:roll<trick.chance};}
+          if(!ruins?.selected&&enemy.defendChance>0&&actions.some(a=>a.type==='attack'&&a.targetId===enemy.instanceId)){
             braceDraws++;const roll=Math.random();if(!Number.isFinite(roll)||roll<0||roll>=1)throw Error('Invalid party Brace RNG value');bound();
             brace={chance:enemy.defendChance,roll,selected:roll<enemy.defendChance};
           }
-          if(brace?.selected){s.enemyActions=copyFormationData([...s.enemyActions,{actorId:enemy.instanceId,targetId:null,brace}]);continue;}
+          if(brace?.selected){s.enemyActions=copyFormationData([...s.enemyActions,{actorId:enemy.instanceId,targetId:null,brace,...(ruins?{ruins}:{})}]);continue;}
           let target=allies[0];if(allies.length>1){targetDraws++;const roll=Math.random();
           if(!Number.isFinite(roll)||roll<0||roll>=1)throw Error('Invalid party target RNG value');bound();target=allies[Math.floor(roll*allies.length)];}
-          s.enemyActions=copyFormationData([...s.enemyActions,{actorId:enemy.instanceId,targetId:target.instanceId,...(brace?{brace}:{})}]);}
+          s.enemyActions=copyFormationData([...s.enemyActions,{actorId:enemy.instanceId,targetId:target.instanceId,...(brace?{brace}:{}),...(ruins?{ruins}:{})}]);}
         const request=copyFormationData({type:'party-round',allyActions:s.allyActions,enemyActions:s.enemyActions});
         stage='resolve';s.resolvePermit=true;let result;try{result=combatPlayerState.resolveRound(request);}finally{s.resolvePermit=false;}
         stage='playback';const playback=combatPlayerState.createRoundPlayback(result),after=commandRounds.inspectSession(true);
@@ -1534,7 +1555,7 @@ const combatPlayerState = (() => {
       },
       begin(request,enemyIds,validateOnly=false,handoff=null,scriptedToken=null) {
         if(owner||combat.mode!==null||combat.active||combat.enemies.length||partyCombatLab.isActive())fail();
-        if(story&&(handoff!==null||scriptedToken!==null||completedSingleVictoryReceipt!==null||
+        if(story&&(handoff!==null||scriptedToken!==null||
             !['blocked','fastest_living'].includes(request.escape)))fail();
         const {ids,templates}=preparePartyEnemyFormation(enemyIds);
         const lifecycle=[...new Set(templates.flatMap(template=>enemyCapabilityMetadata(ENEMY_TEMPLATE_REGISTRY[template.id]).capabilities)
@@ -1554,7 +1575,7 @@ const combatPlayerState = (() => {
         partyInitiativeWeights([...actors.map(m=>({...m,spd:m.statuses.includes('slither')?20:m.spd})),...templates]);
         if(validateOnly)return copyFormationData({player:prepared.data,enemies:templates});
         // All input and numeric validation precedes either identity allocator.
-        if(!story&&completedSingleVictoryReceipt!==null)prepareFormationEntry();
+        if(completedSingleVictoryReceipt!==null)prepareFormationEntry(storyPermit);
         if(ids.length===1)combat.enemy=templates[0];
         else installFormationState(templates,{escape:prepared.data.escape});
         combat.enemies.forEach((enemy,i)=>combatCanonicalEnemySources.set(enemy,templates[i]));
@@ -2048,6 +2069,8 @@ const partyCommandPlayback = (() => {
     counter_check:['actorId','targetId','chance','roll','triggered'],
     counterattack:['actorId','targetId','rolls','defense','critical','evasionChance','evaded','attemptedDamage','appliedDamage','hpBefore','hpAfter'],
     fen_effect:['phase','actorId','round','messages','hits','before','after'],
+    ruins_action_check:['actorId','chance','roll','selected'],
+    ruins_action:[...planKeys,'role','damageRoll','evasionRoll','chance','attemptedDamage','evaded','hpBefore','hpAfter','appliedDamage'],
     vital_strike:[...planKeys,'attackName','strikeRoll','evasionRoll','chance','attemptedDamage','evaded','hpBefore','hpAfter','appliedDamage'],
     swallow:['actorId','round','deadline','hits'],
     regeneration:['actorId','round','amount','hpBefore','hpAfter','before','after'],
@@ -2143,12 +2166,15 @@ const partyCommandPlayback = (() => {
       const covered=new Set();
       for(const a of actions){
         const kind=side==='enemy'?(a.brace?.selected?'brace':'attack'):a.type,info=kind==='item'?spec(a.itemId):null;
-        keys(a,side==='enemy'?['actorId','targetId',...(Object.hasOwn(a,'brace')?['brace']:[])]:kind==='resonance'?['type','actorId','techniqueId',resonanceTechnique(Object.getOwnPropertyDescriptor(a,'techniqueId')?.value).target==='all_living_enemies'?'targetIds':'targetId','participantIds']:kind==='run'?['type','actorId']:['attack','observe'].includes(kind)?['type','actorId','targetId']:
+        keys(a,side==='enemy'?['actorId','targetId',...(Object.hasOwn(a,'brace')?['brace']:[]),...(Object.hasOwn(a,'ruins')?['ruins']:[])]:kind==='resonance'?['type','actorId','techniqueId',resonanceTechnique(Object.getOwnPropertyDescriptor(a,'techniqueId')?.value).target==='all_living_enemies'?'targetIds':'targetId','participantIds']:kind==='run'?['type','actorId']:['attack','observe'].includes(kind)?['type','actorId','targetId']:
           kind==='item'?['type','actorId','itemId',...(info.effect==='damage_all'?[]:['targetId'])]:[]);
         const actor=member(a.actorId),target=member(a.targetId);
         if(!actor||!actor.hp||actor.side!==side||actor.slot<=previous)fail();previous=actor.slot;
         if(side==='enemy'){
-          const eligible=actor.defendChance>0&&r.command.allyActions.some(c=>c.type==='attack'&&c.targetId===a.actorId);
+          const trick=canonicalEnemyMechanicProfile(ENEMY_TEMPLATE_REGISTRY[actor.id]).ruins_action;
+          if(Object.hasOwn(a,'ruins')!==!!trick)fail();
+          if(trick){keys(a.ruins,['chance','roll','selected']);const t=a.ruins;if(t.chance!==trick.chance||!roll(t.roll)||t.selected!==(t.roll<t.chance))fail();}
+          const eligible=!a.ruins?.selected&&actor.defendChance>0&&r.command.allyActions.some(c=>c.type==='attack'&&c.targetId===a.actorId);
           if(Object.hasOwn(a,'brace')!==eligible)fail();
           if(eligible){keys(a.brace,['chance','roll','selected']);const b=a.brace;
             if(b.chance!==actor.defendChance||!roll(b.roll)||b.selected!==(b.roll<b.chance))fail();}
@@ -2201,6 +2227,7 @@ const partyCommandPlayback = (() => {
     const push=e=>{index++;frames.push(frame(e));};
     // The recorded decision protects the whole melee exchange, including hits
     // before the enemy's scheduled (non-attacking) action. Never reroll its AI.
+    for(const a of r.command.enemyActions)if(a.ruins){const e=take('ruins_action_check');equal(e,{type:'ruins_action_check',actorId:a.actorId,...a.ruins});push(e);}
     for(const a of r.command.enemyActions)if(a.brace){
       const e=take('brace_check'),m=member(a.actorId);
       equal(e,{type:'brace_check',actorId:a.actorId,...a.brace,before:false,after:a.brace.selected});
@@ -2383,6 +2410,18 @@ const partyCommandPlayback = (() => {
       if(target?.hp===0){const e=take('cancel');matching(e,p);if(e.reason!=='target_dead')fail();push(e);continue;}
       if(tech?.target==='living_enemy'&&!available(target)){const e=take('cancel');equal(e,{type:'cancel',...p,reason:'target_departed'});push(e);continue;}
       if(actor.side==='enemy'&&actor.unusual?.suppressedRound===r.round){const e=take('skip');equal(e,{type:'skip',...p,reason:'trollbane'});push(e);continue;}
+      if(actor.side==='enemy'&&r.command.enemyActions.find(a=>a.actorId===actor.instanceId)?.ruins?.selected){
+        const e=take('ruins_action');matching(e,p);
+        const role=canonicalEnemyMechanicProfile(ENEMY_TEMPLATE_REGISTRY[actor.id]).ruins_action.role;
+        if(e.role!==role)fail();
+        if(role==='throw_bone'){
+          if(!roll(e.damageRoll)||!roll(e.evasionRoll))fail();
+          const chance=witnessAccuracy(target.effective.evadeAll?1:Math.max(witnessEvasion(actor.spd,target.effective.spd,false),
+            state.effects[target.slot].evadeTurns>0?BULLET_TIME_EVADE_RATE:0),actor.accuracyEffect);
+          if(e.chance!==chance||e.attemptedDamage!==10+Math.floor(e.damageRoll*11)||e.evaded!==(e.evasionRoll<chance))fail();
+        }else if(e.damageRoll!==null||e.evasionRoll!==null||e.chance!==0||e.attemptedDamage!==0||e.evaded!==false)fail();
+        damage(e,target,true);push(e);fenStep('after',actor.instanceId,{previous:fenBefore});recoverGold();continue;
+      }
       if(actor.side==='enemy'&&canonicalEnemyMechanicProfile(ENEMY_TEMPLATE_REGISTRY[actor.id]).vital_strikes){
         const e=take('vital_strike');matching(e,p);
         if(!roll(e.strikeRoll)||!roll(e.evasionRoll))fail();
@@ -2604,7 +2643,7 @@ const FORMATION_STATE_DATA_FIELDS = Object.freeze([
 const FORMATION_STATE_UNSUPPORTED_FIELDS = Object.freeze([
   'defendChance', 'curseChance', 'acidChance', 'splits', 'regenPerTurn',
   'meleeArmor', 'counterChance', 'poisonChance', 'sex', 'dazzleChance',
-  'stealAndFlee', 'runLock', 'guaranteedDrop', 'inline', 'thornsReflect', 'swallowAfterRounds', 'fenTactic', 'vitalStrikes',
+  'stealAndFlee', 'runLock', 'guaranteedDrop', 'inline', 'thornsReflect', 'swallowAfterRounds', 'fenTactic', 'vitalStrikes', 'ruinsAction',
 ]);
 
 // State construction stays inactive. Lab and Receiver lifecycle owners call it.
@@ -2769,10 +2808,14 @@ const FORMATION_NEUTRAL_COMBAT_STATE = Object.freeze({
   bombTargetInstanceId:null, bombJustArmed:false,
 });
 
-// Persistent entry may consume the existing authenticated solo handoff. This
-// preflight only validates it; normalization waits until all entry checks pass.
-function partyPreparationBookkeepingIsNeutral(fields,persistent) {
-  if(persistent&&completedSingleVictoryReceipt!==null){validateFormationEntry();return true;}
+// The persistent party and the owning cutaway can follow an acknowledged solo
+// outcome. Validate its exact receipt here and consume it only at battle entry.
+function partyPreparationBookkeepingIsNeutral(fields,persistent,handoff) {
+  if(completedSingleVictoryReceipt!==null){
+    if(!persistent && storyCombatPreparationPermits.get(handoff)?.()!==true)return false;
+    validateFormationEntry(persistent ? null : handoff);
+    return true;
+  }
   return Object.entries(FORMATION_NEUTRAL_COMBAT_STATE).every(([key,value])=>fields[key]?.value===value);
 }
 
@@ -2808,8 +2851,8 @@ function completedSingleExitCandidate(defeated = false) {
 // An empty queue and pendingVictory alone cannot prove finalization: require
 // the receipt issued by real ordinary victory, escape or completed recovery.
 // Bespoke after-dialogue/sequence exits remain unsupported rather than guessed.
-function validateFormationEntry() {
-  validateInactiveCombatPreparation();
+function validateFormationEntry(handoff=null) {
+  validateInactiveCombatPreparation(handoff);
   const fail = () => { throw new Error('Unsupported formation entry: combat is not safely finalized'); };
   const emptyArray = value => Array.isArray(value) && value.length === 0 &&
     Object.getPrototypeOf(value) === Object.getPrototypeOf([]) && Reflect.ownKeys(value).length === 1;
@@ -2838,9 +2881,12 @@ function validateFormationEntry() {
       ['cursor','itemCursor','cooldown'].some(key => !Number.isSafeInteger(fields[key]?.value) || fields[key].value < 0)) fail();
 }
 
-function prepareFormationEntry() {
-  assertSinglePlayerExecution();
-  validateFormationEntry();
+function prepareFormationEntry(handoff=null) {
+  // During the cutaway the story context already owns the next battle. Only
+  // its private permit may retire the previous receipt before installing allies.
+  const ownsCutaway = storyCombatPreparationPermits.get(handoff)?.() === true;
+  if (!ownsCutaway || combatPlayerState.hasParty()) assertSinglePlayerExecution();
+  validateFormationEntry(ownsCutaway ? handoff : null);
   // Every rejection is above the write boundary. Preserve queue identity,
   // cooldown, cursors, player state, flags, and the historical singleton path.
   combat.phase = 'choose';
@@ -4068,7 +4114,7 @@ function startCombat() {
   if(typeof travellersRiseCamp!=='undefined'&&travellersRiseCamp.blocksInput())return false;
   assertSinglePlayerExecution();
   if (canonicalPartyCombat.hasMultipleMembers() || currentEncounterPool().some(entry=>
-      (entry.enemies||[entry.id]).some(id=>ENEMY_TEMPLATE_REGISTRY[id]?.fenTactic))) return startCanonicalPartyEncounter();
+      (entry.enemies||[entry.id]).some(id=>ENEMY_TEMPLATE_REGISTRY[id]?.fenTactic||ENEMY_TEMPLATE_REGISTRY[id]?.ruinsAction))) return startCanonicalPartyEncounter();
   // Pale Sentry: appears on MAP_N2 once the contract is accepted, until it is killed.
   // Keyed off the CANONICAL physical-map id (the regional authority), not the
   // `activeMap` compatibility projection — a placed regional chunk's identity comes
@@ -4709,22 +4755,22 @@ function refreshJobBoard() {
     JOB_BOARD_NOTICES.push('A note in a child’s handwriting: Please talk to Pip at the School about Schilling.');
   }
   // Briar Warden removal contract — posted a few days in (day 5+), matching
-  // Overseer Mault's appearance in the square (npcs.js getter)
-  if (sluice_reward_given && day >= 5 && !warden_quest_rewarded) {
+  // Overseer Mault's Dayoff visits (npcs.js getter)
+  if (day >= 5 && !warden_quest_rewarded) {
     JOB_BOARD_NOTICES.push(
       warden_quest_started
-        ? 'REMOVAL CONTRACT \u2014 IN PROGRESS. Briar Warden, spring meadow, northwest corner of the vale. Report to Overseer Mault on completion.'
-        : 'REMOVAL CONTRACT. A Briar Warden has been confirmed denning in the overgrown spring meadow at the vale\u2019s far northwest corner (entrance grown over \u2014 push through the grass in the top-left tree nook). Fee: 120 gold, payable on confirmed removal. Report to Overseer Mault, main square. \u2014 District Infrastructure Office, Calwick.'
+        ? 'REMOVAL CONTRACT \u2014 IN PROGRESS. Briar Warden, spring meadow, northwest corner of the vale. Report to Overseer Mault at Calwick Inn on Dayoff. He travels full-time for work and is only available on Dayoff.'
+        : 'REMOVAL CONTRACT. A Briar Warden has been confirmed denning in the overgrown spring meadow at the vale\u2019s far northwest corner (entrance grown over \u2014 push through the grass in the top-left tree nook). Fee: 120 gold, payable on confirmed removal. Find Overseer Mault at Calwick Inn on Dayoff. He is a full-time travelling overseer, available only on Dayoff. \u2014 District Infrastructure Office, Calwick.'
     );
   }
   // Den Wraith — Unoccupied Property (appears from day 11, hidden once rewarded)
   if (day >= 11 && !den_wraith_rewarded) {
     JOB_BOARD_NOTICES.push(
       den_wraith_defeated
-        ? 'INFESTATION \u2014 CLEARED. Unoccupied property, 9 West Ward. Collect fee from Morden, district properties, main square.'
+        ? 'INFESTATION \u2014 CLEARED. Pek’s house, 9 West Ward. Morden is waiting below the Calwick office, east of the notice board.'
         : den_wraith_quest_started
-          ? 'INFESTATION \u2014 IN PROGRESS. Unoccupied property, 9 West Ward. Report to Morden on completion.'
-          : 'INFESTATION NOTICE \u2014 An entity has been confirmed in the unoccupied property at 9 West Ward, Calwick. Entry authorized Dayoff only. Fee: 200 gold on confirmed clearance. Report to Morden, district properties, main square.'
+          ? 'INFESTATION \u2014 IN PROGRESS. Pek has vacated 9 West Ward until the inspector clears his house. Report to Morden on completion.'
+          : 'INFESTATION NOTICE \u2014 An entity has been confirmed in Pek’s house at 9 West Ward. Pek is staying elsewhere. Entry authorized Dayoff only. Fee: 200 gold on confirmed clearance. Report to Morden, below the Calwick office, east of the board.'
     );
   }
 
@@ -4846,7 +4892,7 @@ function applyEnemyHitEffects(enemy) {
   if (enemy && enemy.id === 'enemy_fen_witch' && !hasStatusEffect('poison') && Math.random() < 0.25) {
     combat.messageQueue.unshift(triggerPoison()
       ? 'The hag\u2019s curse seeps in. Poisoned! (lose HP each rest)'
-      : 'The Fen Mask filters the hag\u2019s poison. It does not take.');
+      : `The ${stats.accessory.name} filters the hag’s poison. It does not take.`);
   }
   // Polwick — a firelit rareborn. When he lands a blow and the player isn't
   // already alight, he flares his hand into flame: a burst of scorch damage on
@@ -4874,7 +4920,7 @@ function applyEnemyHitEffects(enemy) {
   if (enemy && enemy.poisonChance && !hasStatusEffect('poison') && Math.random() < enemy.poisonChance) {
     const poisoned = triggerPoison();
     const pMsg = !poisoned
-      ? 'The Fen Mask filters the venom. Poison does not take.'
+      ? `The ${stats.accessory.name} filters the venom. Poison does not take.`
       : (enemy.id === 'enemy_mire_toad_male' || enemy.id === 'enemy_mire_toad_female')
         ? 'The toad’s skin weeps a bitter slime where it struck. Poisoned! (lose HP each rest)'
         : 'Venom works into the wound. Poisoned! (lose HP each rest)';
@@ -4896,14 +4942,15 @@ function applyEnemyHitEffects(enemy) {
   // on top of the blow. A player carrying a Void Shard of their own is warded \u2014
   // the two resonate and the splinter is turned aside (no extra damage). The
   // player's shard is NOT consumed; holding one is a passive ward.
-  if (enemy && enemy.id === 'enemy_void_walker' && Math.random() < 0.35) {
+  const burst=ENEMY_HIDDEN_MECHANIC_DATA[enemy.id]?.void_shard_burst;
+  if (burst && Math.random() < burst.chance) {
     const warded = stats.items.some(it => it && it.name === 'Void Shard');
     if (warded) {
-      combat.messageQueue.unshift('The Void Walker hurls a splinter of void \u2014 your own Void Shard flares and turns it aside. No damage.');
+      combat.messageQueue.unshift(`The ${enemy.name} hurls a splinter of void — your own Void Shard turns it aside. No damage.`);
     } else {
-      const shardDmg = 8 + Math.floor(Math.random() * 7);   // 8..14 bonus void damage
+      const shardDmg = burst.minDamage + Math.floor(Math.random() * (burst.maxDamage-burst.minDamage+1));
       stats.hp = Math.max(0, stats.hp - shardDmg);
-      combat.messageQueue.unshift(`The Void Walker hurls a Void Shard \u2014 it bursts against you for ${shardDmg}!`);
+      combat.messageQueue.unshift(`The ${enemy.name} hurls a Void Shard \u2014 it bursts against you for ${shardDmg}!`);
       if (stats.hp <= 0 && !combat.pendingDefeat) {
         combat.messageQueue.push(`${stats.name} has fallen...`);
         combat.pendingDefeat = true;
@@ -5220,12 +5267,12 @@ const ENEMY_OBSERVATIONS = {
   ],
   // ── Dungeon floor 1 ────────────────────────────────────────────────────────
   enemy_bone_guard: [
-    { lines: ['Heavily armored. Slow. Occasionally braces.', 'High defense means you\u2019ll be chipping. Plan for a long fight.'] },
+    { lines: ['Heavily armored. Slow. Occasionally braces.', 'High defense means you\u2019ll be chipping. Plan for a long fight.', 'It sometimes throws a bone straight through armour. You can still dodge it.'] },
     { lines: ['It was stationed here. Not summoned \u2014 stationed.', 'Whatever authority put it here stopped existing centuries ago.', 'It hasn\u2019t been informed.'] },
     { lines: ['The armor is integrated. Not worn.', 'You\u2019re not sure there is anything underneath it.'] },
   ],
   enemy_shade_wraith: [
-    { lines: ['Very fast. Hits hard. Fragile.', 'It will almost always strike first.', 'A quick kill is your best option.'] },
+    { lines: ['Very fast. Hits hard. Fragile.', 'It will almost always strike first.', 'A quick kill is your best option.', 'Its cold gust can put out your torch. You will have to relight it afterwards.'] },
     { lines: ['It doesn\u2019t have a fixed form. It\u2019s using the shape because it\u2019s useful.', 'It notices you watching.'] },
     { lines: MUDSLITHER_INFLICTABLE ? ['The slithering effect it triggers isn’t a weapon in the usual sense.', 'It’s closer to contamination.', 'The footing problem lingers after it’s gone.'] : ['Whatever it’s made of doesn’t hold still, even when it isn’t moving.', 'Look at it too long and your eyes want to slide off it.', 'It is easier to fight than to keep watching.'] },
   ],
@@ -5528,7 +5575,7 @@ function recoverCombatDefeat() {
 // its own actors. No singleton or party-session cleanup belongs here.
 function applyCombatDefeatWorldRecovery() {
   stats.gold = 0;
-  day++;
+  advanceWorldDay();
   let placementSucceeded = true;
   dialogue.name  = '';
   if (defeatWakeAtHome) {
@@ -5686,7 +5733,7 @@ function handleCombatAction() {
       dialogue.name  = '';
       dialogue.pages = [
         ['The wraith collapses inward.', 'The room is quiet. Cold, but quiet.'],
-        ['Find Morden in the Calwick main square to collect the fee.'],
+        ['Pek can come home once Morden lifts the seal. Collect the fee below the Calwick office, east of the notice board.'],
       ];
       dialogue.open  = true;
       dialogue.page  = 0;

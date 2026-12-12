@@ -97,9 +97,11 @@ function drawActiveMapContent() {
   drawReedbankContent();
   greybank.draw();
   lanternHouse.draw();
+  estateHouse.draw();
   southRuinsDepths.draw();
   struckEntry.draw();
   mornayJobs.draw();
+  fenmarkPost.draw();
   meatPaw.draw();
   if (!isMornayRoomView()) drawSimpleNPCs();
   if(typeof travellersRiseAmbush!=='undefined')travellersRiseAmbush.draw();
@@ -151,7 +153,7 @@ function drawActiveMapContent() {
     // including the opening lines that continue on DREAM_MAP's white field.
   } else {
     if(isMornayRoomView())drawMornayRoomActors();
-    else if(!travellersRiseNight.drawPlayerPose())drawPlayer();
+    else if(!travellersRiseNight.drawPlayerPose()){drawPlayer();estateHouse.drawRaisedCup();}
   }
 }
 

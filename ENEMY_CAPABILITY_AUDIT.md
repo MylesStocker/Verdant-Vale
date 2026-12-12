@@ -156,8 +156,8 @@ column says otherwise.
 | `enemy_briar_hound` / Briar Hound | `data.js`; core overworld pool, Labs | repeatable | base | observation/sprite aliases only | compatible | ordinary | capability-derived compatibility retained |
 | `enemy_marsh_wisp_early` / Marsh Wisp | `data.js`; starting-map pool | repeatable | base | observation/sprite alias only | compatible | ordinary | capability-derived compatibility retained |
 | `enemy_briar_hound_early` / Briar Hound | `data.js`; starting-map pool | repeatable | base | observation/sprite alias only | compatible | ordinary | capability-derived compatibility retained |
-| `enemy_bone_guard` / Bone Guard | `data.js`; first dungeon pool | repeatable | base + brace | `defendChance` generic branch | rejected | ordinary | Pass 4A: Brace migrated, 25% |
-| `enemy_shade_wraith` / Shade Wraith | `data.js`; first dungeon pool | repeatable | base + slither-on-hit | explicit legacy hit-effect ID branch | rejected | ordinary | Pass 4B: 25% landed-hit Slither with sampled Speed |
+| `enemy_bone_guard` / Bone Guard | `data.js`; first dungeon pool | repeatable | base + brace + ruins_action | shared authenticated action | rejected | ordinary | 15% Throw Bone (10–20 piercing, normal evasion); otherwise existing 25% Brace when eligible |
+| `enemy_shade_wraith` / Shade Wraith | `data.js`; first dungeon pool | repeatable | base + slither-on-hit + ruins_action | shared authenticated action | rejected | ordinary | 15% Snuff extinguishes world torch instead of damage; ordinary landed attacks retain 25% Slither |
 | `enemy_crypt_fiend` / Crypt Fiend | `data.js`; second dungeon pool | repeatable | base | observation/sprite only | rejected | ordinary | newly compatible by capabilities |
 | `enemy_void_walker` / Void Walker | `data.js`; second dungeon pool | repeatable | base + curse-on-hit + shard burst | explicit legacy shard-burst ID branch | rejected | ordinary | Pass 4B: 20% landed-hit Curse plus independent 35% shard burst |
 | `enemy_hollow` / Hollow | `data.js`; deep-dungeon pool | repeatable | base + brace | `defendChance` generic branch | rejected | ordinary | Pass 4A: Brace migrated, 20% |

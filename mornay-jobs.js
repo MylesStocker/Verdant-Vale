@@ -80,6 +80,7 @@ const mornayJobs=(()=>{
    const pages=MORNAY_REMOVALS.map((b,i)=>[null,`${b.title}${progress(i)===3?' — paid':''}. ${b.reward} gold. Ask ${b.name} at ${b.giverPlace}. Dangerous removal work deep in the wilderness.`]);
    pages.push([null,'A Copy of a Copy. 35 gold for carrying inspection papers. Ask Gessa, the unloading forewoman on Middle Upper West. No wilderness travel required.']);
    pages.push(...mornayCalendar.boardPages());
+   const will=toastEstate.boardPage();if(will)pages.push(will);
    const bear=meatPaw.boardPage();if(bear)pages.push(bear);
    say('Mornay Job Board',pages,bear?()=>meatPaw.boardAction():null);return true;
   }

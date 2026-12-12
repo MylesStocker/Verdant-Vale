@@ -143,18 +143,18 @@ module.exports = {
 
     officeRoute.run("stats.gold=10;grantItem('Old Engagement Ring');");
     atSupervisorOffice(officeRoute); officeRoute.run('handleInteract();');
-    assert.match(text(officeRoute), /one hundred and fifty gold|Mine, as promised/i, 'ring can be returned through the office interaction');
+    assert.match(text(officeRoute), /three hundred gold|Mine, as promised/i, 'ring can be returned through the office interaction');
     dismiss(officeRoute);
     assert.equal(officeRoute.run('lighthouse_quest_stage'), 2, 'office turn-in completes the Supervisor route');
-    assert.equal(officeRoute.run('stats.gold'), 160, 'office turn-in pays exactly 150g');
+    assert.equal(officeRoute.run('stats.gold'), 310, 'office turn-in pays exactly 300g');
     assert.equal(officeRoute.run("stats.items.filter(function(i){return i.name==='Old Engagement Ring';}).length"), 0, 'office turn-in removes exactly one ring');
 
     atSupervisorOffice(officeRoute); officeRoute.run('handleInteract();'); dismiss(officeRoute);
-    assert.equal(officeRoute.run('stats.gold'), 160, 'repeat office interaction pays nothing');
+    assert.equal(officeRoute.run('stats.gold'), 310, 'repeat office interaction pays nothing');
     officeRoute.run('saveGame();stats.gold=0;loadGame();');
-    assert.equal(officeRoute.run('stats.gold'), 160, 'completed office turn-in survives save/load');
+    assert.equal(officeRoute.run('stats.gold'), 310, 'completed office turn-in survives save/load');
     atSupervisorOffice(officeRoute); officeRoute.run('handleInteract();'); dismiss(officeRoute);
-    assert.equal(officeRoute.run('stats.gold'), 160, 'post-load office interaction pays nothing');
+    assert.equal(officeRoute.run('stats.gold'), 310, 'post-load office interaction pays nothing');
     assert.equal(officeRoute.run("stats.items.filter(function(i){return i.name==='Old Engagement Ring';}).length"), 0, 'repeat and post-load interactions remove no further item');
 
     const sd = fresh(); setOutcome(sd, 'killed', true); atSupervisorInn(sd, 10); sd.run('handleInteract();'); dismiss(sd);
@@ -269,13 +269,13 @@ module.exports = {
     assert.equal(g.run("JSON.stringify(ENEMY_TEMPLATE_REGISTRY).includes('Old Engagement Ring')||JSON.stringify(ENEMY_TEMPLATE_REGISTRY).includes('Stashed Gem')"), false, 'not in encounter loot');
     assert.equal(g.run("JSON.stringify(CHEST_REGISTRY).includes('Old Engagement Ring')||JSON.stringify(CHEST_REGISTRY).includes('Stashed Gem')"), false, 'not in chests');
 
-    // ── 7. Supervisor turn-in: exact one-item removal, 150g, idempotence ────
+    // ── 7. Supervisor turn-in: exact one-item removal, 300g, idempotence ────
     g = fresh(); setOutcome(g, 'killed', true);
     g.run("lighthouse_quest_stage=1;window.gallery_body_found=true;reservoir_report_filed=true;stats.gold=10;grantItem('Old Engagement Ring');grantItem('Old Engagement Ring');grantItem('Stashed Gem');syncQuestFlagsToWindow();");
     atSupervisorOffice(g); g.run('handleInteract();');
-    assert.match(text(g), /one hundred and fifty|own|Mine/i); dismiss(g);
+    assert.match(text(g), /three hundred|own|Mine/i); dismiss(g);
     assert.equal(g.run('lighthouse_quest_stage'), 2);
-    assert.equal(g.run('stats.gold'), 160, 'exactly 150g paid');
+    assert.equal(g.run('stats.gold'), 310, 'exactly 300g paid');
     assert.equal(g.run("polwickLighthouseOutcome()"), 'killed', 'turn-in does not alter Polwick outcome');
     assert.equal(g.run('MainQuest'), 4, 'turn-in does not alter MainQuest');
     assert.equal(g.run("stats.items.filter(function(i){return i.name==='Old Engagement Ring';}).length"), 1, 'exactly one ring removed');
@@ -297,13 +297,13 @@ module.exports = {
     wrong.run("stats.items=[];grantItem('Old Engagement Ring');lighthouse_quest_stage=0;");
     assert.equal(wrong.run("completeLighthouseQuest('supervisor')"), null, 'unaccepted route cannot pay');
 
-    // ── 8. Polwick turn-in: exact one-item removal, 400g, idempotence ───────
+    // ── 8. Polwick turn-in: exact one-item removal, 800g, idempotence ───────
     g = fresh(); setOutcome(g, 'allied', true);
     g.run("lighthouse_quest_stage=3;stats.gold=20;grantItem('Stashed Gem');grantItem('Stashed Gem');grantItem('Old Engagement Ring');syncQuestFlagsToWindow();");
     atPolwick(g, 8); g.run('handleInteract();');
-    assert.match(text(g), /four hundred|share of the proceeds/i); dismiss(g);
+    assert.match(text(g), /eight hundred|share of the proceeds/i); dismiss(g);
     assert.equal(g.run('lighthouse_quest_stage'), 4);
-    assert.equal(g.run('stats.gold'), 420, 'exactly 400g paid');
+    assert.equal(g.run('stats.gold'), 820, 'exactly 800g paid');
     assert.equal(g.run("polwickLighthouseOutcome()"), 'allied', 'turn-in does not alter Polwick outcome');
     assert.equal(g.run('MainQuest'), 4, 'turn-in does not alter MainQuest');
     assert.equal(g.run("stats.items.filter(function(i){return i.name==='Stashed Gem';}).length"), 1, 'exactly one gem removed');
@@ -321,7 +321,7 @@ module.exports = {
     main.run("lighthouse_quest_stage=1;grantItem('Old Engagement Ring');window.sunken_gallery_seen=true;window.gallery_body_found=true;gallery_receiver_defeated=true;reservoir_report_filed=false;syncQuestFlagsToWindow();");
     atSupervisorOffice(main); main.run('handleInteract();');
     assert.match(text(main), /reservoir bed|Tell me what you found/i, 'ready MQ4 report retains priority');
-    assert.doesNotMatch(text(main), /recognizes the ring|one hundred and fifty/i);
+    assert.doesNotMatch(text(main), /recognizes the ring|three hundred/i);
     assert.equal(main.run("stats.items.some(function(i){return i.name==='Old Engagement Ring';})"), true);
     assert.equal(main.run('lighthouse_quest_stage'), 1);
 

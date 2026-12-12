@@ -97,12 +97,16 @@ module.exports = {
     // 5. Esla greets the same way on her own first conversation of the day.
     g.run('player.x = ESLA.x; player.y = ESLA.y;');
     g.press('Enter');
+    assert.equal(g.run('choice.open'), true);
+    g.press('Enter'); // Talk; item questions are a separate conversation.
     assert.equal(g.run('dialogue.name'), 'Esla');
     const eslaText = JSON.stringify(g.run('dialogue.pages')).toLowerCase();
     assert.ok(/good morning/.test(eslaText), 'Esla greets on the first conversation of the day');
     const eslaPages = g.run('dialogue.pages.length');
     for (let i = 0; i < eslaPages; i++) g.press('Enter');
     g.press('Enter');
+    assert.equal(g.run('choice.open'), true);
+    g.press('Enter'); // Talk; item questions are a separate conversation.
     assert.equal(g.run('dialogue.name'), 'Esla');
     assert.ok(!/good morning/.test(JSON.stringify(g.run('dialogue.pages')).toLowerCase()),
       'Esla must not greet twice in one day');

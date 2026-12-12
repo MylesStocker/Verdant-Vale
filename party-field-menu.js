@@ -1,5 +1,71 @@
 'use strict';
 
+// Shared two-column field inventory. Offsets are flat indices aligned to rows;
+// deriving a viewport is read-only, while input owns cursor reconciliation.
+const fieldInventoryGrid = (() => {
+  const columns=2, visible=8;
+  const view=(total,cursor=menu.itemCursor,offset=menu.scrollOffset)=>{
+    cursor=Math.max(0,Math.min(cursor,total-1));
+    const maxOffset=Math.max(0,Math.ceil(total/columns)*columns-visible);
+    offset=Math.max(0,Math.min(Math.floor(offset/columns)*columns,maxOffset));
+    if(cursor<offset)offset=Math.floor(cursor/columns)*columns;
+    if(cursor>=offset+visible)offset=Math.floor(cursor/columns)*columns-visible+columns;
+    return {cursor,offset};
+  };
+  const reconcile=total=>{
+    const v=view(total);menu.itemCursor=v.cursor;menu.scrollOffset=v.offset;
+  };
+  const move=(key,total)=>{
+    const direction={ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',
+      ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'}[key];
+    if(!direction)return false;
+    reconcile(total);
+    let cursor=menu.itemCursor;
+    if(direction==='up'&&cursor>=columns)cursor-=columns;
+    if(direction==='down'&&Math.floor(cursor/columns)<Math.floor((total-1)/columns))cursor=Math.min(total-1,cursor+columns);
+    if(direction==='left'&&cursor%columns)cursor--;
+    if(direction==='right'&&cursor%columns===0&&cursor+1<total)cursor++;
+    menu.itemCursor=cursor;reconcile(total);return true;
+  };
+  return Object.freeze({view,reconcile,move});
+})();
+
+// A carried, extinguished torch is not a second inventory item. This field-only
+// action reuses its remaining fuel; shops and combat keep the real grouped bag.
+function fieldInventoryGroups() {
+  const groups=groupItems(),light=carriedLight.serialize();
+  if(light.source&&light.remainingFuel>0&&!light.lit)groups.push({name:'Relight Torch',item:{name:'Relight Torch',type:'field'},count:1});
+  return groups;
+}
+
+// Shared cell rendering keeps quantities separate and shows the complete
+// selected name/stat description beneath the grid, rather than in its neighbour.
+function drawFieldInventoryGrid(entries,firstY,detailY) {
+  const v=fieldInventoryGrid.view(entries.length),x0=62,cellWidth=194;
+  const fit=(s,width)=>{
+    s=String(s);if(ctx.measureText(s).width<=width)return s;
+    while(s.length&&ctx.measureText(s+'…').width>width)s=s.slice(0,-1);
+    return s+'…';
+  };
+  entries.slice(v.offset,v.offset+8).forEach((entry,i)=>{
+    const x=x0+(i%2)*cellWidth,y=firstY+Math.floor(i/2)*20,chosen=v.offset+i===v.cursor;
+    if(chosen){ctx.fillStyle='#102c38';ctx.fillRect(x-2,y-14,cellWidth-6,18);}
+    ctx.font=(chosen?'bold ':'')+'12px "Courier New", monospace';
+    ctx.fillStyle=entry.enabled===false?'#53646a':chosen?'#e0f0e8':'#d8e4d0';
+    if(chosen)ctx.fillText('▶',x,y);
+    const quantity=entry.count>1?'×'+entry.count:'';
+    const quantityWidth=quantity?ctx.measureText(quantity).width+6:0;
+    ctx.fillText(fit(entry.label,cellWidth-24-quantityWidth),x+14,y);
+    if(quantity)ctx.fillText(quantity,x+cellWidth-10-ctx.measureText(quantity).width,y);
+  });
+  ctx.font='10px "Courier New", monospace';ctx.fillStyle='#4a8898';
+  if(v.offset>0)ctx.fillText('▲',424,firstY-20);
+  if(v.offset+8<entries.length)ctx.fillText('▼',440,firstY-20);
+  const current=entries[v.cursor];
+  if(current){ctx.font='11px "Courier New", monospace';ctx.fillStyle='#8aacaa';
+    ctx.fillText(fit(current.detail||current.label,388),x0,detailY);}
+}
+
 // Navigation only. Persistent character records, inventory and equipment never
 // live here; every read/mutation goes through persistentParty.
 const partyFieldMenu = (() => {
@@ -9,13 +75,8 @@ const partyFieldMenu = (() => {
     Object.freeze({id:'weapon',label:'Weapon'}),Object.freeze({id:'armor',label:'Armor'}),
     Object.freeze({id:'shield',label:'Shield'}),Object.freeze({id:'accessory',label:'Accessory'}),
   ]);
-  const rowCount=()=>groupItems().length+4;
-  const clampMain=()=>{
-    menu.itemCursor=Math.max(0,Math.min(menu.itemCursor,rowCount()-1));
-    menu.scrollOffset=Math.max(0,Math.min(menu.scrollOffset,Math.max(0,rowCount()-4)));
-    if(menu.itemCursor<menu.scrollOffset)menu.scrollOffset=menu.itemCursor;
-    if(menu.itemCursor>=menu.scrollOffset+4)menu.scrollOffset=menu.itemCursor-3;
-  };
+  const rowCount=()=>fieldInventoryGroups().length+4;
+  const clampMain=()=>fieldInventoryGrid.reconcile(rowCount());
   const reset=()=>{selectedId='lely';pendingItem=null;targetId=null;unequipCursor=0;};
   const targets=()=>pendingItem ? persistentParty.fieldItemTargets(pendingItem) : [];
   const selected=members=>members.find(m=>m.characterId===selectedId)||members.find(m=>m.characterId==='lely')||members[0];
@@ -47,15 +108,16 @@ const partyFieldMenu = (() => {
     const key=e.key,confirm=key==='Enter'||key===' ',cancel=['Escape','b','B','m','M'].includes(key);
     const up=key==='ArrowUp'||key==='w',down=key==='ArrowDown'||key==='s';
     const left=key==='ArrowLeft'||key==='a',right=key==='ArrowRight'||key==='d';
-    if(confirm||cancel||up||down||left||right)e.preventDefault();
+    const previous=key==='l'||key==='L',next=key==='r'||key==='R';
+    if(confirm||cancel||up||down||left||right||previous||next)e.preventDefault();
     if(menu.screen==='main'){
       clampMain();
-      if(up||down){menu.itemCursor=Math.max(0,Math.min(rowCount()-1,menu.itemCursor+(down?1:-1)));clampMain();}
-      else if(left||right)selectedId=moveId(selectedId,party.members,right?1:-1);
+      if(fieldInventoryGrid.move(key,rowCount()))e.preventDefault();
+      else if(previous||next)selectedId=moveId(selectedId,party.members,next?1:-1);
       else if(cancel)toggleMenu();
       else if(key==='n'||key==='N'){e.preventDefault();menu.screen='notebook';menu.notebookOffset=0;menu.notebookCursor=0;}
       else if(confirm){
-        const groups=groupItems(),entry=groups[menu.itemCursor],extra=menu.itemCursor-groups.length;
+        const groups=fieldInventoryGroups(),entry=groups[menu.itemCursor],extra=menu.itemCursor-groups.length;
         if(entry && entry.item.type==='field'){
           carriedLight.use(entry.name);clampMain();
         }else if(entry){
@@ -73,10 +135,11 @@ const partyFieldMenu = (() => {
         persistentParty.useFieldItem(targetId,pendingItem);pendingItem=null;targetId=null;menu.screen='main';clampMain();
       }
     }else if(menu.screen==='partyStatus'){
-      if(left||right)selectedId=moveId(selectedId,party.members,right?1:-1);
+      if(previous||next)selectedId=moveId(selectedId,party.members,next?1:-1);
       else if(cancel)menu.screen='main';
     }else if(menu.screen==='partyUnequip'){
       if(cancel)menu.screen='main';
+      else if(previous||next)selectedId=moveId(selectedId,party.members,next?1:-1);
       else if(up||down)unequipCursor=Math.max(0,Math.min(equipmentSlots.length-1,unequipCursor+(down?1:-1)));
       else if(confirm&&selected(party.members).equipment[equipmentSlots[unequipCursor].id]!==null)
         persistentParty.unequipFieldEquipment(selectedId,equipmentSlots[unequipCursor].id);
@@ -110,14 +173,6 @@ function drawPartyFieldMenu() {
     text(m.hp+' / '+m.maxHp,CX+192,y+20,'#9ab8aa',12);
   };
   const hint=s=>text(s,CX,452,'#3a6878',10,true);
-  const listRow=(s,y,chosen,enabled=true)=>{
-    if(chosen)text('▶',CX,y,'#8ac8d8',13,true);
-    text(s,CX+16,y,enabled?(chosen?'#e0f0e8':'#d8e4d0'):'#53646a',13,chosen);
-  };
-  const scroll=(offset,total,y)=>{
-    if(offset>0)text('▲',CX+W-12,y,'#4a8898',10);
-    if(offset+4<total)text('▼',CX+W-12,y+70,'#4a8898',10);
-  };
   const selected=v.members.find(m=>m.characterId===v.selectedId),selectedIndex=v.members.indexOf(selected);
   if(['partyUnequip','partyStatus'].includes(v.screen)){
     label(v.screen==='partyUnequip'?'UNEQUIP':'STATUS',76);rule(81);row(selected,106);
@@ -135,11 +190,11 @@ function drawPartyFieldMenu() {
     });
     if(v.screen==='partyUnequip'){
       rule(301);text('Returns the selected item to shared inventory.',CX,324,'#6a9898',11);
-      hint('↑↓ select · ENTER unequip · B / ESC back');
+      hint('↑↓ slot · ENTER unequip · L/R member · B back');
     }else{
       rule(301);text('Base ATK '+selected.atk+'  DEF '+selected.def+'  SPD '+selected.spd,CX,324,'#6a9898',12);
       text(fit(status(selected),42),CX,348,selected.hp===0?'#d07050':'#9ab8aa',12);
-      hint('←/→ Member · B / ESC back');
+      hint('L/R member · B / ESC back');
     }
     return;
   }
@@ -161,8 +216,8 @@ function drawPartyFieldMenu() {
     }
     hint('↑↓ select · ENTER confirm · B / ESC back');return;
   }
-  text('◀ '+selected.name.toUpperCase()+' '+(selectedIndex+1)+'/'+v.members.length+' ▶',CX,76,'#e0e8e0',15,true);
-  text('←/→ Member',CX+292,76,'#3a6878',10,true);rule(84);
+  text(selected.name.toUpperCase()+' '+(selectedIndex+1)+'/'+v.members.length,CX,76,'#e0e8e0',15,true);
+  text('L/R member',CX+292,76,'#3a6878',10,true);rule(84);
   text('Lv. '+selected.level,CX,104,'#6abcac',12,true);text('Status  '+fit(status(selected),33),CX+92,104,selected.hp===0?'#d07050':'#c8a840',11);
   text('HP',CX,128,'#8aacaa',11,true);
   const hpFilled=Math.round(15*selected.hp/selected.maxHp);
@@ -181,11 +236,9 @@ function drawPartyFieldMenu() {
   });
   text('● '+v.gold+' g',CX,296,'#c8a830',11,true);text('Day '+day,CX+260,296,'#8a9aac',11);
   rule(304);label('ITEMS',320);
-  const groups=groupItems(),extras=['[ Save Game ]','[ Load Game ]','[ Unequip ]','[ Status ]'];
-  const entries=[...groups.map(g=>({label:g.name+(g.count>1?' '+g.count:''),enabled:g.item.type==='field'?carriedLight.canUse(g.name):persistentParty.fieldItemTargets(g.name).length>0})),...extras.map(label=>({label,enabled:true}))];
-  const offset=Math.min(menu.scrollOffset,Math.max(0,entries.length-4));
-  entries.slice(offset,offset+4).forEach((r,i)=>listRow(fit(r.label,42),341+i*21,offset+i===menu.itemCursor,r.enabled));
-  scroll(offset,entries.length,335);
-  hint('↑↓ select · ENTER confirm · N notebook · ←/→ Member');
+  const groups=fieldInventoryGroups(),extras=['[ Save Game ]','[ Load Game ]','[ Unequip ]','[ Status ]'];
+  const entries=[...groups.map(g=>({label:g.name,count:g.count,detail:g.name+' '+itemStatParen(g.item),enabled:g.item.type==='field'?carriedLight.canUse(g.name):persistentParty.fieldItemTargets(g.name).length>0})),...extras.map(label=>({label,enabled:true}))];
+  drawFieldInventoryGrid(entries,341,427);
+  hint('↑↓←→ items · ENTER use · N notebook · L/R member');
   text('[ M / ESC ]',CX+300,468,'#3a6878',10,true);
 }

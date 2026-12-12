@@ -1,7 +1,7 @@
 'use strict';
 
 const assert=require('assert/strict');
-const {createContext}=require('../harness');
+const {createContext}=require('../fixtures/historical-combat-context');
 const {record}=require('./149-formation-battle-rendering.test');
 const checks=[];
 const test=(name,run)=>checks.push({name,run});
@@ -58,7 +58,7 @@ test('registry and chest agree: combat-only, all-enemy consumable, unchanged pri
   assert.deepEqual(def,{name:'Void Shard',type:'throwable',damage:60,minDamage:50,targetsAll:true,battleOnly:true,price:360});
   assert.deepEqual(J(g,'SLUICE_LEVEL3_CHEST.item'),def);
   assert.equal(g.run("slotForType(ITEM_REGISTRY['Void Shard'].type)"),null);
-  assert.equal(g.run("itemStatLabel(ITEM_REGISTRY['Void Shard'])"),'DMG 50-60 · all');
+  assert.equal(g.run("itemStatLabel(ITEM_REGISTRY['Void Shard'])"),'Damages all enemies · Null');
   assert.deepEqual(J(g,"ITEM_REGISTRY['Fen Mask']"),{name:'Fen Mask',type:'accessory',bonus:5,price:800,preventsPoison:true});
   assert.equal(g.run("itemStatLabel(ITEM_REGISTRY['Fen Mask'])"),'SPD +5');
 });
@@ -150,7 +150,7 @@ test('item confirmation needs no target, resolves once, and renders historical d
     resolveFormationRound=c=>{shardResolves++;return shardResolve(c);};`);
   g.press('ArrowRight');g.press('Enter');assert.equal(g.run('formationSessionController.getView().phase'),'item');
   g.run('paint=[];drawCombat(formationSessionController.getView());');
-  assert.ok(J(g,'paint').some(c=>c.type==='text'&&String(c.args[0]).includes('50-60')));
+  assert.ok(J(g,'paint').some(c=>c.type==='text'&&String(c.args[0]).includes('Damages all enemies · Null')));
   const before=state(g);g.press('Escape');assert.equal(state(g),before,'cancel consumes nothing');
   g.press('Enter');tape(g,[0,0,0,...HIT,...HIT,...HIT],()=>g.hold('Enter'));
   g.hold('Enter');g.release('Enter');assert.equal(g.run('shardResolves'),1);

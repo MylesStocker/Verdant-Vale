@@ -101,7 +101,7 @@ test('every spoken page uses explicit speaker identity; pagination preserves gre
   if(speaker==='esla')green++;else plain++;g.press('Enter');
  }
  assert.ok(green>=20&&plain>=15);assert.equal(view(g).phase,'black');
- g.run("openDialogue('',[['Ordinary system text']]);paint=[];drawDialogue()");assert.ok(J(g,'paint').some(p=>p.type==='text'&&p.style.fillStyle==='#ccd8cc'));
+ g.run("openDialogue('',[['Ordinary system text']]);paint=[];drawDialogue()");assert.ok(J(g,'paint').some(p=>p.type==='text'&&p.style.fillStyle==='#92999f'));
 });
 
 test('night overlay/firelight and seated sprites are bounded, deterministic and read-only at native and 2x',()=>{
@@ -225,7 +225,7 @@ test('ordinary maps retain zero extra night draw calls, save version and all geo
  const g=createContext();record(g);g.run('paint=[];travellersRiseNight.drawFire();travellersRiseNight.drawEsla();travellersRiseNight.drawNight()');assert.deepEqual(J(g,'paint'),[]);
  assert.equal(g.run('travellersRiseNight.drawPlayerPose()'),false);assert.equal(g.run('SAVE_VERSION'),5);
  const fixture=require('../fixtures/regional-grid-fingerprints');for(const [id,hash]of Object.entries(fixture.fingerprints))assert.equal(crypto.createHash('sha256').update(g.run(`JSON.stringify(mapRefForId('${id}'))`)).digest('hex'),hash);
- assert.equal(g.run('Object.keys(MAP_CATALOG).length'),1509);
+ assert.equal(g.run('Object.keys(MAP_CATALOG).length'),1978);
 });
 
 module.exports={name:'Travellers Rise campfire night: private conversation, local firelight and authenticated ordinary rest',

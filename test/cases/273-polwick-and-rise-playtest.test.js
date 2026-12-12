@@ -51,10 +51,10 @@ test('every projected road actor responds to ordinary input in both regional pre
 test('real trigger and battle inputs award existing XP, gold and drops once and visibly acknowledge them before camp',()=>{
  const g=fresh();g.run('stats.atk=10000;Math.random=()=>.05');const xp=g.run('stats.xp'),gold=g.run('stats.gold'),items=g.run('stats.items.length');
  const esla=g.run("persistentParty.getMember('esla').xp");trigger(g);assert.equal(g.run('stats.gold'),gold);win(g);
- const receipt=J(g,'canonicalPartyCombat.getReceipt()');assert.equal(receipt.rewards.xp,215);assert.equal(receipt.rewards.gold,22);
- assert.deepEqual(receipt.rewards.items,['Potion','Potion','Potion']);assert.equal(g.run('stats.xp'),xp+215);
- assert.equal(g.run("persistentParty.getMember('esla').xp"),esla+215);assert.equal(g.run('stats.gold'),gold+22);assert.equal(g.run('stats.items.length'),items+3);
- assert.match(g.run('dialogue.pages.flat().join(" ")'),/Gained 215 XP and 22 gold/);assert.match(g.run('dialogue.pages.flat().join(" ")'),/Found: Potion/);
+ const receipt=J(g,'canonicalPartyCombat.getReceipt()');assert.equal(receipt.rewards.xp,1200);assert.equal(receipt.rewards.gold,300);
+ assert.deepEqual(receipt.rewards.items,['Potion','Potion','Potion']);assert.equal(g.run('stats.xp'),xp+1200);
+ assert.equal(g.run("persistentParty.getMember('esla').xp"),esla+1200);assert.equal(g.run('stats.gold'),gold+300);assert.equal(g.run('stats.items.length'),items+3);
+ assert.match(g.run('dialogue.pages.flat().join(" ")'),/Gained 1200 XP and 300 gold/);assert.match(g.run('dialogue.pages.flat().join(" ")'),/Found: Potion/);
  g.frames(10);assert.equal(g.run('travellersRiseCamp.getView().active'),false);const after=g.run('JSON.stringify({stats,party:persistentParty.serialize()})');
  assert.equal(g.run('canonicalPartyCombat.finish()'),false);close(g);g.frames(1);assert.equal(g.run('travellersRiseCamp.getView().phase'),'outside_dialogue');
  assert.equal(g.run('JSON.stringify({stats,party:persistentParty.serialize()})'),after);
@@ -69,7 +69,7 @@ test('escape gives no rewards or charge; a later victory gives only the authored
  }
  assert.equal(g.run('canonicalPartyCombat.getReceipt().rewards'),null);assert.equal(g.run('stats.gold'),200);assert.equal(g.run('stats.xp'),xp);
  assert.equal(g.run('travellers_rise_ambush_complete'),false);assert.equal(g.run('saveGame()'),true);assert.equal(g.run('loadGame()'),true);
- g.run('dialogue.open=false;stats.atk=10000;Math.random=()=>.5');trigger(g);win(g);assert.equal(g.run('stats.gold'),231);assert.equal(g.run('stats.xp'),xp+215);
+ g.run('dialogue.open=false;stats.atk=10000;Math.random=()=>.5');trigger(g);win(g);assert.equal(g.run('stats.gold'),500);assert.equal(g.run('stats.xp'),xp+1200);
  assert.deepEqual(J(g,'[travellers_rise_ambush_paid,travellers_rise_ambush_payment]'),[false,0]);
 });
 

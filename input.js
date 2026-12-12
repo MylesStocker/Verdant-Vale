@@ -15,7 +15,7 @@ const keys = new Proxy(pressedKeys, {
     if (held && typeof waterTravelController !== 'undefined' && waterTravelController.blocksInput()) return false;
     if (held && riverWrestling.isActive()) return false;
     if (held && typeof fineNeedlework!=='undefined' && fineNeedlework.isActive()) return false;
-    if (held && typeof mq5AssignmentCutscene!=='undefined' && (mq5AssignmentCutscene.isActive() || mornayReport.isActive() || greybank.isActive() || lanternHouse.isActive() || meatPaw.isActive())) return false;
+    if (held && typeof mq5AssignmentCutscene!=='undefined' && (mq5AssignmentCutscene.isActive() || mornayReport.isActive() || greybank.isActive() || lanternHouse.isActive() || meatPaw.isActive() || estateChimneyVision.isActive())) return false;
     if (held && typeof travellersRiseAmbush!=='undefined' && travellersRiseAmbush.isExclusive()) return false;
     if (held && typeof travellersRiseCamp!=='undefined' && travellersRiseCamp.blocksInput()) return false;
     if (held && storyBattle.hasContext()) return false;
@@ -220,7 +220,7 @@ window.addEventListener('keydown', e => {
     }
     return;
   }
-  if (typeof mq5AssignmentCutscene!=='undefined' && (mq5AssignmentCutscene.isActive() || mornayReport.isActive() || greybank.isActive() || lanternHouse.isActive() || meatPaw.isActive())) {
+  if (typeof mq5AssignmentCutscene!=='undefined' && (mq5AssignmentCutscene.isActive() || mornayReport.isActive() || greybank.isActive() || lanternHouse.isActive() || meatPaw.isActive() || estateChimneyVision.isActive())) {
     const wasHeld=pressedKeys[e.key];pressedKeys[e.key]=true;
     const confirm=e.key===' '||e.key==='Enter';
     if(confirm||e.key.startsWith('Arrow')||['m','M','Escape','`'].includes(e.key))e.preventDefault();
@@ -390,7 +390,7 @@ window.addEventListener('keydown', e => {
         if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); handleCombatAction(); }
       } else if (combat.phase === 'item') {
         // cursor 0..groups.length-1 = grouped item rows, groups.length = Back
-        const last = groupItems().length;
+        const last = fieldInventoryGroups().length;
         if (e.key === 'ArrowUp'   || e.key === 'w') combat.itemCursor = Math.max(0, combat.itemCursor - 1);
         if (e.key === 'ArrowDown' || e.key === 's') combat.itemCursor = Math.min(last, combat.itemCursor + 1);
         if (e.key === 'b' || e.key === 'B' || e.key === 'Escape') { e.preventDefault(); combat.phase = 'choose'; }
@@ -478,7 +478,7 @@ window.addEventListener('keydown', e => {
               warpMenu.scrollOffset = 0;
               warpMenu.playerMode   = true;    // curated destinations, direct warp
               warpMenu.destinations = (typeof getPlayerWarpDestinations === 'function')
-                ? getPlayerWarpDestinations() : getDebugWarpDestinations();
+                ? getPlayerWarpDestinations() : [];
             } else {
               openDialogue(it.title, getSpecialItemInspectPages(it.title));
             }
@@ -488,20 +488,10 @@ window.addEventListener('keydown', e => {
           }
         } else {
           // ── Main menu navigation ──────────────────────────────────────
-          if (e.key === 'ArrowUp'   || e.key === 'w') {
-            menu.itemCursor = Math.max(0, menu.itemCursor - 1);
-            if (menu.itemCursor < menu.scrollOffset)
-              menu.scrollOffset = menu.itemCursor;
-          }
-          if (e.key === 'ArrowDown' || e.key === 's') {
-            const gLen = groupItems().length; // Save Game at gLen, Load Game at gLen+1
-            menu.itemCursor = Math.min(gLen + 1, menu.itemCursor + 1);
-            if (menu.itemCursor >= menu.scrollOffset + 4)
-              menu.scrollOffset = menu.itemCursor - 3;
-          }
+          if (fieldInventoryGrid.move(e.key, fieldInventoryGroups().length + 2)) e.preventDefault();
           if (e.key === ' ' || e.key === 'Enter') {
             e.preventDefault();
-            const grouped = groupItems();
+            const grouped = fieldInventoryGroups();
             if (menu.itemCursor < grouped.length) {
               const { name, item: it } = grouped[menu.itemCursor];
               if (it.battleOnly) {
@@ -525,10 +515,9 @@ window.addEventListener('keydown', e => {
               } else {
                 equipItem(it);
               }
-              const newGLen = groupItems().length;
+              const newGLen = fieldInventoryGroups().length;
               menu.itemCursor = Math.min(menu.itemCursor, newGLen);
-              if (menu.itemCursor < menu.scrollOffset)
-                menu.scrollOffset = menu.itemCursor;
+              fieldInventoryGrid.reconcile(newGLen + 2);
             } else if (menu.itemCursor === grouped.length) {
               menu.screen = 'saveConfirm'; menu.saveCursor = 0;
             } else if (menu.itemCursor === grouped.length + 1) {
@@ -539,6 +528,7 @@ window.addEventListener('keydown', e => {
           if (e.key === 'm' || e.key === 'M' || e.key === 'Escape') { e.preventDefault(); toggleMenu(); }
         }
       } else if (choice.open) {
+        if(quantityPurchase.handleInput(e.key)){e.preventDefault();return;}
         // ── Choice-box navigation ─────────────────────────────────────────
         e.preventDefault();
         if (e.key === 'ArrowUp'   || e.key === 'w') choice.cursor = Math.max(0, choice.cursor - 1);
@@ -549,7 +539,7 @@ window.addEventListener('keydown', e => {
           choice.open = false;
           if (cb) cb();
         }
-        if (e.key === 'Escape') { choice.open = false; }
+        if (e.key === 'Escape') { toastEstate.cancelChoice(); quantityPurchase.cancel(); choice.open = false; }
       } else if (shop.open) {
         // ── Shop navigation ───────────────────────────────────────────────
         e.preventDefault();
@@ -633,9 +623,8 @@ window.addEventListener('keydown', e => {
             // Heal Full — stats only; does not touch quests/inventory/gold.
             stats.hp = stats.maxHp;
           } else if (debugMenu.cursor === 5) {
-            // Advance Day +1 — same plain increment used elsewhere (e.g.
-            // combat.js's defeat penalty); no other state is tied to it.
-            day++;
+            // Advance Day +1 uses the same elapsed-day consequences as resting.
+            advanceWorldDay();
           } else if (debugMenu.cursor === 6) {
             // Warp to... — hand off to the warp menu, populated from the logical
             // destination catalog (debug-warp.js): outdoor-first, deterministic
@@ -710,7 +699,7 @@ window.addEventListener('keydown', e => {
                 // Player Warp Stone: no tile-picker — warp straight to the landing.
                 const result = galleryReceiverEncounter.blocksPlayerRetreat()
                   ? {success:false,message:'Finish investigating the Gallery before leaving.'}
-                  : debugWarpToDestination(dest.id, dCol, dRow);
+                  : getPlayerWarpDestinations().some(d=>d.id===dest.id) ? debugWarpToDestination(dest.id) : {success:false,message:'The stone does not know that town.'};
                 showWorldToast(result.success ? ('Warped to ' + dest.label + '.') : result.message);
                 if (result.success) warpMenu.open = false;
               } else {

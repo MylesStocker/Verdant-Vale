@@ -20,6 +20,82 @@ function catPetResponse() {
 // ─── Interaction ──────────────────────────────────────────────────────────────
 // Checks SIMPLE_NPCS on the current map; opens dialogue (or calls action) for
 // the first one within TALK_RADIUS. Returns true if an NPC was triggered.
+// Mault travels for work; his existing contract is available at the inn on Dayoff.
+function interactMaultContract(npc) {
+  if(npc.map!==currentContentLocationKey()||!isDayOff()||day<5||Math.hypot(player.x-npc.x,player.y-npc.y)>=TALK_RADIUS)return false;
+  if (!warden_quest_started) {
+    dialogue.name  = 'Overseer Mault';
+    dialogue.pages = [
+      ['Mault. District Infrastructure.',
+       'You\u2019re the imperial investigator posted to Calwick, yes? Then I\u2019ll ask you a favour \u2014 one office to another.'],
+      ['There\u2019s a Briar Warden denning in the old spring meadow, the far northwest corner of the vale. Three weeks now.',
+       'Won\u2019t leave on its own.'],
+      ['I\u2019d have thought the Empire that keeps half the world in order could turn one bramble out of one meadow. But here we are, and here you stand.'],
+      ['The way in is grown over \u2014 so you will have to fit the way in yourself west of the town road. You\u2019ll find the clearing.'],
+      ['We\u2019ve posted a removal contract.',
+       'A hundred and twenty gold, paid on confirmed removal.',
+       'The reed crews won\u2019t go near that corner until it\u2019s done.'],
+    ];
+    dialogue.callbacks = [function() {
+      choice.title     = 'Overseer Mault';
+      choice.options   = ['Accept contract', 'Not yet'];
+      choice.cursor    = 0;
+      choice.callbacks = [
+        function accept() {
+          warden_quest_started = true;
+          refreshJobBoard();
+          dialogue.name  = 'Overseer Mault';
+          dialogue.pages = [
+            ['\u201cGood.\u201d',
+             'He notes it in his ledger without looking up.',
+             '\u201cThe meadow, northwest corner. Come back when it\u2019s done.\u201d'],
+          ];
+          dialogue.open  = true;
+          dialogue.page  = 0;
+        },
+        function notYet() {
+          dialogue.name  = 'Overseer Mault';
+          dialogue.pages = [['\u201cThe notice stays on the board.\u201d']];
+          dialogue.open  = true;
+          dialogue.page  = 0;
+        },
+      ];
+      choice.open = true;
+    }];
+    dialogue.open  = true;
+    dialogue.page  = 0;
+  } else if (warden_quest_defeated && !warden_quest_rewarded) {
+    dialogue.name  = 'Overseer Mault';
+    dialogue.pages = [
+      ['\u201cDone?\u201d',
+       'He looks at you steadily for a moment.',
+       '\u201cGood.\u201d'],
+      ['\u201cA hundred and twenty gold.',
+       'The district will log the removal.',
+       'You won\u2019t need to sign anything.\u201d'],
+    ];
+    dialogue.callbacks = [function() {
+      stats.gold += 120;
+      warden_quest_rewarded = true;
+      refreshJobBoard();
+    }];
+    dialogue.open  = true;
+    dialogue.page  = 0;
+  } else if (warden_quest_started && !warden_quest_defeated) {
+    dialogue.name  = 'Overseer Mault';
+    dialogue.pages = [['\u201cThe meadow, northwest corner. Come back when it\u2019s done.\u201d']];
+    dialogue.open  = true;
+    dialogue.page  = 0;
+  } else {
+    dialogue.name  = 'Overseer Mault';
+    dialogue.pages = [['\u201cPassage is clear. Maintenance crew goes back in next cycle.\u201d',
+                        '\u201cAppreciate the work.\u201d']];
+    dialogue.open  = true;
+    dialogue.page  = 0;
+  }
+  return true;
+}
+
 function interactSimpleNPCs() {
   const mapId = currentContentLocationKey();
   for (const npc of SIMPLE_NPCS) {
@@ -33,7 +109,7 @@ function interactSimpleNPCs() {
     const dx = player.x - npc.x;
     const dy = player.y - npc.y;
     if (Math.sqrt(dx * dx + dy * dy) < TALK_RADIUS) {
-      if (lanternHouse.interact(npc) || greybank.interact(npc) || mornayReport.interact(npc) || struckEntry.interact(npc) || twoJorans.interact(npc) || mornayJobs.interact(npc) || mornayCalendar.interact(npc)) {
+      if (toastEstate.interact(npc) || lanternHouse.interact(npc) || greybank.interact(npc) || mornayReport.interact(npc) || struckEntry.interact(npc) || twoJorans.interact(npc) || mornayJobs.interact(npc) || mornayCalendar.interact(npc) || fenmarkPost.interact(npc)) {
         // The optional case owns only its explicitly named speakers.
       } else if (typeof npc.action === 'function') {
         npc.action(npc);
@@ -485,6 +561,7 @@ function interactTownOutdoor() {
     const bx = player.x - boardX;
     const by = player.y - boardY;
     if (Math.sqrt(bx * bx + by * by) < TALK_RADIUS) {
+      refreshJobBoard(); // Derive calendar postings when read, including the first Day 5 visit.
       const notices = isDrenwichMarket ? DRENWICK_JOB_BOARD_NOTICES : JOB_BOARD_NOTICES;
       const pages = notices.length > 0
         ? notices.map(n => [n])
@@ -540,89 +617,6 @@ function interactTownOutdoor() {
       shop.cursor = 0;
       shop.open   = true;
       return true;
-    }
-  }
-  // Overseer Mault — removal contract quest (Calwick, post-sluice, day 5+).
-  // The map check mirrors his npcs.js getter gating: without it, standing on
-  // his spot before he appears would still trigger this block.
-  if (currentTownId === 'calwick' && sluice_reward_given) {
-    const mault = SIMPLE_NPCS.find(n => n.id === 'overseer_mault');
-    if (mault && mault.map === 'town') {
-      const mdx = player.x - mault.x;
-      const mdy = player.y - mault.y;
-      if (Math.sqrt(mdx * mdx + mdy * mdy) < TALK_RADIUS) {
-        if (!warden_quest_started) {
-          dialogue.name  = 'Overseer Mault';
-          dialogue.pages = [
-            ['Mault. District Infrastructure.',
-             'You\u2019re the imperial investigator posted to Calwick, yes? Then I\u2019ll ask you a favour \u2014 one office to another.'],
-            ['There\u2019s a Briar Warden denning in the old spring meadow, the far northwest corner of the vale. Three weeks now.',
-             'Won\u2019t leave on its own.'],
-            ['I\u2019d have thought the Empire that keeps half the world in order could turn one bramble out of one meadow. But here we are, and here you stand.'],
-            ['The way in is grown over \u2014 so you will have to fit the way in yourself west of the town road. You\u2019ll find the clearing.'],
-            ['We\u2019ve posted a removal contract.',
-             'A hundred and twenty gold, paid on confirmed removal.',
-             'The reed crews won\u2019t go near that corner until it\u2019s done.'],
-          ];
-          dialogue.callbacks = [function() {
-            choice.title     = 'Overseer Mault';
-            choice.options   = ['Accept contract', 'Not yet'];
-            choice.cursor    = 0;
-            choice.callbacks = [
-              function accept() {
-                warden_quest_started = true;
-                refreshJobBoard();
-                dialogue.name  = 'Overseer Mault';
-                dialogue.pages = [
-                  ['\u201cGood.\u201d',
-                   'He notes it in his ledger without looking up.',
-                   '\u201cThe meadow, northwest corner. Come back when it\u2019s done.\u201d'],
-                ];
-                dialogue.open  = true;
-                dialogue.page  = 0;
-              },
-              function notYet() {
-                dialogue.name  = 'Overseer Mault';
-                dialogue.pages = [['\u201cThe notice stays on the board.\u201d']];
-                dialogue.open  = true;
-                dialogue.page  = 0;
-              },
-            ];
-            choice.open = true;
-          }];
-          dialogue.open  = true;
-          dialogue.page  = 0;
-        } else if (warden_quest_defeated && !warden_quest_rewarded) {
-          dialogue.name  = 'Overseer Mault';
-          dialogue.pages = [
-            ['\u201cDone?\u201d',
-             'He looks at you steadily for a moment.',
-             '\u201cGood.\u201d'],
-            ['\u201cA hundred and twenty gold.',
-             'The district will log the removal.',
-             'You won\u2019t need to sign anything.\u201d'],
-          ];
-          dialogue.callbacks = [function() {
-            stats.gold += 120;
-            warden_quest_rewarded = true;
-            refreshJobBoard();
-          }];
-          dialogue.open  = true;
-          dialogue.page  = 0;
-        } else if (warden_quest_started && !warden_quest_defeated) {
-          dialogue.name  = 'Overseer Mault';
-          dialogue.pages = [['\u201cThe meadow, northwest corner. Come back when it\u2019s done.\u201d']];
-          dialogue.open  = true;
-          dialogue.page  = 0;
-        } else {
-          dialogue.name  = 'Overseer Mault';
-          dialogue.pages = [['\u201cPassage is clear. Maintenance crew goes back in next cycle.\u201d',
-                              '\u201cAppreciate the work.\u201d']];
-          dialogue.open  = true;
-          dialogue.page  = 0;
-        }
-        return true;
-      }
     }
   }
   // Fishing spot — Drenwick Waterfront, dock edge col 3 row 3
@@ -868,7 +862,7 @@ function interactTownOutdoor() {
           dialogue.pages = [
             ['He opens it. Reads it slower this time.'],
             ['\u201cShe\u2019s not wrong.\u201d',
-             'Quietly. Not to the player \u2014 just out loud.',
+             'He says it quietly, still looking at the letter.',
              '\u201cShe\u2019s never wrong about the thing she\u2019s saying. It\u2019s just the way she\u2014\u201d',
              'He stops himself.'],
             ['\u201cI\u2019ll come for the assessment. That\u2019s all.\u201d',
@@ -946,11 +940,11 @@ function interactPlayerCat() {
   if (cat_quest_stage === 1) {
     dialogue.name  = '';
     dialogue.pages = [
-      ['The cat sets something at your feet and backs away, watching.'],
+      ['Buddy sets something at your feet and backs away, watching.'],
       ['A small tarnished disc.',
        'Old currency \u2014 pre-Empire, from the markings.',
        'Worn smooth. Not worth anything now.'],
-      ['You pick it up.', 'You have no idea where it found this.'],
+      ['You pick it up.', 'You have no idea where he found this.'],
     ];
     dialogue.callbacks = [function() {
       cat_quest_stage = 2;
@@ -962,7 +956,7 @@ function interactPlayerCat() {
   }
   // ── Stage 2: player can pick up the keepsakes ──────────────────────────
   if (cat_quest_stage === 2) {
-    choice.title     = '';
+    choice.title     = 'Buddy';
     choice.options   = ['Pick up the keepsakes', 'Pet', 'Leave'];
     choice.cursor    = 0;
     choice.callbacks = [
@@ -997,7 +991,7 @@ function interactPlayerCat() {
     return true;
   }
   // ── Default: normal pet interaction ─────────────────────────────────
-  choice.title     = '';
+  choice.title     = 'Buddy';
   choice.options   = ['Pet', 'Leave'];
   choice.cursor    = 0;
   choice.callbacks = [
@@ -1090,7 +1084,7 @@ function interactHouseInterior() {
             if (hasStatusEffect('muddied')) removeStatusEffect('muddied');
             if (hasStatusEffect('slither')) removeStatusEffect('slither');
             if (hasStatusEffect('cursed'))  removeStatusEffect('cursed');
-            day++;
+            advanceWorldDay();
             console.log('[day] now day', day, '\u2014 isDayOff:', isDayOff());
             if (cat_quest_stage === 0) { cat_quest_stage = 1; syncQuestFlagsToWindow(); }
             if (day % 5 === 3) {
@@ -2056,6 +2050,7 @@ function interactOverworld() {
   if (interactMapN2Gate()) return true;
   if (interactThornmereStone()) return true;
   if (interactMireToadSpawnSite()) return true;
+  if (fenmarkPost.inspect()) return true;
   if (wildernessDiscoveries.inspect()) return true;
   for (const h of OVERWORLD_INTERACT_HANDLERS) {
     if (h.match()) return h.run();   // first matching location wins (else-if semantics)
@@ -2065,6 +2060,7 @@ function interactOverworld() {
 
 // Top-level interact priority list — first match wins, exactly one runs.
 const INTERACT_HANDLERS = [
+  {name:'vennick-estate',match:()=>Object.hasOwn(ESTATE_CONTENT_KEYS,mapIdForRef(activeMap)),run:()=>toastEstate.inspect()||toastEstateCombat.inspect()},
   {name:'lantern-house',match:()=>!!LANTERN_CONTENT_KEYS[mapIdForRef(activeMap)],run:()=>lanternHouse.inspect()||interactSimpleNPCs()},
   {name:'greybank',match:()=>!!GREYBANK_CONTENT_KEYS[mapIdForRef(activeMap)],run:()=>greybank.inspect()||interactSimpleNPCs()},
   {name:'third-lock',match:()=>!!THIRD_LOCK_CONTENT_KEYS[mapIdForRef(activeMap)],run:()=>interactSimpleNPCs()||tryMapFeatures()},

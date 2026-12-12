@@ -39,7 +39,7 @@ test('story context carries spending, local retry restores entry, reset isolates
  g.run('storyBattle.complete(token);storyBattle.retry(token)');assert.deepEqual(view(g).inventory,['Dart Seed']);g.run('storyBattle.reset()');assert.equal(g.run('JSON.stringify([stats,statusEffects,persistentParty.serialize()])===original'),true);
 });
 test('damage exceeds level-11 equipped noncritical Attack across ordinary defences',()=>{
- const g=createContext();g.run('dialogue.open=false;persistentParty.joinEsla({level:11})');const atk=g.run("effectiveAtk({...persistentParty.getMember('esla'),weapon:createItem('Dragon Blade')})");assert.equal(atk,28);
+ const g=createContext();g.run('dialogue.open=false;persistentParty.joinEsla({level:11})');const atk=g.run("persistentParty.getFieldView().members[1].effective.atk");assert.equal(atk,28);
  for(const def of [0,7,12,30]){const damage=g.run(`resonanceDamageAmount(75,${def})`),high=g.run(`attackDamageNumbers(${atk},${def},1.2,false).dmg`);assert.ok(damage>high*1.8);}
 });
 test('pods are reachable examinables, grant once, persist; apothecary stock cheap and repeatable',()=>{

@@ -62,9 +62,13 @@ this expansion. All 1,318 live grids match the task-start snapshot exactly.
 
 Torches stack in shared inventory. Field Items consumes one and lights the
 party without selecting a character or changing equipment. An active light
-blocks further Torch consumption/refilling. Fuel is automatically put away
-outside the dark section, pauses in all modal/temporary contexts, and resumes
-on return. At zero, the opening shrinks, a toast explains replacement, and
+blocks further Torch consumption/refilling. Leaving darkness extinguishes the
+carried torch and conserves its remaining fuel. Re-entry does not relight it.
+Choose **Relight Torch** in Items to spend 20 steps of fuel; this uses the held
+torch rather than another inventory item. A remainder of 20 or less burns out
+without providing light. Fresh torches still start at 250. Fuel consumption
+pauses while unlit and in modal/temporary contexts. Shade Wraith's 15% Snuff
+action also extinguishes the held torch instead of dealing damage. At zero, the opening shrinks, a toast explains replacement, and
 walking/interactions remain possible. The HUD rounds remaining fuel upward;
 the state and save retain exact fractional movement progress.
 
@@ -74,7 +78,7 @@ and Dayoff checks. No new merchant or shop infrastructure was introduced.
 
 ## Ownership and integration
 
-- `carried-light.js` owns the sole `{source, remainingFuel}` state, source/profile
+- `carried-light.js` owns the sole `{source, remainingFuel, lit}` state, source/profile
   parameters, field use, distance consumption, warnings and read-only drawing.
 - `movement.js` submits accepted X/Y displacement before automatic point
   transitions. Diagonals spend Euclidean distance; collisions spend only accepted
@@ -91,7 +95,7 @@ and Dayoff checks. No new merchant or shop infrastructure was introduced.
   Existing component exclusions remain intact. Solo and party field menus
   invoke the same carried-light owner.
 - `save.js` stores the small light record in version 5. Missing records in old
-  saves default to unlit. Unknown sources, wrong types, extra keys, impossible
+  saves default to unlit; older two-field records retain their implicit lit state. Unknown sources, wrong types, extra keys, impossible
   source/fuel pairs and out-of-range fuel reject before any runtime commit.
   Loading neither consumes an item nor refills fuel. Bootstrap, new games and
   story checkpoints reset through the owner. Temporary story/Lab contexts

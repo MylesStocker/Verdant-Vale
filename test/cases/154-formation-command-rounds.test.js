@@ -3,7 +3,7 @@
 const assert=require('assert/strict');
 const fs=require('fs');
 const path=require('path');
-const {createContext,scriptOrderFromIndexHtml}=require('../harness');
+const {createContext,scriptOrderFromIndexHtml}=require('../fixtures/historical-combat-context');
 const checks=[];
 const test=(name,run)=>checks.push({name,run});
 const J=(g,expression)=>JSON.parse(g.run('JSON.stringify('+expression+')'));

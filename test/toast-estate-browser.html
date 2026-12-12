@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Terms of the Will — isolated browser walkthrough</title>
+<style>iframe { border: 0; width: 1120px; height: 1080px } #results { display: none }</style>
+<pre id="results">RUNNING</pre>
+<iframe id="game-page" title="Verdant Vale"></iframe>
+<script>
+  const frame = document.getElementById('game-page');
+  frame.onload = () => {
+    const script = frame.contentDocument.createElement('script');
+    script.src = '/test/toast-estate-browser.js';
+    frame.contentDocument.body.append(script);
+  };
+  frame.src = '/index.html';
+</script>

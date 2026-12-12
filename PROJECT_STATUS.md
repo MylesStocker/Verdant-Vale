@@ -6,12 +6,161 @@ actually fits together.
 
 ## Current state
 
+### Chapter 1 playtest 21–30: Dayoff contracts, vendors and lighthouse
+
+- Davan's letter scene now says he speaks quietly while looking at the letter;
+  it never refers to “the player”. Orren at Drenwick Inn explains Thornbacks'
+  close-range guard/counter and recommends thrown knives or charges.
+- Mault appears at Calwick Inn only on Dayoff. From Day 5 the Calwick board
+  advertises his contract and explains his full-time travelling schedule,
+  whether or not the player has met him. Existing contract/reward flags remain.
+- Nora's Henbane, Jackbane and Trollbane choices offer quantities 1–99, default
+  1, using left/right or A/D. Receipts return to stock without another spiel.
+- Lighthouse Landing 1's staircase drawer is now a cold wall lamp at (292,208).
+  Its concealed Sapper Charge keeps `lighthouse_drawer_looted`; no grid or stair
+  changes. Lighthouse payments are **300g** (Supervisor) and **800g** (Polwick).
+- Mirethyst uses a reusable grey-haired old-woman sprite and casually dismisses
+  the silt hags. Overt uncanny/immunity hints were removed; tea, bangle and
+  vault encounters remain unchanged.
+- Active Pale Sentry recovers **30 HP per elapsed day**, capped at 500; dead or
+  completed Sentries never revive. Loading a saved day does not heal it.
+- Oda already sold Torches for 5g; her sales dialogue now explicitly advertises
+  them. Her store remains closed on Dayoff.
+- The initial Struck Entry note is shortened to Heddra at Sedge Hollow and
+  Iswen on Mornay's lower western waterfront, preserving their actual locations.
+
+Focused suite 381 exercises actual input for Mault, quantities and the lamp;
+rest/save behavior, rendering purity and dialogue/notes are also checked. Suites
+36, 106, 140, 325 and 334 retain their lifecycle assertions with the new reward/recovery
+amounts, added Thornback advice and concise notebook directions. Automated Chrome keyboard checks and inspected 512×480 / pixel-doubled
+1024×960 captures cover the inn, Nora, lamp, Mirethyst, Thornback advice and Oda.
+These are automated browser checks, not a human playthrough.
+
+Verification: the completed full run exercised **317 suites**: **315 passed**;
+the remaining two expected the former long notebook sentence and Orren's old
+page count. Those content expectations were updated; suites **36 and 334** and
+the new **381** all pass on the final rerun. No unresolved assertion failures
+remain. An earlier full-run attempt exited with Node status 139; suite 150,
+where it stopped, passed independently and in the completed rerun. **24**
+batch JavaScript files pass syntax checks; validation reports **0 errors / 6
+unchanged warnings**. All **1,692** regional fingerprints match, and the
+transition artifact matches read-only. No artifacts were regenerated, no map
+grids or save fields changed, and `SAVE_VERSION` remains **5**. Diff checks are
+clean. All **1,736** files outside this batch retain their starting hashes.
+
+Manual follow-up: visit Mault on Day 5 and a workday; buy/cancel several reagent
+quantities; inspect the landing lamp; claim either lighthouse payment; visit
+Mirethyst; injure/escape the Sentry, rest and return; buy Oda's torch.
+
+Batch file scope (all left unstaged): `combat.js`,
+`content/interactions/calwick-interactions.js`,
+`content/interactions/drenwick-interior-interactions.js`,
+`content/interactions/thornmere-wilds-interactions.js`,
+`content/maps/thornmere-wilds-maps.js`,
+`content/npcs/drenwick-interior-npcs.js`,
+`content/npcs/thornmere-wilds-npcs.js`, `input.js`, `interactions.js`, `npcs.js`,
+`persistent-party.js`, `quests.js`, `render-entities.js`, `render-interiors.js`,
+`shops.js`, `state.js`, `struck-entry.js`, `validation.js`,
+`test/cases/36-flag-dependent-dialogue.test.js`,
+`test/cases/106-thornmere-lighthouse-dual-quests.test.js`,
+`test/cases/140-combat-persistence-and-handoffs.test.js`,
+`test/cases/325-fine-needlework.test.js`,
+`test/cases/334-struck-entry-navigation.test.js`,
+`test/cases/381-playtest-vendors-and-dayoff.test.js`, `architecture.md`, and this
+status file. Other existing dirty files are outside this batch.
+
+### Chapter 1 playtest: item advice, torch relighting and ruins actions
+
+Damage-item labels now describe one/all targets and damage type without numeric
+damage. Esla at the Calwick office offers Talk / Ask About Item: item advice is
+repeatable, inventory-derived and separate from story dialogue, including Polwick
+outcomes. Inn conversations no longer append unsolicited Fen Mask advice.
+
+Leaving darkness or Shade Wraith's Snuff extinguishes the torch; re-entry leaves
+it unlit. Items provides Relight Torch at a cost of 20 remaining fuel, while fresh
+torches retain 250. The optional `lit` field in the existing v5 light record keeps
+unlit saves unlit; old two-field records load compatibly. Both uncommon ruins
+actions use the approved **15% per enemy turn**: Snuff replaces damage; Bone
+Guard's Throw Bone deals 10–20 piercing damage with ordinary evasion. Shared
+round/replay validation owns mechanics, the world adapter alone owns torch
+extinction, and procedural effects are read-only. Solo ruins encounters now use
+the established canonical engine when their pool includes these capabilities.
+
+Schilling's notebook title is Missing “Person”. The fort assignment concerns a
+known disused fort, strange night fires and missing nearby shipments. Ascending
+Sluice 3→2 lands at (400,368), facing down, outside the secret corridor; the
+ordinary west aisle remains open. No grids, encounter weights or rewards changed.
+Suites 379–380 cover input, relight/save lifecycle, voluntary advice, stairs,
+15% boundaries, armour/evasion, authenticated replay and story-light isolation.
+
+#### Active playtest pass file scope
+
+Final verification: **316/316** regression suites pass; **55** changed/new
+JavaScript files pass `node --check`; `validateGameData()` reports zero errors
+and the same six pre-existing warnings. All **1,692** regional fingerprints
+match. Transition audit matches its regenerated artifact; `SAVE_VERSION` stays
+**5**. `git diff --check` and conflict-marker searches are clean. Automated
+Chrome input checks cover Esla choices, torch exit/re-entry/relight, both enemy
+effects and the Sluice return. Native and nearest-neighbour 2× captures were
+visually inspected; this is automated browser evidence, not a human playthrough.
+
+Suggested human walkthrough: talk to Merta before soup; push against farmhouse
+beds/tables and read the solid Drenwick desk; compare early Wisp/Hound fights;
+ask Esla about an item separately from Polwick; leave/re-enter darkness and
+relight; encounter Bone Guard/Wraith; ascend from Sluice 3 without entering the
+secret corridor. Historical combat fixtures retain their original arithmetic;
+new live-data tests cover the changed stats and actions. No terrain cells,
+encounter weights, story rewards or permanent dialogue flags changed in this pass.
+The hidden Northern Road pickup alone changes from Potion to Sapper Charge,
+retaining its existing save-facing pickup ID.
+
+All changes remain unstaged and uncommitted on `main`; pre-existing estate,
+geography and animation work is preserved. No grid fingerprints changed. The
+transition artifact was regenerated only for Sluice 3→2's landing and escape directions.
+
+Runtime: `canonical-party-combat.js`, `carried-light.js`, `combat.js`, `content/interactions/calwick-interactions.js`, `content/interactions/drenwick-interior-interactions.js`, `content/npcs/calwick-npcs.js`, `content/npcs/drenwick-interior-npcs.js`, `data.js`, `enemy-capabilities.js`, `input.js`, `maps.js`, `movement.js`, `npcs.js`, `party-field-menu.js`, `quests.js`, `render-entities.js`, `render-interiors.js`, `render-party-battle.js`, `render-ui.js`, `state.js`, `world-transitions.js`.
+
+Tests and fixtures: `test/cases/124-small-meaningful-polish.test.js`, `test/cases/14-cabinet-case-weight-quest.test.js`, `test/cases/145-formation-state-initialization.test.js`, `test/cases/146-formation-basic-attack-resolver.test.js`, `test/cases/147-formation-event-playback.test.js`, `test/cases/148-formation-session-controller.test.js`, `test/cases/150-formation-combat-input.test.js`, `test/cases/154-formation-command-rounds.test.js`, `test/cases/155-formation-four-command-integration.test.js`, `test/cases/157-void-shard-consumable.test.js`, `test/cases/160-drenwick-observer-concern.test.js`, `test/cases/166-party-combat-lab-adapter.test.js`, `test/cases/179-mq5-esla-recruitment.test.js`, `test/cases/186-enemy-capability-migration.test.js`, `test/cases/187-brace-capability-party-combat.test.js`, `test/cases/188-status-specials-party-combat.test.js`, `test/cases/195-mq5-esla-walk-and-dialogue-style.test.js`, `test/cases/197-singleton-enemy-party-layout.test.js`, `test/cases/201-travellers-rise-campsite.test.js`, `test/cases/207-travellers-rise-campfire-night.test.js`, `test/cases/27-post-fort-rest-week.test.js`, `test/cases/271-early-playtest-content.test.js`, `test/cases/274-hollis-soup.test.js`, `test/cases/275-esla-words-style.test.js`, `test/cases/28-sluice-sealed-room.test.js`, `test/cases/361-carried-light.test.js`, `test/cases/377-dialogue-narration-colour.test.js`, `test/cases/378-chapter-one-playtest.test.js`, `test/cases/379-playtest-items-light-and-stairs.test.js`, `test/cases/380-ruins-enemy-actions.test.js`, `test/cases/52-stable-persistence-ids.test.js`, `test/cases/55-drenwick-content-pass.test.js`, `test/fixtures/historical-combat-context.js`, `test/fixtures/world-border-history.js`.
+
+Documentation and generated evidence: `DARKNESS_TORCH_PROTOTYPE.md`, `ENEMY_CAPABILITY_AUDIT.md`, `PROJECT_STATUS.md`, `architecture.md`, `test/transition-audit-output.json`.
+
+### Chapter 1 playtest: early encounters and household/office interactions
+
+Merta now greets the player before opening the existing soup choice; healing,
+status cures and post-soup wording are unchanged. Hollis’s and Wrenna’s drawn
+tables/beds and the Drenwick reference desk now use solid overlay bounds without
+changing room grids or artwork. The reference interaction is aligned to that desk
+and titled “Reference Desk.” Existing tile-based farmhouse furniture stays solid.
+Veth, Holt and Sable lead with concern about their two missing colleagues, including
+before MQ4 and on Dayoff; private body discovery still does not inform the office.
+
+Early Marsh Wisp/Briar Hound and sluice-top Wisp stats now target 2–3 ordinary
+landed Bronze Knife hits at level 1, and deal more than 1 damage against issued
+Leather Armor. Normal Wisp/Hound variants follow the same target; the Hound hits
+harder than the Wisp and remains less durable than the Stone Crawler. Sluice Slime
+is the low-damage exception. Damage arithmetic, encounter pools and rewards are
+unchanged. The Northern Road hidden sparkle grants Sapper Charge, retaining
+`pickup_map_n1_hollow_potion` internally for collected-save compatibility.
+Test 378 covers movement controls, desk interaction, first-visit knowledge,
+starter-equipment damage ranges and one-time pickup persistence. SAVE_VERSION is 5.
+
+### Dialogue speech and stage directions
+
+The dialogue renderer now separates spoken text from narration with colour runs.
+Speech keeps its existing colour (including Esla's green); actions outside quotes
+and explicit narration pages are grey, with a darker grey on Sera's light panel.
+Quote context survives wrapping and page breaks. Unquoted named speech remains
+supported, and the white-field cutaway presentation, wording, callbacks and save
+format are unchanged. Test 377 covers the shared speech/narration presentation.
+Visible chests also no longer carry an overhead "Chest" label; their SPACE prompt
+and reward interactions remain intact.
+
 ### Mornay equipment and guarded discovery rewards
 
 Sorn now adds Riveted Cutlass (+11 ATK, 420g), Quilted Coat (+7 DEF,
 340g) and Braced Buckler (+5 DEF, 280g); Venn adds Hauler’s Bangle
 (+7 SPD, 450g). These improve ordinary early gear without surpassing Esla’s
-weapon/coat/shield. Her bangle choice gains 2 SPD but loses Fen Mask’s poison
+weapon/coat/shield. Her bangle choice gains 2 SPD but loses her equipped poison
 ward; the party equip target screen now previews stats and ward changes.
 The Crooked Oar also sells repeatable 8g Mushroom Wine.
 
@@ -674,16 +823,16 @@ Failed preparation cannot advance the quest. Repeated conversations neither
 recruit again nor reset personal state. No recruitment flag, item grant or save
 schema change was added.
 
-Esla starts at level 11, 40,000 XP, full 80 HP, ATK 16 / DEF 7 / SPD 11, with
-the ordinary shop loadout `Dragon Blade`, `Shadow Cloak`, `Mithril Shield`, and
-`Fen Mask`. Those values use her existing provisional progression.
+Esla starts at level 11, 29,200 XP, full 80 HP, ATK 16 / DEF 7 / SPD 11, with
+her field kit of `Reed Sabre`, `Waxed Field Coat`, `Willow Buckler`, and
+`Charcoal Veil`. The kit preserves +12 ATK, +14 DEF, +5 SPD, poison protection and the previous resale values. Existing saves retain her equipped items.
 Membership automatically activates the canonical field menu, updates the joint
 ferry/report objective, and removes Esla's independent Calwick office/Dayoff and
 Drenwick infirmary NPC projections. Her ordinary pre-join dialogue wording is
 unchanged and now resolves through stable speaker ID `esla`, whose named
-`esla_light_green` presentation uses body `#a8e89c` and name/prompt `#8fda86`.
-Legacy dialogue, Supervisor speech and narration retain the existing default
-style, selected independently on every page.
+`esla_light_green` presentation uses speech `#a8e89c` and neutral name/prompt
+`#8ac8d8`. Supervisor and other ordinary speech retain the default colour;
+narration uses grey, selected independently on every page.
 
 Esla's Dreyfuss line now states that she does not know what happened to him and
 will not let it happen to anyone else in the office; it remains an Esla-attributed
@@ -721,7 +870,7 @@ Browser inspection of the updated walk and per-speaker colours remains outstandi
 ### Canonical multi-member field menu
 
 `party-field-menu.js` replaces the recruited party's stacked HP summaries with a
-paged character sheet. Opening always selects Lely; Left/Right or A/D wraps through
+paged character sheet. Opening always selects Lely; L/R wraps through
 stable canonical slots while preserving the highlighted command. Each page uses
 the same geometry for name/page count, Level, current/maximum HP and meter,
 cumulative XP and next-level progress, effective ATK/DEF/SPD, persistent status,
@@ -736,9 +885,12 @@ installation remains in Items with explicit member targeting. Status shares the
 page's selected-member authority. Item use continues
 to require a separate explicit target and never infers that target from the page.
 Selection is a transient stable character ID owned by the controller and is not
-saved. The existing solo menu, direct item/equip navigation, Notebook and save/load
-presentation stay unchanged. Eight recording-canvas baselines lock the solo screen
-to lifecycle checkpoint bb73177.
+saved. Solo and party inventory now share a two-column, four-row grid: arrows
+or WASD navigate items, and L/R switches the displayed party member. Quantities
+remain inside each cell, with selected-item details below. Direct solo item use,
+explicit party targeting, Notebook and save/load semantics are unchanged. Eight
+recording-canvas baselines cover the updated solo layout; test 376 exercises grid
+navigation, scrolling, shrinking inventories, targeting and cell bounds.
 
 Targeted field healing/cures and equipment exchanges use `persistentParty`, with
 shared inventory and independent personal state. Fallen members retain pages and
@@ -798,7 +950,7 @@ The fixture is a reusable developer convenience, not a balance-testing save. It
 installs the canonical pre-assignment MQ5 gates after the Receiver, report,
 dream and Sera/Liora cutaway, with `MainQuest` still 4, Esla absent, the ferry
 absent, and the normal derived journal pointing to the Supervisor. Lely is level
-10 at 25,600 XP, full 120 HP, clean, and deterministically uses maximum legal
+10 at 18,400 XP, full 120 HP, clean, and deterministically uses maximum legal
 level-growth rolls (35 ATK / 29 DEF / 16 SPD). Lely equips `Dragon Blade`,
 `Shadow Cloak`, `Mithril Shield`, and `Fen Mask`; the shop audit found these to
 be the highest-bonus ordinary pre-MQ5 buyable choices, with Fen Mask also
@@ -817,7 +969,7 @@ confirmation, reset or persistence rules.
 
 The Campfire Ready developer checkpoint uses the same level-10 Lely, shared
 inventory, 1,000 gold and day 6 as Assignment Ready. It includes canonical
-level-11 Esla (40,000 XP, 80/80 HP and her production recruitment equipment),
+level-11 Esla (29,200 XP, 80/80 HP and her production recruitment equipment),
 sets MQ5 to 5 and the ambush victory flag to complete, with no payment receipt
 and camp stage 0. Placement is Travellers’ Rise `(336,240)`, at the completed
 ambush position. The normal automatic campsite introduction starts on the next
@@ -1239,7 +1391,7 @@ approaching the exit remains inert until `gallery_body_found` is true. Once it i
 assigned players who have seen that room may back away from the exit warning to
 prepare, but cannot leave normally until acknowledged victory records
 `gallery_receiver_defeated`. The Calwick report requires both flags before it can
-grant its established reward, file the report, or complete MQ4.
+issue a pay slip, file the report, or complete MQ4. Petra redeems the slip at the Calwick office.
 
 `gallery-receiver.js` owns staging, canonical activation and aftermath; the
 existing formation controller/resolver/playback/input/renderer run the battle.
@@ -1252,8 +1404,7 @@ entire encounter; existing singleton escape rules remain unchanged.
 
 The Receiver is a full boss encounter: Receiver has 300 HP, Caller 105 HP and
 Keeper 135 HP (each reduced by 25% after playtesting). The trio retains its
-existing attack, defence, speed and coordination mechanics. It has
-no dedicated boss reward. Its
+existing attack, defence, speed and coordination mechanics. Victory pays 500 XP and 500g once for the encounter. Its
 authored trio now coordinates: Caller spends an action signalling a next-round
 double-damage strike; killing Caller breaks that pending signal. Keeper halves
 damage to Receiver while alive (rounded up), including offensive items/Bomb.
@@ -2723,3 +2874,130 @@ The 175g fee remains deliberately insulting. Esla challenges it, Voss calls the 
 ## Wildseed Tonic
 
 Added a battle consumable that raises one random combat stat (Attack, Defence or Speed) of a chosen living party member by 1–5 points for the current battle. Repeated doses stack; victory, escape and defeat cleanup remove the bonuses. It cannot be used from the field inventory and does not change saved base stats. Existing Greybank guarded supplies, the deep South Ruins vault and Shingle Underpass’s cart-locked Abandoned Siding each include one tonic, using their existing one-time receipts. Existing rewards remain; already claimed caches stay claimed. No maps or shop stock changed. Details and verification: WILDSEED_TONIC.md.
+
+## 2026-11-21 — Three-chunk mainland scenery extension
+
+The overworld covers columns −12 through 34 and rows −19 through 16. The 462 new scenery chunks continue the western river, its separate southern woodland channel, Valmere’s shore and the adjoining biomes. All 1,230 previous chunk records and the travel graph are preserved. The 1,692 chunks include 489 placement-enabled chunks and 1,203 scenery chunks. See [the interactive atlas](Art/qa/claude-visual-atlas/overworld-atlas.html).
+
+
+## The Last Collection — Fenmark Post Company (uncommitted)
+
+Merrin in Drenwick’s Fenmark office offers an optional 150g recovery and delivery
+job on behalf of Ariana the archaeologist. Ariana’s sealed letter is addressed to
+the herb-keeper in Calwick. If Esla is present at acceptance, the two discuss
+a name stone and the fen custom of water burial. Jost at the canal docks, or the relay clerk’s copy of his report, points to
+two Fen Lurkers guarding a mailbag beside the Northern Road’s eastern pond.
+Return the bag to Merrin, identify a recipient from an outdated envelope address
+(with Merta’s optional help), deliver the sealed letter to Wrenna, and return her
+receipt. No deadline or main-quest progression; Esla contributes when present.
+The bag, sealed letter and receipt appear in Special Items at their respective
+stages. Combat uses existing enemies and rewards; escape/defeat permit retry.
+
+Verification: the complete regression ran 318 suites: 317 passed and the
+exhaustive item-parity list required the three new key papers. That list was
+extended without weakening assertions; its rerun passed all 122 checks. The
+new quest suite exercises solo/party and continuous/legacy input routes,
+save/load, older v5 saves, malformed-data atomic rejection, forged battle
+completion, escape/defeat, absent scheduled witnesses and duplicate callbacks.
+Browser automation used keyboard events at each site, debug travel between
+sites and boosted combat stats for brevity; it completed and paid 150g.
+Native 512×480 and 2× captures were inspected for dialogue and scene readability.
+This is automated browser evidence, not a human balance playtest.
+Final checks: 12 JavaScript syntax checks passed; validation reports zero errors
+and six existing warnings; all 1,692 regional fingerprints match; the read-only
+transition audit matches its existing artifact; `git diff --check` is clean.
+No artifacts were regenerated. Checkpoint reset coverage also passed. A SHA-256
+comparison against the task-start snapshot found no changes outside these 15
+files. Everything remains unstaged on main, with its starting HEAD unchanged.
+
+Incremental files (earlier uncommitted edits in shared files are preserved):
+`fenmark-post.js`, `index.html`, `interactions.js`, `items.js`, `npcs.js`,
+`quests.js`, `render.js`, `save.js`, `scripted-party-encounters.js`, `validation.js`,
+`test/cases/51-save-binding-registry-migration.test.js`,
+`test/cases/171-party-command-status-hardening.test.js`,
+`test/cases/382-fenmark-last-collection.test.js`, `architecture.md`,
+`PROJECT_STATUS.md`. No terrain, camera, NPC placement, enemy balance or generated
+geography artifact changes belong to this quest. SAVE_VERSION remains 5.
+
+Manual walkthrough: speak to Merrin off Drenwick Market’s east lane; ask Jost
+at the docks (try the relay clerk on Dayoff); walk from the Northern Road east
+to the eastern pond’s east bank and inspect the bag; win or escape/retry; return
+to Merrin; ask Merta in Hollis Farmstead; deliver to Wrenna southwest of Hollis;
+return to Merrin for payment. Check Special Items and reload with each paper.
+
+
+## Chapter 1 playtest, notes 32–38
+
+Four numbered marginal notes in the South Ruins point to the hidden vault in
+the deeper east passage. The notebook preserves the words from inscriptions
+already read. Morden waits below the Calwick office, east of the board, even on
+Dayoff once the wraith is dead. Pek stays away until the inspector clears his
+house. The 210 HP Den Wraith can cast the Void Walker’s wardable splinter.
+
+The Receiver awards 500 XP and 500g on acknowledged victory. The Calwick
+Supervisor records Dreyfuss’s death and leaves Garrick missing on Drenwick’s
+roster. Filing the report fixes the value of a pay slip. Petra pays 20, 75, 150
+or 250g in her office on working days, including the Elixir or Warp Stone for
+the two upper tiers. Already-paid reports in older saves remain settled.
+
+The stone returns to Calwick and to Drenwick or Mornay after a visit. Older
+saves can prove visits through a completed local delivery or their saved town.
+A town without evidence unlocks on the next ordinary entry. Debug travel retains
+its full catalogue. No map grids or save version changes.
+
+Files touched by notes 32–38 (other pending edits in shared files predate this pass)
+
+`PROJECT_STATUS.md`, `architecture.md`, `combat.js`, `content/interactions/calwick-interactions.js`, `data.js`, `debug-warp.js`, `enemy-capabilities.js`, `enemy-catalog.js`, `gallery-receiver.js`, `input.js`, `npcs.js`, `quests.js`, `render-ui.js`, `save.js`, `scripted-party-encounters.js`, `test/cases/51-save-binding-registry-migration.test.js`, `test/cases/122-warp-stone-reward.test.js`, `test/cases/143-explicit-combat-bindings.test.js`, `test/cases/153-gallery-receiver-encounter.test.js`, `test/cases/383-ruins-marginalia-pek.test.js`, `world-transitions.js`, `test/fixtures/world-border-history.js`.
+
+
+## Chapter 1 playtest, notes 39–40
+
+Esla brings a Reed Sabre, Waxed Field Coat, Willow Buckler and Charcoal Veil
+when she takes the MQ5 assignment. With that equipment she has 28 ATK, 21 DEF
+and 16 SPD. The veil wards poison. Each piece uses the existing slot, trade and
+save rules. Players who have already recruited her keep her saved equipment.
+
+Lély and Esla use one cumulative XP table. Levels 1–8 are unchanged. After
+level 8 each additional level costs 50% more XP than the previous one, rounded
+to a whole point. Level 9 requires 11,200 total XP, level 10 requires 18,400,
+and Esla joins at level 11 with 29,200. The old late-game curve flattened out.
+Continuing the new rule through level 20 raises the total at the cap from
+400,000 to 1,242,376. Loading a version-5 save keeps earned XP and levels.
+The next ordinary XP reward grants any level-ups now due.
+
+For a browser check, load the MQ5 Assignment Ready checkpoint, speak to the
+Supervisor, open the menu and press R to see Esla’s sheet. For a pacing check,
+win a fight just below 18,400 XP at level 9 and check Lély’s level and XP.
+
+Files touched by this pass
+
+- Runtime and docs — `data.js`, `persistent-party.js`, `items.js`, `combat.js`, `PROJECT_STATUS.md`, `architecture.md`, `SEED_DART.md`.
+- Tests — `test/wilderness-discoveries-browser.js` and these files under `test/cases/`:
+  `127-bronze-knife-equipment-prices.test.js`, `155-formation-four-command-integration.test.js`,
+  `171-party-command-status-hardening.test.js`, `179-mq5-esla-recruitment.test.js`,
+  `191-universal-party-combat-compatibility.test.js`, `192-story-checkpoint-lab.test.js`, `193-paged-party-field-menu.test.js`,
+  `196-party-unequip-and-resonance-availability.test.js`, `357-seed-dart-owners.test.js`,
+  `362-mornay-equipment.test.js` and `384-chapter-one-levelling.test.js`.
+
+## Travellers’ Rise ambush balance
+
+The Highwayman now acts ahead of a typical level-9 Lély in a Fen Mask. The
+Handler has the lowest HP, and the slower Bridled Hollow hits hardest and
+retains its 20% Brace chance. The two humans carry 300g between them. Victory
+awards 1,200 XP to each surviving member, one sixth of Lély’s 9→10 gap.
+Escape, retry, item drops, random encounter pools and campsite progression are
+unchanged. No map, save version or combat-engine changes were needed.
+
+In 24 paired seeded battles, a level-9 Lély with average stat growth, Dragon
+Blade, Shadow Cloak, Mithril Shield and Fen Mask fought alongside level-11
+Esla in her recruitment kit. Raising only the Bridled Hollow’s DEF from 13 to
+22 reduced basic-attack wins in formation order from 16/24 to 4/24. The same
+24 seeds (7919 times trial number, starting at one) still yielded 24 victories
+when focusing the Handler and using Seed Dart when available, without healing.
+These trials compare strategies under controlled conditions.
+
+For a playtest, cross the road trigger at Travellers’ Rise, try the Handler
+first, and check the reward message before the camp scene. The encounter data
+is in `enemy-catalog.js`. Regression coverage is in
+`test/cases/199-travellers-rise-ambush.test.js` and
+`test/cases/273-polwick-and-rise-playtest.test.js`.

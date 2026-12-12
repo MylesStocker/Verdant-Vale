@@ -365,6 +365,20 @@ for(const [i,d] of g.run('LANTERN_DOORS.map(d=>({...d}))').entries()){
 }
 g.run('lantern_stage=0;lantern_wins=0;lantern_passage_started=false;lantern_passage_clear=false;lantern_cart_a=0;lantern_cart_b=0;lantern_cart_c=0;');
 
+// Audit an accepted estate contract without leaving its temporary fixture in
+// subsequent audits. Clear the source placement from the instrumentation so
+// a closed door cannot masquerade as a valid landing.
+const estateFlags = g.run('({MainQuest,greybank_stage,lantern_stage,lantern_wins,toast_stage})');
+for (const door of g.run('ESTATE_DOORS')) {
+  const setup = `MainQuest=7;greybank_stage=4;lantern_stage=8;lantern_wins=15;toast_stage=1;
+    transitionToLocation({mapId:${esc(door.source)},x:${(door.col+.5)*TILE},y:${(door.row+.5)*TILE}});
+    auditPlacements=[];estateHouse.tryDoor();`;
+  const result = check(`Vennick estate: ${door.source} -> ${door.target}`, setup, {group:'vennick-estate'});
+  if (result.verdict==='OK' && (result.destMap!==door.target || result.px!==door.x ||
+      result.py!==door.y || result.facing!==door.facing)) result.verdict='UNEXPECTED_ESTATE_LANDING';
+}
+for (const [name,value] of Object.entries(estateFlags)) g.run(name+'='+JSON.stringify(value));
+
 // Greybank point doors, using the real dispatcher with cleared-access fixture state.
 for(const [i,d] of g.run('GREYBANK_DOORS.map(d=>({...d}))').entries()) {
  const setup=`greybank_stage=3;greybank_wins=15;transitionToLocation({mapId:${esc(d.source)},x:${(d.col+.5)*32},y:${(d.row+.5)*32},facing:'down'});`;

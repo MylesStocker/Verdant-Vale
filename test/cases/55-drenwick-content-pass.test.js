@@ -3,10 +3,8 @@
 // the eight contracts that pass introduced, since none of them had a natural
 // home in an existing test:
 //
-//   1. Holt's early (pre-reservoir) office dialogue mentions BOTH field
-//      investigators being away, without pre-revealing their disappearance --
-//      and the later reservoir_quest_started-gated Garrick/Dreyfuss material
-//      only appears once the assignment has begun.
+//   1. Holt names both missing colleagues from the first visit; concern deepens
+//      with the reservoir assignment without revealing a private discovery.
 //   2. Sera resolves to the formerly-vacant apartment (house:drenwick_apt_b2_u3)
 //      at valid, non-overlapping coordinates, is no longer in the civic square,
 //      and her Dayoff line no longer claims she is "just out" while indoors.
@@ -42,10 +40,9 @@ module.exports = {
     // ── 1. Holt: both field investigators away early; Garrick/Dreyfuss later ──
     g.run('day = 11; reservoir_quest_started = false; window.gallery_body_found = false;');
     const holtEarly = flat(g, 'drenwick_clerk');
-    assert.ok(/both.*field investigators/i.test(holtEarly),
-      'Holt should mention both field investigators being away before the reservoir assignment');
-    assert.ok(!holtEarly.includes('Garrick') && !holtEarly.includes('Dreyfuss'),
-      'the early ambient line must not pre-reveal Garrick/Dreyfuss');
+    assert.match(holtEarly,/Garrick/);
+    assert.match(holtEarly,/Dreyfuss/);
+    assert.match(holtEarly,/Six names.*Two chairs/);
     g.run('reservoir_quest_started = true;');
     const holtLater = flat(g, 'drenwick_clerk');
     assert.ok(holtLater.includes('Garrick') && holtLater.includes('Dreyfuss'),

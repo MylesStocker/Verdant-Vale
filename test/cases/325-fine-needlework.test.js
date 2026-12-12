@@ -104,9 +104,9 @@ test('existing Polwick interaction delivers once for exactly 1500 gold before am
 });
 test('an existing lighthouse reward retains turn-in priority without consuming the parcel or its payment',()=>{
  const g=fresh(),gold=g.run('stats.gold');accept(g);g.run('lighthouse_quest_stage=3;grantItem("Stashed Gem");syncQuestFlagsToWindow()');place(g,'polwick');
- g.run('NPC_ACTIONS.polwickConfront(SIMPLE_NPCS.find(n=>n.id==="polwick"))');assert.match(g.run('dialogue.pages.flat().join(" ")'),/Four hundred/);close(g);assert.equal(g.run('lighthouse_quest_stage'),4);assert.equal(g.run('fine_needlework_stage'),1);assert.equal(count(g),1);assert.equal(g.run('stats.gold'),gold+400);
- g.run('NPC_ACTIONS.polwickConfront(SIMPLE_NPCS.find(n=>n.id==="polwick"))');assert.equal(g.run('fine_needlework_stage'),2);assert.equal(count(g),0);assert.equal(g.run('stats.gold'),gold+1900);close(g);
- assert.equal(g.run('fineNeedlework.deliver()'),false);assert.equal(g.run('stats.gold'),gold+1900);
+ g.run('NPC_ACTIONS.polwickConfront(SIMPLE_NPCS.find(n=>n.id==="polwick"))');assert.match(g.run('dialogue.pages.flat().join(" ")'),/Eight hundred/);close(g);assert.equal(g.run('lighthouse_quest_stage'),4);assert.equal(g.run('fine_needlework_stage'),1);assert.equal(count(g),1);assert.equal(g.run('stats.gold'),gold+800);
+ g.run('NPC_ACTIONS.polwickConfront(SIMPLE_NPCS.find(n=>n.id==="polwick"))');assert.equal(g.run('fine_needlework_stage'),2);assert.equal(count(g),0);assert.equal(g.run('stats.gold'),gold+2300);close(g);
+ assert.equal(g.run('fineNeedlework.deliver()'),false);assert.equal(g.run('stats.gold'),gold+2300);
 });
 test('unavailable Polwick preserves recovery by returning cargo to Chuggie',()=>{
  const g=fresh();accept(g);g.run('smugglers_dead=true;syncQuestFlagsToWindow()');place(g,'polwick');const before=state(g);assert.equal(g.run('fineNeedlework.deliver()'),false);assert.equal(state(g),before);

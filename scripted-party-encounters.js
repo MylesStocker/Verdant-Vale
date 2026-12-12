@@ -11,7 +11,12 @@ const scriptedPartyEncounters=(()=>{
   const origin=()=>JSON.stringify({location:snapshotLocationState(),regional:regionalWorldPosition(),
     mapId:mapIdForRef(activeMap),x:player.x,y:player.y,day,defeatWakeAtHome});
   const definitions=Object.freeze({
+    fenmark_mail:Object.freeze({formation:()=>FENMARK_MAIL_SITE.enemies.map(id=>ENEMY_TEMPLATE_REGISTRY[id]),escape:'fastest_living',lifecycle:[]}),
     wilderness_discovery:Object.freeze({formation:i=>WILDERNESS_DISCOVERIES[i].enemies.map(id=>ENEMY_TEMPLATE_REGISTRY[id]),escape:'fastest_living',lifecycle:[]}),
+    estate_room:Object.freeze({formation:id=>ESTATE_BATTLES[id].enemies.map(key=>ENEMY_TEMPLATE_REGISTRY[key]),
+      rewards:id=>ESTATE_BATTLES[id].rewards,escape:'fastest_living',lifecycle:[]}),
+    estate_gallery:Object.freeze({formation:()=>ESTATE_RAFTER_BATS.map(key=>ENEMY_TEMPLATE_REGISTRY[key]),
+      rewards:()=>({mode:'none',clearXp:0}),escape:'fastest_living',lifecycle:[]}),
     meat_paw:Object.freeze({formation:()=>[ENEMY_TEMPLATE_REGISTRY.enemy_meat_paw],escape:'blocked',lifecycle:[]}),
     mornay_removal:Object.freeze({formation:id=>[MORNAY_REMOVAL_TEMPLATES[id]],escape:'fastest_living',lifecycle:[]}),
     lantern_house:Object.freeze({formation:id=>LANTERN_BATTLES[id].enemies.map(key=>ENEMY_TEMPLATE_REGISTRY[key]),escape:'fastest_living',lifecycle:[]}),
@@ -34,7 +39,10 @@ const scriptedPartyEncounters=(()=>{
       FEN_HANDLER_TEMPLATE],escape:'fastest_living',lifecycle:['travellers_rise_ambush_lifecycle']}),
   });
   const eligible=(name,remaining)=>{
+    if(name==='fenmark_mail')return remaining===undefined&&fenmarkPost.eligible();
     if(name==='wilderness_discovery')return wildernessDiscoveries.eligible(remaining);
+    if(name==='estate_room')return toastEstateCombat.eligible(remaining);
+    if(name==='estate_gallery')return remaining===undefined&&toastEstateCombat.hasConfirmedMistake();
     if(name==='meat_paw')return remaining===undefined&&meatPaw.eligible();
     if(name==='mornay_removal')return mornayJobs.eligible(remaining);
     if(name==='lantern_house')return lanternHouse.eligible(remaining);
@@ -84,8 +92,11 @@ const scriptedPartyEncounters=(()=>{
     return token;
   };
   const request=(templates,escape)=>({enemies:templates,escape});
+  const canonicalSolo=new Set(['fenmark_mail','estate_room','estate_gallery','meat_paw','lantern_house','greybank',
+    'wilderness_discovery','struck_entry','mornay_removal']);
+  const usesLegacySolo=name=>!canonicalSolo.has(name)&&!canonicalPartyCombat.hasMultipleMembers();
   const validate=(name,remaining)=>{
-    if(name!=='meat_paw'&&name!=='lantern_house'&&name!=='greybank'&&name!=='wilderness_discovery'&&name!=='struck_entry'&&name!=='mornay_removal'&&!canonicalPartyCombat.hasMultipleMembers())return scriptedCombatEntry.preflight(name,remaining);
+    if(usesLegacySolo(name))return scriptedCombatEntry.preflight(name,remaining);
     const candidates=templatesFor(name,remaining,false);if(!candidates)return false;
     const definition=definitions[name],permit=pending&&pending.name===name&&pending.remaining===remaining?pending:null;
     // Mire Toad selection is the sole authored pre-entry selection draw. Both
@@ -102,7 +113,7 @@ const scriptedPartyEncounters=(()=>{
     return true;
   };
   const start=(name,remaining,activation=null)=>{
-    if(name!=='meat_paw'&&name!=='lantern_house'&&name!=='greybank'&&name!=='wilderness_discovery'&&name!=='struck_entry'&&name!=='mornay_removal'&&!canonicalPartyCombat.hasMultipleMembers())return false;
+    if(usesLegacySolo(name))return false;
     if(!validate(name,remaining))return false;
     const definition=definitions[name],permit=pending&&pending.name===name&&pending.remaining===remaining?pending:null;
     let templates=templatesFor(name,remaining,!!definition.templates);
@@ -171,6 +182,26 @@ const scriptedPartyEncounters=(()=>{
       }
       return true;
     }
+    if(record.name==='fenmark_mail'){
+      if(victory){
+        if(!fenmarkPost.eligible())fail('stale Fenmark mail victory');
+        grantItem('Fenmark Mailbag');fenmark_post_stage=3;syncQuestFlagsToWindow();
+        show('',[['The lurkers scatter. You recover the strapped Fenmark mailbag; the letters inside are still sealed. Return it to Merrin in Drenwick.']]);
+      }
+      return true;
+    }
+    if(record.name==='estate_gallery')return true;
+    if(record.name==='estate_room'){
+      if(victory){
+        if(!toastEstateCombat.eligible(record.remaining))fail('stale estate victory');
+        toast_battle_wins |= 1 << record.remaining;
+        const site=ESTATE_BATTLES[record.remaining],rewards=result.rewards;
+        const lines=[site.label+' is clear.',rewards.xp+' XP and '+rewards.gold+' gold.'];
+        if(rewards.items.length)lines.push('Found: '+rewards.items.join(', ')+'.');
+        show('',[lines]);
+      }
+      return true;
+    }
     if(record.name==='meat_paw'){
       if(victory){if(!meatPaw.eligible())fail('stale Meat Paw victory');meat_paw_stage=2;}
       return true;
@@ -234,7 +265,7 @@ const scriptedPartyEncounters=(()=>{
       ['The passage to the stairs below is open.','There is no ceremony to it.','You step around the body.']]);return true;}
     if(record.name==='startDenWraithCombat'){DEN_WRAITH.defeated=true;den_wraith_defeated=true;syncQuestFlagsToWindow();refreshJobBoard();
       show('',[['The wraith collapses inward.','The room is quiet. Cold, but quiet.'],
-        ['Find Morden in the Calwick main square to collect the fee.']]);return true;}
+        ['Pek can come home once Morden lifts the seal. Collect the fee below the Calwick office, east of the notice board.']]);return true;}
     if(record.name==='startSailorBrawlCombat'){sailor_brawl_fight_day=day;stats.gold+=100;
       show('',[['Kolm goes down hard.','The inn goes quiet for a moment.','Then someone starts laughing.'],
         ['He surfaces from the floor, grinning.','“Fair enough.”','He counts out fifty gold and slaps it on the table. You have the fifty you staked back, too.']]);return true;}
@@ -259,6 +290,11 @@ const scriptedPartyEncounters=(()=>{
   };
   return Object.freeze({
     validate,start,finalize,
+    rewardPolicy(token){
+      const record=issued.get(token);
+      if(!record||record.phase!=='prepared')fail('invalid reward policy owner');
+      return definitions[record.name].rewards?.(record.remaining);
+    },
     startTravellersRise(pay){if(arguments.length!==1||typeof pay!=='boolean')fail('invalid ambush activation');
       return start('startTravellersRiseAmbush',undefined,Object.freeze({pay}));},
     resetForStoryCheckpoint(){pending=null;issued=new WeakMap();return true;},

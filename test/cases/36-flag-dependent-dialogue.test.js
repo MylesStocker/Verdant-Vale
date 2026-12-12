@@ -45,7 +45,8 @@ module.exports = {
       // (the Calwick office archivist) now reads it: once the player has stood
       // in the odourless basin chamber, he alone notices and files it.
       ['aldric',                2, 'window.basin_chamber_seen = true;',    'folio for such places'],
-      ['drenwick_inn_1',        2, 'reservoir_quest_started = true;',      'reports stopped coming'],
+      // Orren's two Thornback advice pages are part of his always-available base.
+      ['drenwick_inn_1',        4, 'reservoir_quest_started = true;',      'reports stopped coming'],
       ['harbormaster_assistant', 4, 'window.sunken_gallery_visit_day = day;', 'bottom of a channel'],
       ['guild_registrar',       3, 'reservoir_quest_started = true;',      'documentation class three'],
     ];

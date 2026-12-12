@@ -1,7 +1,7 @@
 'use strict';
 // Covers: the Calwick school wall map (calwick_school_map SIMPLE_NPC) and the
 // full-screen continent-map inspection panel it opens (drawContinentMapPanel,
-// render-ui.js). The panel graphic was rewritten as a professional Imperial
+// render-ui.js). The panel uses a pupil's mock Imperial
 // survey; this proves the interaction, close controls, rendering and
 // no-side-effects contract are all intact after that rewrite.
 //

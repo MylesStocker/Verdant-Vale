@@ -363,6 +363,14 @@ const MORNAY_NPCS = MORNAY_RESIDENTS.map((r,index) => ({
   }
 }));
 
+// Private visitor included in the cast separately from the resident census.
+const ESTATE_HEIR_NPCS = [{
+  id:'mornay_tavish_vennick',name:'Tavish',speakerId:'mornay_tavish_vennick',
+  map:mornayContentKey('MORNAY_GATE_INN_MAP'),x:13.5*TILE,y:11.5*TILE,
+  spriteType:'clerk',facing:'left',solid:true,hairColor:'#835537',coatColor:'#595769',
+  flag_required:null,flag_sets:null,action:null,dialogue:[['Tavish Vennick. Yes, I have taken the room for another night.']]
+}];
+
 // Schedules reuse the existing five-day calendar; no new saved state or duplicate NPC.
 for (const r of MORNAY_RESIDENTS.filter(r=>r.dayOff)) {
   const npc=MORNAY_NPCS.find(n=>n.id===r.id);

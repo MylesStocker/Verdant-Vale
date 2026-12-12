@@ -21,7 +21,7 @@ function closeDialogue(g){g.run(`var guard=0;while(dialogue.open||mq5AssignmentC
 test('debug menu discovers the world and scene checkpoints and Cancel mutates nothing',()=>{
  const g=fresh(),before=snapshot(g),calls=g.run('checkpointRolls'),seq=g.run('combatEnemyInstanceSequence');
  g.press('`');g.run('debugMenu.cursor=13');g.press('Enter');
- assert.equal(g.run('storyCheckpointLab.isOpen()'),true);assert.deepEqual(J(g,'storyCheckpointLab.list()'),[{id:'mq5_assignment_ready',label:'MQ5 — Assignment Ready'},{id:'mq5_campfire_ready',label:'MQ5 — Campfire Ready'},{id:'sera_liora_battle_ready',label:'Sera/Liora — Breakfast Battle'},{id:'mq5_mornay_report_ready',label:'MQ5 — Mornay Report Ready'},{id:'mq7_lantern_house_ready',label:'MQ7 — Missing Practitioner Ready'}]);
+ assert.equal(g.run('storyCheckpointLab.isOpen()'),true);assert.deepEqual(J(g,'storyCheckpointLab.list()'),[{id:'mq5_assignment_ready',label:'MQ5 — Assignment Ready'},{id:'mq5_campfire_ready',label:'MQ5 — Campfire Ready'},{id:'sera_liora_battle_ready',label:'Sera/Liora — Breakfast Battle'},{id:'mq5_mornay_report_ready',label:'MQ5 — Mornay Report Ready'},{id:'mq7_lantern_house_ready',label:'MQ7 — Missing Practitioner Ready'},{id:'terms_of_the_will_ready',label:'Terms of the Will'}]);
  g.press('Enter');assert.equal(g.run('storyCheckpointLab.getView().phase'),'confirm');g.press('ArrowRight');g.press('Enter');
  assert.equal(g.run('storyCheckpointLab.getView().phase'),'list');g.press('Escape');assert.equal(g.run('storyCheckpointLab.isOpen()'),false);
  g.run('debugMenu.open=false');assert.equal(snapshot(g),before);assert.equal(g.run('checkpointRolls'),calls);assert.equal(g.run('combatEnemyInstanceSequence'),seq);
@@ -36,7 +36,7 @@ test('confirmed Apply closes developer UI without touching storage or allocation
 });
 test('application installs the exact deterministic MQ5 pre-assignment fixture',()=>{
  const g=fresh();apply(g);const stats=J(g,'stats'),party=J(g,'persistentParty.serialize()');
- assert.deepEqual([stats.level,stats.xp,stats.hp,stats.maxHp,stats.atk,stats.def,stats.spd,stats.gold],[10,25600,120,120,35,29,16,1000]);
+ assert.deepEqual([stats.level,stats.xp,stats.hp,stats.maxHp,stats.atk,stats.def,stats.spd,stats.gold],[10,18400,120,120,35,29,16,1000]);
  assert.deepEqual(Object.fromEntries(Object.keys(expectedEquipment).map(slot=>[slot,stats[slot].name])),expectedEquipment);
  assert.deepEqual(inventory(g),expectedInventory);assert.deepEqual(party,{order:['lely'],characters:[],rewards:[]});
  assert.deepEqual(J(g,'statusEffects'),[]);assert.equal(g.run('slitherSpd'),1);assert.equal(g.run('MainQuest'),4);
@@ -95,8 +95,8 @@ test('real Supervisor assignment preserves dialogue, recruits Esla once and acti
  const text=g.run('[...MQ5_ASSIGNMENT_OPENING_PAGES,...MQ5_ASSIGNMENT_AFTER_WALK_PAGES].flatMap(page=>page.lines).join(" ")');
  assert.match(text,/I am going with her/);assert.match(text,/You know the Gallery\. I know the road/);assert.equal(g.run('choice.open'),false);
  closeDialogue(g);assert.equal(g.run('MainQuest'),5);let esla=J(g,'persistentParty.getMember("esla")');
- assert.deepEqual([esla.level,esla.xp,esla.hp,esla.maxHp,esla.atk,esla.def,esla.spd],[11,40000,80,80,16,7,11]);
- assert.deepEqual(esla.statuses,[]);assert.deepEqual(esla.equipment,expectedEquipment);
+ assert.deepEqual([esla.level,esla.xp,esla.hp,esla.maxHp,esla.atk,esla.def,esla.spd],[11,29200,80,80,16,7,11]);
+ assert.deepEqual(esla.statuses,[]);assert.deepEqual(esla.equipment,{weapon:'Reed Sabre',armor:'Waxed Field Coat',shield:'Willow Buckler',accessory:'Charcoal Veil'});
  assert.notEqual(g.run('SIMPLE_NPCS.find(n=>n.id==="causeway_ferry_operator").map'),null);
  const before=snapshot(g);assert.equal(g.run('completeMq5Assignment()'),false);g.run('supervisorDialogueBody()');closeDialogue(g);assert.equal(snapshot(g),before);
 });
@@ -119,7 +119,7 @@ test('fresh New Game remains unchanged and the Lab renderer is scale-independent
 
 test('Campfire Ready navigation wraps and cancellation preserves all runtime and stored data',()=>{
  const g=fresh(),before=snapshot(g);g.press('`');g.run('debugMenu.cursor=13');g.press('Enter');
- g.press('ArrowUp');assert.equal(g.run('storyCheckpointLab.getView().cursor'),4);
+ g.press('ArrowUp');assert.equal(g.run('storyCheckpointLab.getView().cursor'),5);
  g.press('ArrowDown');assert.equal(g.run('storyCheckpointLab.getView().cursor'),0);
  g.press('ArrowDown');g.press('Enter');g.press('ArrowRight');g.press('Enter');g.press('Escape');
  g.run('debugMenu.open=false');assert.equal(snapshot(g),before);assert.equal(g.run('checkpointRolls'),0);

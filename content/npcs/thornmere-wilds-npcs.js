@@ -117,7 +117,7 @@ const THORNMERE_WILDS_NPCS = [
     y:           2.5 * TILE,
     solid:       true,
     facing:     'down',
-    spriteType: 'patron',
+    spriteType: 'old_woman',
     dialogue:    null,   // handled entirely by action
     flag_required: null,
     flag_sets:     null,
@@ -148,7 +148,7 @@ const THORNMERE_WILDS_NPCS = [
          '\u2018You\u2019ll have tea. You will, I\u2019ll not hear otherwise \u2014 but let me get the water on, and let me look at you. It\u2019s been\u2026 goodness. It\u2019s been a while.\u2019'],
         ['She sets a battered kettle on the stove.',
          '\u2018This was a grain store once. Imperial coursing, four hundred years if it\u2019s a day. Better built than half of Drenwick, which tells you something, though I\u2019ve never settled on what.\u2019',
-         '\u2018The walls hum on the cold nights. Not words \u2014 I checked. Listened three winters running. It is not words. Probably.\u2019'],
+         '‘The silt hags down here are no trouble. No trouble at all. They keep to their puddles, I keep the kettle dry. Now, where did I put the mint?’'],
         ['\u2018Twenty-three years I\u2019ve been down here. A house in town before that, the east reed beds before that, with my husband \u2014 he died, and the house got too loud with all its quiet, if you follow me. You don\u2019t. That\u2019s all right, nobody does the first time.\u2019',
          '\u2018I named a heron once. Bram. Then a different heron came and I called that one Bram as well, for how was I to know? They don\u2019t sign anything.\u2019'],
         ['The kettle begins to tick.',
@@ -174,7 +174,7 @@ const THORNMERE_WILDS_NPCS = [
                'She rises, stiffly, and takes a small dented tin down from the shelf beside the stove.'],
               ['Inside, wrapped in a scrap of reed-cloth, is a bangle of dark amethyst.',
                '\u2018My husband\u2019s. The old folk swore amethyst keeps the bog-curse off you, and he swore by the old folk. I never settled on whether I believed it.\u2019',
-               '\u2018But I\u2019ve had twenty-three years down here in the wet and the hum, and nothing\u2019s laid a finger on me. So perhaps they were right. Perhaps I\u2019m only stubborn.\u2019'],
+               '\u2018He polished it every fifth morning. Could not remember where he put his boots, but never forgot that bangle.\u2019'],
               ['\u2018Take it. Not for anything you did \u2014 for the company. For sitting, and drinking my dreadful tea, and letting an old woman talk.\u2019',
                '\u2018It does no good shut in a tin. Better on a wrist that\u2019s going somewhere. He\u2019d have liked that better than the tin, I think.\u2019'],
             ];

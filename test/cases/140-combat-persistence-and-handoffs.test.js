@@ -34,10 +34,10 @@ test('Pale Sentry: chip HP, escape, save/load, defeat, reappearance and eventual
   assert.equal(t.press('lose rematch', ENEMY_FIRST).pending.defeat, true);
   t.drainMessages();
   const recovery = t.press('recover');
-  assert.equal(recovery.watched.hp, 190);
+  assert.equal(recovery.watched.hp, 220, "the elapsed recovery day restores 30 Sentry HP");
   assert.equal(recovery.watched.done, false);
   t.step('return to Sentry', [], `dialogue.open=false;${placement}startCombat();combat.flashTimer=0;stats.atk=1000;`);
-  assert.equal(t.g.run('combat.enemy.hp'), 190);
+  assert.equal(t.g.run('combat.enemy.hp'), 220);
   t.press('eventual kill', LETHAL);
   t.drainMessages();
   const victory = t.press('contract victory');

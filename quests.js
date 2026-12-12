@@ -16,6 +16,11 @@ let sluice_pay_ticket_ready = false;
 let sluice_reward_given     = false;
 let MainQuest            = 0;    // tracks player progress through the main story
 
+let toast_stage=0; // untaken, authorized, codicil found, fee paid
+let toast_clue_seen=false;
+let toast_vision_seen=false;
+let toast_battle_wins=0;
+let estate_furniture=0;
 let meat_paw_stage=0; // 0 unaccepted, 1 hunting, 2 cleared, 3 paid
 let lantern_stage=0, lantern_wins=0, lantern_cache_taken=false;
 let lantern_passage_started=false, lantern_passage_clear=false, lantern_cave_supplies=0;
@@ -59,7 +64,7 @@ let equipment_ticket_ready = false;
 let letter_quest_stage = 0;
 
 // ─── Side quest: Buddy's Secret ────────────────────────────────────────────────
-// The player's cat (named Buddy by neighbour Oswin) has been going out at night
+// The player's cat, Buddy, has been going out at night
 // and dragging things home. The player discovers the stash in stages.
 // 0=normal, 1=first rest done (cat will drop a coin next visit),
 // 2=coin seen (cat will show the stash corner next visit), 3=stash found (done)
@@ -98,6 +103,7 @@ let mornay_peat_hunt = 0;
 let mornay_ridge_hunt = 0;
 let mornay_calendar_claims = 0; // Five stable one-time calendar opportunity bits.
 let mornay_dayoff_music = 0; // 0 new, 1 Enna, 2 Hessa, 3 return to Vessa, 4 paid
+let fenmark_post_stage = 0; // 0 new, 1 witness, 2 site, 3 bag, 4 letter, 5 address, 6 receipt, 7 paid
 let mornay_hoist_errand = 0; // 0 new, 1–4 packet deliveries, 5 paid
 let two_jorans_stage = 0; // 0 new, 1 evidence, 2 cleared, 3 key given, 4 supplies claimed
 let two_jorans_evidence = 0; // Beck, Perris, Varda, Alden: bits 1/2/4/8
@@ -107,7 +113,7 @@ let fort_pay_ticket_ready    = false; // supervisor issued pay ticket after repo
 let fort_pay_ticket_reduced  = false; // true if the ready ticket is the reduced "Found nothing" rate (15g) rather than the full 200g
 let smugglers_dead           = false; // true once smugglers are eliminated (fought or Imperial follow-up)
 let smugglers_execution_day  = 0;     // >0: the day Empire arrives (day reported + 5); 0 = not scheduled
-// True if the player told the supervisor the truth about the fen post
+// True if the player told the supervisor the truth about the old fort
 // ("Report what I found", killed or spared); false if they claimed to have
 // found nothing. Distinguishes what the SUPERVISOR knows from what actually
 // happened (smugglers_dead) — a player who killed everyone and then claimed
@@ -115,7 +121,7 @@ let smugglers_execution_day  = 0;     // >0: the day Empire arrives (day reporte
 let fort_report_filed        = false;
 
 // ─── Main story: rest week + reservoir bed assignment (post-MainQuest 3) ──────
-// After the fen post pay ticket is processed (MainQuest = 3), the supervisor
+// After the old fort pay ticket is processed (MainQuest = 3), the supervisor
 // closes out the Polwick matter and stands the player down for the rest of the
 // week. The next main assignment (the exposed reservoir bed north of Drenwick,
 // the MainQuest-4 arc) is only offered from the first workday after the next
@@ -125,6 +131,8 @@ let fort_report_filed        = false;
 // quest is actually completed (same pattern as every earlier main step).
 let mq4_available_day        = 0;     // day the reservoir assignment unlocks; 0 = rest order not yet given
 let reservoir_quest_started  = false; // supervisor gave the reservoir bed assignment
+let basin_pay_slip = 0; // Locked gold tier, cleared by Petra. Older reports were already paid.
+let warp_town_visits = 0; // Drenwick 1, Mornay 2. Lély begins in Calwick.
 let reservoir_report_filed   = false; // player has reported the Sunken Gallery findings back to the supervisor
 let gallery_deeper_stair_seen = false;
 let gallery_receiver_defeated = false;
@@ -515,7 +523,7 @@ function completeLighthouseQuest(giver) {
   const itemIndex = stats.items.findIndex(function (item) { return item && item.name === objective; });
   if (itemIndex < 0) return null;
 
-  const reward = giver === 'supervisor' ? 150 : 400;
+  const reward = giver === 'supervisor' ? 300 : 800;
   lighthouse_quest_stage = giver === 'supervisor'
     ? LIGHTHOUSE_QUEST_STAGE.SUPERVISOR_COMPLETED
     : LIGHTHOUSE_QUEST_STAGE.POLWICK_COMPLETED;
@@ -534,6 +542,7 @@ function syncQuestFlagsToWindow() {
   window.mornay_ridge_hunt = mornay_ridge_hunt;
   window.mornay_calendar_claims = mornay_calendar_claims;
   window.mornay_dayoff_music = mornay_dayoff_music;
+  window.fenmark_post_stage = fenmark_post_stage;
   window.mornay_hoist_errand = mornay_hoist_errand;
   window.two_jorans_stage = two_jorans_stage;
   window.two_jorans_evidence = two_jorans_evidence;
@@ -564,6 +573,8 @@ function syncQuestFlagsToWindow() {
   window.fort_report_filed       = fort_report_filed;
   window.mq4_available_day       = mq4_available_day;
   window.reservoir_quest_started = reservoir_quest_started;
+  window.basin_pay_slip=basin_pay_slip;
+  window.warp_town_visits=warp_town_visits;
   window.reservoir_report_filed  = reservoir_report_filed;
   window.gallery_deeper_stair_seen = gallery_deeper_stair_seen;
   window.gallery_receiver_defeated = gallery_receiver_defeated;
@@ -678,9 +689,17 @@ window.syncQuestFlagsToWindow = syncQuestFlagsToWindow;
 // in the SPECIAL ITEMS list AND used as the default inspect text (see
 // getSpecialItemInspectPages) for any item without richer read-content below.
 const SPECIAL_ITEM_NOTES = {
+  'Estate Cup':'Silver drinking cup from the Vennick parlour. The rim has left a ring on the napkin.',
+  'Estate Knife':'A table knife from the dining room, sharpened and carried with a cork over its point.',
+  'Estate Fork':'A dinner fork borrowed from a desk in the Vennick study.',
+  'Estate Spoon':'A long-handled silver spoon from the Vennick kitchen.',
+  'Vennick Codicil':'An envelope bearing Aldred Vennick’s unbroken seal. Take it to Tavish at Wold’s Gate Inn.',
+  'Fenmark Mailbag': 'Recovered private post. Return the bag to Merrin at Fenmark’s Drenwick office with every envelope sealed.',
+  'Fenmark Sealed Letter': 'Ariana’s intact envelope reads: “The herb-keeper, Reedbank Rooms, Calwick.” Ask Merta at Hollis Farmstead about the outdated address.',
+  'Fenmark Delivery Receipt': 'Wrenna’s signed receipt, with her current cottage address. Return it to Merrin at Fenmark Post Company in Drenwick for the agreed 150g.',
   'Hoist Inspection Packet': 'Gessa’s condemned-hoist inspection, covering request and harbour acknowledgement. Follow A Copy of a Copy in Quests for the next desk. Not a permit to use the hoist.',
   'Embroideries Parcel': 'Chuggie’s tied parcel for Polwick. Return it to Chuggie at Wold’s Gate Inn if you withdraw.',
-  'Warp Stone':         'A dark, warm reservoir-stone. Inspect it to travel.',
+  'Warp Stone':         'A dark, warm reservoir-stone. Inspect it to return to a familiar town.',
   'Letter from Netto':  'A letter from home. Inspect it to read it.',
   "Doctor's Letter":    'A former Drenwick doctor\u2019s warning about the cases the fen sends back wrong. Inspect it to read it.',
   'Dispatch Letter':    "Routine correspondence for the Drenwick district office.",
@@ -815,7 +834,9 @@ function getSpecialItemInspectAction(name) {
 // Pure: reads quest flags / stats.items / day but mutates nothing.
 function getActiveQuestNotes() {
   const notes = [];
-  notes.push(...mornayJobs.notes(),...mornayCalendar.notes());
+  notes.push(...mornayJobs.notes(),...mornayCalendar.notes(),...fenmarkPost.notes());
+  const willNote=toastEstate.note();
+  if(willNote)notes.push(willNote);
   if(meatPaw.note())notes.push(meatPaw.note());
   const joransNote=twoJorans.note();if(joransNote)notes.push(joransNote);
   const needleworkNote=[null,'carrying','deliveredAwaitingReunion','withdrawnAwaitingReunion','completed','withdrawn'][fine_needlework_stage];
@@ -840,22 +861,26 @@ function getActiveQuestNotes() {
   if (warden_quest_started && !warden_quest_defeated) {
     notes.push({ title: 'Warden Contract', body: "Defeat the Briar Warden. It dens in the hidden spring meadow at the vale's far northwest corner — push through the overgrown tree/grass nook to reach it." });
   } else if (warden_quest_defeated && !warden_quest_rewarded) {
-    notes.push({ title: 'Warden Contract', body: "Return to Mault — the Briar Warden is dead." });
+    notes.push({ title: 'Warden Contract', body: "Return to Mault at Calwick Inn on Dayoff — the Briar Warden is dead." });
   }
   // Fort investigation
   if (fort_quest_started && fort_quest_stage < 4 && fort_quest_stage !== 5) {
-    notes.push({ title: 'Fort Investigation', body: "Investigate the old fort south of Drenwick in the western fen." });
+    notes.push({ title: 'Fort Investigation', body: "Investigate reports of strange night fires at the disused fort south of Drenwick, and shipments missing nearby." });
   } else if (fort_quest_stage === 4 || fort_quest_stage === 5) {
     notes.push({ title: 'Fort Investigation', body: "Report your findings to your supervisor in Calwick." });
   } else if (fort_quest_stage === 6 && fort_pay_ticket_ready) {
     notes.push({ title: 'Fort Investigation', body: "Take the pay ticket to Petra at the Calwick market." });
   }
-  // Rest week after the fen post case, then the reservoir bed assignment
+  // Rest week after the old fort case, then the reservoir bed assignment
   if (mq4_available_day > 0 && day < mq4_available_day) {
-    notes.push({ title: 'Stood Down', body: "The fen post matter is closed. The supervisor has taken you off the roster — rest until after Dayoff." });
+    notes.push({ title: 'Stood Down', body: "The old fort matter is closed. The supervisor has taken you off the roster — rest until after Dayoff." });
   } else if (mq4_available_day > 0 && !reservoir_quest_started) {
     notes.push({ title: 'Stood Down', body: "The rest week is over. Report to the supervisor at the Calwick office for the next assignment." });
   }
+  if(basin_pay_slip)notes.push({title:'Reservoir pay slip',body:'Collect the '+basin_pay_slip+'g basin field allowance from Petra in the Calwick office on a working day.'});
+  const copies=[DUNGEON3_TL_ITEMS,DUNGEON3_ML_ITEMS,DUNGEON3_BL_ITEMS,DUNGEON7_ITEMS].flat()
+    .filter(i=>i.type==='inscription'&&i.picked).map(i=>i.lore.at(-1)[0].replace(/<i>(.*?)<\/i>/g,(_,w)=>w.toUpperCase()));
+  if(copies.length)notes.push({title:'Ruins marginalia',body:copies.join('  ')});
   if (reservoir_quest_started && !reservoir_report_filed) {
     notes.push({
       title: 'Reservoir Bed',
@@ -889,7 +914,7 @@ function getActiveQuestNotes() {
   }
   // Schilling
   if (schilling_quest_started && !schilling_returned) {
-    notes.push({ title: 'Missing Person', body: "Find Schilling and bring him back." });
+    notes.push({ title: 'Missing “Person”', body: "Find Schilling and bring him back." });
   }
   // The Struck Entry
   const lanternNote=lanternHouse.note();if(lanternNote)notes.push(lanternNote);
@@ -926,9 +951,9 @@ function getActiveQuestNotes() {
   }
   // Den Wraith
   if (den_wraith_quest_started && !den_wraith_defeated) {
-    notes.push({ title: 'Den Wraith', body: "Defeat the Den Wraith." });
+    notes.push({ title: 'Den Wraith', body: "Clear Pek’s house at 9 West Ward on Dayoff." });
   } else if (den_wraith_defeated && !den_wraith_rewarded) {
-    notes.push({ title: 'Den Wraith', body: "Return to claim the wraith bounty." });
+    notes.push({ title: 'Den Wraith', body: "Find Morden east of the notice board, below the Calwick office. He is waiting there even on Dayoff." });
   }
   // Mutually exclusive Thornmere lighthouse route
   const lighthouseObjective = getActiveLighthouseObjective();
@@ -945,7 +970,7 @@ function getActiveQuestNotes() {
     notes.push({
       title: "The Smuggler's Share",
       body: hasGem
-        ? 'Return the Stashed Gem to Polwick at the old fen post.'
+        ? 'Return the Stashed Gem to Polwick at the old fort.'
         : 'Recover the Stashed Gem from the abandoned lighthouse in Thornmere Shallows. Creatures from the shallows have taken up residence inside.',
     });
   }

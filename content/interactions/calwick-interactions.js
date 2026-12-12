@@ -23,7 +23,7 @@ function supervisorLighthouseDialogue(allowOffer) {
       ['“Yes. That’s it.”',
        'He turns it once between finger and thumb, then closes his hand around it.',
        '“I had persuaded myself it mattered less than it does.”'],
-      ['He counts out one hundred and fifty gold.',
+      ['He counts out three hundred gold.',
        '“Mine, as promised. Not the office’s.”',
        '“Thank you, Investigator. I mean that personally.”'],
     ];
@@ -67,7 +67,7 @@ function supervisorLighthouseDialogue(allowOffer) {
        'He looks into his drink. “It still matters to me. More than I prefer admitting.”'],
       ['“The lighthouse is abandoned now. Unpleasant creatures have come out of the shallows and taken up residence inside.”',
        '“The ring is behind the lower mounting plate of the old lens. I would like it returned. Nothing else from there concerns me.”'],
-      ['“I can offer one hundred and fifty gold.”',
+      ['“I can offer three hundred gold.”',
        'He raises a hand before you answer. “My own money. Not the office’s. I am embarrassed enough without charging the district for it.”'],
     ];
     dialogue.callbacks = [function () {
@@ -81,7 +81,7 @@ function supervisorLighthouseDialogue(allowOffer) {
           dialogue.pages = [
             ['He nods once, relief arriving before he can school it out of his face.',
              '“The abandoned lighthouse in Thornmere Shallows. Behind the lower mounting plate of the old lens — and no unnecessary heroics with whatever has moved in.”'],
-            ['“Bring it to me here or at the office. One hundred and fifty, from me.”'],
+            ['“Bring it to me here or at the office. Three hundred, from me.”'],
           ];
           dialogue.callbacks = null;
           dialogue.open = true;
@@ -292,12 +292,12 @@ function supervisorDialogueBody() {
       // is the step up in danger, and he says so plainly.
       ['\u201cThe sluice was maintenance. The letter was an errand.\u201d',
        '\u201cNow something more serious.\u201d'],
-      ['\u201cInvestigator ' + stats.name + '.', 'There\u2019s a post on the fen road I can\u2019t account for.'],
-      ['South of Drenwick. Off the main approach.', 'No station number in the ledgers. No patrol roster on record.\u201d'],
-      ['\u201cGo and have a look.', 'Don\u2019t announce yourself ahead of time.'],
-      ['\u201cIf it turns out to be a clerical error, fine.', 'If it doesn\u2019t\u2014 report what you find.\u201d'],
-      ['\u201cAnd go carefully.',
-       'A post that isn\u2019t in the ledgers is a post somebody built not to be seen.\u201d'],
+      ['“Investigator ' + stats.name + '. There’s activity at the old fort I can’t account for.”'],
+      ['“South of Drenwick, off the main approach. It was taken out of service years ago.”',
+       '“Now there are reports of strange fires there at night. Shipments have been going missing in the same area.”'],
+      ['“Nobody has authorized a new posting. Go and have a look. Don’t announce yourself ahead of time.”'],
+      ['“Find out who is using the place, and whether those missing shipments have anything to do with it.”'],
+      ['“And go carefully. Disused does not mean empty.”'],
     ];
     dialogue.callbacks = [function() { fort_quest_started = true; syncQuestFlagsToWindow(); }];
   } else if (fort_quest_stage >= 4 && fort_quest_stage < 6) {
@@ -305,7 +305,7 @@ function supervisorDialogueBody() {
     dialogue.pages = [
       ['\u201cInvestigator.\u201d',
        'He closes the ledger.'],
-      ['\u201cThe fen post.',
+      ['\u201cThe old fort.',
        'What did you find?\u201d'],
     ];
     dialogue.callbacks = [function() {
@@ -396,7 +396,7 @@ function supervisorDialogueBody() {
     // Reported/denied but the pay ticket hasn't been processed by Petra yet
     // (MainQuest only reaches 3 in her fort-ticket callback).
     dialogue.pages = [
-      ['\u201cThe fen post is logged.',
+      ['\u201cThe old fort is logged.',
        'District\u2019s handling it from here.\u201d'],
     ];
     dialogue.callbacks = null;
@@ -410,7 +410,7 @@ function supervisorDialogueBody() {
     // formula in the callback lands exactly on next-Dayoff + 1.
     const closeOut = (smugglers_dead && fort_report_filed)
       ? [
-          ['\u201cThe fen post file went up to district and came back stamped.\u201d',
+          ['\u201cThe old fort file went up to district and came back stamped.\u201d',
            '\u201cClosed. Confirmed. Three names, struck through.\u201d'],
           ['\u201cIt reads very tidy on paper.\u201d',
            'He looks at you for a moment.',
@@ -418,14 +418,14 @@ function supervisorDialogueBody() {
         ]
       : fort_report_filed
         ? [
-            ['\u201cThe fen post file went up to district.\u201d',
+            ['\u201cThe old fort file went up to district.\u201d',
              '\u201cPolwick went with it.',
              'The inquiry is Drenwick\u2019s arithmetic now, not ours.\u201d'],
             ['\u201cYou did the job as written.',
              'Whatever the district writes next is not yours to carry.\u201d'],
           ]
         : [
-            ['\u201cThe fen post is marked resolved. Clerical error.\u201d',
+            ['\u201cThe old fort is marked resolved. Clerical error.\u201d',
              'He taps the ledger once.',
              '\u201cThe tidiest kind of file. Nothing in it.\u201d'],
             ['\u201cI\u2019ve stopped being surprised by what the fens don\u2019t contain.\u201d'],
@@ -521,13 +521,8 @@ function supervisorDialogueBody() {
     dialogue.pages = [
       ['\u201cThe basin report is logged. District has it now.\u201d',
        '\u201cWhat becomes of it is above this office, and for once I am glad of that.\u201d'],
-      window.gallery_body_found
-        ? ['\u201cDreyfuss\u2019s file I can close, in the way you close a file with a body under it. Garrick\u2019s I cannot.\u201d',
-           '\u201cOne found, one still a question. If you go back down and the basin has given up more of him, you tell me first.\u201d']
-        : ['\u201cGarrick and Dreyfuss stay open on the ledger. Two lines with no last entry.\u201d',
-           '\u201cThe basin has not finished answering. It rarely has.\u201d'],
-      ['\u201cYou went down there, and you came back up. Note the order.\u201d',
-       'He almost smiles. He doesn\u2019t quite.'],
+      ['“Drenwick has word about Dreyfuss. Garrick is still missing.”'],
+      ['He folds the duplicate report. “I hope their office gets a quiet morning to read this.”'],
     ];
     dialogue.callbacks = null;
   } else if (fort_quest_stage === 6 && reservoir_quest_started && !window.sunken_gallery_seen) {
@@ -546,7 +541,7 @@ function supervisorDialogueBody() {
     dialogue.pages = [
       ['\u201cInvestigator.\u201d',
        'He closes the ledger.'],
-      ['\u201cYou went down into the reservoir bed. Into whatever the water uncovered.\u201d',
+      ['\u201cThe basin survey.\u201d',
        '\u201cTell me what you found.\u201d'],
     ];
     dialogue.callbacks = [function () {
@@ -569,7 +564,7 @@ function supervisorDialogueBody() {
 // interactive-beat flags, so the supervisor's reply reflects exactly which
 // clues the player actually investigated. Called from the "Report what I found"
 // choice in supervisorDialogueBody once the player has descended and returned.
-// Sets reservoir_report_filed once, grants the established MQ4 report reward,
+// Sets reservoir_report_filed once, issues the tiered pay slip for Petra,
 // and advances MainQuest through the existing authoritative completion path.
 function receiverReportNotReady() {
   dialogue.name = 'Supervisor';
@@ -595,121 +590,32 @@ function reportBasinFindings() {
   const gauge    = f('gallery_clue_gauge');
   const reliefs  = f('gallery_clue_reliefs');
   const stair    = f('gallery_clue_stair');
-  const body     = f('gallery_body_found'); // Dreyfuss's body \u2014 not a reward-tier clue, but the supervisor reacts to it
   const clueCount = [satchel, notebook, visitor, survey, silt, gauge, reliefs, stair].filter(Boolean).length;
-
-  const pages = [];
-  pages.push(['He listens without writing anything down.',
-              'With him that is not inattention. It is the opposite.']);
-
-  // 1. The two observers \u2014 Dreyfuss (the body) and Garrick (the notebook/kit
-  //    trail) \u2014 what the supervisor cares about first.
-  if (body) {
-    pages.push(['You tell him about Dreyfuss first. You do not soften it and he does not ask you to.',
-                '\u201cPulled under and held. His coat raked open, the silt round him clawed wide.\u201d He lets it sit. \u201cThen that is one of the two found, and found the worst way there is.\u201d']);
-  } else {
-    pages.push(['\u201cNeither man did you find laid to rest, then. Not Garrick, not Dreyfuss.\u201d',
-                'He does not make it an accusation. \u201cTwo went north and the basin kept both. Note only that I asked after them.\u201d']);
-  }
-  if (notebook) {
-    pages.push(['You set Garrick\u2019s notebook on the desk. He does not pick it up at once.',
-                '\u201cSo Garrick kept writing. Right to the end of it.\u201d']);
-    pages.push(['He reads the last full entry twice \u2014 the water loss that heat and drainage do not account for \u2014 then the torn edge after it.',
-                '\u201cThe conclusion is here. The reason he reached it is on the page he tore out and carried off \u2014 and he is past giving it back.\u201d']);
-    pages.push(['\u201cHe was a careful man. Careful men do not tear out their own last page for nothing.\u201d',
-                'He closes the book. \u201cThat part will not go in the summary. Not because it isn\u2019t true.\u201d']);
-  } else if (satchel) {
-    pages.push(['\u201cGarrick\u2019s kit, at least, and where it snagged going by.\u201d He nods, slowly.',
-                '\u201cThen he reached it too. His notebook you did not find \u2014 so it is still down there, or it is not, and I dislike both.\u201d']);
-  } else if (silt) {
-    pages.push(['\u201cA place in the silt where a man went down, you say \u2014 and you could not tell me which of them.\u201d',
-                '\u201cNo. Down there I don\u2019t suppose you could.\u201d']);
-  } else if (!body) {
-    pages.push(['\u201cAnd of either of them, nothing at all \u2014 no kit, no line, no body.\u201d',
-                'He is quiet a moment. \u201cThen the stair is real, and both my observers are still a question.\u201d']);
-  } else {
-    pages.push(['\u201cOf Garrick, though \u2014 nothing. Not his kit, not a line he wrote.\u201d',
-                '\u201cOne found, one a question. It is not the halves I would have chosen.\u201d']);
-  }
-
-  // 2. The water itself \u2014 the local strangeness, no global cause.
-  if (survey || gauge) {
-    const bits = [];
-    if (survey) bits.push('water that fell in steps \u2014 fast, then held for days, then most of it gone in a single night');
-    if (gauge)  bits.push('Garrick’s own field gauge, its last reading below the lowest mark it was built to carry');
-    pages.push(['You describe ' + bits.join(', and ') + '.',
-                '\u201cThat is not a drought behaving. That is a drought being made to.\u201d']);
-    pages.push(['\u201cI will write \u2018cause undetermined,\u2019 because it is the honest phrase.',
-                'On the file it will read as though we simply did not try.\u201d']);
-  }
-
-  // 3. The structure \u2014 old, built dry, and it keeps going down.
-  if (reliefs || stair) {
-    const bits = [];
-    if (reliefs) bits.push('carvings of a dry hall, older than any map the district holds');
-    if (stair)   bits.push('a worked stair running on down, well below the standing water');
-    pages.push(['You tell him about ' + bits.join(', and ') + '.',
-                '\u201cSo it was built. Deliberately. Before the water, or in spite of it.\u201d']);
-    if (stair) {
-      pages.push(['\u201cAnd it continues below the line you could reach.\u201d',
-                  '\u201cWhen the water gives up more of it, this office will be interested again. Note that it will not be your choice when.\u201d']);
-    }
-  }
-
-  // 4. What killed them \u2014 the thing in the water, not a person.
-  if (visitor) {
-    pages.push(['\u201cOne more thing,\u201d you say, and describe the trail \u2014 no boot, but a broad drag out of the flooded end and clawed gouges to either side, up out of the water and back down into it.',
-                'The pen stops.']);
-    pages.push(['\u201cYou are certain it was no man.\u201d',
-                'You say you are. You have stood in that water and seen what stands in it with you. You are certain.']);
-    pages.push(['He is quiet a moment. \u201cThen that is what took them. Not the cold, not a fall, not each other \u2014 a thing that lives down there and came up hunting.\u201d',
-                '\u201cNobody has walked that hall in centuries but my two men. And something in the water saw to it they did not walk out.\u201d']);
-  }
-
-  // 5. Close and pay, weighted by how much the player actually turned up.
-  // Four tiers, four different rewards, on the same clue-count thresholds the
-  // closing assessment uses: nothing (0), thin (1-2), serviceable (3-5), and
-  // thorough (6-8). The district pays field rate directly on a report this size;
-  // the top tier also carries a rare commendation item (the Warp Stone) off the
-  // hazard line.
-  let rewardGold, rewardItem;
-  if (clueCount >= 6) {
-    rewardGold = 250; rewardItem = 'Warp Stone';
-    pages.push(['He looks at you a moment longer than is comfortable.',
-                '\u201cI told you not to linger for the sake of thoroughness. You brought me more than I asked for, and came back to tell it.\u201d',
-                '\u201cA good report. I only wish it frightened me less.\u201d']);
-    pages.push(['\u201cTwo hundred and fifty gold \u2014 full field rate, and the hazard line on top of it.\u201d',
-                'He sets a small dark stone beside the coin — smooth, and oddly warm to the touch. “And this. It came up out of the reservoir bed with the rest of it. The file claims the rareborn who cut these could step from one place they knew to another.”',
-                '“I put no stock in it. But it answers to your name now — inspect it in your notebook, if you’re curious.”',
-                'Warp Stone — added to items.']);
-  } else if (clueCount >= 3) {
-    rewardGold = 150; rewardItem = 'Elixir';
-    pages.push(['\u201cA serviceable report,\u201d he says. \u201cThere is more down there than you brought me \u2014 there always is \u2014 but it holds together.\u201d']);
-    pages.push(['\u201cOne hundred and fifty gold, standard field rate.\u201d',
-                'He takes a stoppered flask from the office cabinet and sets it on the coin. \u201cAnd that. For next time. Out here there is usually a next time.\u201d',
-                'Elixir \u2014 added to items.']);
-  } else if (clueCount >= 1) {
-    rewardGold = 75; rewardItem = null;
-    pages.push(['\u201cThin,\u201d he says, not unkindly. \u201cYou did not linger. Given where you were standing, I will not fault you for it.\u201d']);
-    pages.push(['\u201cSeventy-five gold. Field rate, no bonus.\u201d',
-                'He counts it out without comment.']);
-  } else {
-    rewardGold = 20; rewardItem = null;
-    pages.push(['\u201cYou went down, and came up with almost nothing.\u201d He sets the pen down.',
-                '\u201cI would still rather have you back than the notes. But the notes would have helped.\u201d']);
-    pages.push(['\u201cTwenty gold. For the walk.\u201d',
-                'He does not pretend it is more than that.']);
-  }
-  pages.push(['\u201cIt is logged. District will do with it what district does.\u201d',
-              '\u201cYou came back. On this assignment I am counting that as the objective met.\u201d']);
-
+  const pay = clueCount>=6 ? 250 : clueCount>=3 ? 150 : clueCount ? 75 : 20;
+  const pages = [
+    ['At Dreyfuss’s name, the Supervisor sets down his pen.'],
+    ['“Garrick and Dreyfuss served out of Drenwick. Between them those men gave most of their lives to the realm. I never had to send one of their surveys back.”'],
+    ['He begins a separate sheet for Drenwick. “Dreyfuss, confirmed dead. His colleagues ought to hear it from this office before the circular reaches them.”'],
+  ];
+  if(notebook)pages.push(['He opens Garrick’s notebook at the torn page. “Even his last figures have the units beside them. That was Garrick.”']);
+  else if(satchel)pages.push(['“His satchel places Garrick in the Gallery. It doesn’t tell us where he went afterwards.”']);
+  else if(silt)pages.push(['“Someone fell in the silt. There’s no name to put to that mark.”']);
+  pages.push(['“Leave Garrick on the missing list. His desk in Drenwick can wait.”']);
+  if(survey)pages.push(['“Days without a change, then a whole bank exposed overnight.” He copies the dates into the margin.']);
+  if(gauge)pages.push(['“Below the last mark on Garrick’s gauge. I’ll send the reading itself. Somebody will be tempted to round it up.”']);
+  if(reliefs)pages.push(['“A dry hall in the carvings. The water came later, then.”']);
+  if(stair)pages.push(['He sketches the lower stair and leaves the bottom of the page blank. “No sense drawing the last step until somebody stands on it.”']);
+  if(visitor)pages.push(['“Claw marks on either side of the drag. That belongs in the warning to the next survey crew.”']);
+  pages.push([clueCount>=6?'“That’s a careful piece of work. Drenwick will have something solid to go on.”':
+    clueCount>=3?'“Enough here to put a warning on the basin and have it stick.”':
+    '“It’s a short report. Dreyfuss’s name is reason enough to file it.”']);
+  pages.push(['He signs a field pay slip for '+pay+' gold. “Petra handles these at the office on working days.”']);
   dialogue.name = 'Supervisor';
   dialogue.pages = pages;
   dialogue.callbacks = [function () {
     if (!window.gallery_body_found || !gallery_receiver_defeated || reservoir_report_filed) return;
     reservoir_report_filed = true;
-    stats.gold += rewardGold;
-    if (rewardItem) grantItem(rewardItem);
+    basin_pay_slip = pay;
     // Filing the basin report IS the completion of the reservoir arc — the
     // main-story step advances here (MainQuest 3 -> 4), the same way each
     // earlier arc closed on its reward callback (see the fen-post pay ticket).
@@ -834,17 +740,53 @@ function finishFourteenthFile(outcome, rewardGold) {
   dialogue.page = 0;
 }
 
-function eslaFenMaskAdvice(pages) {
-  const hasMask = (stats.accessory && stats.accessory.name === 'Fen Mask') ||
-    stats.items.some(item => item && item.name === 'Fen Mask');
-  if (!hasMask) return pages;
-  return [...pages,
+function eslaItemAdvicePages(item) {
+  if(item.name==='Fen Mask')return [
     ['“That Fen Mask wards off poison while you have it equipped.',
      'It will not protect you from the bottom of your bag. Put it on before you need it.”'],
   ];
+  let text;
+  if(item.type==='throwable') {
+    const target=item.targetsAll?'every enemy':'one enemy';
+    text=item.name==='Void Shard'?`A Void Shard harms ${target} with Null damage.`:
+      item.ignoresDef?`${item.name} damages ${target} through its armour.`:`${item.name} damages ${target}, but armour still helps against it.`;
+    if(item.fuse)text+=' It has a delayed fuse. You will need to survive until it goes off.';
+  }else if(item.name==='Torch')text='Light it from Items before you need it. Leaving the darkness puts it out; relighting costs twenty steps of fuel.';
+  else if(item.sexBane)text='Observe the mire toad first. Jackbane is for a male, Henbane for a female. Guessing wastes your turn.';
+  else if(item.type==='stun')text='Trollbane stops a troll mending itself for the rest of that fight. It does not make the claws any less real.';
+  else if(item.escapeEnemyId)text='Serpentsmoke gives you a way out of a Fen Zolom fight. Use it before you need a miracle.';
+  else if(item.evadeRate)text='Bullet Time makes you much harder to hit for a few turns. Much harder is not the same as impossible.';
+  else if(isStatusCureItem(item))text='That treats '+itemCuredStatuses(item).join(' and ')+'. Keep a dose for the walk home.';
+  else if(item.type==='potion'&&item.heals)text='Drink that to recover health. Carrying it around bravely will not do the same thing.';
+  else if(item.type==='weapon')text='Equip it to improve your attacks. A spare weapon at the bottom of your bag does not help your grip.';
+  else if(item.type==='armor'||item.type==='shield')text='It needs to be equipped to protect you. Check the fit before you go back out.';
+  else if(item.preventsCursed)text='Wear that to ward off curses. In your pocket it is just something else to lose.';
+  else if(item.type==='accessory')text='Equip it to benefit from it. Compare it with what you are wearing before you decide.';
+  else text='I would rather admit I cannot tell you much about that than give you confident, useless advice.';
+  return [['“'+text+'”']];
 }
 
-function interactCalwickOffice() {
+function openEslaItemQuestions(page=0) {
+  const items=[...stats.items,...['weapon','armor','shield','accessory'].map(slot=>stats[slot])]
+    .filter(item=>item&&!item.keyItem);
+  const unique=[...new Map(items.map(item=>[item.name,item])).values()];
+  const first=page*4,shown=unique.slice(first,first+4);
+  choice.title='Ask Esla About an Item';choice.cursor=0;
+  choice.options=shown.map(item=>item.name);
+  choice.callbacks=shown.map(item=>()=>{
+    openDialogue('Esla',eslaItemAdvicePages(item));
+    setUniformSpeakerDialoguePages(dialogue.pages,'esla');
+  });
+  if(first>0){choice.options.push('Previous items');choice.callbacks.push(()=>openEslaItemQuestions(page-1));}
+  if(first+4<unique.length){choice.options.push('More items');choice.callbacks.push(()=>openEslaItemQuestions(page+1));}
+  choice.options.push('Back');choice.callbacks.push(openEslaOfficeChoice);choice.open=true;
+}
+function openEslaOfficeChoice() {
+  choice.title='Esla';choice.options=['Talk','Ask About Item','Never mind'];choice.cursor=0;
+  choice.callbacks=[()=>interactCalwickOffice(true),()=>openEslaItemQuestions(),()=>{}];choice.open=true;
+}
+
+function interactCalwickOffice(eslaTalk=false) {
   if(struckEntry.corvin())return true;
   if (currentTownId === 'calwick') {
     // Wall primer — a framed service manual on the north wall (row 1, cols 6-9)
@@ -969,6 +911,7 @@ function interactCalwickOffice() {
     const elx = player.x - ESLA.x;
     const ely = player.y - ESLA.y;
     if (eslaAvailableAsNpc() && Math.sqrt(elx * elx + ely * ely) < TALK_RADIUS) {
+      if(!eslaTalk){openEslaOfficeChoice();return true;}
       const dayBeforeDayoff = day % 5 === 4;
       dialogue.name = 'Esla';
       dialogue.callbacks = null;
@@ -1005,7 +948,7 @@ function interactCalwickOffice() {
                'And then I stop thinking, and I’m just sad. That’s all that’s left of it. I’m sad.”'],
             ]
           : [
-              ['“I heard the district closed the fen post matter.”',
+              ['“I heard the district closed the old fort matter.”',
                'She doesn’t look up right away.',
                '“Polwick. I only met him twice, registry business.”',
                '“Twice turns out to be enough to grieve. Nobody warns you about that.”'],
@@ -1024,7 +967,7 @@ function interactCalwickOffice() {
         dialogue.callbacks = [function() { esla_said_polwick_dead = true; syncQuestFlagsToWindow(); }];
       } else if (polwickPending && !esla_said_polwick_pending) {
         dialogue.pages = [
-          ['“I heard about the fen post.”',
+          ['“I heard about the old fort.”',
            'She doesn’t look up right away.',
            '“Polwick. I only met him twice, registry business.”'],
           ['“There aren’t many of us posted this far out.',
@@ -1035,7 +978,7 @@ function interactCalwickOffice() {
         ];
         dialogue.callbacks = [function() { esla_said_polwick_pending = true; syncQuestFlagsToWindow(); }];
       } else if (fort_quest_started && fort_quest_stage < 4) {
-        // The fen post, out in the field, before the confrontation resolves.
+        // The old fort, out in the field, before the confrontation resolves.
         // Three variants, one picked at random each visit (matches
         // randomCabinetPages()'s established pattern) -- no one-shot lock, so
         // she stays relevant for however long this stage actually takes.
@@ -1046,7 +989,7 @@ function interactCalwickOffice() {
             '“I’m the senior investigator in this office. Officially that means I sign off on things. Unofficially it means I worry about the junior one first and the paperwork after.”'],
            ['“South of Drenwick, off the main approach — same as he told you, I imagine. I’ll add the part he won’t: whoever built it did not want visitors.”',
             '“Go in slow. Look before you swing. I would rather file a long report than a short one.”']],
-          [['“Still out at the fen post?” Not quite a question. “I keep half an ear on the door when you’re on something like this.”',
+          [['“Still out at the old fort?” Not quite a question. “I keep half an ear on the door when you’re on something like this.”',
             '“I’ve read every version of this story that ends badly. I would like yours not to.”'],
            ['“South of Drenwick, off the main approach. If you can talk your way past whoever’s there, do. If you can’t, don’t be a hero about it — being a hero is how short reports happen.”',
             '“Observe first. Always. It costs you a turn and tells you everything else costs.”']],
@@ -1349,11 +1292,23 @@ function interactCalwickOffice() {
           ...dialogue.pages,
         ];
       }
-      dialogue.pages = eslaFenMaskAdvice(dialogue.pages);
       setUniformSpeakerDialoguePages(dialogue.pages,'esla');
       dialogue.open = true;
       dialogue.page = 0;
       return true;
+    }
+  }
+  if (basin_pay_slip && currentTownId==='calwick') {
+    const petra=SIMPLE_NPCS.find(n=>n.id==='petra');
+    if(petra.map===currentContentLocationKey() && Math.hypot(player.x-petra.x,player.y-petra.y)<TALK_RADIUS){
+      const pay=basin_pay_slip,item=pay===250?'Warp Stone':pay===150?'Elixir':null;
+      dialogue.name='Petra';
+      dialogue.pages=[['“Reservoir survey. '+pay+' gold on the field line. Sign here, please.”']];
+      if(item)dialogue.pages.push([item==='Warp Stone'?'“And a Warp Stone on the hazard line. It remembers towns. Try it from the notebook.”':'“One Elixir as well. Mind the stopper.”']);
+      dialogue.callbacks=[()=>{
+        if(basin_pay_slip!==pay)return;
+        basin_pay_slip=0;stats.gold+=pay;if(item)grantItem(item);syncQuestFlagsToWindow();
+      }];dialogue.page=0;dialogue.open=true;return true;
     }
   }
   if (sluice_pay_ticket_ready && !sluice_reward_given) {
@@ -1415,11 +1370,11 @@ function interactCalwickOffice() {
         dialogue.name  = 'Petra';
         dialogue.pages = fort_pay_ticket_reduced
           ? [
-              ['\u201cPay ticket, fen post investigation.\u201d', 'She checks the register.'],
+              ['\u201cPay ticket, old fort investigation.\u201d', 'She checks the register.'],
               ['\u201cFifteen gold. Sign here.\u201d'],
             ]
           : [
-              ['\u201cPay ticket, fen post investigation.\u201d', 'She checks the register.'],
+              ['\u201cPay ticket, old fort investigation.\u201d', 'She checks the register.'],
               ['\u201cTwo hundred gold. Sign here.\u201d'],
             ];
         dialogue.callbacks = [function() {
@@ -1645,7 +1600,7 @@ function interactCalwickInn() {
             if (hasStatusEffect('muddied')) removeStatusEffect('muddied');
             if (hasStatusEffect('slither')) removeStatusEffect('slither');
             if (hasStatusEffect('cursed'))  removeStatusEffect('cursed');
-            day++;
+            advanceWorldDay();
             console.log(`Day ${day} \u2014 day off: ${isDayOff()}`);
             dialogue.name  = 'Innkeeper';
             dialogue.pages = [['You rest well.', 'HP fully restored.']];
@@ -1668,7 +1623,7 @@ function interactCalwickInn() {
   }
   if (currentTownId === 'calwick' && isDayOff()) {
     // Supervisor at dayoff position. During the ordered rest week after the
-    // fen post case (mq4_available_day set, reservoir assignment not yet
+    // old fort case (mq4_available_day set, reservoir assignment not yet
     // given), he reacts to how the Polwick matter ended \u2014 but only to what
     // he was actually TOLD (fort_report_filed): a player who killed everyone
     // and claimed nothing gets his ordinary Dayoff lines.
@@ -1813,8 +1768,7 @@ function interactCalwickInn() {
           ['“You can stand here, though.',
            'You don’t have to say anything.”'],
         ];
-        dialogue.pages = eslaFenMaskAdvice(dialogue.pages);
-        setUniformSpeakerDialoguePages(dialogue.pages,'esla');
+          setUniformSpeakerDialoguePages(dialogue.pages,'esla');
         dialogue.open = true;
         dialogue.page = 0;
         return true;
@@ -1826,8 +1780,7 @@ function interactCalwickInn() {
            'She turns her glass a quarter-turn.',
            '“It didn’t feel true when I said it.”'],
         ];
-        dialogue.pages = eslaFenMaskAdvice(dialogue.pages);
-        setUniformSpeakerDialoguePages(dialogue.pages,'esla');
+          setUniformSpeakerDialoguePages(dialogue.pages,'esla');
         dialogue.open = true;
         dialogue.page = 0;
         return true;
@@ -2063,7 +2016,6 @@ function interactCalwickInn() {
            '\u201cWith you, I keep having to remind myself.\u201d'],
         ];
       }
-      dialogue.pages = eslaFenMaskAdvice(dialogue.pages);
       setUniformSpeakerDialoguePages(dialogue.pages,'esla');
       dialogue.open = true;
       dialogue.page = 0;

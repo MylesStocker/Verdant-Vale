@@ -4,7 +4,7 @@ const assert = require('assert/strict');
 const fs = require('fs');
 const path = require('path');
 const {execFileSync} = require('child_process');
-const {createContext} = require('../harness');
+const {createContext} = require('../fixtures/historical-combat-context');
 const checks = [];
 const test = (name, run) => checks.push({name,run});
 const J = (g, expression) => JSON.parse(g.run('JSON.stringify('+expression+')'));
@@ -381,7 +381,7 @@ test('all approved templates still create authentic playback at variance/critica
 });
 
 test('formation numeric guard has only resolver and Receiver pre-entry callers; no singleton gate',()=>{
-  const files=require('../harness').scriptOrderFromIndexHtml();
+  const files=require('../fixtures/historical-combat-context').scriptOrderFromIndexHtml();
   const name='formationAttackNumbersAreSafe';
   for(const file of files) {
     const source=fs.readFileSync(path.join(ROOT,file),'utf8');

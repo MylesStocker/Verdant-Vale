@@ -1529,6 +1529,17 @@ const PROVISION_STOCK_CRATE = { x: 6 * TILE, y: 7.5 * TILE }; // stock crate ins
 const POLWICK_FLAME_TRACT = { x: 1.5 * TILE, y: 4.5 * TILE };
 
 
+// Overlay anchors shared by drawing, player collision and the reference interaction.
+const DRENWICK_REFERENCE_DESK = Object.freeze({x:3*TILE,y:8*TILE,left:2,top:4,width:2*TILE-4,height:23});
+const HOLLIS_FARMHOUSE_FURNITURE = Object.freeze({
+  table:Object.freeze({x:4*TILE,y:7*TILE,left:6,top:8,width:40,height:24}),
+  bed:Object.freeze({x:10*TILE,y:9*TILE,left:4,top:2,width:22,height:56}),
+});
+const WRENNA_COTTAGE_FURNITURE = Object.freeze({
+  table:Object.freeze({x:5*TILE,y:8*TILE,left:4,top:8,width:34,height:23}),
+  bed:Object.freeze({x:9*TILE,y:9*TILE,left:3,top:2,width:20,height:46}),
+});
+
 // ─── Drenwick Office Furniture Drawing ───────────────────────────────────────
 // Adds desks, a counter, shelves, and a filing cabinet to the Drenwick office.
 // Does not block any important paths. No map data changes needed.
@@ -1641,7 +1652,7 @@ function drawDrenwickOfficeFurniture() {
 
   // ── Counter / intake bench (col 3-4, rows 8-9) ─────────────────────────────
   {
-    const cx = 3 * TILE, cy = 8 * TILE;
+    const {x:cx,y:cy} = DRENWICK_REFERENCE_DESK;
     ctx.fillStyle = '#7a5030';
     ctx.fillRect(cx + 2, cy + 4, 2 * TILE - 4, 12);
     ctx.fillStyle = '#9a6840';
@@ -2688,7 +2699,7 @@ function drawAbandonedFarmhouseFurniture() {
 
 // ── Hollis Farmstead (occupied overworld farmhouse, MAP r9 c3) ────
 // A lived-in one-room farmhouse: warm hearth on the top wall, a plank table
-// with two stools, and a made bed against the east wall. Purely decorative
+// with two stools, and a made bed against the east wall. Solid furniture
 // overlays on the ordinary interior floor; Hollis (SIMPLE_NPCS) stands at c7 r5.
 function drawHollisFarmhouseFurniture() {
   if (!inHollisFarmhouse || activeMap !== HOLLIS_FARMHOUSE_MAP) return;
@@ -2717,7 +2728,7 @@ function drawHollisFarmhouseFurniture() {
 
   // Plank table with two stools (r7 c4-5).
   {
-    const x = 4 * TILE, y = 7 * TILE;
+    const {x,y} = HOLLIS_FARMHOUSE_FURNITURE.table;
     ctx.fillStyle = '#8a5a2f'; ctx.fillRect(x + 6, y + 8, 40, 16);
     ctx.fillStyle = '#6f4622'; ctx.fillRect(x + 6, y + 8, 40, 4);
     ctx.fillStyle = '#5c3a1c'; ctx.fillRect(x + 9, y + 24, 4, 8);
@@ -2732,7 +2743,7 @@ function drawHollisFarmhouseFurniture() {
 
   // Made bed against the east wall (r9-10 c10).
   {
-    const x = 10 * TILE, y = 9 * TILE;
+    const {x,y} = HOLLIS_FARMHOUSE_FURNITURE.bed;
     ctx.fillStyle = '#5c3a1c'; ctx.fillRect(x + 4, y + 2, 22, 56);
     ctx.fillStyle = '#8f5b2c'; ctx.fillRect(x + 4, y + 2, 22, 6);
     ctx.fillStyle = '#7c8a6a'; ctx.fillRect(x + 6, y + 12, 18, 42);
@@ -2743,7 +2754,7 @@ function drawHollisFarmhouseFurniture() {
 // ── Wrenna's Cottage (occupied overworld cottage, MAP r12 c2) ─────
 // A herb-keeper's snug: hearth on the top wall, drying bundles hung along the
 // upper wall, a work table crowded with jars, and a small bed. Decorative
-// overlays only; Wrenna (SIMPLE_NPCS) stands at c7 r6.
+// overlays with shared solid table/bed bounds; Wrenna (SIMPLE_NPCS) stands at c7 r6.
 function drawWrennaCottageFurniture() {
   if (!inWrennaCottage || activeMap !== WRENNA_COTTAGE_MAP) return;
 
@@ -2774,7 +2785,7 @@ function drawWrennaCottageFurniture() {
 
   // Work table crowded with jars (r8 c5).
   {
-    const x = 5 * TILE, y = 8 * TILE;
+    const {x,y} = WRENNA_COTTAGE_FURNITURE.table;
     ctx.fillStyle = '#8a5a2f'; ctx.fillRect(x + 4, y + 8, 34, 15);
     ctx.fillStyle = '#6f4622'; ctx.fillRect(x + 4, y + 8, 34, 4);
     ctx.fillStyle = '#5c3a1c'; ctx.fillRect(x + 7, y + 23, 4, 8);
@@ -2787,7 +2798,7 @@ function drawWrennaCottageFurniture() {
 
   // Small bed against the east wall (r9-10 c9).
   {
-    const x = 9 * TILE, y = 9 * TILE;
+    const {x,y} = WRENNA_COTTAGE_FURNITURE.bed;
     ctx.fillStyle = '#5c3a1c'; ctx.fillRect(x + 3, y + 2, 20, 46);
     ctx.fillStyle = '#8f5b2c'; ctx.fillRect(x + 3, y + 2, 20, 6);
     ctx.fillStyle = '#8a6f86'; ctx.fillRect(x + 5, y + 12, 16, 32);
@@ -2819,16 +2830,13 @@ function drawLighthouseInteriorFurniture() {
   }
 
   if (activeMap === LIGHTHOUSE_LANDING_1_MAP) {
-    // Squat two-drawer chest against the landing wall.
-    const dx = LIGHTHOUSE_DRAWER.x - 14;
-    const dy = LIGHTHOUSE_DRAWER.y - 12;
-    ctx.fillStyle = '#49311e'; ctx.fillRect(dx, dy, 28, 24);
-    ctx.fillStyle = '#5b3d26'; ctx.fillRect(dx + 3, dy + 3, 22, 8);
-    ctx.fillRect(dx + 3, dy + 13, 22, 8);
-    ctx.fillStyle = '#b09a68';
-    ctx.fillRect(dx + 13, dy + 6, 2, 2);
-    ctx.fillRect(dx + 13, dy + 16, 2, 2);
-    promptAnchors.push(LIGHTHOUSE_DRAWER);
+    const x=LIGHTHOUSE_WALL_LAMP.x,y=LIGHTHOUSE_WALL_LAMP.y;
+    ctx.fillStyle='#403b32';ctx.fillRect(x-5,y-10,10,22); // wall bracket
+    ctx.fillStyle='#94805c';ctx.fillRect(x-9,y-8,16,3);ctx.fillRect(x-7,y+8,12,3);
+    ctx.fillStyle='#535c59';ctx.fillRect(x-6,y-5,10,13); // clouded, unlit glass
+    ctx.fillStyle='#b2a17c';ctx.fillRect(x-7,y-6,2,15);ctx.fillRect(x+3,y-6,2,15);
+    ctx.fillStyle='#29271e';ctx.fillRect(x-1,y+4,2,4); // wick, no conspicuous sparkle
+    promptAnchors.push(LIGHTHOUSE_WALL_LAMP);
   }
 
   if (activeMap === LIGHTHOUSE_LANTERN_MAP) {

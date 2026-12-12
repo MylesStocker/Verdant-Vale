@@ -68,6 +68,7 @@ function outdoorContentKeyInfo(mapId) {
 // read canonical story/location state but never mutate it. Player-relative
 // hints/prompts are NOT here — they stay in the active-only draw functions.
 const OUTDOOR_MAP_DECOR = {
+  [ESTATE_GATE.source]: function(){estateHouse.drawEntry();},
   MAINLAND_C21R0_MAP: function(){shingleUnderpass.drawEntry(10,4);},
   MAINLAND_C22R0_MAP: function(){shingleUnderpass.drawEntry(9,5);},
   MAINLAND_C20R0_MAP: function(){if(typeof lanternHouse!=='undefined')lanternHouse.drawEntry();},

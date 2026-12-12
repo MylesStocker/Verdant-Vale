@@ -1,0 +1,32 @@
+{
+  "fps": 24,
+  "frames": 72,
+  "durationSeconds": 3,
+  "width": 1280,
+  "height": 720,
+  "format": "H.264 MP4",
+  "audio": false,
+  "distinctRenderedFrames": 72,
+  "preservedFiles": 1655,
+  "source": "approved photoreal wide.png, unchanged",
+  "visualInspection": [
+    "rendered frame 0",
+    "rendered frame 71",
+    "decoded video frame 36"
+  ],
+  "manualPlaybackReview": false,
+  "controllerChecks": "passed",
+  "gameRegression": "not rerun; no tracked game files changed",
+  "sha256": {
+    "preview.html": "bbceb1f4351a1abf42474bc889f78ad40c16b829f7a9a997414ffc5cd6f75e32",
+    "encode.swift": "caeca6d98722bb611215fb806c84354e5e02e0233c12ecc3c9c5cff9fec5686b",
+    "review-71.png": "52ac4f3de4477e4e563d9ee346319eaacd2643c871a0d1c15ec1ef1b0c67d3bb",
+    "skybloom-motion.mp4": "8d793923e52d41aae76742f682110b1fbb343d9c5ffee4631695e6675363a750",
+    "README.md": "25f620e2f8f1d76d710e625e7610f2da65ac239419f85288c60a04c911e7fde3",
+    "review-0.png": "3ef8b34388cfed4421684b406b2398f37359c5f815fd67df3be804adc3e3a1ae",
+    "export-frames.js": "7f7562394d9b97ba46e8438168ce2e60c020e3c2545eb774ea68e46d1d238d7e",
+    "approved-wide.png": "e0182847bb29fcdba465c541b4995f26906922ed45578a0ee25bcd8321af0e33",
+    "motion.js": "44ec95295f00e1d1675b19d714013a7b72d325ea2a80e3758b5a8b60f624e454",
+    "review-36.png": "a38bca117b325c7e3a82023a57b54bce40fdd15543e25ada0c7c8cee41ff45f9"
+  }
+}

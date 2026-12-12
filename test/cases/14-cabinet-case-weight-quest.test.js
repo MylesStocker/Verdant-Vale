@@ -131,6 +131,7 @@ module.exports = {
     g.run(`player.x = 1*TILE; player.y = 1*TILE;`);
     g.run(`player.x = 4.5*TILE; player.y = 9.5*TILE; player.facing = 'down';`);
     g.press('Enter');
+    assert.equal(g.run('choice.open'), true);g.press('Enter'); // Talk, not item advice.
     const eslaJson = g.run('JSON.stringify(dialogue.pages)');
     assert.ok(eslaJson.includes('cabinet'), 'Esla should have a reactive line about the cabinet once cabinetCaseFlag is set');
     closeDialogue(g, 20);

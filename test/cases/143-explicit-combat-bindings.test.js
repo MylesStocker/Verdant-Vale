@@ -189,7 +189,9 @@ for (const spec of effects) {
 for (const spec of [
   {name:'Fen Witch poison',setup:"combat.enemy.id='enemy_fen_witch';",tape:[0],status:'poison'},
   {name:'generic poison',setup:'combat.enemy.poisonChance=1;',tape:[0],status:'poison'},
-  {name:'Den Wraith curse',setup:"combat.enemy.id='enemy_den_wraith';combat.enemy.curseChance=1;",tape:[0],status:'cursed'},
+  {name:'Den Wraith void splinter',setup:"combat.enemy.id='enemy_den_wraith';combat.enemy.name='Den Wraith';",tape:[0,0.5],field:'stats.hp',value:89},
+  {name:'Den Wraith shard ward',setup:"combat.enemy.id='enemy_den_wraith';stats.items=[{name:'Void Shard'}];",tape:[0],field:'stats.hp',value:100},
+  {name:'Den Wraith curse',setup:"combat.enemy.id='enemy_den_wraith';combat.enemy.curseChance=1;",tape:[0,0.99],status:'cursed'},
   {name:'dazzle',setup:'combat.enemy.dazzleChance=1;',tape:[0],status:'dazzled'},
   {name:'corrosion',setup:'combat.enemy.acidChance=1;',tape:[0],field:'combat.corrosion',value:1},
   {name:'Gull theft',setup:'combat.enemy.stealAndFlee=true;stats.gold=100;',tape:[0.5],field:'combat.gullStolenAmount',value:35},

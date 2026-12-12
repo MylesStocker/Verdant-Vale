@@ -16,7 +16,7 @@ const player = {
 // Returns the display name shown above the canvas for the current location.
 function locationName() {
   if (southDepthMap(mapIdForRef(activeMap))) return MAP_METADATA[mapIdForRef(activeMap)].displayName;
-  if (LANTERN_CONTENT_KEYS[mapIdForRef(activeMap)]) return MAP_METADATA[mapIdForRef(activeMap)].displayName;
+  if (ESTATE_CONTENT_KEYS[mapIdForRef(activeMap)] || LANTERN_CONTENT_KEYS[mapIdForRef(activeMap)]) return MAP_METADATA[mapIdForRef(activeMap)].displayName;
   if (GREYBANK_CONTENT_KEYS[mapIdForRef(activeMap)]) return MAP_METADATA[mapIdForRef(activeMap)].displayName;
   if (FEN_CAVE_CONTENT_KEYS[mapIdForRef(activeMap)]) return MAP_METADATA[mapIdForRef(activeMap)].displayName;
   if (THIRD_LOCK_CONTENT_KEYS[mapIdForRef(activeMap)]) return MAP_METADATA[mapIdForRef(activeMap)].displayName;
@@ -130,6 +130,7 @@ function locationName() {
 // 'house:<houseId>', per-apartment keys, and town-building/state distinctions
 // ('west', 'drenwick_civic', …). See MAP_CATALOG (data.js) for physical map ids.
 function currentContentLocationKey() {
+  if(ESTATE_CONTENT_KEYS[mapIdForRef(activeMap)])return ESTATE_CONTENT_KEYS[mapIdForRef(activeMap)];
   if(LANTERN_CONTENT_KEYS[mapIdForRef(activeMap)])return LANTERN_CONTENT_KEYS[mapIdForRef(activeMap)];
   if(GREYBANK_CONTENT_KEYS[mapIdForRef(activeMap)])return GREYBANK_CONTENT_KEYS[mapIdForRef(activeMap)];
   const caveKey=FEN_CAVE_CONTENT_KEYS[mapIdForRef(activeMap)];
@@ -249,7 +250,18 @@ function canWalk(cx, cy) {
     if (!isTileWalkable(tileAt(px, py))) return false;
   }
   if(typeof travellersRiseAmbush!=='undefined'&&travellersRiseAmbush.blocksPosition(cx,cy))return false;
-  if(shingleUnderpass.blocks(cx,cy))return false;
+  if(shingleUnderpass.blocks(cx,cy)||estateFurniture.blocks(cx,cy))return false;
+  // These overlays sit on ordinary floor; use their drawn bounds, not solid
+  // replacement tiles, so appearance and existing room grids remain unchanged.
+  const ruralFurniture=activeMap===HOLLIS_FARMHOUSE_MAP?HOLLIS_FARMHOUSE_FURNITURE:
+    activeMap===WRENNA_COTTAGE_MAP?WRENNA_COTTAGE_FURNITURE:null;
+  const overlaySolids=ruralFurniture?Object.values(ruralFurniture):
+    activeMap===DRENWICK_OFFICE_MAP?[DRENWICK_REFERENCE_DESK]:[];
+  for(const solid of overlaySolids){
+    const left=solid.x+solid.left,top=solid.y+solid.top;
+    if(cx+COLLISION_RADIUS>left&&cx-COLLISION_RADIUS<left+solid.width&&
+       cy+COLLISION_RADIUS>top&&cy-COLLISION_RADIUS<top+solid.height)return false;
+  }
   // Custom-code solid objects (not in SIMPLE_NPCS)
   if (inSluice) {
     if (sluiceFloor === 1 && !SLUICE_CHEST.opened && Math.abs(cx - SLUICE_CHEST.x) < 18 && Math.abs(cy - SLUICE_CHEST.y) < 18) return false;
@@ -749,7 +761,7 @@ function warnFenZolomArrival() {
 }
 
 function update(deltaSeconds, presentationSeconds = deltaSeconds) {
-  if(dialogue.open||menu.open||choice.open||shop.open||debugMenu.open||warpMenu.open||activityOwnership.conflicts([]).length)shingleUnderpass.reset();
+  if(dialogue.open||menu.open||choice.open||shop.open||debugMenu.open||warpMenu.open||activityOwnership.conflicts([]).length){shingleUnderpass.reset();estateFurniture.resetPressure();}
   if (gameRuntimeFailure.isActive()) return;
   if (debugPromisePreview.isOpen()) {debugPromisePreview.update(presentationSeconds);return;}
   if (riverWrestling.isActive()) {riverWrestling.update(deltaSeconds);return;}
@@ -762,11 +774,13 @@ function update(deltaSeconds, presentationSeconds = deltaSeconds) {
   if (storyBattle.hasContext()) return; // headless story preparation freezes world simulation
   if (canonicalPartyCombat.isActive()) {
     partyBattleQuickbloomAnimation.update(canonicalPartyCombat.getView(),presentationSeconds);
-    partyBattleSwallowAnimation.update(canonicalPartyCombat.getView(),presentationSeconds);return;
+    partyBattleSwallowAnimation.update(canonicalPartyCombat.getView(),presentationSeconds);
+    partyBattleRuinsAnimation.update(canonicalPartyCombat.getView(),presentationSeconds);return;
   }
   if (partyCombatLab.isActive()) {
     partyBattleQuickbloomAnimation.update(partyCombatLab.getView(),presentationSeconds);
-    partyBattleSwallowAnimation.update(partyCombatLab.getView(),presentationSeconds);return;
+    partyBattleSwallowAnimation.update(partyCombatLab.getView(),presentationSeconds);
+    partyBattleRuinsAnimation.update(partyCombatLab.getView(),presentationSeconds);return;
   }
   if (combatPlayerState.hasParty()) return; // headless preparation freezes simulation
   if (!preflightRainfishStep()) return;
@@ -776,7 +790,7 @@ function update(deltaSeconds, presentationSeconds = deltaSeconds) {
   if (galleryReceiverEncounter.blocksWorldInput()) return;
   // The MQ5 office walk owns simulation exclusively. It advances only its
   // authenticated Esla route and never ticks world time, cooldowns or encounters.
-  if (mornayReport.isActive() || greybank.isActive() || lanternHouse.isActive()) return;
+  if (mornayReport.isActive() || greybank.isActive() || lanternHouse.isActive() || estateChimneyVision.isActive()) return;
   if (typeof fineNeedlework!=='undefined' && fineNeedlework.update()) return;
   if (typeof mq5AssignmentCutscene !== 'undefined' && mq5AssignmentCutscene.isActive()) {
     mq5AssignmentCutscene.update();
@@ -841,10 +855,11 @@ function update(deltaSeconds, presentationSeconds = deltaSeconds) {
   if (dx !== 0 && dy !== 0) { dx *= 0.7071; dy *= 0.7071; }
 
   shingleUnderpass.update(dx,dy,deltaSeconds);
+  estateFurniture.update(dx,dy,deltaSeconds);
   player.moving = (dx !== 0 || dy !== 0);
 
   if (player.moving) {
-    const lightMapId=mapIdForRef(activeMap);
+    const lightMapId=mapIdForRef(activeMap),litOnDeparture=carriedLight.serialize().lit;
     const caveDreamFrom={mapId:lightMapId,x:player.x,y:player.y};
     let walkedX=0,walkedY=0;
     const dreamStepFrom=regionalPlayerWorldPoint();
@@ -922,13 +937,13 @@ function update(deltaSeconds, presentationSeconds = deltaSeconds) {
         }
       }
 
-      if (edgeTransitioned) {carriedLight.walked(lightMapId,Math.hypot(walkedX,walkedY));return;} // landing displacement is never fuel
+      if (edgeTransitioned) {carriedLight.walked(lightMapId,Math.hypot(walkedX,walkedY),litOnDeparture);return;} // landing displacement is never fuel
     }
 
-    carriedLight.walked(lightMapId,Math.hypot(walkedX,walkedY));
+    carriedLight.walked(lightMapId,Math.hypot(walkedX,walkedY),litOnDeparture);
     if(meatPaw.tryTrigger())return;
     // Waking visions interrupt before step damage, encounter RNG or pickups.
-    if(wildernessDreams.tryStep(dreamStepFrom) || greybank.tryVision() || lanternHouse.tryVision(caveDreamFrom)) return;
+    if(wildernessDreams.tryStep(dreamStepFrom) || greybank.tryVision() || lanternHouse.tryVision(caveDreamFrom) || estateChimneyVision.tryStep(caveDreamFrom)) return;
 
     player.step++;
     if ((stats.hp>0 || !canonicalPartyCombat.hasMultipleMembers()) && hasStatusEffect('poison') && player.step % 60 === 0)
@@ -949,7 +964,7 @@ function update(deltaSeconds, presentationSeconds = deltaSeconds) {
     }
 
     // Map transitions
-    if (lanternHouse.tryDoor() || southRuinsDepths.tryDoor() || greybank.tryDoor() || fenCaverns.tryDoor() || struckEntry.tryDoor() || reedbankTryDoor()) return;
+    if (estateHouse.tryDoor() || lanternHouse.tryDoor() || southRuinsDepths.tryDoor() || greybank.tryDoor() || fenCaverns.tryDoor() || struckEntry.tryDoor() || reedbankTryDoor()) return;
     const ttx = Math.floor(player.x / TILE);
     const tty = Math.floor(player.y / TILE);
     const curTile = activeMap[tty] ? activeMap[tty][ttx] : -1;

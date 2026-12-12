@@ -374,7 +374,7 @@ function drawMornayRoomActors() {
   const room=mornayRoomForMap(mapIdForRef(activeMap));
   if(!isMornayRoomView()||!room)return;
   const layers=MORNAY_ROOM_FIXTURES[room.id].map(f=>({depth:f.row*TILE+24,draw:()=>drawMornayFixture(f)}));
-  for(const npc of [...MORNAY_NPCS,...FINE_NEEDLEWORK_NPCS,...TWO_JORANS_NPCS].filter(n=>n.map===currentContentLocationKey()))
+  for(const npc of [...MORNAY_NPCS,...FINE_NEEDLEWORK_NPCS,...TWO_JORANS_NPCS,...ESTATE_HEIR_NPCS].filter(n=>n.map===currentContentLocationKey()))
     layers.push({depth:npc.y+8,draw:()=>drawOneContentNPC(npc)});
   const companion=mornayReport.companion()||greybank.companion()||lanternHouse.companion();
   if(companion)layers.push({depth:companion.y+8,draw:()=>drawWalkingEslaFigure(companion,companion.facing,0)});

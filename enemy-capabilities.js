@@ -4,6 +4,7 @@
 // an enemy's complete requirements with the supported mechanic set below; no
 // enemy identity is an approval credential.
 const ENEMY_CAPABILITY_DEFINITIONS = Object.freeze({
+  ruins_action:Object.freeze({canonical:true}),
   fen_tactics:Object.freeze({canonical:true}),
   basic_attack:Object.freeze({canonical:true}),
   standard_observe:Object.freeze({canonical:true}),
@@ -57,6 +58,7 @@ const CANONICAL_SCRIPTED_LIFECYCLE_CAPABILITIES = Object.freeze([
 ]);
 
 const ENEMY_TEMPLATE_FIELD_CAPABILITIES = Object.freeze({
+  ruinsAction:'ruins_action',
   fenTactic:'fen_tactics',
   vitalStrikes:'vital_strikes',
   swallowAfterRounds:'swallow_deadline',
@@ -83,7 +85,7 @@ const ENEMY_HIDDEN_CAPABILITIES = Object.freeze(Object.fromEntries(Object.entrie
   enemy_pale_sentry:['persistent_hp_lifecycle'],
   enemy_rainfish:['rainfish_chain'],
   enemy_takomo:['takomo_lifecycle'],
-  enemy_den_wraith:['den_wraith_lifecycle'],
+  enemy_den_wraith:['den_wraith_lifecycle','void_shard_burst'],
   enemy_kolm:['sailor_brawl_lifecycle'],
   enemy_wrongteeth:['wrongteeth_lifecycle'],
   enemy_lensweb_spider:['lensweb_objective_lifecycle'],
@@ -102,6 +104,7 @@ const ENEMY_HIDDEN_CAPABILITIES = Object.freeze(Object.fromEntries(Object.entrie
 const ENEMY_HIDDEN_MECHANIC_DATA = Object.freeze(Object.fromEntries(Object.entries({
   enemy_shade_wraith:{slither_on_hit:{chance:0.25}},
   enemy_corpse_slug:{slither_on_hit:{chance:0.30}},
+  enemy_den_wraith:{void_shard_burst:{chance:0.35,minDamage:8,maxDamage:14,wardItem:'Void Shard'}},
   enemy_void_walker:{void_shard_burst:{chance:0.35,minDamage:8,maxDamage:14,wardItem:'Void Shard'}},
   enemy_fen_witch:{poison_spell:{chance:0.25}},
 }).map(([id,mechanics])=>[id,Object.freeze(Object.fromEntries(Object.entries(mechanics)
@@ -161,6 +164,7 @@ function enemyCapabilityMetadata(template) {
   if(fields.runLock&&fields.runLock.value!=='observe_gated')fail('malformed capability field runLock for '+id);
   if(fields.guaranteedDrop&&(typeof fields.guaranteedDrop.value!=='string'||!fields.guaranteedDrop.value))
     fail('malformed capability field guaranteedDrop for '+id);
+  if(fields.ruinsAction&&!['throw_bone','snuff'].includes(fields.ruinsAction.value))fail('malformed ruins action');
   if(fields.fenTactic&&!FEN_TACTICS.includes(fields.fenTactic.value))fail('malformed fen tactic');
   const capabilities=['basic_attack','standard_observe','standard_rewards'];
   if(fields.isBoss?.value===true)capabilities.push('boss_escape_lock');
@@ -174,7 +178,7 @@ function enemyCapabilityMetadata(template) {
 function canonicalEnemyCompatibility(template) {
   const metadata=enemyCapabilityMetadata(template);
   const authored=ENEMY_CAPABILITY_REGISTRY[metadata.templateId];
-  const mechanicIds=new Set(['fen_tactics','brace','curse_on_hit','void_shard_burst','acid_corrosion','slither_on_hit','poison_spell','dazzle_on_hit',
+  const mechanicIds=new Set(['ruins_action','fen_tactics','brace','curse_on_hit','void_shard_burst','acid_corrosion','slither_on_hit','poison_spell','dazzle_on_hit',
     'split_followup','regeneration','swallow_deadline','vital_strikes','melee_armor','counterattack','poison_on_hit','mire_toad_reagent_observation','steal_and_flee','generated_stats']);
   if(authored&&JSON.stringify(authored.capabilities.filter(id=>mechanicIds.has(id)))!==
       JSON.stringify(metadata.capabilities.filter(id=>mechanicIds.has(id))))
@@ -205,7 +209,7 @@ function canonicalEnemyMechanicProfile(template) {
       throw Error('Enemy mechanic profile has invalid chance for '+capability);
     const schema={brace:['chance'],curse_on_hit:['chance','status','wardAccessory'],acid_corrosion:['chance','cap'],
       dazzle_on_hit:['chance','status','accuracyPenalty'],slither_on_hit:['chance'],poison_spell:['chance'],
-      void_shard_burst:['chance','minDamage','maxDamage','wardItem']}[capability];
+      ruins_action:['role','chance'],void_shard_burst:['chance','minDamage','maxDamage','wardItem']}[capability];
     if(!schema||Reflect.ownKeys(data).length!==schema.length||schema.some(key=>!Object.hasOwn(data,key)))
       throw Error('Enemy mechanic profile has unknown or missing data for '+capability);
     if(capability==='curse_on_hit'&&(data.status!=='cursed'||data.wardAccessory!=='Amethyst Bangle'))
@@ -216,6 +220,7 @@ function canonicalEnemyMechanicProfile(template) {
         data.minDamage<=0||data.maxDamage<data.minDamage||typeof data.wardItem!=='string'))throw Error('Enemy mechanic profile has invalid shard burst');
     if(capability==='acid_corrosion'&&(!Number.isSafeInteger(data.cap)||data.cap<=0))throw Error('Enemy mechanic profile has invalid corrosion cap');
   }
+  if(metadata.capabilities.includes('ruins_action'))add('ruins_action',{role:template.ruinsAction,chance:0.15});
   if(metadata.capabilities.includes('fen_tactics'))add('fen_tactics',{role:template.fenTactic});
   if(metadata.capabilities.includes('vital_strikes'))add('vital_strikes',{enabled:true});
   if(metadata.capabilities.includes('swallow_deadline'))add('swallow_deadline',{rounds:template.swallowAfterRounds});

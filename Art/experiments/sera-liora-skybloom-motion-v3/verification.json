@@ -1,0 +1,33 @@
+{
+  "fps": 24,
+  "framesPerVideo": 72,
+  "secondsPerVideo": 3,
+  "size": [
+    1280,
+    720
+  ],
+  "preservedFiles": 1686,
+  "manualPlaybackReview": false,
+  "headMotion": "Intentional rigid facial-core translation; no new pose",
+  "verification": "Chrome invariance and deterministic frame checks; native decoded-video timing checks; controller and syntax checks passed",
+  "sha256": {
+    "preview.html": "29e14ccb4a24632c4bdc00b12a6a76418cb0e32f31d1d4f292f35b754e944c7a",
+    "encode.swift": "7b39a1df2c3dacc88883d828fb3129f4f75c70513cf8728468a1b02598294a88",
+    "character-wide-review-36.png": "11e6a8a98655117b57dca0311b54073802ed56ec9f3974b1d697b73c11defc31",
+    "checks-close.json": "20b3d2f04759eb6476b0f32d33ae2d0368bc1adf8ae599c7dd86d54c6f3b7d28",
+    "character-close-review-0.png": "fa8f44856a785166f9a3bebb70514913021f372a88bafc0b029445736aee7b1d",
+    "character-close-review-71.png": "2ac6bf24a3b8bac8f9d22d07b4e8d20a807441564a93cedda692bb2a21c2a5e5",
+    "character-motion.js": "097314203cbfdd175d46003cf0c50fbbb0da98454b7810faff49c4b39ed143b7",
+    "character-wide-review-0.png": "cb44fd1c044f58f2598cefe4a2c6bc5ce7acb7ef6b28a0c1938636321e3119d6",
+    "verify-controls.js": "7796d4954e5c436db6a2fb46dcafd9c4e5cbfd57a8685f190e541bcfdb4c69c3",
+    "README.md": "8cdef9817505c23c4f5751ce4895af504950161333f2e6096c68b6bebbe11220",
+    "character-close.mp4": "6966781f09bfbb80f45de0229719df35eef57607fba1be5ed1a003dd539d50ae",
+    "export-frames.js": "ab0355f1b9a8945fffb215c209d8ebac4285527656949d5b5918da971bcde1ad",
+    "checks-wide.json": "0cb9ebed91a3c043dd367aabdf703594e468f37a68a81740e4c8a30df730e3af",
+    "approved-wide.png": "e0182847bb29fcdba465c541b4995f26906922ed45578a0ee25bcd8321af0e33",
+    "motion.js": "ec181d3bbd91b04fe92c4d3a7f106ae85b265d3cea57754628a9acfdffd47404",
+    "character-close-review-36.png": "114294290f5e76195c2d0d593d978584af9f1f82dac9834880467461e49b0ba1",
+    "character-wide.mp4": "ec098ce182818836fe433e7fe5c317bd9f8a37f1c826f7f69246fb22c19f6dd0",
+    "character-wide-review-71.png": "53505346f9bb5562f91431eaa494e68635be567f3b7331cbdfb630903dac7fb6"
+  }
+}

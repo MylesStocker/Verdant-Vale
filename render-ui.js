@@ -5,8 +5,8 @@
 
 // ─── Continent Map Panel ─────────────────────────────────────────────────────
 // Full-screen inspection panel opened when the player examines the wall map in
-// the Calwick school (and, for continuity, the Calwick office). A stylised but
-// professional Imperial school survey of the Continent, dated 1072 AC. Flavour /
+// the Calwick school (and, for continuity, the Calwick office). A pupil's mock
+// Imperial survey of the Continent, dated 1072 AC. Flavour /
 // worldbuilding only -- not the playable map. Geography follows LORE.md: a
 // southern-hemisphere continent (warm north, cold south) angling south-east
 // toward its polar cape, laid out on the A-D / 1-4 development grid.
@@ -168,7 +168,7 @@ function drawContinentMapPanel() {
   ctx.font = 'bold 14px "Courier New", monospace';
   ctx.fillText('THE CONTINENT', 256, PY + 24);
   ctx.font = '9px "Courier New", monospace';
-  ctx.fillText('Imperial School Survey — 1072 AC', 256, PY + 38);
+  ctx.fillText("A pupil's mock Imperial survey — 1072 AC", 256, PY + 38);
   ctx.fillStyle = '#8a6030'; ctx.fillRect(PX + 12, PY + 44, PW - 24, 1);
   ctx.textAlign = 'left';
 
@@ -452,7 +452,7 @@ function drawContinentMapPanel() {
   legend(function (x, y) { ctx.strokeStyle = 'rgba(224,142,58,0.95)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x - 5, y - 2); ctx.lineTo(x + 5, y - 2); ctx.stroke(); ctx.fillStyle = 'rgba(224,142,58,0.95)'; ctx.beginPath(); ctx.moveTo(x + 5, y + 2); ctx.lineTo(x + 1, y - 3); ctx.lineTo(x + 6, y - 3); ctx.closePath(); ctx.fill(); ctx.lineWidth = 1; }, 'Silver Vein');
   legend(function (x, y) { ctx.fillStyle = 'rgba(120,80,150,0.7)'; ctx.fillRect(x - 5, y - 4, 11, 5); ctx.fillStyle = 'rgba(232,204,120,0.7)'; ctx.fillRect(x - 5, y - 4, 11, 1); }, 'Resonance storm');
 
-  // Imperial seal (subtle): double ring + eight-point motif (the eight threads)
+  // A pupil's imitation Imperial seal: double ring + eight-point motif (the eight threads)
   const sx = RX + RW / 2, sy = MY + MH - 34;
   ctx.strokeStyle = '#6a2a1a'; ctx.lineWidth = 1.4;
   ctx.beginPath(); ctx.arc(sx, sy, 16, 0, Math.PI * 2); ctx.stroke();
@@ -464,7 +464,7 @@ function drawContinentMapPanel() {
   }
   ctx.fillStyle = '#6a2a1a'; ctx.beginPath(); ctx.arc(sx, sy, 2.4, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#5a3010'; ctx.font = '6px "Courier New", monospace'; ctx.textAlign = 'center';
-  ctx.fillText('IMPERIAL SURVEY OFFICE', sx, sy + 26);
+  ctx.fillText('CLASSROOM EXERCISE', sx, sy + 26);
   ctx.textAlign = 'left';
 
   // ── Close hint ────────────────────────────────────────────────────────────
@@ -782,7 +782,7 @@ const DIALOGUE_TEXT_STYLES = Object.freeze({
     bodyFont: '14px "Courier New", monospace',
     nameFont: 'bold 13px "Courier New", monospace',
     promptFont: 'bold 12px "Courier New", monospace',
-    bodyColor: '#ccd8cc', nameColor: '#8ac8d8', promptColor: '#8ac8d8',
+    bodyColor: '#ccd8cc', narrationColor: '#92999f', nameColor: '#8ac8d8', promptColor: '#8ac8d8',
     boxColor: '#08121e', outerBorderColor: '#5a8a9a',
     innerBorderColor: '#2a4e5e', cornerColor: '#8ac8d8', lineHeight: 22,
   }),
@@ -790,7 +790,7 @@ const DIALOGUE_TEXT_STYLES = Object.freeze({
     bodyFont: 'italic 17px Georgia, "Times New Roman", serif',
     nameFont: 'bold italic 15px Georgia, "Times New Roman", serif',
     promptFont: 'italic 13px Georgia, "Times New Roman", serif',
-    bodyColor: '#40243f', nameColor: '#6f3158', promptColor: '#7a3f62',
+    bodyColor: '#40243f', narrationColor: '#6c6669', nameColor: '#6f3158', promptColor: '#7a3f62',
     boxColor: '#f7ead7', outerBorderColor: '#a85f78',
     innerBorderColor: '#d5a267', cornerColor: '#f0bd5f', lineHeight: 23,
   }),
@@ -798,7 +798,7 @@ const DIALOGUE_TEXT_STYLES = Object.freeze({
     bodyFont: '14px "Courier New", monospace',
     nameFont: 'bold 13px "Courier New", monospace',
     promptFont: 'bold 12px "Courier New", monospace',
-    bodyColor: '#a8e89c', nameColor: '#8ac8d8', promptColor: '#8ac8d8',
+    bodyColor: '#a8e89c', narrationColor: '#92999f', nameColor: '#8ac8d8', promptColor: '#8ac8d8',
     boxColor: '#08121e', outerBorderColor: '#5a8a9a',
     innerBorderColor: '#2a4e5e', cornerColor: '#8ac8d8', lineHeight: 22,
   }),
@@ -811,21 +811,29 @@ window.DIALOGUE_TEXT_STYLES = DIALOGUE_TEXT_STYLES;
 window.dialogueTextStyle = dialogueTextStyle;
 
 // Derived paint data belongs to the visual page array, not the save/game state.
-// Explicit Esla metadata chooses the voice; curly quotation marks distinguish
-// her speech from narration within that voice's authored page. Quote state is
-// carried through wrapping, height pagination and adjacent Esla source pages.
+// Speaker metadata chooses the voice, never prose or a displayed name. Quotes
+// distinguish speech from stage directions within a page. Legacy conversations
+// using quotes retain that convention across authored pages; wholly unquoted
+// named conversations remain speech. Explicit null-speaker pages are narration.
 const dialogueBodyRunCache = new WeakMap();
-function eslaDialogueVisualRuns(authored, visual, quoteOpen = false) {
+function dialogueVisualRuns(authored, visual, style, options = {}) {
   const source = authored.join('\n');
-  const quoted = quoteOpen || /[“”]/.test(source);
+  const stack = (options.quoteStack || []).slice();
+  const quoted = options.quoted || stack.length > 0 || /[“”‘"]/.test(source);
   const colors = [];
   for (let i = 0; i < source.length; i++) {
-    const char = source[i];
-    if (char === '“') quoteOpen = true;
-    colors.push(!quoted || quoteOpen || char === '”'
-      ? DIALOGUE_TEXT_STYLES[ESLA_DIALOGUE_STYLE_ID].bodyColor
-      : DIALOGUE_TEXT_STYLES.default.bodyColor);
-    if (char === '”') quoteOpen = false;
+    const char = source[i],top=stack[stack.length-1];
+    // Curly apostrophes inside words are not closing single quotation marks.
+    const apostrophe=char==='’'&&/[\p{L}\p{N}]/u.test(source[i-1]||'')&&/[\p{L}\p{N}]/u.test(source[i+1]||'');
+    const closing=char===top&&!apostrophe;
+    if(!closing){
+      if(char==='“'&&top!=='”')stack.push('”');
+      else if(char==='‘')stack.push('’');
+      else if(char==='"')stack.push('"');
+    }
+    colors.push(!options.narration && (!quoted || stack.length>0 || closing)
+      ? style.bodyColor : style.narrationColor);
+    if(closing)stack.pop();
   }
   let cursor = 0;
   const pages = visual.map(page => page.map(line => {
@@ -834,13 +842,14 @@ function eslaDialogueVisualRuns(authored, visual, quoteOpen = false) {
     const runs = [];
     for (let i = 0; i < line.length; i++) {
       const color = colors[start + i];
+      const italic = options.emphasis?.has(start+i) || false;
       const last = runs[runs.length - 1];
-      if (last && last.color === color) last.text += line[i];
-      else runs.push({text: line[i], color});
+      if (last && last.color === color && !!last.italic===italic) last.text += line[i];
+      else runs.push(italic?{text:line[i],color,italic}:{text:line[i],color});
     }
     return runs;
   }));
-  return {pages, quoteOpen};
+  return {pages, quoteStack:stack};
 }
 
 // Portraits are optional. A missing/failed image returns the untouched legacy
@@ -958,7 +967,7 @@ function drawDialogue() {
     const sourceSpeakers = dialogue._speakerPagesFor === sourcePages ? dialogue.pageSpeakers : null;
     if (sourceSpeakers) {
       const pages = [], speakers = [], bodyRuns = [];
-      let eslaQuoteOpen = false;
+      let quoteStack = [], previousSpeaker;
       sourcePages.forEach((page, index) => {
         const speakerId = sourceSpeakers[index];
         const pageStyle = dialogueTextStyle(speakerId === null ? null :
@@ -966,12 +975,12 @@ function drawDialogue() {
         ctx.font = pageStyle.bodyFont;
         const pageMaxVisLines = Math.max(1, Math.floor((BH - 40) / pageStyle.lineHeight));
         const visual = paginateDialoguePages([page], maxLineW, pageMaxVisLines, measure);
-        const speech = speakerId === 'esla'
-          ? eslaDialogueVisualRuns(page, visual, eslaQuoteOpen) : null;
-        eslaQuoteOpen = speech ? speech.quoteOpen : false;
+        const speech=dialogueVisualRuns(page,visual,pageStyle,{
+          quoteStack:speakerId===previousSpeaker?quoteStack:[],narration:speakerId===null});
+        quoteStack=speakerId===null?[]:speech.quoteStack;previousSpeaker=speakerId;
         visual.forEach((part, partIndex) => {
           pages.push(part); speakers.push(speakerId);
-          bodyRuns.push(speech ? speech.pages[partIndex] : null);
+          bodyRuns.push(speech.pages[partIndex]);
         });
       });
       dialogue.pages = Object.freeze(pages.map(page => Object.freeze(page)));
@@ -979,7 +988,22 @@ function drawDialogue() {
       dialogue.pageSpeakers = Object.freeze(speakers);
       dialogue._speakerPagesFor = dialogue.pages;
     } else {
-      dialogue.pages = paginateDialoguePages(dialogue.pages, maxLineW, maxVisLines, measure);
+      const pages=[],bodyRuns=[];
+      const quoted=/[“”‘"]/.test(sourcePages.flat().join('\n'));
+      let quoteStack=[];
+      sourcePages.forEach(page=>{
+        const emphasis=new Set();let offset=0;
+        page=page.map(line=>{
+          let removed=0;const plain=line.replace(/<i>([^<>]+)<\/i>/g,(match,word,start)=>{
+            for(let i=0;i<word.length;i++)emphasis.add(offset+start-removed+i);
+            removed+=match.length-word.length;return word;
+          });offset+=plain.length+1;return plain;
+        });
+        const visual=paginateDialoguePages([page],maxLineW,maxVisLines,measure);
+        const speech=dialogueVisualRuns(page,visual,style,{quoteStack,quoted,narration:!dialogue.name,emphasis});
+        quoteStack=speech.quoteStack;pages.push(...visual);bodyRuns.push(...speech.pages);
+      });
+      dialogue.pages=pages;dialogueBodyRunCache.set(pages,bodyRuns);
     }
     dialogue._preprocessedFor = dialogue.pages;
     pagePresentation = dialoguePagePresentation();
@@ -1004,8 +1028,10 @@ function drawDialogue() {
       let lineX = layout.textX;
       for (const run of runs) {
         ctx.fillStyle = run.color;
+        if(run.italic)ctx.font='italic '+style.bodyFont;
         ctx.fillText(run.text, lineX, lineY);
         lineX += ctx.measureText(run.text).width;
+        if(run.italic)ctx.font=style.bodyFont;
       }
     } else {
       ctx.fillStyle = style.bodyColor;
@@ -1367,99 +1393,23 @@ function drawMenu() {
   rule(BY + 278);
   sectionLabel('ITEMS', BY + 292);
 
-  // Scrollable list: grouped items + Save Game + Load Game. 4 rows visible.
-  const VISIBLE_ROWS  = 4;
-  const grouped       = groupItems();
-  const totalEntries  = grouped.length + 2;  // +1 Save Game, +1 Load Game
-  // Clamp scrollOffset in case items were removed
-  menu.scrollOffset = Math.max(0, Math.min(menu.scrollOffset, Math.max(0, totalEntries - VISIBLE_ROWS)));
-
-  if (grouped.length === 0) {
-    ctx.fillStyle = '#2a4848';
-    ctx.font = '13px "Courier New", monospace';
-    ctx.fillText('no items', CX, BY + 312);
-  }
-  // When the item list is empty, the loop below still draws the Save Game /
-  // Load Game rows starting at the same row slot the "no items" placeholder
-  // occupies above — push them down one slot so the two don't overlap.
-  const emptyListRowOffset = grouped.length === 0 ? 22 : 0;
-
-  for (let vi = 0; vi < VISIBLE_ROWS; vi++) {
-    const idx = menu.scrollOffset + vi;
-    if (idx >= totalEntries) break;
-    const iy       = BY + 312 + emptyListRowOffset + vi * 22;
-    const selected = idx === menu.itemCursor;
-
-    if (idx < grouped.length) {
-      // ── Item row ────────────────────────────────────────────────────────
-      const { item, count } = grouped[idx];
-      if (selected) {
-        ctx.fillStyle = '#8ac8d8';
-        ctx.font = 'bold 13px "Courier New", monospace';
-        ctx.fillText('\u25b6', CX, iy);
-      }
-      ctx.fillStyle = selected ? '#e0f0e8' : '#d8e4d0';
-      ctx.font = selected ? 'bold 13px "Courier New", monospace' : '13px "Courier New", monospace';
-      const label = count > 1 ? `${item.name} ${count}` : item.name;
-      ctx.fillText(label, CX + 14, iy);
-      ctx.fillStyle = '#4aaa5a';
-      ctx.font = '11px "Courier New", monospace';
-      ctx.fillText(`${itemStatParen(item)}`, CX + 14 + label.length * 8, iy);
-    } else if (idx === grouped.length) {
-      // ── Save Game row ───────────────────────────────────────────────────
-      if (selected) {
-        ctx.fillStyle = '#0a1e2e';
-        ctx.fillRect(CX - 2, iy - 14, BW - PAD * 2, 18);
-      }
-      ctx.fillStyle = selected ? '#8ac8d8' : '#4a7888';
-      ctx.font      = selected ? 'bold 13px "Courier New", monospace' : '13px "Courier New", monospace';
-      ctx.fillText((selected ? '\u25b6 ' : '  ') + '[ Save Game ]', CX, iy);
-    } else if (idx === grouped.length + 1) {
-      // ── Load Game row ───────────────────────────────────────────────────
-      const stored = saveStorage.read();
-      const hasSave = stored.ok && !!stored.value;
-      if (selected) {
-        ctx.fillStyle = '#0a1e2e';
-        ctx.fillRect(CX - 2, iy - 14, BW - PAD * 2, 18);
-      }
-      ctx.fillStyle = selected ? (hasSave ? '#8ac8d8' : '#4a6870') : (hasSave ? '#4a7888' : '#2e5060');
-      ctx.font      = selected ? 'bold 13px "Courier New", monospace' : '13px "Courier New", monospace';
-      ctx.fillText((selected ? '\u25b6 ' : '  ') + '[ Load Game ]', CX, iy);
-      if (!hasSave) {
-        ctx.fillStyle = '#2e4850';
-        ctx.font = '11px "Courier New", monospace';
-        ctx.fillText(stored.ok ? 'no save' : 'unavailable', CX + 120, iy);
-      }
-    }
-  }
-
-  // Scroll indicators
-  if (menu.scrollOffset > 0) {
-    ctx.fillStyle = '#4a8898';
-    ctx.font = '10px "Courier New", monospace';
-    ctx.textAlign = 'right';
-    ctx.fillText('\u25b2 more', BX + BW - PAD, BY + 308);
-    ctx.textAlign = 'left';
-  }
-  if (menu.scrollOffset + VISIBLE_ROWS < totalEntries) {
-    ctx.fillStyle = '#4a8898';
-    ctx.font = '10px "Courier New", monospace';
-    ctx.textAlign = 'right';
-    ctx.fillText('\u25bc more', BX + BW - PAD, BY + 312 + VISIBLE_ROWS * 22 - 6);
-    ctx.textAlign = 'left';
-  }
+  const grouped=fieldInventoryGroups(),stored=saveStorage.read(),hasSave=stored.ok&&!!stored.value;
+  const entries=[...grouped.map(g=>({label:g.name,count:g.count,detail:g.name+' '+itemStatParen(g.item)})),
+    {label:'[ Save Game ]'},
+    {label:'[ Load Game ]',enabled:hasSave,detail:hasSave?'[ Load Game ]':stored.ok?'No saved game.':'Save storage unavailable.'}];
+  drawFieldInventoryGrid(entries,BY+312,437);
 
   // ── Bottom hints ──────────────────────────────────────────────────────────
   ctx.fillStyle = '#3a6878';
   ctx.font = 'bold 10px "Courier New", monospace';
-  ctx.fillText('\u2191\u2193 select  \u00b7  enter confirm  \u00b7  N notebook', CX, BY + BH - 28);
+  ctx.fillText('↑↓←→ items · ENTER use · N notebook', CX, BY + BH - 28);
   if ((tick >> 5) & 1) {
     ctx.textAlign = 'right';
     ctx.fillText('[ M / ESC ]', BX + BW - PAD, BY + BH - 12);
     ctx.textAlign = 'left';
   }
 
-  } // Solo layout above is unchanged; common banners/confirmations follow.
+  } // Common banners/confirmations follow both inventory layouts.
 
   // ── "Game Saved" banner ───────────────────────────────────────────────────
   if (menu.saveMessage > 0) {
@@ -1695,7 +1645,7 @@ function drawDebugMenu() {
 
 function drawStoryCheckpointLab() {
   const view=storyCheckpointLab.getView();if(!view)return;
-  const PW=432,PH=view.phase==='confirm'?250:210,PX=40,PY=Math.floor((480-PH)/2);
+  const PW=432,PH=view.phase==='confirm'?250:120+view.checkpoints.length*26,PX=40,PY=Math.floor((480-PH)/2);
   ctx.save();ctx.fillStyle='#08121e';ctx.fillRect(PX,PY,PW,PH);
   ctx.strokeStyle='#e8a030';ctx.lineWidth=2;ctx.strokeRect(PX+1,PY+1,PW-2,PH-2);
   ctx.fillStyle='#e8a030';ctx.font='bold 13px "Courier New", monospace';

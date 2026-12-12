@@ -1172,11 +1172,25 @@ function drawGenericTraveler(npc) {
   drawNPCSpaceHint(npc, px, py);
 }
 
+// Reusable elderly woman: grey bun, shawl and long skirt, ordinary human features.
+function drawGenericOldWoman(npc) {
+  const x=Math.round(npc.x),y=Math.round(npc.y),coat=npc.coatColor||'#665b6d';
+  ctx.fillStyle='#24212a';ctx.fillRect(x-6,y+5,5,4);ctx.fillRect(x+1,y+5,5,4);
+  ctx.fillStyle=coat;ctx.fillRect(x-6,y-9,12,9);ctx.fillRect(x-8,y-1,16,7);
+  ctx.fillStyle='#9a8d84';ctx.fillRect(x-9,y-10,18,4);ctx.fillRect(x-10,y-6,5,6);ctx.fillRect(x+5,y-6,5,6);
+  ctx.fillStyle=npc.skinColor||'#bb947d';ctx.fillRect(x-5,y-21,10,12);ctx.fillRect(x-10,y-1,4,4);ctx.fillRect(x+6,y-1,4,4);
+  ctx.fillStyle=npc.hairColor||'#b9b8b2';ctx.fillRect(x-6,y-24,12,6);ctx.fillRect(x+4,y-26,6,6);ctx.fillRect(x-6,y-18,2,6);
+  ctx.fillStyle='#393435';ctx.fillRect(x-3,y-15,2,1);ctx.fillRect(x+2,y-15,2,1);
+  ctx.fillStyle='#8a685b';ctx.fillRect(x-1,y-11,3,1);
+  drawNPCSpaceHint(npc,x,y);
+}
+
 // Dispatcher: reads npc.spriteType (optional) and calls the matching variant.
 // Defaults to 'clerk' when spriteType is absent or unrecognised.
 function drawGenericNPC(npc) {
   const style = npc.spriteType || 'clerk';
-  if      (style === 'patron')   drawGenericPatron(npc);
+  if      (style === 'old_woman') drawGenericOldWoman(npc);
+  else if (style === 'patron')   drawGenericPatron(npc);
   else if (style === 'child')    drawCalwickChild(npc);
   else if (style === 'worker')   drawGenericWorker(npc);
   else if (style === 'traveler') drawGenericTraveler(npc);
@@ -2051,12 +2065,6 @@ function drawChest(chest) {
   ctx.beginPath();
   ctx.ellipse(px, cy2 + 6, 16, 10, 0, 0, Math.PI * 2);
   ctx.fill();
-  // Label
-  ctx.fillStyle = '#d8c878';
-  ctx.font = '9px "Courier New", monospace';
-  ctx.textAlign = 'center';
-  ctx.fillText('Chest', px, cy2 - 14);
-  ctx.textAlign = 'left';
   // SPACE hint when adjacent
   const dx = player.x - chest.x;
   const dy = player.y - chest.y;

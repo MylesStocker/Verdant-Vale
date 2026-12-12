@@ -1,33 +1,54 @@
 'use strict';
 // Physical push state belongs to movement; collision queries and drawing are
 // read-only. Rail stops make all three authored arrangements reversible.
+// Both the rail carts and the estate furniture move a single tile after
+// sustained, aligned pressure. Each room owns its stops and persisted offsets.
+function railPushController() {
+  let pressure=null;
+  function reset(){pressure=null;}
+  function update(objects,dx,dy,dt,commit){
+    if(!Number.isFinite(dt)||dx&&dy||!dx&&!dy){reset();return;}
+    const sx=Math.sign(dx),sy=Math.sign(dy);
+    const object=objects.find(c=>railObjectOverlaps(c,player.x+dx,player.y+dy));
+    if(!object||Math.abs(object.dx?player.y-object.y:player.x-object.x)>6||
+       object.dx&&sy||object.dy&&sx){reset();return;}
+    const key=[object.mapId,object.x,object.y,sx,sy].join('/');
+    if(pressure?.key!==key)pressure={key,time:0};
+    pressure.time+=Math.max(0,Math.min(dt,.05));
+    if(pressure.time<.32)return;
+    reset();
+    const next=object.offset+sx*object.dx+sy*object.dy;
+    if(next<0||next>object.max)return;
+    const x=object.x+sx*TILE,y=object.y+sy*TILE;
+    if(!footprintCorners(x,y).every(([px,py])=>isTileWalkable(tileAt(px,py))))return;
+    if(objects.some(other=>other!==object&&railObjectOverlaps(other,x,y)))return;
+    commit(object,next);
+  }
+  return Object.freeze({update,reset});
+}
+function railObjectOverlaps(c,x,y){
+  return !!c&&Math.abs(c.x-x)<14+COLLISION_RADIUS&&Math.abs(c.y-y)<14+COLLISION_RADIUS;
+}
+
 const shingleUnderpass=(()=>{
- let pressure=null;
+ const push=railPushController();
  const values=()=>({lantern_cart_a,lantern_cart_b,lantern_cart_c});
  const cart=(mapId=mapIdForRef(activeMap),flags=values())=>{
   const d=SHINGLE_CARTS.find(d=>d.mapId===mapId);if(!d)return null;
   const offset=flags[d.flag]??0;
   return {...d,offset,x:(d.col+d.dx*offset+.5)*TILE,y:(d.row+d.dy*offset+.5)*TILE};
  };
- const overlaps=(c,x,y)=>!!c&&Math.abs(c.x-x)<14+COLLISION_RADIUS&&Math.abs(c.y-y)<14+COLLISION_RADIUS;
- function blocks(x,y){return overlaps(cart(),x,y);}
+ function blocks(x,y){return railObjectOverlaps(cart(),x,y);}
  function update(dx,dy,dt=1/60){
-  const c=cart();if(!c||!Number.isFinite(dt)||dx&&dy||!dx&&!dy){pressure=null;return;}
-  const sx=Math.sign(dx),sy=Math.sign(dy);
-  if(!overlaps(c,player.x+dx,player.y+dy)||Math.abs(c.dx?player.y-c.y:player.x-c.x)>6||
-      c.dx&&sy||c.dy&&sx){pressure=null;return;}
-  const key=c.mapId+':'+c.offset+':'+sx+','+sy;
-  if(!pressure||pressure.key!==key)pressure={key,time:0};
-  pressure.time+=Math.max(0,Math.min(dt,.05));if(pressure.time<.32)return;
-  pressure=null;
-  const next=c.offset+sx*c.dx+sy*c.dy;if(next<0||next>c.max)return;
-  const x=c.x+sx*TILE,y=c.y+sy*TILE;
-  if(!footprintCorners(x,y).every(([px,py])=>isTileWalkable(tileAt(px,py))))return;
-  if(c.flag==='lantern_cart_a')lantern_cart_a=next;
-  else if(c.flag==='lantern_cart_b')lantern_cart_b=next;
-  else lantern_cart_c=next;
+  const c=cart();
+  if(!c){push.reset();return;}
+  push.update([c],dx,dy,dt,(obj,next)=>{
+   if(obj.flag==='lantern_cart_a')lantern_cart_a=next;
+   else if(obj.flag==='lantern_cart_b')lantern_cart_b=next;
+   else lantern_cart_c=next;
+  });
  }
- function placementValid(mapId,x,y,flags){return !overlaps(cart(mapId,flags),x,y);}
+ function placementValid(mapId,x,y,flags){return !railObjectOverlaps(cart(mapId,flags),x,y);}
  function invariantErrors(s){
   const v=s||{...values(),lantern_passage_started,lantern_passage_clear,lantern_cave_supplies,lantern_wins,lantern_stage},e=[];
   for(const d of SHINGLE_CARTS)if(!Number.isInteger(v[d.flag]??0)||(v[d.flag]??0)<0||(v[d.flag]??0)>d.max)e.push('Shingle Underpass: invalid cart position');
@@ -58,7 +79,7 @@ const shingleUnderpass=(()=>{
   }
   for(const s of SHINGLE_SUPPLIES)if(s.mapId===id){ctx.fillStyle='#544b35';ctx.fillRect(s.x*32-10,s.y*32-7,20,16);ctx.fillStyle='#baaa75';ctx.fillRect(s.x*32-11,s.y*32-8,22,4);drawNPCSpaceHint({x:s.x*32,y:s.y*32},s.x*32,s.y*32);}
  }
- return Object.freeze({blocks,update,placementValid,invariantErrors,draw,drawEntry,reset(){pressure=null;}});
+ return Object.freeze({blocks,update,placementValid,invariantErrors,draw,drawEntry,reset:push.reset});
 })();
 const SHINGLE_SUPPLIES=Object.freeze([
  {mapId:'LANTERN_CAVE_01_MAP',x:9.5,y:10.5,bit:1,items:['Torch','Torch','Torch','Torch'],text:'A dry oilskin roll beneath a stone: four usable torches. The rest has rotted.'},

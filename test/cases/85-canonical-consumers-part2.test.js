@@ -166,6 +166,6 @@ module.exports = {
 
     // ── 19. Seam audit unchanged. ────────────────────────────────────────────
     const audit = require('../transition-audit.js');
-    assert.deepEqual(audit.seamReadiness.totals, {"INTENTIONAL_DISCRETE": 4, "BLOCKED": 3206, "ALIGNS": 1568, "BORDER": 142}, 'seam audit includes the Eastern Fens route');
+    assert.deepEqual(audit.seamReadiness.totals, {"INTENTIONAL_DISCRETE": 4, "BLOCKED": 5030, "ALIGNS": 1568, "BORDER": 166}, 'seam audit includes the Eastern Fens route');
   },
 };

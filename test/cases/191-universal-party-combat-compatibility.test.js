@@ -230,7 +230,7 @@ while(run('stats.level<12')){
  run('var battleGuard=0;while(combat.active){if(battleGuard++>300)throw Error("singleton loop");combat.cursor=0;handleCombatAction()}');close();battles++;
  if(battles>20000)throw Error('training did not progress '+JSON.stringify(J('[stats.level,stats.xp,stats.hp,combat.phase]')));
 }
-rest();run('placeAtLocation("DUNGEON8_EAST_SECRET_MAP",8.5*TILE,7.5*TILE);interactDungeon8EastSecret()');close();g.press('m');run('menu.itemCursor=groupItems().findIndex(i=>i.name==="EvadeAll")');g.press('Enter');g.press('Escape');assert.equal(battles,7500);
+rest();run('placeAtLocation("DUNGEON8_EAST_SECRET_MAP",8.5*TILE,7.5*TILE);interactDungeon8EastSecret()');close();g.press('m');run('menu.itemCursor=groupItems().findIndex(i=>i.name==="EvadeAll")');g.press('Enter');g.press('Escape');assert.equal(battles,5675);assert.equal(run('stats.xp'),45400);
 run('descendSunkenGallery();placeAtLocation("SUNKEN_GALLERY_R1C4",7.5*TILE,7.5*TILE);tryMapFeatures()');close();assert.equal(run('!!window.gallery_body_found'),true);
 run('placeAtLocation("SUNKEN_GALLERY_R0C3",14.5*TILE,7.5*TILE);tryEdgeTransition("east");placeAtLocation("SUNKEN_GALLERY_MAP",2.5*TILE,2.5*TILE);ascendSunkenGallery()');close();choose(0);
 assert.equal(run('combat.mode'),'formation');

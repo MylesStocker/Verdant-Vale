@@ -10,11 +10,12 @@
 const MAP_N1_ITEMS = [
   // Examine-only floor sparkle near the east forest wall (col 13, row 1) — a hint
   // toward the secret WORLD_HOLLOW crossing two tiles east (col 15) into Roddon Way.
-  { id: 'pickup_map_n1_hollow_potion', name: 'Potion', type: 'potion', heals: 20, price: 30,
+  // Retain the pickup ID so previously collected saves cannot collect it again.
+  { id: 'pickup_map_n1_hollow_potion', name: 'Sapper Charge', type: 'throwable', damage: 50, ignoresDef: true, battleOnly: true, price: 200,
     x: 13.5 * TILE, y: 1.5 * TILE, picked: false, examine: true,
     examinePages: [
       ['Something glints in the grass at the foot of the treeline.'],
-      ['Got Potion.'],
+      ['Got Sapper Charge.'],
     ] },
 ];
 

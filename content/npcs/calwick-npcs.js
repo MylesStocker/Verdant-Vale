@@ -79,31 +79,33 @@ const CALWICK_NPCS = [
       const hurt = stats.hp < stats.maxHp
         || (typeof hasStatusEffect === 'function'
             && (hasStatusEffect('poison') || hasStatusEffect('muddied')));
-      choice.title     = 'Merta';
-      choice.options   = ['Have Sour Mushroom Soup', 'Not just now'];
-      choice.cursor    = 0;
-      choice.callbacks = [
-        function haveSoup() {
-          stats.hp = Math.min(stats.maxHp, stats.hp + 5);
-          if (typeof hasStatusEffect === 'function') {
-            if (hasStatusEffect('poison'))  removeStatusEffect('poison');
-            if (hasStatusEffect('muddied')) removeStatusEffect('muddied');
-          }
-          openDialogue('Merta', hurt
-            ? [[`“There now — you finish that, ${stats.name}. Sour Mushroom Soup — barley and marsh-hen, same as always.”`,
-                '“You came in looking half-wrung-out. Better? Good. I’ll not have a friend of ours going hungry into the reeds.”',
-                'Healed 5 HP.']]
-            : [['“Nothing like Sour Mushroom Soup even when you’re hale. Sit a moment before you’re off again.”',
-                '“Go on — the reeds will keep.”',
-                'Healed 5 HP.']]);
-        },
-        function decline() {
-          openDialogue('Merta',
-            [[`“Off already? You’re as bad as Hollis, ${stats.name}.”`,
-              '“The pot stays warm. Come back through when your feet ache and there’ll be a bowl waiting.”']]);
-        },
-      ];
-      choice.open = true;
+      openDialogue('Merta', [[`“Come in, ${stats.name}. The soup’s still warm. Will you have a bowl?”`]], [function offerSoup() {
+        choice.title     = 'Merta';
+        choice.options   = ['Have Sour Mushroom Soup', 'Not just now'];
+        choice.cursor    = 0;
+        choice.callbacks = [
+          function haveSoup() {
+            stats.hp = Math.min(stats.maxHp, stats.hp + 5);
+            if (typeof hasStatusEffect === 'function') {
+              if (hasStatusEffect('poison'))  removeStatusEffect('poison');
+              if (hasStatusEffect('muddied')) removeStatusEffect('muddied');
+            }
+            openDialogue('Merta', hurt
+              ? [[`“There now — you finish that, ${stats.name}. Sour Mushroom Soup — barley and marsh-hen, same as always.”`,
+                  '“You came in looking half-wrung-out. Better? Good. I’ll not have a friend of ours going hungry into the reeds.”',
+                  'Healed 5 HP.']]
+              : [['“Nothing like Sour Mushroom Soup even when you’re hale. Sit a moment before you’re off again.”',
+                  '“Go on — the reeds will keep.”',
+                  'Healed 5 HP.']]);
+          },
+          function decline() {
+            openDialogue('Merta',
+              [[`“Off already? You’re as bad as Hollis, ${stats.name}.”`,
+                '“The pot stays warm. Come back through when your feet ache and there’ll be a bowl waiting.”']]);
+          },
+        ];
+        choice.open = true;
+      }]);
     },
   },
   // ── Wrenna — old neighbour and herb-keeper, Wrenna's Cottage (MAP r12 c2) ──
@@ -200,7 +202,7 @@ const CALWICK_NPCS = [
     facing:        'down',
     spriteType:    'patron',
     get dialogue() {
-      // Rest-week Dayoff (after the fen post close-out, before the reservoir
+      // Rest-week Dayoff (after the old fort close-out, before the reservoir
       // assignment): the office is at the inn and the Polwick matter is the
       // thing nobody is officially talking about. Petra only knows what went
       // through her register, so her lines key on the honest report.
@@ -210,7 +212,7 @@ const CALWICK_NPCS = [
               '\u201cBiggest single entry of the season. I keep thinking about which column it belongs in.\u201d'],
              ['\u201cThat\u2019s not a complaint about you.\u201d',
               '\u201cThe register doesn\u2019t have a column for what that entry was for. That\u2019s all.\u201d']]
-          : [['\u201cThe fen post ticket cleared my register this week.\u201d',
+          : [['\u201cThe old fort ticket cleared my register this week.\u201d',
               '\u201cThe rest of it went up to district. Polwick with it.\u201d'],
              ['\u201cI balance what reaches my desk.\u201d',
               '\u201cI\u2019m glad the rest doesn\u2019t.\u201d']];
@@ -280,12 +282,12 @@ const CALWICK_NPCS = [
       if (day % 5 === 0 && mq4_available_day > 0 && !reservoir_quest_started && fort_report_filed) {
         return smugglers_dead
           ? [['\u201cWord gets around an office fast. Word gets around an inn faster.\u201d',
-              '\u201cThe fen post. Three entries, closed in one week.\u201d'],
+              '\u201cThe old fort. Three entries, closed in one week.\u201d'],
              ['\u201cI reconcile ledgers. When a number\u2019s wrong, I fix the number.\u201d',
               '\u201cNo idea what you do when it isn\u2019t a number.\u201d',
               'He lifts his cup slightly.',
               '\u201cThis, I suppose.\u201d']]
-          : [['\u201cI heard the fen post matter went up to district.\u201d',
+          : [['\u201cI heard the old fort matter went up to district.\u201d',
               '\u201cAn inquiry means forms. Forms mean somebody has to countersign.\u201d'],
              ['\u201cI\u2019m very glad it isn\u2019t me.\u201d']];
       }

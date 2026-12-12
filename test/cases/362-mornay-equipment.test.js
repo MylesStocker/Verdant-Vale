@@ -44,7 +44,7 @@ module.exports={name:'Mornay equipment: affordable upgrades, honest ward tradeof
    assert.equal(esla>before[1].effective[field],slot==='accessory',name+' must not be an unconditional Esla upgrade');
    g.run(`grantItem(${JSON.stringify(name)});persistentParty.useFieldItem('lely',${JSON.stringify(name)});`);
   }
-  assert.equal(g.run("persistentParty.getMember('esla').equipment.accessory"),'Fen Mask');
+  assert.equal(g.run("persistentParty.getMember('esla').equipment.accessory"),'Charcoal Veil');
   const saved=J(g,'({party:persistentParty.serialize(),stats})');
   assert.equal(g.run('saveGame()'),true);
   g.run("persistentParty.unequipFieldEquipment('lely','weapon');stats.gold=3;");
@@ -59,14 +59,16 @@ module.exports={name:'Mornay equipment: affordable upgrades, honest ward tradeof
   assert.ok(words.some(s=>s.includes('SPD 16 → 18')));assert.ok(words.includes('Lose poison ward'));
   assert.deepEqual(J(g,'persistentParty.serialize()'),before,'comparison is read-only');
   g.press('Enter');assert.equal(g.run("persistentParty.getMember('esla').equipment.accessory"),'Hauler’s Bangle');
-  assert.equal(g.run("stats.items.filter(i=>i.name==='Fen Mask').length"),1);
+  assert.equal(g.run("stats.items.filter(i=>i.name==='Charcoal Veil').length"),1);
   assert.equal(g.run("persistentParty.getFieldView().members[1].effective.spd"),18);
   g.run('menu.open=false');assert.equal(g.run('saveGame()'),true);
-  g.run("persistentParty.useFieldItem('esla','Fen Mask')");assert.equal(g.run('loadGame()'),true);
+  g.run("persistentParty.useFieldItem('esla','Charcoal Veil')");assert.equal(g.run('loadGame()'),true);
   assert.equal(g.run("persistentParty.getMember('esla').equipment.accessory"),'Hauler’s Bangle');
  }
  {
   const g=fresh();g.run("stats.accessory=createItem('Fen Mask');");
+  assert.equal(g.run('triggerPoison()'),false);
+  g.run("stats.accessory=createItem('Charcoal Veil');");
   assert.equal(g.run('triggerPoison()'),false);
   g.run("stats.accessory=createItem('Hauler’s Bangle');");
   assert.equal(g.run('triggerPoison()'),true);

@@ -48,8 +48,8 @@ const SHARED_NPCS = [
       if (cat_quest_stage >= 1) {
         pages.push([
           '\u201cYour cat has been getting into the garden again. Nights, mostly.\u201d',
-          '\u201cI\u2019ve taken to calling it Buddy. Hope you don\u2019t mind.\u201d',
-          '\u201cIt doesn\u2019t seem to object.\u201d',
+          '\u201cBuddy, isn\u2019t it? Is it all right if I call him that too?\u201d',
+          '\u201cHe doesn\u2019t seem to object.\u201d',
         ]);
       }
       if (MainQuest >= 1) {
@@ -69,7 +69,7 @@ const SHARED_NPCS = [
       }
       if (fort_quest_stage >= 6) {
         pages.push([
-          '\u201cI heard there was a post on the fen road that turned out to be something other than a post.\u201d',
+          '\u201cI heard that the old fort on the fen road was not as empty as people thought.\u201d',
           '\u201cNobody official has said much. But word gets around out here.\u201d',
         ], [
           '\u201cI guess even you official types aren\u2019t immune to tough conditions.\u201d',
@@ -295,7 +295,7 @@ const SHARED_NPCS = [
   {
     id:            'pek',
     name:          'Pek',
-    get map()      { return day % 5 === 0 && !(den_wraith_quest_started && !den_wraith_defeated) ? 'house:west_i' : null; },
+    get map()      { return day % 5 === 0 && (day < 11 || den_wraith_rewarded) ? 'house:west_i' : null; },
     x:              6.5 * TILE,
     y:              6.5 * TILE,
     solid:         true,
@@ -308,7 +308,7 @@ const SHARED_NPCS = [
          '“No offence. You knocked, I answered — that’s more than most get out of me.”'],
       ];
       if (den_wraith_rewarded) pages.push(
-        ['“Heard the district cleared that thing off my ground.”',
+        ['“Morden took the seal off this morning. First thing I did was put the kettle on.”',
          '“A man likes to know his own patch is his own again.”',
          '“I won’t make a fuss of it. But I noticed.”']
       );
@@ -1591,17 +1591,14 @@ const SHARED_NPCS = [
   },
 
   // ── Calwick — Overseer Mault (side quest giver) ──────────────────────────────
-  // Appears on the main square after sluice_reward_given; interaction handled in interactions.js.
-  // Uses clerk sprite. Stands col 11 row 7, east of the notice board.
+  // Travelling overseer: at the Calwick inn only on Dayoff, from Day 5.
   {
     id:         'overseer_mault',
     name:       'Overseer Mault',
-    // Appears a few days into the game (day 5+), once the sluice is cleared —
-    // the Warden "came up through the flood channel three weeks ago," but the
-    // district takes a while to post the contract and send Mault out.
-    get map()   { return sluice_reward_given && day >= 5 ? 'town' : null; },
-    x:          11.5 * TILE,
-    y:           7.5 * TILE,
+    // His work takes him around the district on every working day.
+    get map()   { return day>=5 && isDayOff() ? 'inn' : null; },
+    x:          12.5 * TILE,
+    y:           10.5 * TILE,
     solid:      true,
     facing:     'down',
     spriteType: 'clerk',
@@ -1614,7 +1611,7 @@ const SHARED_NPCS = [
     },
     flag_required: null,
     flag_sets:     null,
-    action:        null,
+    action:        function(npc) { interactMaultContract(npc); },
   },
 
   // ── Smugglers' fort — Smuggler Guard (door sentry) ────────────────────────
@@ -1718,13 +1715,13 @@ const SHARED_NPCS = [
 
   // ─── Morden — district properties inspector (Calwick main square) ─────────────
   // Posts the Den Wraith removal job. Present during work days after day 11,
-  // not on Dayoff, and leaves once the reward has been paid.
+  // and waits on Dayoff too when clearance is due. Leaves after payment.
   {
     id:         'morden',
     name:       'Morden',
-    get map()   { return day >= 11 && day % 5 !== 0 && !den_wraith_rewarded ? 'town' : null; },
-    x:           9.5 * TILE,
-    y:           7.5 * TILE,
+    get map()   { return day >= 11 && (day % 5 !== 0 || den_wraith_defeated) && !den_wraith_rewarded ? 'town' : null; },
+    x:           11.5 * TILE,
+    y:           6.5 * TILE,
     solid:      true,
     facing:     'down',
     spriteType: 'clerk',
@@ -1800,6 +1797,7 @@ const SIMPLE_NPCS = [
   ...NORTH_BASIN_NPCS,
   ...SHARED_NPCS,
   ...MORNAY_NPCS,
+  ...ESTATE_HEIR_NPCS,
   ...FINE_NEEDLEWORK_NPCS,
   ...REEDBANK_NPCS,
   ...THIRD_LOCK_NPCS,
@@ -1921,46 +1919,16 @@ NPC_ACTIONS.lorraShop = function(npc) {
 // Nora — Drenwick market fen-goods seller. Sells the two cheap sex-specific
 // toad-banes (Henbane Sprig / Jackbane Vial, 8g each) that instantly drop a
 // matched Mire Toad in combat. Same dialogue→choice→buy shape as lorraShop.
+function openNoraStock(npc) {
+  if(npc.map!==currentContentLocationKey()||Math.hypot(player.x-npc.x,player.y-npc.y)>=TALK_RADIUS)return;
+  const names=['Henbane Sprig','Jackbane Vial','Trollbane'];
+  choice.title=npc.name;choice.options=names.map(name=>name+' ('+ITEM_REGISTRY[name].price+'g)');
+  choice.options.push('No thank you');choice.cursor=0;
+  choice.callbacks=names.map(name=>()=>quantityPurchase.open(npc,name,()=>openNoraStock(npc)));
+  choice.callbacks.push(()=>{});choice.open=true;
+}
 NPC_ACTIONS.noraReagentShop = function(npc) {
-  dialogue.name  = npc.name;
-  dialogue.pages = [
-    ['“Local herbs and remedies, love — dried marsh herb, pickled root, and a few things you’ll not find dry-side.”',
-     '“Henbane sprig and Jackbane vial, if you’re after those. Eight gold each.”',
-     '“And a twist of trollbane — fifteen. Good against the sort of thing that stitches itself back up faster than you can cut it.”'],
-    ['“What they’re good for, you likely know better than me. I only gather and sell.”'],
-  ];
-  dialogue.callbacks = [function() {
-    choice.title   = npc.name;
-    choice.options = ['Henbane Sprig  (8g)', 'Jackbane Vial  (8g)', 'Trollbane  (15g)', 'No thank you'];
-    choice.cursor  = 0;
-    choice.callbacks = [
-      function buyHen() {
-        dialogue.name = npc.name;
-        if (stats.gold >= 8) { stats.gold -= 8; grantItem('Henbane Sprig');
-          dialogue.pages = [['“There you are. Mind how you use it.”']]; }
-        else { dialogue.pages = [['“Eight gold, love. Come back when you’ve got it.”']]; }
-        dialogue.open = true; dialogue.page = 0;
-      },
-      function buyJack() {
-        dialogue.name = npc.name;
-        if (stats.gold >= 8) { stats.gold -= 8; grantItem('Jackbane Vial');
-          dialogue.pages = [['“Good pick. Keep it dry till you need it.”']]; }
-        else { dialogue.pages = [['“Eight gold, love. Come back when you’ve got it.”']]; }
-        dialogue.open = true; dialogue.page = 0;
-      },
-      function buyTrollbane() {
-        dialogue.name = npc.name;
-        if (stats.gold >= 15) { stats.gold -= 15; grantItem('Trollbane');
-          dialogue.pages = [['“Toss it when the brute starts knitting itself whole. Takes the mend right out of it.”']]; }
-        else { dialogue.pages = [['“Fifteen gold, love. Come back when you’ve got it.”']]; }
-        dialogue.open = true; dialogue.page = 0;
-      },
-      function leave() {},
-    ];
-    choice.open = true;
-  }];
-  dialogue.open = true;
-  dialogue.page = 0;
+  openDialogue(npc.name,[['“Henbane, Jackbane, Trollbane. Tell me how many you need.”']],[()=>openNoraStock(npc)]);
 };
 
 // Oda — Drenwick Provision Store clerk. Sells fishing Bait (the per-cast cost of
@@ -1969,7 +1937,7 @@ NPC_ACTIONS.odaProvisionShop = function(npc) {
   dialogue.name  = npc.name;
   // Show her authored provision-store flavor, plus a bait line, then the buy choice.
   const pages = (npc.dialogue && npc.dialogue.length) ? npc.dialogue.map(p => p.slice()) : [[]];
-  pages.push(['“And bait, if you’re working the dock. Six gold a piece; five for thirty.”']);
+  pages.push(['“Bait for the dock: six gold apiece, five for thirty. Torches too, five gold each. Keep them dry.”']);
   dialogue.pages = pages;
   dialogue.callbacks = [function() {
     choice.title   = npc.name;
@@ -2250,10 +2218,11 @@ const TALK_RADIUS = 28; // px; must be within this to open dialogue (~0.9 tiles)
 const ESLA_DIALOGUE_STYLE_ID = 'esla_light_green';
 const SERA_DIALOGUE_STYLE_ID = 'sera_elegant';
 const DIALOGUE_SPEAKER_DEFINITIONS = Object.freeze({
+  ...Object.fromEntries(SIMPLE_NPCS.filter(n=>['post_office_proprietor','post_relay_clerk','jost_fisher','merta','wrenna'].includes(n.id)).map(n=>[n.id,Object.freeze({speakerId:n.id,name:n.name,dialogueStyleId:null})])),
   ...Object.fromEntries(TWO_JORANS_NPCS.map(n=>[n.id,Object.freeze({speakerId:n.id,name:n.name,dialogueStyleId:null})])),
   mornay_chuggie: Object.freeze({speakerId:'mornay_chuggie',name:'Chuggie',dialogueStyleId:null}),
   polwick: Object.freeze({speakerId:'polwick',name:'Polwick',dialogueStyleId:null}),
-  ...Object.fromEntries(MORNAY_NPCS.map(n => [n.id,Object.freeze({speakerId:n.id,name:n.name,dialogueStyleId:null})])),
+  ...Object.fromEntries([...MORNAY_NPCS,...ESTATE_HEIR_NPCS].map(n => [n.id,Object.freeze({speakerId:n.id,name:n.name,dialogueStyleId:null})])),
   causeway_ferry_operator: Object.freeze({speakerId:'causeway_ferry_operator',name:'Imperial Guard',dialogueStyleId:null}),
   supervisor: Object.freeze({speakerId:'supervisor',name:'Supervisor',dialogueStyleId:null}),
   esla: Object.freeze({speakerId:'esla',name:'Esla',dialogueStyleId:ESLA_DIALOGUE_STYLE_ID}),
@@ -2274,6 +2243,7 @@ const DIALOGUE_SPEAKER_DEFINITIONS = Object.freeze({
   fen_handler: Object.freeze({speakerId:'fen_handler',name:'Fen Handler',dialogueStyleId:null}),
   sera: Object.freeze({speakerId:'sera',name:'Sera',dialogueStyleId:SERA_DIALOGUE_STYLE_ID}),
   liora: Object.freeze({speakerId:'liora',name:'Liora',dialogueStyleId:null}),
+  ariana: Object.freeze({speakerId:'ariana',name:'Ariana',dialogueStyleId:null}),
   bethany_keeper: Object.freeze({speakerId:'bethany_keeper',name:'Keeper',dialogueStyleId:null}),
   bethany_server: Object.freeze({speakerId:'bethany_server',name:'Server',dialogueStyleId:null}),
 });

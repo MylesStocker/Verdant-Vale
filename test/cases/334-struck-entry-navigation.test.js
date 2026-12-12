@@ -94,7 +94,9 @@ test('the lead follows Heddra from Drenwick to a fen hamlet, while the tally kee
  g.press(' ');const office=J(g,'dialogue.pages').flat().join(' ');
  assert.match(office,/Forwarding address: Sedge Hollow/);assert.match(office,/move to the fen hamlet/);dismiss(g);
  for(const m of J(g,'THIRD_LOCK_MAPS')){assert.match(m.name,/^Sedge Hollow/);assert.doesNotMatch(m.name,/Lock|Depot|Canal/);}
- assert.match(g.run('struckEntry.note().body'),/Heddra moved there/);
+ const note=g.run('struckEntry.note().body');
+ assert.match(note,/Go to Sedge Hollow and talk to Heddra/);
+ assert.match(note,/Iswen.*Mornay/);assert.ok(note.length<110,'journal lead stays concise');
  assert.match(g.run("SPECIAL_ITEM_NOTES['Third Lock Towpath Tally']"),/third lock on the Drenwick canal/);
  assert.match(g.run("SPECIAL_ITEM_NOTES['Third Lock Towpath Tally']"),/brought it to Sedge Hollow/);
 });

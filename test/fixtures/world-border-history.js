@@ -7,10 +7,17 @@ const {sha}=require('../regional-atlas');
 const manifest=require('../../Art/qa/world-border-expansion/added-chunks.json');
 const deltas=require('../../Art/qa/world-border-expansion/grid-deltas.json');
 const approved=require('./world-border-before.json');
+const outsideNovember7Bounds = c => c.chunkX < -9 || c.chunkX > 31 || c.chunkY < -16 || c.chunkY > 13;
+function beforeThreeChunkExpansion(chunks) {
+ const additions = chunks.filter(outsideNovember7Bounds);
+ assert.equal(additions.length,462);
+ assert.equal(sha(additions),'0ff20de71dbac7d257aa8f8373f988100df137a8c129bf19a1b488ca2036ed6f','approved outer scenery records');
+ return chunks.filter(c => !outsideNovember7Bounds(c));
+}
 function beforeWorldBorderChunks(chunks){
  assert.equal(sha(manifest.addedChunks),approved.additionsSha256,'approved border records');
  assert.equal(sha(deltas),approved.deltasSha256,'approved terrain delta set');
- const copy=beforeShingleChunks(chunks),ids=new Set(manifest.addedChunks.map(c=>c.mapId));
+ const copy=beforeShingleChunks(beforeThreeChunkExpansion(chunks)),ids=new Set(manifest.addedChunks.map(c=>c.mapId));
  assert.equal(ids.size,138);assert.equal(manifest.addedChunks.length,138);
  for(const expected of manifest.addedChunks){
   const matches=copy.filter(c=>c.mapId===expected.mapId);
@@ -26,11 +33,64 @@ function beforeWorldBorderChunks(chunks){
  }
  return copy.filter(c=>!ids.has(c.mapId));
 }
+// The later Chapter 1 playtest changes six enemy stat lines and one hidden
+// reward. Recover those exact old values in a detached historical snapshot;
+// retain the original hashes and every geographic/content assertion around them.
+function beforeEarlyPlaytestTuning(metadata) {
+ const copy=JSON.parse(JSON.stringify(metadata));
+ const changes={
+  enemy_marsh_wisp:[[20,11,1],[14,5,1]],
+  enemy_briar_hound:[[24,13,0],[25,10,2]],
+  enemy_marsh_wisp_early:[[18,10,0],[10,3,0]],
+  enemy_briar_hound_early:[[21,12,1],[16,6,1]],
+  enemy_marsh_wisp_sluice_top:[[18,10,0],[10,8,0]],
+  enemy_sluice_slime:[[12,5,1],[12,8,1]],
+ };
+ for(const m of Object.values(copy)) if(Array.isArray(m.encounterPool)) {
+  for(const e of m.encounterPool) {
+   const role={enemy_bone_guard:'throw_bone',enemy_shade_wraith:'snuff'}[e.id];
+   if(role){assert.equal(e.ruinsAction,role,'approved ruins action '+e.id);delete e.ruinsAction;}
+   if(!changes[e.id])continue;
+   const [now,old]=changes[e.id];
+   assert.deepEqual([e.hp,e.atk,e.def],now,'approved playtest stats '+e.id);
+   assert.equal(e.maxHp,e.hp);
+   [e.hp,e.atk,e.def]=old;e.maxHp=e.hp;
+  }
+ }
+ // These four existing items later gained one page of marginalia each.
+ for (const [map,id,line] of [
+  ['DUNGEON3_TL_MAP','pickup_dungeon3_tl_ancient_writing','I. Turn <i>east</i> when the halls divide.'],
+  ['DUNGEON3_ML_MAP','pickup_dungeon3_ml_garrison_log','II. The roots drink <i>deeper</i> than the well.'],
+  ['DUNGEON3_BL_MAP','pickup_dungeon3_bl_scratched_warning','III. At half its length the day bends <i>west</i>.'],
+  ['DUNGEON7_MAP','pickup_dungeon7_burial_record','IV. Let the <i>wall</i> keep what the grave cannot.'],
+ ]) {
+  const pages=copy[map].items.find(item=>item.id===id).lore;
+  assert.deepEqual(pages.pop(),[line],'approved additional inscription '+id);
+ }
+ const items=copy.MAP_N1.items;
+ assert.equal(items.length,1);
+ assert.deepEqual(items[0],{id:'pickup_map_n1_hollow_potion',name:'Sapper Charge',type:'throwable',damage:50,ignoresDef:true,battleOnly:true,price:200,x:432,y:48,picked:false,examine:true,examinePages:[['Something glints in the grass at the foot of the treeline.'],['Got Sapper Charge.']]});
+ items[0]={id:'pickup_map_n1_hollow_potion',name:'Potion',type:'potion',heals:20,price:30,x:432,y:48,picked:false,examine:true,examinePages:[['Something glints in the grass at the foot of the treeline.'],['Got Potion.']]};
+ return copy;
+}
 function beforeWorldBorderMetadata(metadata,chunks){
  const old=beforeWorldBorderChunks(chunks),byId=new Map(old.map(c=>[c.mapId,c]));
  const ids=new Set(manifest.addedChunks.map(c=>c.mapId));
- const copy=beforeShingleMetadata(metadata);
+ const copy=beforeShingleMetadata(beforeEarlyPlaytestTuning(metadata));
+ // These seven discrete locations were added after the world-border snapshot.
+ // Strip only those exact keys; all regional entries still participate in the
+ // historical hash, including every pre-existing meadow and Wetwoods record.
+ const currentRegionalIds=new Set(chunks.map(c=>c.mapId));
+ for(const room of ['DRIVE','GALLERY','PARLOUR','DINING','KITCHEN','STUDY','CHIMNEY']){
+  const id='ESTATE_'+room+'_MAP';
+  assert.equal(copy[id]?.id,id,'approved estate addition '+id);
+  assert.equal(copy[id].allowRandomEncounters,false);
+  assert.ok(!currentRegionalIds.has(id),'estate room remains outside regional topology');
+  delete copy[id];
+ }
+
  for(const id of ids)delete copy[id];
+ for(const c of chunks.filter(outsideNovember7Bounds))delete copy[c.mapId];
  const currentById=new Map(chunks.map(c=>[c.mapId,c]));
  for(const [id,c]of byId)if(copy[id]?.map){
   assert.deepEqual(copy[id].map,currentById.get(id).map,id+' metadata grid matches canonical grid');
@@ -38,4 +98,4 @@ function beforeWorldBorderMetadata(metadata,chunks){
  }
  return copy;
 }
-module.exports={beforeWorldBorderChunks,beforeWorldBorderMetadata};
+module.exports={beforeThreeChunkExpansion,beforeWorldBorderChunks,beforeWorldBorderMetadata};

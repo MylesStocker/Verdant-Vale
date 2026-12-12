@@ -311,6 +311,8 @@ function formatPartyBattleEvent(view) {
   if(!event)return 'Ready.';
   const members=[...view.party,...view.enemies],name=id=>members.find(m=>m.instanceId===id)?.name;
   const actor=name(event.actorId),target=name(event.targetId);
+  if(event.type==='ruins_action_check')return event.selected?'The creature changes its stance.':'The creature prepares to strike.';
+  if(event.type==='ruins_action')return event.role==='snuff'?`${actor} uses Snuff! A freezing gust puts out the torch.`:event.evaded?`${target} evades ${actor}’s Throw Bone!`:`${actor} uses Throw Bone! ${target} takes ${event.appliedDamage} piercing damage.`;
   if(event.type==='fen_effect')return event.messages.join(' ')||'The fen creatures settle.';
   if(event.type==='vital_strike')return event.evaded?`${target} evades ${actor}’s ${event.attackName}!`:
     event.attackName==='Pounce'?`${actor} uses Pounce! ${target} falls!`:`${actor} uses ${event.attackName}! ${target} takes ${event.appliedDamage} damage.`;
@@ -488,6 +490,7 @@ function drawPartyBattle(view) {
   if(!swallowed)layout.allies.forEach((position,slot)=>drawPartyCombatAlly(view.party[slot],position,
     layout.target?.side==='ally'&&layout.target.instanceId===position.instanceId));
   drawFenBattleEffects(view,layout);
+  drawRuinsEnemyAction(view,layout);
   partyBattleSwallowAnimation.draw(view);
   const deadline=view.enemies.find(e=>e.hp>0&&e.swallowAfterRounds);
   if(deadline&&!['victory','defeat','escape'].includes(view.phase)){
@@ -543,4 +546,48 @@ function drawFenBattleEffects(view,layout) {
     ctx.strokeStyle=event.messages.some(s=>s.includes('Chorus'))?'#b8e8cc':'#dcc080';ctx.lineWidth=3;
     ctx.beginPath();ctx.ellipse(x,y,12+pulse*20,7+pulse*12,0,0,Math.PI*2);ctx.stroke();
   }
+}
+
+// Presentation-only time, supplied by the update owner like Quickbloom. The
+// renderer never reads the exploration clock or advances its own animation.
+const partyBattleRuinsAnimation=(()=>{
+  let key=null,frame=0;
+  const keyFor=view=>{
+    const event=view?.playbackFrame?.currentEvent;
+    return event?.type==='ruins_action'?[view.label,view.playbackFrame.completedRounds,
+      view.frameIndex,event.actorId,event.role].join('|'):null;
+  };
+  const reset=()=>{key=null;frame=0;};
+  return Object.freeze({reset,
+    update(view,seconds){const next=keyFor(view);if(!next){reset();return;}
+      if(key!==next){key=next;frame=0;}
+      frame=(frame+presentationFrameDelta(seconds))%48;
+    },
+    frame(view){return key===keyFor(view)?frame:0;},
+  });
+})();
+
+// Small, deterministic, looping event effects. Playback owns the event; drawing
+// neither advances it nor changes HP, fuel or RNG. Uses existing pixel shapes.
+function drawRuinsEnemyAction(view,layout) {
+  const event=view.playbackFrame?.currentEvent;
+  if(event?.type!=='ruins_action')return;
+  const from=layout.enemies.find(p=>p.instanceId===event.actorId),to=layout.allies.find(p=>p.instanceId===event.targetId);
+  if(!from||!to)return;
+  const t=partyBattleRuinsAnimation.frame(view)/48,x=from.anchorX+(to.x-from.anchorX)*t,
+    y=from.anchorY+(to.anchorY-from.anchorY)*t-18;
+  ctx.save();
+  if(event.role==='throw_bone'){
+    ctx.translate(Math.round(x),Math.round(y-22*Math.sin(t*Math.PI)));ctx.rotate(t*Math.PI*4);
+    ctx.fillStyle='#c8c2a4';ctx.fillRect(-11,-2,22,4);
+    for(const dx of [-12,8]){ctx.fillRect(dx,-5,5,5);ctx.fillRect(dx,0,5,5);}
+  }else{
+    for(let i=0;i<7;i++){
+      const u=(t+i/10)%1,px=from.anchorX+(to.x-from.anchorX)*u,py=from.anchorY+(to.anchorY-from.anchorY)*u-22+Math.sin(u*10+i)*10;
+      ctx.fillStyle=i%2?'#7b91a3':'#a5b5be';ctx.fillRect(Math.round(px),Math.round(py),10,3);
+    }
+    if(t<.55){ctx.fillStyle='#edac47';ctx.fillRect(to.x-2,to.anchorY-32,4,10*(1-t));}
+    else {ctx.fillStyle='#69727b';ctx.fillRect(to.x-1,to.anchorY-37,3,5);ctx.fillRect(to.x+3,to.anchorY-43,3,4);}
+  }
+  ctx.restore();
 }

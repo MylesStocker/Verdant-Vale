@@ -4,7 +4,7 @@ const assert=require('assert/strict');
 const crypto=require('crypto');
 const fs=require('fs');
 const path=require('path');
-const {createContext}=require('../harness');
+const {createContext}=require('../fixtures/historical-combat-context');
 const {record}=require('./149-formation-battle-rendering.test');
 const ROOT=path.join(__dirname,'../..'),checks=[],test=(name,run)=>checks.push({name,run});
 const J=(g,s)=>JSON.parse(g.run('JSON.stringify('+s+')'));
@@ -86,7 +86,7 @@ test('historical HP, defeat dimming, Brace and departure remain instance-local i
     g.run(`var v=partyCombatLab.getView(),e=${change};window.__historyView=Object.freeze({...v,enemies:Object.freeze([e])});`);
     const before=snapshot(g),calls=draw(g,'__historyView');assert.equal(snapshot(g),before);assert.equal(g.run('layoutRng'),0);
     assert.equal(J(g,'partyBattleLayout(__historyView).enemies[0].composition'),'singleton');
-    if(g.run('__historyView.enemies[0].hp===9'))assert.ok(texts(calls).some(([s,x,y])=>s==='9 / 14'&&x===152&&y===33));
+    if(g.run('__historyView.enemies[0].hp===9'))assert.ok(texts(calls).some(([s,x,y])=>s==='9 / '+g.run('__historyView.enemies[0].maxHp')&&x===152&&y===33));
     if(g.run('__historyView.enemies[0].braced'))assert.ok(texts(calls).some(([s])=>s==='BRACE'));
     if(g.run('__historyView.enemies[0].hp===0'))assert.ok(calls.some(c=>c.style.globalAlpha===0.25));
     if(g.run('__historyView.enemies[0].unusual?.departed'))assert.ok(texts(calls).some(([s])=>s==='FLED'));

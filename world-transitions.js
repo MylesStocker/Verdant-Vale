@@ -280,6 +280,7 @@ function transitionToLocation(spec) {
   if (!inv.ok) { console.warn('transitionToLocation: invalid destination state — ' + inv.errors.join('; ')); return false; }
 
   // ── All validated. Mutate atomically. ──
+  const lightDepartureMapId=mapIdForRef(activeMap);
   applyLocationState(proposed);
   // Position through the ONE canonical authority (regional-position.js): a
   // regional destination commits the canonical world point and DERIVES
@@ -287,6 +288,7 @@ function transitionToLocation(spec) {
   // map/local and clears canonical. Callers never assign those separately.
   placeAtLocation(spec.mapId, spec.x, spec.y);
   player.facing = spec.facing;
+  carriedLight.leaveDarkArea(lightDepartureMapId,spec.mapId);
   if (spec.cooldown) combat.cooldown = ENCOUNTER_COOLDOWN;
   return true;
 }
@@ -881,8 +883,10 @@ function enterTownAt(townId, entryPoint) {
     console.warn('No town entry configured for:', townId, entryPoint);
     return;
   }
-  transitionToLocation({ mapId: mapIdForRef(entry.map), x: entry.x, y: entry.y, facing: entry.facing,
-    state: { inTown: true, currentTownId: townId, townBuilding: entry.townBuilding || null }, cooldown: true });
+  if(!transitionToLocation({ mapId: mapIdForRef(entry.map), x: entry.x, y: entry.y, facing: entry.facing,
+    state: { inTown: true, currentTownId: townId, townBuilding: entry.townBuilding || null }, cooldown: true }))return;
+  warp_town_visits |= ({drenwick:1,mornay:2}[townId]||0);
+  window.warp_town_visits=warp_town_visits;
   // Only Calwick and Drenwick host the established travelling-merchant cameo.
   // Mornay's permanent shops do not roll an additional visiting merchant.
   travellerPresent = (townId === 'calwick' || townId === 'drenwick') && Math.random() < 1 / 3;
@@ -1137,8 +1141,8 @@ function descendToSluice3() {
 }
 
 function ascendToSluice2() {
-  transitionToLocation({ mapId: 'SLUICE_LEVEL2_MAP', x: 12.5 * TILE, y: 9.5 * TILE, facing: 'up',
-    state: { inSluice: true, sluiceFloor: 2 }, cooldown: true }); // secret corridor above stairs
+  transitionToLocation({ mapId: 'SLUICE_LEVEL2_MAP', x: 12.5 * TILE, y: 11.5 * TILE, facing: 'down',
+    state: { inSluice: true, sluiceFloor: 2 }, cooldown: true }); // ordinary feature chamber below stairs; secret corridor stays hidden
 }
 
 // The Deep Works sealed room (SLUICE_SECRET_MAP) — reached by stepping onto

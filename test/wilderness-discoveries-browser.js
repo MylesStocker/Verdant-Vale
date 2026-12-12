@@ -103,10 +103,10 @@
    }
    menu.open=true;menu.screen='main';menu.itemCursor=groupItems().findIndex(g=>g.name==='Hauler’s Bangle');
    press('Enter');press('ArrowDown');check(partyFieldMenu.getView().selectedTargetId==='esla','select actual Esla target');
-   check(persistentParty.getMember('esla').equipment.accessory==='Fen Mask','preview retains mask');
+   check(persistentParty.getMember('esla').equipment.accessory==='Charcoal Veil','preview retains veil');
    capture('esla-bangle-tradeoff',scale);press('Enter');
    check(persistentParty.getMember('esla').equipment.accessory==='Hauler’s Bangle','equip chosen bangle');
-   check(stats.items.some(i=>i.name==='Fen Mask'),'old poison ward returns to inventory');menu.open=false;
+   check(stats.items.some(i=>i.name==='Charcoal Veil'),'old poison ward returns to inventory');menu.open=false;
   }
   const bounds=regionPixelBounds('overworld'),scale=4/32;
   canvas.width=Math.round(bounds.widthPx*scale);canvas.height=Math.round(bounds.heightPx*scale);

@@ -42,6 +42,7 @@ function interactDrenwickOffice() {
       if (dispatch_quest_started && !dispatch_delivered && hasLetter) {
         dialogue.name  = 'Officer Veth';
         dialogue.pages = [
+          ...drenwickObserverConcernPages('veth'),
           ['He notices the letter before you say anything.',
            '\u201cCalwick.\u201d',
            'He holds out his hand.'],
@@ -65,18 +66,16 @@ function interactDrenwickOffice() {
       }
       if (dispatch_delivered) {
         dialogue.name  = 'Officer Veth';
-        dialogue.pages = [
-          ['\u201cCalwick posting.\u201d',
-           '\u201cLetter\u2019s been logged.',
-           'Anything further?\u201d'],
-          ...veth.dialogue.slice(1),
-        ];
+        const pages=veth.dialogue;
+        const receipt=['“Your letter is received and logged. I am still waiting for word about our own people.”'];
+        setNpcDialoguePages({...veth,dialogue:[...pages,
+          ...(pages.some(page=>!Array.isArray(page))?[{speakerId:'veth',lines:receipt}]:[receipt])]});
         dialogue.open  = true;
         dialogue.page  = 0;
         return true;
       }
       dialogue.name  = veth.name;
-      dialogue.pages = veth.dialogue;
+      setNpcDialoguePages(veth);
       dialogue.open  = true;
       dialogue.page  = 0;
       return true;
@@ -89,7 +88,7 @@ function interactDrenwickOffice() {
     const sy = player.y - sable.y;
     if (Math.sqrt(sx * sx + sy * sy) < TALK_RADIUS) {
       dialogue.name  = sable.name;
-      dialogue.pages = sable.dialogue;
+      setNpcDialoguePages(sable);
       dialogue.open  = true;
       dialogue.page  = 0;
       return true;
@@ -107,12 +106,12 @@ function interactDrenwickOffice() {
     dialogue.page  = 0;
     return true;
   }
-  // Reference cabinet (west wall, col 2 rows 7-9) — holds the district's posted
+  // Reference desk (west side, cols 3-4 row 8) — holds the district's posted
   // guidance on how the IJC classifies dangerous creatures.
-  const rcx = player.x - 2.5 * TILE;
-  const rcy = player.y - 8.5 * TILE;
+  const rcx = player.x - (DRENWICK_REFERENCE_DESK.x + TILE);
+  const rcy = player.y - (DRENWICK_REFERENCE_DESK.y + TILE / 2);
   if (Math.sqrt(rcx * rcx + rcy * rcy) < TALK_RADIUS * 1.5) {
-    dialogue.name  = 'Reference Cabinet';
+    dialogue.name  = 'Reference Desk';
     dialogue.pages = [
       ['The Administrative Classification of Monsters',
        '“Monster” is an ordinary word, not a precise scholarly category.',
@@ -160,7 +159,7 @@ function interactDrenwickInn() {
             if (hasStatusEffect('muddied')) removeStatusEffect('muddied');
             if (hasStatusEffect('slither')) removeStatusEffect('slither');
             if (hasStatusEffect('cursed'))  removeStatusEffect('cursed');
-            day++;
+            advanceWorldDay();
             dialogue.name  = 'Innkeeper';
             dialogue.pages = [['You sleep soundly.', 'HP fully restored.']];
             dialogue.open  = true;

@@ -20,12 +20,13 @@ module.exports={name:'Carried light: real input distance, ownership, inventory, 
   floor(g);g.run(on);const paused=light(g);g.run("carriedLight.walked('DUNGEON_MAP',32)");assert.deepEqual(light(g),paused,'owner pause '+on);assert.equal(g.run("carriedLight.use('Torch')"),false);g.run(off);
  }
  floor(g);g.press('Escape');assert.equal(g.run('menu.open'),true);const paused=light(g);walk(g,['ArrowRight'],30);assert.deepEqual(light(g),paused);g.press('Escape');
- const warpBefore=light(g);g.run("debugWarpToDestination('dungeon:entrance')");walk(g,['ArrowDown'],3);assert.deepEqual(light(g),warpBefore,'normal floor conserves');floor(g);assert.deepEqual(light(g),warpBefore,'warp charges nothing');
+ const warpBefore=light(g);g.run("debugWarpToDestination('dungeon:entrance')");walk(g,['ArrowDown'],3);assert.deepEqual(light(g),{...warpBefore,lit:false},'normal floor conserves fuel and extinguishes');floor(g);assert.deepEqual(light(g),{...warpBefore,lit:false},'reentry cannot relight');assert.equal(g.run("carriedLight.use('Relight Torch')"),true);assert.equal(light(g).remainingFuel,warpBefore.remainingFuel-20);
  // Walk onto the ordinary stairs: only the small departure distance is charged,
  // not the distant entrance-hall landing. Then walk back down normally.
  floor(g,7,12);const departure=light(g).remainingFuel;walk(g,['ArrowDown'],9);
  assert.equal(g.run('mapIdForRef(activeMap)'),'DUNGEON_ENTRANCE_MAP');assert.equal(light(g).remainingFuel,departure-16/32);
  const away=light(g);walk(g,['ArrowUp'],10);assert.equal(g.run('mapIdForRef(activeMap)'),'DUNGEON_MAP');assert.equal(light(g).remainingFuel,away.remainingFuel,'entry approach is normal lighting');
+ assert.equal(light(g).lit,false);assert.equal(g.run("carriedLight.use('Relight Torch')"),true);
  floor(g);walk(g,['ArrowRight','ArrowDown'],1);const savedLight=light(g),savedBag=J(g,'stats.items');
  assert.equal(g.run('saveGame()'),true);const save=g.run("localStorage.getItem('verdantVale_save')");
  walk(g,['ArrowRight'],4);assert.equal(g.run('loadGame()'),true);dismiss(g);assert.deepEqual(light(g),savedLight);assert.deepEqual(J(g,'stats.items'),savedBag);
@@ -35,10 +36,10 @@ module.exports={name:'Carried light: real input distance, ownership, inventory, 
   assert.equal(g.run('loadGame()'),false);assert.equal(g.run('JSON.stringify({stats,party:persistentParty.serialize(),location:{map:mapIdForRef(activeMap),x:player.x,y:player.y},light:carriedLight.serialize()})'),snapshot,'atomic invalid light');
  }
  g.run(`var oldSave=JSON.parse(${JSON.stringify(save)});delete oldSave.carriedLight;localStorage.setItem('verdantVale_save',JSON.stringify(oldSave))`);
- assert.equal(g.run('loadGame()'),true);dismiss(g);assert.deepEqual(light(g),{source:null,remainingFuel:0});
+ assert.equal(g.run('loadGame()'),true);dismiss(g);assert.deepEqual(light(g),{source:null,remainingFuel:0,lit:false});
  floor(g);g.run("carriedLight.commitLoad({source:'torch',remainingFuel:50.0625});var lightWarnings=[];showWorldToast=s=>lightWarnings.push(s);");
  walk(g,['ArrowRight'],1);assert.equal(light(g).remainingFuel,50);walk(g,['ArrowRight'],2);assert.equal(J(g,'lightWarnings').length,1);
- g.run("carriedLight.commitLoad({source:'torch',remainingFuel:.0625})");walk(g,['ArrowRight'],1);assert.deepEqual(light(g),{source:null,remainingFuel:0});assert.equal(J(g,'lightWarnings').length,2);
+ g.run("carriedLight.commitLoad({source:'torch',remainingFuel:.0625})");walk(g,['ArrowRight'],1);assert.deepEqual(light(g),{source:null,remainingFuel:0,lit:false});assert.equal(J(g,'lightWarnings').length,2);
  const unlitX=g.run('player.x');walk(g,['ArrowRight'],3);assert.equal(g.run('player.x'),unlitX+6,'unlit movement');
  // Actual field input consumes one shared item and does not select a character.
  for(const pair of [false,true]){
@@ -53,7 +54,7 @@ module.exports={name:'Carried light: real input distance, ownership, inventory, 
  // A real Lab entry/exit may replace combat inventories but never the carried light.
  const lab=fresh();floor(lab);torch(lab);const held=light(lab);assert.ok(lab.run("partyCombatLab.enter('lely_esla_one')"));lab.run("carriedLight.walked('DUNGEON_MAP',320)");assert.deepEqual(light(lab),held);assert.equal(lab.run("carriedLight.use('Torch')"),false);assert.equal(lab.run('partyCombatLab.exit()'),true);assert.deepEqual(light(lab),held);
  lab.run("debugMenu.open=false;var lightStory=storyBattle.createContext({id:'torch_isolation',party:SERA_LIORA_OPENING_PROFILES.map(m=>({...m,statuses:[...m.statuses],equipment:{...m.equipment}})),inventory:[...SERA_LIORA_OPENING_INVENTORY]});storyBattle.begin(lightStory,{encounter:['enemy_marsh_wisp'],escape:'blocked',presentation:{label:'Light isolation'}});carriedLight.walked('DUNGEON_MAP',320)");assert.deepEqual(light(lab),held);assert.equal(lab.run("carriedLight.use('Torch')"),false);assert.equal(lab.run('storyBattle.discard(lightStory)'),true);assert.deepEqual(light(lab),held);
- lab.run('persistentParty.resetForNewGame()');assert.deepEqual(light(lab),{source:null,remainingFuel:0});
+ lab.run('persistentParty.resetForNewGame()');assert.deepEqual(light(lab),{source:null,remainingFuel:0,lit:false});
  // Renderer receives the actual screen point, covers the world, keeps RNG/state pure.
  floor(g);g.run("var gradients=[];ctx.createRadialGradient=(...args)=>{gradients.push(args);return {addColorStop(){}}};");
  const stable=g.run('JSON.stringify({stats,party:persistentParty.serialize(),light:carriedLight.serialize(),player})');
@@ -61,5 +62,5 @@ module.exports={name:'Carried light: real input distance, ownership, inventory, 
  assert.equal(g.run('JSON.stringify({stats,party:persistentParty.serialize(),light:carriedLight.serialize(),player})'),stable);
  assert.ok(J(g,'gradients').some(v=>v[0]===g.run('player.x')&&v[1]===g.run('player.y')-12&&v[5]===48));
  g.run("gradients=[];carriedLight.drawOverlay({x:91,y:117})");assert.deepEqual(J(g,'gradients[0]'),[91,105,31.200000000000003,91,105,48]);
- assert.equal(g.run("storyCheckpointLab.apply('mq5_mornay_report_ready')"),true);assert.deepEqual(light(g),{source:null,remainingFuel:0});
+ assert.equal(g.run("storyCheckpointLab.apply('mq5_mornay_report_ready')"),true);assert.deepEqual(light(g),{source:null,remainingFuel:0,lit:false});
 }};

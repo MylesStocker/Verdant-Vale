@@ -46,7 +46,14 @@ function item(g,id,slot=0){command(g,'item');let i=0;while(view(g).selectedItemI
 const HIT=[.5,.99,.99];
 function resolve(g,body,{targets=[],initiative='enemies'}={}){
   const v=view(g),living=v.party.filter(m=>m.hp>0).length+v.enemies.filter(m=>m.hp>0).length;
-  const orderRoll=initiative==='enemies'?.999999:0,tape=[...targets,...Array(living-1).fill(orderRoll),...body];
+  // Decline Snuff explicitly so these traces continue to test landed-hit riders.
+  const prefix=[],targetTape=[...targets];
+  for(const e of v.enemies.filter(m=>m.hp>0)){
+    if(e.id==='enemy_shade_wraith')prefix.push(.99);
+    if(v.party.filter(m=>m.hp>0).length>1)prefix.push(targetTape.shift());
+  }
+  assert.equal(targetTape.length,0);
+  const orderRoll=initiative==='enemies'?.999999:0,tape=[...prefix,...Array(living-1).fill(orderRoll),...body];
   g.run('var tape='+JSON.stringify(tape)+',used=[];Math.random=()=>{calls++;if(used.length===tape.length)throw Error("RNG tape exhausted");const x=tape[used.length];used.push(x);return x};');
   input(g,'confirm');assert.deepEqual(J(g,'used'),tape);g.run('Math.random=()=>{calls++;throw Error("unexpected RNG")};');
   const result=J(g,'__specialResult');frozen(g.run('__specialResult'));return result;
@@ -92,7 +99,7 @@ test('Slither is exact-member, independently sampled, non-stacking and committed
   for(const [id,chance]of [['enemy_shade_wraith',.25],['enemy_corpse_slug',.30]]){
     const g=fresh(1);g.run('stats.hp=stats.maxHp=200');enter(g,[id]);draft(g);
     const r=resolve(g,[...HIT,0,.55,...HIT]);
-    assert.equal(g.run('used.length'),9,id);assert.equal(r.events.find(e=>e.type==='enemy_effect_check').chance,chance,id);
+    assert.equal(g.run('used.length'),id==='enemy_shade_wraith'?10:9,id);assert.equal(r.events.find(e=>e.type==='enemy_effect_check').chance,chance,id);
     const status=r.events.find(e=>e.type==='enemy_status');assert.equal(status.status,'slither');assert.equal(status.slither.speedAfter,12);
     assert.deepEqual(r.after.party[0].statuses,['slither']);assert.equal(r.after.effects[0].slither.source,'inflicted');
     assert.equal(r.initiative.length,1);ack(g);draft(g);const next=resolve(g,[.20,...HIT,...HIT],{initiative:'allies'});
@@ -232,10 +239,10 @@ test('escape writes completed HP/status state, defeat recovers members, and tran
   assert.equal(view(defeated).phase,'defeat');finish(defeated);const p=J(defeated,'persistentParty.getView()');assert.ok(p.members.every(m=>m.hp===m.maxHp));assert.equal(defeated.run('day'),day+1);assert.equal(defeated.run('combat.enemies.length'),0);
 });
 
-test('geographic routing accepts the seven mechanics only after recruitment and preserves selection RNG',()=>{
+test('geographic routing preserves selection RNG and supports solo Wraith Snuff',()=>{
   for(const id of Object.keys(TARGETS))for(const count of [1,2]){
     const g=fresh(count);g.run('currentEncounterPool=()=>[ENEMY_TEMPLATE_REGISTRY['+JSON.stringify(id)+']];var selected=[];Math.random=()=>{selected.push(.5);return .5};startCombat()');
-    assert.equal(g.run('selected.length'),2,id);assert.equal(g.run('canonicalPartyCombat.isActive()'),count===2,id);assert.equal(g.run('combat.active'),count===1,id);
+    assert.equal(g.run('selected.length'),2,id);const shared=count===2||id==='enemy_shade_wraith';assert.equal(g.run('canonicalPartyCombat.isActive()'),shared,id);assert.equal(g.run('combat.active'),!shared,id);
   }
   const g=fresh();
   // Every pool except the two Eastern Fens Mornay weighted-formation pools is

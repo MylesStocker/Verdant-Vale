@@ -4,7 +4,7 @@ const assert=require('assert/strict');
 const fs=require('fs');
 const path=require('path');
 const {execFileSync}=require('child_process');
-const {createContext}=require('../harness');
+const {createContext}=require('../fixtures/historical-combat-context');
 const ROOT=path.join(__dirname,'../..');
 const API='formationSessionController';
 const HIT=[0.5,0.99,0.99];
@@ -320,7 +320,7 @@ test('controller callers are limited to the gated input and explicit developer l
     assert.equal((source.match(/\binitializeFormationState\b/g)||[]).length,file==='combat.js'?2:['formation-lab.js','party-combat-lab.js','gallery-receiver.js'].includes(file)?1:0,file);
   }
   const source=fs.readFileSync(path.join(ROOT,'combat.js'),'utf8');
-  const entry=source.slice(source.indexOf('function validateFormationEntry()'),source.indexOf('function validateFormationBasicAttackState('));
+  const entry=source.slice(source.indexOf('function validateFormationEntry('),source.indexOf('function validateFormationBasicAttackState('));
   assert.match(entry,/formationSessionController\.getView\(\) !== null/);
   assert.doesNotMatch(entry,/formationSessionController\.(?!getView)[a-zA-Z]+\(/);
   assert.match(source,/combatMode = null;\s*formationSessionController\.clearAfterCombatCleanup\(\);/);

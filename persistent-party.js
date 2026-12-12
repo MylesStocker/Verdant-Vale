@@ -13,8 +13,8 @@ const PERSISTENT_CHARACTER_DEFINITIONS = Object.freeze({
 const persistentParty = (() => {
   const bridge=combatPlayerState.claimPersistentBridge();
   const slots=['weapon','armor','shield','accessory'];
-  const eslaRecruitmentEquipment=Object.freeze({weapon:'Dragon Blade',armor:'Shadow Cloak',
-    shield:'Mithril Shield',accessory:'Fen Mask'});
+  const eslaRecruitmentEquipment=Object.freeze({weapon:'Reed Sabre',armor:'Waxed Field Coat',
+    shield:'Willow Buckler',accessory:'Charcoal Veil'});
   const scalarKeys=['hp','maxHp','atk','def','spd','level','xp'];
   // Read compatibility for saves from the brief permanent-tonic build.
   // New tonics never write permanent bonuses.
@@ -175,11 +175,11 @@ const persistentParty = (() => {
     const effective={atk:effectiveAtk(equipped),def:effectiveDef(equipped,m.statuses,0),
       spd:effectiveSpd(equipped,m.statuses,m.slitherSpeed)};
     if(!Object.values(effective).every(safe))fail();
-    const levelFloor=m.level===1?0:XP_THRESHOLDS[m.level-1];
+    const levelFloor=XP_THRESHOLDS[m.level-1];
     const nextLevelXp=m.level<MAX_LEVEL?XP_THRESHOLDS[m.level]:null;
     const progression=nextLevelXp===null
       ? {nextLevelXp:null,progress:null,required:null}
-      : {nextLevelXp,progress:Math.max(0,m.xp-levelFloor),required:nextLevelXp-levelFloor};
+      : {nextLevelXp,progress:Math.max(0,Math.min(m.xp,nextLevelXp)-levelFloor),required:nextLevelXp-levelFloor};
     return {...m,effective,progression};
   };
   const fieldTargets = id => {
@@ -393,7 +393,7 @@ const persistentParty = (() => {
       const r=overnightRests.get(token);overnightRests.delete(token);
       // All numbers, owners and writable Lely fields have been checked. Consume
       // the private receipt before writing so an unexpected host fault cannot retry.
-      stats.hp=stats.maxHp;statusEffects=r.statuses;characters=r.next;day=r.day+1;revision++;
+      stats.hp=stats.maxHp;statusEffects=r.statuses;characters=r.next;advanceWorldDay();revision++;
       return snapshot();
     },
     recover(){

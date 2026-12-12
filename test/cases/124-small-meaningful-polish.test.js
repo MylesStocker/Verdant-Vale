@@ -18,6 +18,9 @@ module.exports = {
 
     // 1. Merta names the dish, heals exactly 5 HP (capped), and reports it.
     g.run("stats.hp=10;stats.maxHp=20;statusEffects=[];choice.open=false;dialogue.open=false;SIMPLE_NPCS.find(function(n){return n.id==='merta';}).action();");
+    assert.equal(g.run('dialogue.open'),true,'Merta speaks before offering soup');
+    assert.equal(g.run('choice.open'),false);
+    g.press('Enter');
     assert.match(g.run('choice.options[0]'), /Sour Mushroom Soup/);
     g.run('choice.callbacks[0]();');
     assert.equal(g.run('stats.hp'), 15);

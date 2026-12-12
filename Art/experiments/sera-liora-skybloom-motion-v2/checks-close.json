@@ -1,0 +1,68 @@
+{
+  "mode": "close",
+  "renderer": {
+    "renderer": "webgl inverse displacement",
+    "sourceWidth": 1672,
+    "sourceHeight": 941,
+    "periodSeconds": 3,
+    "note": "Interior fabric and hair motion only; silhouettes and faces are pinned."
+  },
+  "frames": 72,
+  "fps": 24,
+  "checks": "Protected anchors unchanged; torso/hair actually move; disabled motion static; all 72 reverse-order renders deterministic",
+  "samples": [
+    {
+      "frame": 18,
+      "protectedChangedPixels": {
+        "seraFace": 0,
+        "lioraFace": 0,
+        "linkedHands": 0,
+        "railHand": 0,
+        "architecture": 0,
+        "feet": 0
+      },
+      "torsoChangedPixels": 1993,
+      "hairChangedPixels": 1052
+    },
+    {
+      "frame": 36,
+      "protectedChangedPixels": {
+        "seraFace": 0,
+        "lioraFace": 0,
+        "linkedHands": 0,
+        "railHand": 0,
+        "architecture": 0,
+        "feet": 0
+      },
+      "torsoChangedPixels": 1480,
+      "hairChangedPixels": 1135
+    },
+    {
+      "frame": 54,
+      "protectedChangedPixels": {
+        "seraFace": 0,
+        "lioraFace": 0,
+        "linkedHands": 0,
+        "railHand": 0,
+        "architecture": 0,
+        "feet": 0
+      },
+      "torsoChangedPixels": 2064,
+      "hairChangedPixels": 1119
+    },
+    {
+      "frame": 71,
+      "protectedChangedPixels": {
+        "seraFace": 0,
+        "lioraFace": 0,
+        "linkedHands": 0,
+        "railHand": 0,
+        "architecture": 0,
+        "feet": 0
+      },
+      "torsoChangedPixels": 317,
+      "hairChangedPixels": 446
+    }
+  ],
+  "distinctCharacterOnlyFrames": 72
+}

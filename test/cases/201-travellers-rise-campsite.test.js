@@ -42,8 +42,8 @@ test('one local 16x15 map, one-tile entrance, safe paired fixed placements and n
  for(const id of ['TRAVELLERS_RISE_CAMP_MAP','EASTERN_FENS_TRAVELLERS_RISE_MAP']){
   assert.equal(g.run(`MAP_METADATA.${id}.allowRandomEncounters`),false);
  }
- assert.equal(g.run('Object.keys(MAP_CATALOG).length'),1509);
- assert.equal(g.run('Object.keys(REGIONAL_CHUNK_CATALOG).length'),1230);
+ assert.equal(g.run('Object.keys(MAP_CATALOG).length'),1978);
+ assert.equal(g.run('Object.keys(REGIONAL_CHUNK_CATALOG).length'),1692);
  assert.ok(map[0].every(t=>t===3)&&map[14].every(t=>t===3));assert.ok(map.every(row=>row[0]===3&&row[15]===3));
  const fixture=require('../fixtures/regional-grid-fingerprints');
  for(const [id,hash]of Object.entries(fixture.fingerprints))assert.equal(crypto.createHash('sha256').update(g.run(`JSON.stringify(mapRefForId('${id}'))`)).digest('hex'),hash);
@@ -242,7 +242,7 @@ test('visual repagination preserves every Esla speaker page and stale regional p
  while(g.run('dialogue.open')){
   assert.ok(guard++<40);g.run('paint=[];drawDialogue()');
   const presentation=J(g,'dialoguePagePresentation()'),paint=J(g,'paint').filter(p=>p.type==='text');
-  assert.ok(paint.some(p=>p.style.fillStyle===(presentation.speakerId==='esla'?'#a8e89c':'#ccd8cc')));
+  assert.ok(paint.some(p=>p.style.fillStyle===(presentation.speakerId===null?'#92999f':presentation.speakerId==='esla'?'#a8e89c':'#ccd8cc')));
   if(presentation.speakerId==='esla')green++;else ordinary++;
   g.press('Enter');
  }

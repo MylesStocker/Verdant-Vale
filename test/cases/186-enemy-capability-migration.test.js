@@ -116,7 +116,7 @@ test('all 94 deterministic metadata records are closed, deeply frozen and capabi
   }
   assert.deepEqual(J(g,'Array.from(ENEMY_GENERIC_SPRITE_IDS)'),['enemy_takomo']);
   assert.equal(g.run('Object.hasOwn(ENEMY_SPRITE_DISPATCH,"enemy_takomo")'),false);
-  assert.deepEqual(J(g,'CANONICAL_ENEMY_CAPABILITIES'),['fen_tactics','basic_attack','standard_observe','standard_rewards','boss_escape_lock','brace',
+  assert.deepEqual(J(g,'CANONICAL_ENEMY_CAPABILITIES'),['ruins_action','fen_tactics','basic_attack','standard_observe','standard_rewards','boss_escape_lock','brace',
     'curse_on_hit','void_shard_burst','acid_corrosion','split_followup','regeneration','vital_strikes','swallow_deadline','melee_armor','counterattack',
     'poison_on_hit','mire_toad_reagent_observation','slither_on_hit','poison_spell','dazzle_on_hit','steal_and_flee',
     'observe_run_lock','guaranteed_drop','generated_stats','warden_lifecycle','persistent_hp_lifecycle','rainfish_chain',

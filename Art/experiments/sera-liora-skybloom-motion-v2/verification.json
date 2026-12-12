@@ -1,0 +1,51 @@
+{
+  "preservedFiles": 1667,
+  "trackedFilesChanged": 0,
+  "source": "approved photographic wide.png, unchanged",
+  "videos": {
+    "character-close.mp4": {
+      "frames": 72,
+      "fps": 24,
+      "seconds": 3,
+      "size": [
+        1280,
+        720
+      ],
+      "camera": false,
+      "seeds": false
+    },
+    "character-wide.mp4": {
+      "frames": 72,
+      "fps": 24,
+      "seconds": 3,
+      "size": [
+        1280,
+        720
+      ],
+      "camera": true,
+      "seeds": true
+    }
+  },
+  "validation": "Native decoder checked timestamps, decoded frame count, duration, dimensions for both videos; Chrome pixel checks and controller tests passed.",
+  "manualRealtimeReview": false,
+  "sha256": {
+    "preview.html": "b84568077a2df325ac77ed38f044346b93da85cc136937eeff4be9f61d6be433",
+    "encode.swift": "7b39a1df2c3dacc88883d828fb3129f4f75c70513cf8728468a1b02598294a88",
+    "character-wide-review-36.png": "7b0bfd53a4d6d2558486b2af202d3397e010865929c126f04851edae4f00f94f",
+    "checks-close.json": "d11c9c871b2f4190513c284554fe59158944049fa2e15b877df87176d601f859",
+    "character-close-review-0.png": "fa8f44856a785166f9a3bebb70514913021f372a88bafc0b029445736aee7b1d",
+    "character-close-review-71.png": "8b843e6e2db8f6a49d2b6cf33637c11e6cc9942fa9a97d2d5c695dcb4cc0cbb0",
+    "character-motion.js": "f2884bdf3e0f5428384f4a988ede7a63af73352e3552c6fa379a89a46d63250e",
+    "character-wide-review-0.png": "cb44fd1c044f58f2598cefe4a2c6bc5ce7acb7ef6b28a0c1938636321e3119d6",
+    "verify-controls.js": "7796d4954e5c436db6a2fb46dcafd9c4e5cbfd57a8685f190e541bcfdb4c69c3",
+    "README.md": "9551d947ad0ce98cf31cc9b6f40da1c97646ed5f53224bd6402177f7a63e50aa",
+    "character-close.mp4": "88d072228936094f84c8ae691cf0f639346559deed420a99420d1999d9cd782c",
+    "export-frames.js": "d2f39194edb3d547615835da6caff7ba5e037d68afd3c1edc4b69a3855959c72",
+    "checks-wide.json": "91341132c70338d5b7f3f116eda26bb3228fde4d75083e614a33a44ae42b9981",
+    "approved-wide.png": "e0182847bb29fcdba465c541b4995f26906922ed45578a0ee25bcd8321af0e33",
+    "motion.js": "ec181d3bbd91b04fe92c4d3a7f106ae85b265d3cea57754628a9acfdffd47404",
+    "character-close-review-36.png": "c97b751a5d118102905614279a7b73d5ccf9e9e2bfcaba564453f884a563475e",
+    "character-wide.mp4": "f22f9cd641fc2762046f3031cd1b3600d8dfca3bb9f5a3ceae57cb5e2e432b4f",
+    "character-wide-review-71.png": "7508c841eb73465eebf89b72c265f552317192b393ae0fef888c1a21c81ee688"
+  }
+}

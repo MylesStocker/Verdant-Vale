@@ -124,7 +124,7 @@ const struckEntry=(()=>{
   else if(struck_entry_stage===4)body='Heddra and Belric reached Mornay safely. Delivered the original tally and toy boat; restored Corvin’s father’s name. Corvin can now countersign Renn’s correction. Filing it remains your choice.';
   else if(struck_entry_stage===3)body='Heddra is at Wold’s Gate Inn; Belric is at Mornay Infirmary. Bring the tally and carved boat to Corvin at Calwick (office on workdays, inn on Dayoff). If he has not asked about his father yet, speak to him at the inn on Dayoff.';
   else if(struck_entry_stage===2)body=(struck_entry_wins&15)===15?'The reed cut and crossing are clear. Return to Heddra in the eastern cottage to move both survivors to safety.':'Clear the western reed cut and the footbridge, then return to Heddra in the eastern cottage. The abandoned landing is optional.';
-  else body='Find Sedge Hollow at the footpath sign on the Great Fen’s eastern Gravel Spur (north of North Fen). Heddra moved there after cooking for Drenwick’s canal crews, taking their saved papers. Clear the fen approach and the eastern cottage lane; find Heddra and Belric. Iswen mends nets on Mornay’s Middle Lower West waterfront.';
+  else body='Go to Sedge Hollow and talk to Heddra. Iswen is on Mornay’s lower western waterfront.';
   return {title:'The Struck Entry — Sedge Hollow',body};
  }
  return Object.freeze({interact,corvin,oldOffice,inspect,tryDoor,note,invariantErrors,

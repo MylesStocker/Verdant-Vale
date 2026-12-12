@@ -40,7 +40,10 @@ function finishVictory(g){
  completeEnding(g);const wake=J(g,'dialogue.pages');stale();g.frames(50);assert.deepEqual(J(g,'dialogue.pages'),wake);assert.equal(g.run('seraLioraGuestRoomWalk.completionCount'),1);return stale;
 }
 function spellVictory(g,reverse=false){technique(g,'null',reverse?1:0);technique(g,'rainbow',reverse?0:1);const r=commit(g);assert.equal(r.outcome,'victory');playback(g);return r;}
-function fullRoute(g,story=false){if(story)g.run("transitionToLocation({mapId:'DREAM_MAP',x:240,y:240,facing:'down'});startSeraLioraCutaway(true);");else assert.equal(g.run('debugPlaySeraLioraCutaway()'),true);g.press(' ');g.frames(18);g.press(' ');g.frames(40);let n=0;while(g.run('seraLioraCutscene.beat')<21){assert.ok(n++<40);g.press(' ');}g.press(' ');
+function fullRoute(g,story=false){if(story)g.run("transitionToLocation({mapId:'DREAM_MAP',x:240,y:240,facing:'down'});startSeraLioraCutaway(true);");else assert.equal(g.run('debugPlaySeraLioraCutaway()'),true);
+ walkToBreakfast(g);
+}
+function walkToBreakfast(g){g.press(' ');g.frames(18);g.press(' ');g.frames(40);let n=0;while(g.run('seraLioraCutscene.beat')<21){assert.ok(n++<40);g.press(' ');}g.press(' ');
  for(const [key,frames]of [['s',30],['a',130],['w',120],['a',60]]){g.hold(key);g.frames(frames);g.release(key);}g.press('a');g.press('Enter');assert.equal(g.run('seraLioraCutscene.phase'),'courtyard_free');g.hold('s');g.frames(20);g.release('s');g.hold('d');g.frames(110);g.release('d');
  n=0;while(!g.run('seraLioraBreakfastBattle.isActive()')&&n++<2000){if(g.run('dialogue.open'))g.press('Enter');else if(g.run("seraLioraCutscene.phase==='breakfast_free'")){g.hold('d');g.frames(45);g.release('d');}else g.frames(1);}assert.ok(n<2000);g.frames(40);assert.equal(controller(g).stage,'battle');}
 function frozen(v){if(v&&typeof v==='object'){assert.ok(Object.isFrozen(v));for(const d of Object.values(Object.getOwnPropertyDescriptors(v))){assert.ok(Object.hasOwn(d,'value'));frozen(d.value);}}}
@@ -48,6 +51,56 @@ function frozen(v){if(v&&typeof v==='object'){assert.ok(Object.isFrozen(v));for(
 test('actual keyboard bedroom/courtyard route preserves both battles and naturally returns after breakfast',()=>{
  const g=fresh(),before=resources(g);fullRoute(g);const v=view(g);assert.equal(v.commandSet,'standard');assert.deepEqual(v.party.map(m=>[m.characterId,m.hp]),[['sera',220],['liora',290]]);assert.deepEqual(v.enemies.map(e=>e.id),['enemy_buzzy_beetle','enemy_buzzy_beetle']);assert.notEqual(v.enemies[0].instanceId,v.enemies[1].instanceId);assert.equal(g.run('canonicalPartyCombat.isActive()||partyCombatLab.isActive()'),false);frozen(g.run('seraLioraBreakfastBattle.getView()'));
  spellVictory(g);finishVictory(g);assert.equal(resources(g),before);refs(g);assert.equal(g.run('sera_liora_opening_complete'),false,'preview remains progression-neutral');
+});
+
+function finishSoloFight(g, outcome) {
+ g.run("resetLocationState();placeAtLocation('MAP',240,304);stats.atk=100;stats.spd=100;Math.random=()=>0.5;");
+ assert.equal(g.run('saveGame()'),true);
+ g.run('startCombat()');
+ g.frames(20);
+ if(outcome==='escape')g.press('ArrowLeft'); // Run wraps left from Attack.
+ for(let n=0;g.run('combat.active');n++){
+  assert.ok(n<30,'solo outcome is acknowledged through ordinary input');
+  g.press('Enter');
+ }
+ assert.equal(g.run('completedSingleVictoryReceipt !== null'),true);
+ assert.equal(g.run('completedSingleVictoryReceipt.escape === true'),outcome==='escape');
+}
+for(const outcome of ['victory','escape'])test('normal chamber route enters breakfast after an acknowledged solo '+outcome,()=>{
+ const g=fresh();
+ finishSoloFight(g,outcome);
+ const receipt=g.run('completedSingleVictoryReceipt');
+ assert.throws(()=>g.run("storyBattle.createContext({id:'unowned',party:SERA_LIORA_OPENING_PROFILES,inventory:[]})"));
+ assert.equal(g.run('completedSingleVictoryReceipt'),receipt,'unowned caller cannot consume the receipt');
+ const canonical=()=>g.run("JSON.stringify([stats,statusEffects,persistentParty.serialize(),localStorage.getItem('verdantVale_save')])");
+ const before=canonical();
+ g.run('window.basin_chamber_seen=true;window.basin_chamber_exits=1;reservoir_report_filed=true;enterBasinChamber()');
+ g.hold('ArrowDown');g.frames(18);g.release('ArrowDown');
+ assert.equal(g.run('activeMap===DREAM_MAP'),true,'second chamber exit starts the dream');
+ for(let n=0;!g.run('seraLioraCutscene.active');n++){
+  assert.ok(n<20);g.press('Enter');
+ }
+ assert.equal(g.run('seraLioraCutscene.storyEntry'),true);
+ walkToBreakfast(g);
+ assert.deepEqual(view(g).enemies.map(e=>e.id),['enemy_buzzy_beetle','enemy_buzzy_beetle']);
+ assert.equal(g.run('completedSingleVictoryReceipt'),null);
+ spellVictory(g);finishVictory(g);
+ assert.equal(canonical(),before,'story victory preserves the original spoils, party and stored save');
+ assert.equal(g.run('sera_liora_opening_complete && activeMap===DRENWICK_INFIRMARY_MAP'),true);
+});
+
+test('breakfast rejects a mismatched solo outcome without consuming the receipt',()=>{
+ const g=fresh();
+ finishSoloFight(g,'victory');
+ const receipt=g.run('completedSingleVictoryReceipt'),sequence=g.run('combatEnemyInstanceSequence');
+ g.run("combat.message='unexpected terminal message'");
+ assert.equal(g.run('seraLioraBreakfastBattle.preview()'),true);
+ g.frames(40);
+ assert.equal(controller(g).stage,'fault');
+ assert.match(controller(g).failure,/not safely finalized/);
+ assert.equal(g.run('completedSingleVictoryReceipt'),receipt);
+ assert.equal(g.run('combatEnemyInstanceSequence'),sequence);
+ assert.equal(g.run('storyBattle.hasContext()'),false);
 });
 
 test('authored beetle bounds require two landed noncritical attacks throughout variance and allow earlier critical kills',()=>{

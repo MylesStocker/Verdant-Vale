@@ -35,7 +35,7 @@ test('legacy, Supervisor, Esla and narration pages select their own style withou
  assert.equal(paint.find(row=>row.text==='Esla').fill,'#8ac8d8');
  g.run(`setSpeakerDialoguePages([{speakerId:'supervisor',lines:['Default words']},{speakerId:null,lines:['Narration words']}]);dialogue.open=true;dialogue.page=0`);
  paint=drawText(g);assert.equal(paint.find(row=>row.text==='Default words').fill,'#ccd8cc');
- g.run('dialogue.page=1');paint=drawText(g);assert.equal(paint.find(row=>row.text==='Narration words').fill,'#ccd8cc');
+ g.run('dialogue.page=1');paint=drawText(g);assert.equal(paint.find(row=>row.text==='Narration words').fill,'#92999f');
  assert.equal(paint.some(row=>row.text==='Esla'),false);
  g.run(`openDialogue('Other',[['Later words']]);dialogue.open=true`);paint=drawText(g);
  assert.equal(paint.find(row=>row.text==='Later words').fill,'#ccd8cc');
@@ -69,8 +69,9 @@ test('the real Supervisor interaction alternates explicit styles and preserves a
  assert.ok(all.some(page=>page.speakerId===null));
  for(const page of all){g.run(`setSpeakerDialoguePages([${JSON.stringify(page)}]);dialogue.open=true;dialogue.page=0`);const p=drawText(g),body=p.filter(row=>row.y>=410&&row.y<=454);
   assert.ok(body.length>0);
-  assert.equal(body[0].fill,page.speakerId==='esla'?'#a8e89c':'#ccd8cc');
-  if(page.speakerId!=='esla')assert.ok(body.every(row=>row.fill==='#ccd8cc'));}
+  assert.equal(body[0].fill,page.speakerId===null?'#92999f':page.speakerId==='esla'?'#a8e89c':'#ccd8cc');
+  if(page.speakerId===null)assert.ok(body.every(row=>row.fill==='#92999f'));
+  if(page.speakerId!==null&&page.speakerId!=='esla')assert.ok(body.every(row=>['#ccd8cc','#92999f'].includes(row.fill)));}
  const text=all.flatMap(page=>page.lines).join(' ');
  assert.match(text,/I don’t know what happened to Dreyfuss, but I’m not going to let it happen to anyone in this office\./);
  assert.doesNotMatch(text,/I know what happened to Dreyfuss|Sending Lely alone would be irresponsible/);

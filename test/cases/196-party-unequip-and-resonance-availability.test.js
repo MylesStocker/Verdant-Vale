@@ -33,7 +33,7 @@ function draftLelyObserve(g){
 
 test('multi-member menu replaces Equipment with Unequip while the solo recording remains exact',()=>{
  const solo=createContext();solo.run('dialogue.open=false;menu.open=true;tick=32');record(solo);solo.run('paint=[];ctx.save();drawMenu();ctx.restore()');
- assert.equal(crypto.createHash('sha256').update(solo.run('JSON.stringify(paint)')).digest('hex'),'e09438d26b5b642e61e42ae8f6cce4b761c0a8f0128f33880ddd32a35712be4d');
+ assert.equal(crypto.createHash('sha256').update(solo.run('JSON.stringify(paint)')).digest('hex'),'a60c3616e74f34800ff6e470ef209629547a7a69f1c8b326e77b6c78f5ac77d0');
  const g=fresh();open(g);record(g);g.run('paint=[];drawMenu()');const labels=J(g,'paint.filter(c=>c.type==="text").map(c=>c.args[0])');
  assert.ok(labels.includes('[ Unequip ]'));assert.equal(labels.includes('[ Equipment ]'),false);extra(g,2);assert.equal(g.run('menu.screen'),'partyUnequip');
  assert.deepEqual(J(g,'partyFieldMenu.getView().unequipSlots.map(s=>[s.id,s.label,s.enabled])'),[
@@ -41,8 +41,8 @@ test('multi-member menu replaces Equipment with Unequip while the solo recording
 });
 
 test('all four Esla slots unequip independently, refresh stats, and return exactly one shared copy',()=>{
- const g=fresh();open(g);g.press('ArrowRight');extra(g,2);const before=J(g,'persistentParty.getFieldView().members');
- const ids=['Dragon Blade','Shadow Cloak','Mithril Shield','Fen Mask'];
+ const g=fresh();open(g);g.press('r');extra(g,2);const before=J(g,'persistentParty.getFieldView().members');
+ const ids=['Reed Sabre','Waxed Field Coat','Willow Buckler','Charcoal Veil'];
  for(let i=0;i<4;i++){
   const count=g.run('stats.items.filter(item=>item.name==='+JSON.stringify(ids[i])+').length');g.press('Enter');
   assert.equal(g.run('persistentParty.getFieldView().members[1].equipment.'+['weapon','armor','shield','accessory'][i]),null);
@@ -59,13 +59,13 @@ test('Lely and Esla ownership, Fallen access, cancel and malformed-state rejecti
  open(g);extra(g,2);const beforeEsla=J(g,'persistentParty.getFieldView().members[1]');g.press('Enter');
  assert.equal(g.run('stats.weapon'),null);assert.deepEqual(J(g,'persistentParty.getFieldView().members[1]'),beforeEsla);assert.equal(g.run('stats.hp'),0);
  g.press('b');assert.equal(g.run('menu.screen'),'main');assert.equal(g.run('partyFieldMenu.getView().selectedId'),'lely');
- g.press('ArrowRight');extra(g,2);const cancelled=gameplay(g);g.press('b');assert.equal(gameplay(g),cancelled);
+ g.press('r');extra(g,2);const cancelled=gameplay(g);g.press('b');assert.equal(gameplay(g),cancelled);
  const stable=snapshot(g);assert.throws(()=>g.run(`persistentParty.unequipFieldEquipment('esla','missing')`));assert.equal(snapshot(g),stable);
  g.run(`stats.weapon={name:'Iron Sword'}`);const malformed=snapshot(g);assert.throws(()=>g.run(`persistentParty.unequipFieldEquipment('esla','weapon')`));assert.equal(snapshot(g),malformed);
 });
 
 test('equipment items still install through explicit Items targeting and save/load preserves exchanges',()=>{
- const g=fresh();g.run(`stats.items=[createItem('Iron Sword')]`);open(g);g.press('ArrowRight');
+ const g=fresh();g.run(`stats.items=[createItem('Iron Sword')]`);open(g);g.press('r');
  g.run(`menu.itemCursor=groupItems().findIndex(row=>row.name==='Iron Sword')`);g.press('Enter');assert.equal(g.run('menu.screen'),'partyTarget');
  assert.equal(g.run('partyFieldMenu.getView().selectedTargetId'),'lely');g.press('ArrowDown');g.press('Enter');assert.equal(g.run('persistentParty.getMember("esla").equipment.weapon'),'Iron Sword');
  extra(g,2);g.press('Enter');assert.equal(g.run('persistentParty.getMember("esla").equipment.weapon'),null);g.press('b');g.press('Escape');

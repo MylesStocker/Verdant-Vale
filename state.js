@@ -30,6 +30,15 @@ let houseSourceBuilding = null;  // townBuilding before entering house
 let houseReturnPos      = { x: 0, y: 0 }; // world position to restore on exit
 let day              = 1;    // incremented whenever the player rests
 const ACCORD_DAY     = 133;  // the annual celebration of the Accord
+// Actual elapsed days share one hook. Save restoration and checkpoint placement
+// assign their historical day directly and must not heal the Sentry again.
+function advanceWorldDay() {
+  day++;
+  if(sentry_quest_started&&!sentry_quest_done&&pale_sentry_hp>0){
+    pale_sentry_hp=Math.min(PALE_SENTRY_TEMPLATE.maxHp,pale_sentry_hp+30);
+    syncQuestFlagsToWindow();
+  }
+}
 function isDayOff() { return day % 5 === 0; }
 function isClosedToday(building) {
   if (building === 'office') return isDayOff();
@@ -353,7 +362,7 @@ function dialogueSpeakerDefinition(speakerId) {
 }
 
 // Installs closed `{speakerId,lines}` page records. A null speaker is authored
-// narration and therefore uses the exact legacy name/palette. Copies are frozen
+// narration and therefore uses an empty name and the narration text colour. Copies are frozen
 // so presentation cannot be changed after validation but before a later frame.
 function validateSpeakerDialoguePages(records) {
   if (!Array.isArray(records) || !records.length ||

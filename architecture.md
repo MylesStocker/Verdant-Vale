@@ -1,14 +1,42 @@
 # Architecture
 
+## Day advancement and dialogue-vendor quantities
+
+`advanceWorldDay()` in `state.js` is the shared elapsed-day hook for beds,
+inns, party overnight receipts, defeat recovery and the debug day control.
+It restores 30 HP to an active, living Pale Sentry, capped at its template
+maximum. Save loading and checkpoint date restoration assign their historical
+calendar directly: they do not trigger recovery. No new saved field is needed.
+
+`quantityPurchase` in `shops.js` owns a session-only choice for Nora's registered
+reagents. Left/right (or A/D) selects 1–99, starting at 1. Confirmation checks
+seller proximity, current choice ownership and current funds, then consumes the
+purchase once. Escape cancels its callback authority; the receipt returns to
+stock without replaying the introduction. Prices and item creation still come
+from `ITEM_REGISTRY` / `grantItem`, and quantities never become save state.
+
+Mault uses the existing scheduled NPC getter: Calwick Inn on Dayoff, absent on
+working days. His contract appears on the board from Day 5 independently of a
+first conversation. The lighthouse wall-lamp pickup retains the legacy internal
+`lighthouse_drawer_looted` flag, so previous saves cannot collect its charge twice.
+`old_woman` is a deterministic programmatic NPC sprite, currently used by Mirethyst.
+
 ## Carried light prototype
 
-`carried-light.js` owns exploration light source/fractional movement fuel. The `dark` profile is
+`carried-light.js` owns exploration light source/fractional movement fuel and lit state. The `dark` profile is
 explicitly authored on South Ruins floors 1–8 and side rooms, inner Gallery
 rooms and Fen Caverns. Both entrance halls and horror sections remain lit. Accepted input displacement
 is charged before landing transitions; normally lit maps and activity owners
 pause consumption. Render receives the actual transformed sprite position and
 draws darkness after world hints, before UI, without RNG or gameplay writes.
 Torch is a shared `field` consumable, excluded by combat Item authorities.
+A successful dark-to-lit transition extinguishes it without discarding fuel.
+Field menus expose a derived “Relight Torch” action for an unlit carried torch;
+this consumes 20 fuel, never inserts a virtual item into inventory, and burns out
+an insufficient remainder. Fresh torches retain 250 fuel. Movement captures the
+lit state before crossing a seam so the final dark departure step is charged.
+The optional `lit` boolean is saved in the existing v5 light record; older
+source/fuel-only records retain their previously implicit lit state.
 The optional v5 `carriedLight` save record is preflighted atomically; omitted old
 records default to unlit. New game/checkpoint resets use the same owner, while
 Labs and story contexts preserve it. The horror maps instead declare the known
@@ -17,6 +45,15 @@ Labs and story contexts preserve it. The horror maps instead declare the known
 v5 boolean `south_ruins_unexplained_light_seen` defaults false in old saves and
 resets through checkpoint bindings. Rendering and placement never discover it.
 See `DARKNESS_TORCH_PROTOTYPE.md`.
+
+Bone Guard and Shade Wraith declare the closed `ruins_action` capability. Shared
+round commands authenticate a 15% intent before ordinary brace/target selection.
+Throw Bone deals 10–20 armour-independent damage with normal evasion, including
+accuracy effects; Snuff replaces damage. Both produce authenticated replay events
+and deterministic procedural effects. Only `canonicalPartyCombat.operate` applies
+Snuff to the exploration torch when the event reaches real-world playback.
+Detached resolution, replay validation and story/Lab adapters never do so. Solo
+encounter pools containing this capability use the existing canonical controller.
 
 ## Mornay calendar
 
@@ -946,7 +983,7 @@ exercise three-member persistence, XP, preparation and commitment. `joinEsla()`
 is idempotent; its no-argument preparation uses Lely's level, while the closed
 `joinEsla({level:11})` call supplies MQ5's authored joining level and loadout. Both forms use Esla's
 own progression and grant no shared resources. Her MQ5 recruitment equipment
-is `Dragon Blade`, `Shadow Cloak`, `Mithril Shield`, and `Fen Mask`. Her provisional progression for level L is:
+is `Reed Sabre`, `Waxed Field Coat`, `Willow Buckler`, and `Charcoal Veil`. Her provisional progression for level L is:
 `maxHp=30+5*(L-1)`, `atk=6+(L-1)`, `def=2+floor((L-1)/2)`,
 `spd=6+floor((L-1)/2)`. This anchors level 5 at 50/10/4/8 without copying Lely.
 Joining XP is the authored threshold for that level. The no-argument structural
@@ -1049,7 +1086,7 @@ increments, not the current save version.
 ### Canonical field-menu ownership
 
 The field menu branches on `persistentParty.getView().members.length > 1`.
-`drawMenu()` retains its entire solo body and common frame, Notebook, save/load
+`drawMenu()` retains the solo character sheet and common frame, Notebook, save/load
 confirmations and banners. `partyFieldMenu.handleInput(event)` lives inside the
 existing `menu.open` input branch and shares the one physical pressed-key latch.
 It declines the solo path and original Notebook/save/load handlers. Multi-member
@@ -1064,7 +1101,11 @@ and reopening therefore always returns to Lely. The controller reconciles a
 stale selection against the current fixed roster, preferring Lely. This state
 is transient and never enters save version 5.
 The shared inventory still comes from `groupItems()` (first-occurrence order,
-quantities, key-item filtering, four visible rows). Save and Load keep their
+quantities, key-item filtering). Both solo and party menus use `fieldInventoryGrid`
+for two columns and four visible rows, with row-aligned scrolling. Arrow keys or
+WASD navigate cells in row-major order; left/right stop at row edges. The renderer
+derives its viewport without writing navigation state. Quantities stay in their
+own cells; selected item names and stat descriptions appear below the grid. Save and Load keep their
 existing positions after inventory; Unequip and Status follow only for multiple
 members. The Notebook shortcut remains N. No Party/Formation/Resonance command.
 
@@ -1075,14 +1116,14 @@ Multi-member flow:
   separate explicit stable ID, so the displayed page never silently chooses an
   item recipient. Invalid or missing targets consume nothing.
 - `main` → Unequip/Status opens `partyUnequip`/`partyStatus` directly for
-  the displayed member. Back returns to that same member page. Status left/right
+  the displayed member. Back returns to that same member page. Status L/R
   uses the shared selected-member authority and wraps through all fixed slots,
   including Fallen members. Unequip lists Weapon/Armor/Shield/Accessory for the
   selected stable identity. Occupied slots return exactly one registered item to
   shared inventory through `persistentParty`; empty slots are visible and inert.
   Replacement equipment still enters through Items and explicit member targeting.
-- On `main`, Left/Right or A/D pages through canonical slot order without moving
-  the highlighted command; Up/Down or W/S still navigates inventory and commands.
+- On `main`, L/R pages through canonical slot order without moving
+  the highlighted item. L/R also switches the displayed Status/Unequip member.
   Item targeting retains local four-direction navigation. Enter/Space confirms;
   Escape/B backs out. M retains the existing back/close convention. No listeners
   were added.
@@ -1095,8 +1136,9 @@ Weapon/Armor/Shield/Accessory IDs. It retains shared gold, day, inventory, Save,
 Load, Unequip, Status and Notebook access. Fallen members keep their fixed page;
 two- and three-member rosters use the same layout. `getFieldView()` supplies the
 immutable stat and progression projections, so rendering does not reproduce
-combat/equipment or XP formulas. The single-member branch of `drawMenu()` is
-unchanged and retains its draw-call recordings with no paging or companion hints.
+combat/equipment or XP formulas. The single-member branch shares the inventory
+grid but has no paging or companion hints; its character sheet and direct
+item-use behavior are unchanged.
 
 Canonical APIs added in `persistent-party.js`:
 
@@ -1177,8 +1219,19 @@ speaker before installation, and treats `speakerId:null` as narration/default.
 page and carries the speaker identity through visual repagination, so a coloured
 page cannot leak into the next one. Esla's durable character and NPC definitions
 use speaker ID `esla`; its named `esla_light_green` style uses readable pale-green
-body `#a8e89c` and name/prompt `#8fda86` on the unchanged dialogue box. Legacy
-string-array dialogue remains valid and byte-for-byte default-styled.
+speech `#a8e89c` and neutral name/prompt `#8ac8d8` on the unchanged dialogue box.
+`dialogueVisualRuns()` derives speech/narration paint runs before visual pagination.
+Quoted speech keeps the speaker's body colour; text outside quotes is grey
+(`#92999f` on the normal dark box, `#6c6669` on Sera's light box). Explicit null
+speakers are narration, including any quoted labels within their prose. Quote
+context crosses wraps and adjacent same-speaker pages, resets at speaker changes,
+and handles curly double/single and straight double quotes without treating word
+apostrophes as delimiters. Legacy quoted conversations use that convention across
+all pages; wholly unquoted named conversations retain their speech colour. Explicit
+named pages without quotation marks remain valid unquoted speech. Unnamed legacy
+pages use grey. Authors should use null-speaker pages for standalone actions in
+mixed-speaker dialogue. Fonts, names, borders, prompts, callbacks, and unboxed
+white-field presentation are unchanged; the derived paint cache is session-only.
 
 Esla still chooses the journey; the Supervisor's reluctance concerns staff
 capacity. MainQuest remains the ferry authorization. The Request for Assistance
@@ -1222,7 +1275,7 @@ It consumes no RNG or combat identities. The registry entry supplies data; menu,
 confirmation, validation and reset machinery are shared, so a later authorized
 checkpoint requires another bounded registry record rather than another menu.
 
-The MQ5 checkpoint installs Lely at level 10 and 25,600 XP with the maximum
+The MQ5 checkpoint installs Lely at level 10 and 18,400 XP with the maximum
 legal deterministic gains from nine ordinary level advances (120 HP, 35 ATK,
 29 DEF, 16 SPD). Lely equips `Dragon Blade`, `Shadow Cloak`, `Mithril Shield`
 and `Fen Mask`, the strongest general-purpose ordinary equipment sold before
@@ -1244,7 +1297,7 @@ silently route a recruited roster through Lely-only reward/recovery flows.
 
 The Campfire Ready developer checkpoint uses the same level-10 Lely, shared
 inventory, 1,000 gold and day 6 as Assignment Ready. It includes canonical
-level-11 Esla (40,000 XP, 80/80 HP and her production recruitment equipment),
+level-11 Esla (29,200 XP, 80/80 HP and her production recruitment equipment),
 sets MQ5 to 5 and the ambush victory flag to complete, with no payment receipt
 and camp stage 0. Placement is Travellers’ Rise `(336,240)`, at the completed
 ambush position. The normal automatic campsite introduction starts on the next
@@ -2181,7 +2234,7 @@ formation adapter/renderer. Temporary actors are detached read-only display data
 
 The sole MQ4 report callback in `calwick-interactions.js` requires both
 `gallery_body_found` and `gallery_receiver_defeated` before it can show the report,
-grant a reward, set `reservoir_report_filed`, or advance `MainQuest` to 4. The MQ5
+issue the tiered `basin_pay_slip`, set `reservoir_report_filed`, or advance `MainQuest` to 4. The MQ5
 assignment separately rechecks body discovery, the filed report, and the canonical
 post-cutaway flag before recruiting Esla and advancing `MainQuest` to 5 through
 `completeMq5Assignment()` above.
@@ -2189,7 +2242,7 @@ post-cutaway flag before recruiting Esla and advancing `MainQuest` to 5 through
 The formation session owns every combat phase and target. Its terminal result
 is finalized once by the encounter owner: victory records the completion flag
 and shows aftermath, defeat calls the shared ordinary recovery procedure.
-Neither grants per-member rewards. `prepareFormationEntry()` requires a real
+Victory grants the leader’s fixed 500 XP and 500g once for the formation. Normal XP thresholds apply. Petra redeems the separate report slip in the Calwick office. Old v5 saves with a filed report default to no outstanding slip. `prepareFormationEntry()` requires a real
 completion receipt for singleton victory, ordinary escape, or completed ordinary
 defeat recovery; pending dialogue/queues/callbacks still reject. Unexpected
 post-resolution Receiver failures lock a diagnostic screen for page-reload
@@ -5477,3 +5530,28 @@ Wildseed Tonic uses the existing battle-only `buff` item category with the expli
 Party combat owns bonuses in optional `effects[slot].tonic` records, separate from immutable member definitions. Effective-stat calculation and Fen speed refresh include them; item history carries the exact stat, amount and two rolls for deterministic validation and replay. Legacy singleton/formation combat uses `combat.tonicAtk/tonicDef/tonicSpd`, reset by ordinary combat cleanup and checkpoint reset. Speed affects subsequent initiative calculations; Slither retains its existing speed override. No tonic writes base stats or permanent progression.
 
 SAVE_VERSION remains 5. Existing optional companion `statBoosts` records from the earlier permanent implementation remain readable and are preserved by level-up, but the corrected item has no writer for them. Existing rewards and receipt IDs remain unchanged. See WILDSEED_TONIC.md for placements and verification.
+
+
+### Fenmark Post Company — The Last Collection
+
+`fenmark-post.js` owns the optional repeat-safe dialogue, address clues, notebook
+entries and active-map mailbag presentation. Ariana is a visiting speaker at Merrin’s counter. Accepting the job with Esla
+in the active party adds their exchange about fen water burials. Jost’s written report at
+the relay desk provides an alternative when his existing schedule hides him.
+The Northern Road site is at local cell (13,8), beside the eastern pond; rendering
+and eligibility use the canonical regional location. No map grid or seam changes.
+
+`fenmark_post_stage` is one lexical v5 binding, default 0 for older saves:
+0 new; 1 witness; 2 recovery battle; 3 bag; 4 sealed letter; 5 optional address
+confirmation; 6 receipt; 7 paid. Three registered key items represent the current
+paper only. The shared invariant rejects invalid stages, missing papers,
+duplicates and contradictory papers before save/load writes. Existing checkpoint
+reset restores the default and removes papers with the ordinary inventory reset.
+
+The closed `fenmark_mail` scripted encounter uses two existing Fen Lurkers,
+ordinary escape and canonical combat for both solo and party play. Only an
+authenticated victory grants the bag and stage 3. Escape/defeat leave stage 2
+retryable. Existing combat rewards remain separate from Merrin’s once-only 150g.
+Dialogue completion callbacks recheck location and expected stage before changing
+papers or paying. Esla’s pages require her presence and use speaker metadata.
+There are no deadlines, main-quest writers, opened letters or new NPCs/enemies.

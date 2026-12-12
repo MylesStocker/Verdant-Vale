@@ -7,43 +7,41 @@ const SHINGLE_ENEMY_TEMPLATES=[
 
 
 // ─── Levelling ────────────────────────────────────────────────────────────────
-// Cumulative XP required to reach each level; index = current level when
-// checking for level-up. e.g. at level 1, need xp >= XP_THRESHOLDS[1] (100) to
-// advance to level 2. Levels 1→10 keep the original doubling curve (…12800,
-// 25600). From 10 onward the curve tapers to a steadily-growing (not doubling)
-// gap so levels 11-20 are a real endgame grind rather than unreachable: the
-// step between thresholds rises by ~5,000 each level, reaching 400,000 total
-// XP at level 20.
-const XP_THRESHOLDS = [
-  0, 100, 200, 400, 800, 1600, 3200, 6400, 12800, 25600,
-  40000, 60000, 85000, 115000, 150000, 190000, 235000, 285000, 340000, 400000,
-];
+// Cumulative XP for both Lély and Esla. Through level 8 the original costs
+// stand. Each later level costs 50% more than the previous one, rounded to whole XP.
+const XP_THRESHOLDS = Object.freeze([
+  0, 100, 200, 400, 800, 1600, 3200, 6400, 11200, 18400,
+  29200, 45400, 69700, 106150, 160825, 242838, 365858, 550388, 827183, 1242376,
+]);
 const MAX_LEVEL = 20; // indices 1-19 cover level-ups 1→2 through 19→20
 
 // ─── Combat ───────────────────────────────────────────────────────────────────
 const ENEMY_TEMPLATES = [
   // Ethereal wisp — fragile but eerie; low HP and defense, moderate attack
-  { id: 'enemy_marsh_wisp',    name: 'Marsh Wisp',    hp: 14, maxHp: 14, atk: 5, def: 1, spd:  9, xp: 12, goldMin: 1, goldMax:  3 },
+  { id: 'enemy_marsh_wisp',    name: 'Marsh Wisp',    hp: 20, maxHp: 20, atk: 11, def: 1, spd:  9, xp: 12, goldMin: 1, goldMax:  3 },
   // Rocky tank — extremely tough shell, slow attack
   { id: 'enemy_stone_crawler', name: 'Stone Crawler', hp: 36, maxHp: 36, atk: 13, def: 6, spd:  3, xp: 20, goldMin: 3, goldMax:  8, defendChance: 0.20 },
   // Predatory hound — aggressive, hits hard, lightly armored
-  { id: 'enemy_briar_hound',   name: 'Briar Hound',   hp: 25, maxHp: 25, atk: 10, def: 2, spd:  8, xp: 16, goldMin: 3, goldMax:  8 },
+  { id: 'enemy_briar_hound',   name: 'Briar Hound',   hp: 24, maxHp: 24, atk: 13, def: 0, spd:  8, xp: 16, goldMin: 3, goldMax:  8 },
 ];
+
+// Starter Bronze Knife (10 ATK) takes 2–3 ordinary landed hits against the
+// wisps/hounds; their ATK clears issued Leather Armor without changing damage rules.
 
 // ─── Early-area enemies (starting overworld MAP only) ──────────────────────────
 // Gentler variants used exclusively on the starting map (MAP). ENEMY_TEMPLATES
 // applies from MAP2 onward. Keeps Stone Crawler out of the very first encounters.
 const EARLY_ENEMY_TEMPLATES = [
-  { id: 'enemy_marsh_wisp_early',  name: 'Marsh Wisp',  hp: 10, maxHp: 10, atk: 3, def: 0, spd: 6, xp:  8, goldMin: 0, goldMax: 2 },
-  { id: 'enemy_briar_hound_early', name: 'Briar Hound', hp: 16, maxHp: 16, atk: 6, def: 1, spd: 5, xp: 10, goldMin: 2, goldMax: 5 },
+  { id: 'enemy_marsh_wisp_early',  name: 'Marsh Wisp',  hp: 18, maxHp: 18, atk: 10, def: 0, spd: 6, xp:  8, goldMin: 0, goldMax: 2 },
+  { id: 'enemy_briar_hound_early', name: 'Briar Hound', hp: 21, maxHp: 21, atk: 12, def: 1, spd: 5, xp: 10, goldMin: 2, goldMax: 5 },
 ];
 window.EARLY_ENEMY_TEMPLATES = EARLY_ENEMY_TEMPLATES;
 
 const DUNGEON_ENEMY_TEMPLATES = [
   // Bone Guard — heavily armored skeleton warrior
-  { id: 'enemy_bone_guard',   name: 'Bone Guard',   hp: 46, maxHp: 46, atk: 12, def: 7, spd:  5, xp: 28, goldMin: 8, goldMax: 15, defendChance: 0.25 },
+  { id: 'enemy_bone_guard',   name: 'Bone Guard',   hp: 46, maxHp: 46, atk: 12, def: 7, spd:  5, xp: 28, goldMin: 8, goldMax: 15, defendChance: 0.25, ruinsAction: 'throw_bone' },
   // Shade Wraith — fast spectral assassin, fragile but hits hard
-  { id: 'enemy_shade_wraith', name: 'Shade Wraith', hp: 36, maxHp: 36, atk: 15, def: 3, spd: 13, xp: 32, goldMin: 8, goldMax: 15 },
+  { id: 'enemy_shade_wraith', name: 'Shade Wraith', hp: 36, maxHp: 36, atk: 15, def: 3, spd: 13, xp: 32, goldMin: 8, goldMax: 15, ruinsAction: 'snuff' },
 ];
 
 const DUNGEON2_ENEMY_TEMPLATES = [
@@ -352,17 +350,15 @@ const SLUICE_ENEMY_TEMPLATES = [
 // Vale overworld, since this is likely where the player takes their first
 // fights (see currentEncounterPool() in combat.js). Sluice-appropriate
 // creatures rather than the Vale's Briar Hound: the Marsh Wisp drifts here over
-// the standing water, and the Sluice Slime — a slow, gooey nuisance — is on par
-// with the wisp for difficulty. Descending (floors 2–3) spikes to the tougher
+// the standing water, and the Sluice Slime — a slow, gooey nuisance — is
+// easier than the wisp. Descending (floors 2–3) spikes to the tougher
 // SLUICE_ENEMY_TEMPLATES above. (Distinct enemy ids: this Marsh Wisp is its own
 // template record, separate from the overworld/early ones.)
 const SLUICE_TOP_ENEMY_TEMPLATES = [
-  { id: 'enemy_marsh_wisp_sluice_top', name: 'Marsh Wisp',   hp: 10, maxHp: 10, atk: 8, def: 0, spd: 6, xp: 8, goldMin: 0, goldMax: 2 },
-  // Sluice Slime — a blob of sluice muck given sluggish life; a touch tankier
-  // than the wisp but slower, so it lands about the same as a first fight.
-  // atk 8: against the issued Leather Armor (def 2 base + 3) this deals ~1-5 a
-  // hit instead of a flat 1, so the first dungeon actually threatens.
-  { id: 'enemy_sluice_slime',          name: 'Sluice Slime', hp: 12, maxHp: 12, atk: 8, def: 1, spd: 3, xp: 8, goldMin: 0, goldMax: 3 },
+  { id: 'enemy_marsh_wisp_sluice_top', name: 'Marsh Wisp',   hp: 18, maxHp: 18, atk: 10, def: 0, spd: 6, xp: 8, goldMin: 0, goldMax: 2 },
+  // Sluice Slime remains the gentle exception: ATK 5 normally deals 1 damage
+  // against issued Leather Armor, through the unchanged mitigation formula.
+  { id: 'enemy_sluice_slime',          name: 'Sluice Slime', hp: 12, maxHp: 12, atk: 5, def: 1, spd: 3, xp: 8, goldMin: 0, goldMax: 3 },
 ];
 window.SLUICE_TOP_ENEMY_TEMPLATES = SLUICE_TOP_ENEMY_TEMPLATES;
 
@@ -496,7 +492,7 @@ const DUNGEON3_ITEMS = DUNGEON3_TC_ITEMS; // backward-compat alias for save/load
 const DUNGEON3_TL_ITEMS = [
   { id: 'pickup_dungeon3_tl_potion', name: 'Potion', type: 'potion', heals: 20, price: 30, x: 3.5 * TILE, y: 8.5 * TILE, picked: false },
   { id: 'pickup_dungeon3_tl_ancient_writing', name: 'Ancient Writing', type: 'inscription', x: 8.5 * TILE, y: 5.5 * TILE, picked: false,
-    lore: [['The walls here predate the Empire by centuries.', 'The builders are unknown.', 'Their script was never decoded.', 'At the base, a crude sketch: a sun with too many rays.']] },
+    lore: [['The walls here predate the Empire by centuries.', 'The builders are unknown.', 'Their script was never decoded.', 'At the base, a crude sketch: a sun with too many rays.'], ['I. Turn <i>east</i> when the halls divide.']] },
 ];
 
 // TR — old supply cache: two potions
@@ -509,7 +505,7 @@ const DUNGEON3_TR_ITEMS = [
 const DUNGEON3_ML_ITEMS = [
   { id: 'pickup_dungeon3_ml_potion', name: 'Potion', type: 'potion', heals: 20, price: 30, x: 6.5 * TILE, y: 6.5 * TILE, picked: false },
   { id: 'pickup_dungeon3_ml_garrison_log', name: 'Garrison Log', type: 'inscription', x: 7.5 * TILE, y: 7.5 * TILE, picked: false,
-    lore: [['YEAR 847 \u2014 CALWICK GARRISON LOG', 'Third company dispatched to clear South Ruins.', 'Lost contact at the third level.', 'Commander Vesthall ordered the passage sealed.', 'No further expeditions authorised.', 'By order of the Regional Prefect.']] },
+    lore: [['YEAR 847 \u2014 CALWICK GARRISON LOG', 'Third company dispatched to clear South Ruins.', 'Lost contact at the third level.', 'Commander Vesthall ordered the passage sealed.', 'No further expeditions authorised.', 'By order of the Regional Prefect.'], ['II. The roots drink <i>deeper</i> than the well.']] },
 ];
 
 // MC — central crossing: one elixir at the hub centre
@@ -527,7 +523,7 @@ const DUNGEON3_MR_ITEMS = [
 const DUNGEON3_BL_ITEMS = [
   { id: 'pickup_dungeon3_bl_potion', name: 'Potion', type: 'potion', heals: 20, price: 30, x: 3.5 * TILE, y: 11.5 * TILE, picked: false },
   { id: 'pickup_dungeon3_bl_scratched_warning', name: 'Scratched Warning', type: 'inscription', x: 7.5 * TILE, y: 7.5 * TILE, picked: false,
-    lore: [['Do not go deeper.', 'It does not move, but it waits.', 'We sealed the lower hall.', 'We were not enough.']] },
+    lore: [['Do not go deeper.', 'It does not move, but it waits.', 'We sealed the lower hall.', 'We were not enough.'], ['III. At half its length the day bends <i>west</i>.']] },
 ];
 
 // BC — lower approach hall: one potion
@@ -564,7 +560,7 @@ const DUNGEON7_ITEMS = [
             'Ward, K. Clerk (Third Grade).',
             'Year 831. Cause: unspecified.',
             'Effects claimed. No next of kin recorded.',
-            'File closed.']] },
+            'File closed.'], ['IV. Let the <i>wall</i> keep what the grave cannot.']] },
   { id: 'pickup_dungeon7_c', name: 'Elixir', type: 'potion', heals: 50, price: 80, x: 2.5 * TILE, y: 3.5 * TILE, picked: false },
 ];
 
@@ -820,7 +816,7 @@ const MULHOLLAND_TEMPLATE = {
 };
 Object.defineProperty(MULHOLLAND_TEMPLATE, 'isBoss', {value:true});
 
-const DEN_WRAITH_TEMPLATE = { id: 'enemy_den_wraith', name: 'Den Wraith', hp: 42, maxHp: 42, atk: 19, def: 2, spd: 13, xp: 70, goldMin: 0, goldMax: 0, curseChance: 0.30 };
+const DEN_WRAITH_TEMPLATE = { id: 'enemy_den_wraith', name: 'Den Wraith', hp: 210, maxHp: 210, atk: 19, def: 2, spd: 13, xp: 70, goldMin: 0, goldMax: 0, curseChance: 0.30 };
 window.DEN_WRAITH_TEMPLATE = DEN_WRAITH_TEMPLATE;
 
 // ─── Lensweb Spider (Abandoned Lighthouse lantern room — scripted lens event) ──
@@ -1901,6 +1897,10 @@ for (const def of FEN_RUIN_REGIONAL_CHUNK_DEFINITIONS)
   MAP_CATALOG[def.mapId] = _regionalChunkCatalogEntry(def.mapId);
 for(const def of SHINGLE_CAVE_MAPS) MAP_CATALOG[def.id]={id:def.id,map:def.map,displayName:def.name,region:'Shingle Headlands',type:'interior',lightingProfile:'dark',items:[],encounterPool:def.quiet?null:SHINGLE_ENEMY_TEMPLATES,allowRandomEncounters:!def.quiet,allowSave:true,...(!def.optional&&!def.quiet?{encountersUntilFlag:'lantern_passage_clear'}:{})};
 for(const def of LANTERN_MAPS) MAP_CATALOG[def.id]={id:def.id,map:def.map,displayName:def.name,region:'Shingle Headlands',type:def.indoor?'interior':'outdoor',items:[],encounterPool:null,allowRandomEncounters:false,allowSave:true};
+for(const def of ESTATE_MAPS) MAP_CATALOG[def.id]={
+  id:def.id,map:def.map,displayName:def.name,region:'Wetwoods',type:def.key==='DRIVE'?'outdoor':'interior',
+  items:[],encounterPool:null,allowRandomEncounters:false,allowSave:true
+};
 for(const def of GREYBANK_MAPS) MAP_CATALOG[def.id]={id:def.id,map:def.map,displayName:def.name,region:'CHAMBERI RIVER',type:def.id==='GREYBANK_YARD_MAP'?'outdoor':'interior',items:[],encounterPool:null,allowRandomEncounters:false,allowSave:true};
 for (const def of FEN_CAVE_MAPS)
   MAP_CATALOG[def.id] = {id:def.id,map:def.map,displayName:def.name,region:'Great Fen',

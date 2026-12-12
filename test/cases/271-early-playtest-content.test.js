@@ -9,6 +9,7 @@ function fresh() {
 }
 function esla(g) {
   g.run('dialogue.open=false;player.x=ESLA.x;player.y=ESLA.y;interactCalwickOffice()');
+  assert.equal(g.run('choice.open'),true);g.press('Enter'); // Talk
   assert.equal(g.run('dialogue.name'),'Esla');
 }
 module.exports={
@@ -45,11 +46,16 @@ module.exports={
   assert.doesNotMatch(text(g),/Fen Mask/);
   for(const equipped of [false,true]){
     g.run('stats.items=[];stats.accessory=null;'+(equipped?'stats.accessory=createItem("Fen Mask")':'grantItem("Fen Mask")'));
-    esla(g);assert.match(text(g),/Fen Mask wards off poison.*equipped/);
-    esla(g);assert.match(text(g),/Fen Mask wards off poison/,'advice repeats using possession, no tutorial flag');
+    esla(g);assert.doesNotMatch(text(g),/Fen Mask/,'story conversation contains no unsolicited item advice');
+    for(let repeat=0;repeat<2;repeat++){
+      g.run('dialogue.open=false;interactCalwickOffice()');g.press('ArrowDown');g.press('Enter');
+      assert.equal(g.run('choice.options[0]'),'Fen Mask');g.press('Enter');
+      assert.match(text(g),/Fen Mask wards off poison.*equipped/,'explicit item question is repeatable');
+    }
     assert.equal(g.run('dialogue.pageSpeakers.every(id=>id==="esla")'),true);
-    g.run('player.x=ESLA_DAYOFF.x;player.y=ESLA_DAYOFF.y;dialogue.open=false;interactCalwickInn()');
-    assert.match(text(g),/Fen Mask wards off poison.*equipped/);
+    g.run('day=5;player.x=ESLA_DAYOFF.x;player.y=ESLA_DAYOFF.y;dialogue.open=false;interactCalwickInn()');
+    assert.equal(g.run('dialogue.open'),true);
+    assert.doesNotMatch(text(g),/Fen Mask/,'inn conversation does not append item advice');g.run('day=1');
   }
   for (const stage of [0,1,2,3]) {
     g.run('cat_quest_stage='+stage+';stats.items=[];');

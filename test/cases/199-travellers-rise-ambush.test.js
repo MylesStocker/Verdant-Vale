@@ -134,7 +134,46 @@ test('templates are capability-driven, independently prepared and balanced below
   recruit(g);const members=J(g,'persistentParty.getFieldView().members');for(const enemy of J(g,'[ROAD_IMPOSTOR_TEMPLATE,BRIDLED_HOLLOW_TEMPLATE,FEN_HANDLER_TEMPLATE]'))
     for(const member of members){const worst=g.run(`attackDamageNumbers(${enemy.atk},playerIncomingMitigation(${enemy.atk},${member.effective.def},false),1.2,true).dmg`);
       assert.ok(worst<member.maxHp,enemy.id+' versus '+member.characterId);}
-  assert.deepEqual(J(g,'[ROAD_IMPOSTOR_TEMPLATE.hp,BRIDLED_HOLLOW_TEMPLATE.hp,FEN_HANDLER_TEMPLATE.hp]'),[58,120,62]);
+  assert.deepEqual(J(g,'[ROAD_IMPOSTOR_TEMPLATE.hp,BRIDLED_HOLLOW_TEMPLATE.hp,FEN_HANDLER_TEMPLATE.hp]'),[96,176,80]);
+});
+
+test('level-9 Lély and starting Esla win four of the 24 fixed fights on Attack and can focus the Handler with Seed Dart',()=>{
+  function fight(useDarts,seed){
+    const g=fresh();recruit(g);
+    // Eight average level-ups on the real starter stats. The checkpoint supplies
+    // the Dragon Blade, Shadow Cloak, Mithril Shield and Fen Mask.
+    g.run('Object.assign(stats,{level:9,xp:XP_THRESHOLDS[8],maxHp:110,hp:110,atk:24,def:18,spd:11})');
+    place(g);reachBattle(g);
+    assert.deepEqual(view(g).party.map(m=>[m.hp,m.effective.atk,m.effective.def,m.effective.spd]),
+      [[110,36,32,16],[80,28,21,16]]);
+    g.run(`var balanceSeed=${seed};Math.random=()=>((balanceSeed=(Math.imul(balanceSeed,1664525)+1013904223)>>>0)/4294967296)`);
+    let rounds=0,darts=0;
+    while(view(g).phase==='awaiting_action'){
+      assert.ok(++rounds<=30,'encounter must resolve');
+      while(view(g).phase==='awaiting_action'){
+        const s=view(g);
+        if(useDarts&&s.techniques.some(t=>t.techniqueId==='seed_dart')){
+          for(let i=0;view(g).selectedCommand!=='resonance';i++){assert.ok(i<6);input(g,'right');}
+          input(g,'confirm');
+          for(let i=0;view(g).selectedTechniqueId!=='seed_dart';i++){assert.ok(i<6);input(g,'down');}
+          input(g,'confirm');darts++;
+        }else input(g,'confirm');
+        const live=view(g).enemies.filter(e=>e.hp>0);
+        const target=(useDarts&&live.find(e=>e.id==='enemy_fen_handler'))||live[0];
+        for(let i=0;view(g).selectedTargetInstanceId!==target.instanceId;i++){assert.ok(i<3);input(g,'right');}
+        input(g,'confirm');
+      }
+      assert.equal(view(g).phase,'ready');input(g,'confirm');acknowledge(g);
+    }
+    const end=view(g);return {phase:end.phase,rounds,darts,hp:end.party.map(m=>m.hp)};
+  }
+  const trials=Array.from({length:24},(_,i)=>fight(false,7919*(i+1)));
+  assert.ok(trials.every(t=>t.phase==='victory'||t.phase==='defeat'));
+  assert.equal(trials.filter(t=>t.phase==='victory').length,4);
+  const basic=trials[0],focused=fight(true,7919);
+  assert.ok(basic.hp[0]+basic.hp[1]<95,'basic attacks alone cost at least half the party’s health on this seed');
+  assert.equal(focused.phase,'victory');assert.ok(focused.hp.every(hp=>hp>0));
+  assert.ok(focused.darts>0&&focused.rounds<basic.rounds,'focused attacks shorten exposure to all three enemies');
 });
 
 test('refusal loses no gold; Handler defeat cannot alter the exact Hollow instance or Brace profile',()=>{
@@ -186,7 +225,7 @@ test('defeat recovers once, retains the event and permits a fresh-identity retry
 
 test('victory completes and rewards once, removes actors and advances only the camp handoff objective',()=>{
   const g=fresh();recruit(g);g.run('stats.atk=10000');place(g);const day=g.run('day');reachBattle(g);const receipt=victory(g);
-  assert.equal(receipt.rewards.xp,215);assert.equal(receipt.rewards.gold,31);assert.deepEqual(receipt.rewards.items,[]);
+  assert.equal(receipt.rewards.xp,1200);assert.equal(receipt.rewards.gold,300);assert.deepEqual(receipt.rewards.items,[]);
   assert.equal(g.run('travellers_rise_ambush_complete'),true);assert.equal(g.run('day'),day);
   if(g.run('dialogue.open'))g.run('finishDialogue()'); // reward pages precede the camp introduction
   g.frames(1);assert.deepEqual(J(g,'dialogue.pageSpeakers'),['esla','lely','esla']);g.run('dialogue.page=0');

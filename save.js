@@ -85,11 +85,17 @@ const QUEST_FLAG_BINDINGS = [
   lex('dispatch_rewarded', false, () => dispatch_rewarded, (v) => { dispatch_rewarded = v; }),
   lex('fort_quest_started', false, () => fort_quest_started, (v) => { fort_quest_started = v; }),
   lex('fort_quest_stage', 0, () => fort_quest_stage, (v) => { fort_quest_stage = v; }),
+  lex('toast_stage',0,()=>toast_stage,v=>{toast_stage=v;}),
+  lex('toast_clue_seen',false,()=>toast_clue_seen,v=>{toast_clue_seen=v;}),
+  lex('toast_vision_seen',false,()=>toast_vision_seen,v=>{toast_vision_seen=v;}),
+  lex('toast_battle_wins',0,()=>toast_battle_wins,v=>{toast_battle_wins=v;}),
+  lex('estate_furniture',0,()=>estate_furniture,v=>{estate_furniture=v;}),
   lex('meat_paw_stage',0,()=>meat_paw_stage,v=>{meat_paw_stage=v;}),
   lex('mornay_peat_hunt',0,()=>mornay_peat_hunt,v=>{mornay_peat_hunt=v;}),
   lex('mornay_ridge_hunt',0,()=>mornay_ridge_hunt,v=>{mornay_ridge_hunt=v;}),
   lex('mornay_calendar_claims',0,()=>mornay_calendar_claims,v=>{mornay_calendar_claims=v;}),
   lex('mornay_dayoff_music',0,()=>mornay_dayoff_music,v=>{mornay_dayoff_music=v;}),
+  lex('fenmark_post_stage',0,()=>fenmark_post_stage,v=>{fenmark_post_stage=v;}),
   lex('mornay_hoist_errand',0,()=>mornay_hoist_errand,v=>{mornay_hoist_errand=v;}),
   lex('two_jorans_stage',0,()=>two_jorans_stage,v=>{two_jorans_stage=v;}),
   lex('two_jorans_evidence',0,()=>two_jorans_evidence,v=>{two_jorans_evidence=v;}),
@@ -181,6 +187,8 @@ const QUEST_FLAG_BINDINGS = [
   lex('greybank_vision_seen',false,()=>greybank_vision_seen,v=>{greybank_vision_seen=v;}),
   lex('greybank_cache_taken',false,()=>greybank_cache_taken,v=>{greybank_cache_taken=v;}),
   lex('mq5_report_delivered', false, () => mq5_report_delivered, (v) => { mq5_report_delivered = v; }),
+  lex('basin_pay_slip',0,()=>basin_pay_slip,v=>{basin_pay_slip=v;}),
+  lex('warp_town_visits',0,()=>warp_town_visits,v=>{warp_town_visits=v;}),
   lex('reservoir_report_filed', false, () => reservoir_report_filed, (v) => { reservoir_report_filed = v; }),
   lex('gallery_deeper_stair_seen', false, () => gallery_deeper_stair_seen, (v) => { gallery_deeper_stair_seen = v; }),
   lex('gallery_receiver_defeated', false, () => gallery_receiver_defeated, (v) => { gallery_receiver_defeated = v; }),
@@ -334,6 +342,8 @@ function validateSaveSchema(data) {
   // map dimensions, registry counts, or authored quest-stage maxima live here.
   const rules = {
     day: value => nonnegative(value) && value > 0 && Number.isSafeInteger(value + 1),
+    basin_pay_slip: value => [0,20,75,150,250].includes(value) && (!value || data.reservoir_report_filed===true),
+    warp_town_visits: value => [0,1,2,3].includes(value),
     travellerPresent: boolean,
     homeChestGold: nonnegative,
     dilemma_voss: value => value === null || typeof value === 'string',
@@ -407,7 +417,7 @@ function savedEquipmentDisposition(item) {
 // allowSave: true; only the unmarked chamber and the Sunken Gallery it
 // leads to are actually blocked.
 function canSaveHere() {
-  if (mornayReport.isActive() || greybank.isActive() || lanternHouse.isActive() || meatPaw.isActive()) return false;
+  if (mornayReport.isActive() || greybank.isActive() || lanternHouse.isActive() || meatPaw.isActive() || estateChimneyVision.isActive()) return false;
   if (fishing.active) return false; // a paid cast is transient until its result is dismissed
   if (debugPromisePreview.isOpen()) return false;
   if (riverWrestling.isActive()) return false;
@@ -434,7 +444,7 @@ function saveGame() {
   if (riverWrestling.isActive()) return false;
   if (typeof waterTravelController !== 'undefined' && waterTravelController.blocksSaveLoad()) return false;
   if (typeof fineNeedlework!=='undefined' && fineNeedlework.isActive()) return false;
-  if (typeof mq5AssignmentCutscene!=='undefined' && (mq5AssignmentCutscene.isActive() || mornayReport.isActive() || greybank.isActive() || lanternHouse.isActive() || meatPaw.isActive())) return false;
+  if (typeof mq5AssignmentCutscene!=='undefined' && (mq5AssignmentCutscene.isActive() || mornayReport.isActive() || greybank.isActive() || lanternHouse.isActive() || meatPaw.isActive() || estateChimneyVision.isActive())) return false;
   if (typeof travellersRiseAmbush!=='undefined' && travellersRiseAmbush.blocksSaveLoad()) return false;
   if (typeof travellersRiseCamp!=='undefined' && travellersRiseCamp.isActive()) return false;
   // Authoritative guard: refuse to write anything at all on a blocked map,
@@ -456,8 +466,12 @@ function saveGame() {
   // Quest-route guard: never persist a contradictory lighthouse/Polwick state.
   // The same pure invariant is used by offer/objective/reward eligibility,
   // load preflight, and validateGameData().
-  if(mornayCalendar.invariantErrors().length||mornayJobs.invariantErrors().length||twoJorans.invariantErrors().length||struckEntry.invariantErrors().length)return false;
+  if(fenmarkPost.invariantErrors().length||mornayCalendar.invariantErrors().length||mornayJobs.invariantErrors().length||twoJorans.invariantErrors().length||struckEntry.invariantErrors().length)return false;
   if(shingleUnderpass.blocks(player.x,player.y))return false;
+  if(toastEstate.invariantErrors().length)return false;
+  const currentMapId=mapIdForRef(activeMap);
+  if(Object.hasOwn(ESTATE_CONTENT_KEYS,currentMapId)&&(!toastEstate.canEnter()||
+      !estateFurniture.placementValid(currentMapId,player.x,player.y,estate_furniture)))return false;
   if(meatPaw.invariantErrors().length||mornayReport.invariantErrors().length||greybank.invariantErrors().length||lanternHouse.invariantErrors().length)return false;
   if(fineNeedlework.invariantErrors().length)return false;
   const lighthouseErrors = lighthouseQuestInvariantErrors();
@@ -636,7 +650,7 @@ function loadGame() {
   if (gameRuntimeFailure.isActive()) return false;
   if (typeof waterTravelController !== 'undefined' && waterTravelController.blocksSaveLoad()) return false;
   if (typeof fineNeedlework!=='undefined' && fineNeedlework.isActive()) return false;
-  if (typeof mq5AssignmentCutscene!=='undefined' && (mq5AssignmentCutscene.isActive() || mornayReport.isActive() || greybank.isActive() || lanternHouse.isActive() || meatPaw.isActive())) return false;
+  if (typeof mq5AssignmentCutscene!=='undefined' && (mq5AssignmentCutscene.isActive() || mornayReport.isActive() || greybank.isActive() || lanternHouse.isActive() || meatPaw.isActive() || estateChimneyVision.isActive())) return false;
   if (typeof travellersRiseAmbush!=='undefined' && travellersRiseAmbush.blocksSaveLoad()) return false;
   if (typeof travellersRiseCamp!=='undefined' && travellersRiseCamp.isActive()) return false;
   if (canonicalPartyCombat.isActive() || canonicalPartyCombat.hasPendingHandoff()) return false;
@@ -689,7 +703,8 @@ function loadGame() {
   // Candidate-only quest preflight. Missing lighthouse_quest_stage is the
   // pre-feature default (0), preserving older current-version saves. Invalid
   // route/outcome mixtures reject atomically before any runtime mutation.
-  if(mornayCalendar.invariantErrors(data).length||mornayJobs.invariantErrors(data).length||twoJorans.invariantErrors(data).length||struckEntry.invariantErrors(data).length)return false;
+  if(fenmarkPost.invariantErrors(data).length||mornayCalendar.invariantErrors(data).length||mornayJobs.invariantErrors(data).length||twoJorans.invariantErrors(data).length||struckEntry.invariantErrors(data).length)return false;
+  if(toastEstate.invariantErrors(data).length)return false;
   if(meatPaw.invariantErrors(data).length||mornayReport.invariantErrors(data).length||greybank.invariantErrors(data).length||lanternHouse.invariantErrors(data).length)return false;
   if(fineNeedlework.invariantErrors(data).length)return false;
   const lighthouseErrors = lighthouseQuestInvariantErrors(data);
@@ -715,11 +730,13 @@ function loadGame() {
     return false;
   }
 
+  if(Object.hasOwn(ESTATE_CONTENT_KEYS,loc.mapId)&&(!(data.toast_stage>0)||
+      !estateFurniture.placementValid(loc.mapId,loc.player.x,loc.player.y,data.estate_furniture??0)))return false;
   if(!shingleUnderpass.placementValid(loc.mapId,loc.player.x,loc.player.y,data))return false;
 
   // ── COMMIT (everything below mutates runtime state) ───────────────────────
   persistentParty.commitLoad(partyLoad);
-  carriedLight.commitLoad(lightLoad);shingleUnderpass.reset();
+  carriedLight.commitLoad(lightLoad);shingleUnderpass.reset();estateFurniture.resetPressure();toastEstate.reset();
   if (combatPlayerState.hasParty()) combatPlayerState.clear(); // never resume preparation
   // Clear the Upper Reach / Sunken Gallery "visited today" markers
   // (movement.js) unconditionally on a committed load. They are deliberately
@@ -807,6 +824,10 @@ function loadGame() {
   // the "construct canonical from the validated return placement" restore path —
   // not a runtime repair. dilemma_voss is restored separately below.
   applyLocationState(loc.locationState);
+  if(data.warp_town_visits===undefined && inTown){
+    warp_town_visits |= ({drenwick:1,mornay:2}[currentTownId]||0);
+    window.warp_town_visits=warp_town_visits;
+  }
   placeAtLocation(loc.mapId, loc.player.x, loc.player.y);
   if (data.dilemma_voss !== undefined) dilemma_voss = data.dilemma_voss;
 
