@@ -116,7 +116,7 @@ const LANTERN_DIALOGUE=Object.freeze({
   ['mornay_marit_voss','The agreed fee is being paid in full.'],
   ['esla','I keep expecting someone in this city to take responsibility. That is becoming a very expensive mistake.'],
   ['esla','Another report, another fee, and still no answer. Neris deserved to be found. That does not make this an answer to what we came here for.'],
-  [null,'MQ7 complete: The Missing Practitioner. Received 175 gold. No arrest, deployment or onward assignment has been issued.'],
+  [null,'MQ7 complete: The Missing Practitioner. Received 175 gold and 6500 XP. No arrest, deployment or onward assignment has been issued.'],
  ],
 });
 const LANTERN_READINGS=Object.freeze([

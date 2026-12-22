@@ -325,10 +325,10 @@ module.exports = {
     assert.equal(g.run('typeof enterSmugglerFort'), 'function'); assert.equal(g.run('typeof enterFenBrewery'), 'function');
 
     const audit = require('../transition-audit.js');
-    assert.deepEqual(audit.seamReadiness.totals, {"INTENTIONAL_DISCRETE": 4, "BLOCKED": 5030, "ALIGNS": 1568, "BORDER": 166});
-    assert.equal(audit.seamReadiness.edges.length, 6768);
-    assert.equal(g.run('continuousSeamEntries().length'), 1992); assert.equal(g.run('continuousSeamEntries().length/2'), 996);
+    assert.deepEqual(audit.seamReadiness.totals, {"INTENTIONAL_DISCRETE": 4, "BLOCKED": 4946, "ALIGNS": 4968, "BORDER": 202});
+    assert.equal(audit.seamReadiness.edges.length, 10120);
+    assert.equal(g.run('continuousSeamEntries().length'), 6012); assert.equal(g.run('continuousSeamEntries().length/2'), 3006);
     assert.equal(g.run('REGIONAL_LAYOUT.overworld.placements.length'), g.run('Object.keys(REGIONAL_CHUNK_CATALOG).length'));
-    assert.equal(g.run('REGIONAL_LAYOUT.overworld.placements.filter(function(p){return mapPlayerAccessible(p.mapId);}).length'), 489);
+    assert.equal(g.run('REGIONAL_LAYOUT.overworld.placements.filter(function(p){return mapPlayerAccessible(p.mapId);}).length'), 1402);
   },
 };

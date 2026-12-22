@@ -118,13 +118,14 @@ const partyFieldMenu = (() => {
       else if(key==='n'||key==='N'){e.preventDefault();menu.screen='notebook';menu.notebookOffset=0;menu.notebookCursor=0;}
       else if(confirm){
         const groups=fieldInventoryGroups(),entry=groups[menu.itemCursor],extra=menu.itemCursor-groups.length;
+        if(entry && mornayJobs.offerDeposit(entry.name))return true;
         if(entry && entry.item.type==='field'){
           carriedLight.use(entry.name);clampMain();
         }else if(entry){
           const valid=persistentParty.fieldItemTargets(entry.name);
           if(valid.length){pendingItem=entry.name;targetId=valid[0];menu.screen='partyTarget';}
-        }else if(extra===0){menu.screen='saveConfirm';menu.saveCursor=0;}
-        else if(extra===1){menu.screen='loadConfirm';menu.loadCursor=0;}
+        }else if(extra===0)manualSlotPicker.openField('save');
+        else if(extra===1)manualSlotPicker.openField('load');
         else if(extra===2){menu.screen='partyUnequip';unequipCursor=0;}
         else if(extra===3)menu.screen='partyStatus';
       }
@@ -159,7 +160,7 @@ function drawPartyFieldMenu() {
   };
   const rule=y=>{ctx.fillStyle='#1e3040';ctx.fillRect(CX,y,W,1);};
   const label=(s,y)=>text(s,CX,y,'#5a8898',11,true);
-  const status=m=>[...(m.hp===0?['Fallen']:[]),...m.statuses.map(s=>({poison:'Poison',muddied:'Muddied',slither:'Slither',cursed:'Curse',burn:'Burn',dazzled:'Dazzle'})[s]||s)].join(' · ')||'Normal';
+  const status=m=>[...(m.hp===0?['Fallen']:[]),...m.statuses.map(s=>({poison:'Poison',muddied:'Muddied',slither:'Slither',cursed:'Curse',burn:'Burn',dazzled:'Dazzle',sudden_spots:'Sudden Spots'})[s]||s)].join(' · ')||'Normal';
   const fit=(value,max)=>{const s=String(value);return s.length>max?s.slice(0,max-1)+'…':s;};
   const row=(m,y,highlight=false,valid=true)=>{
     if(highlight){ctx.fillStyle='#102c38';ctx.fillRect(CX-4,y-18,W+8,48);}

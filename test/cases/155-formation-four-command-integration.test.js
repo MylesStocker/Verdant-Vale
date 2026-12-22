@@ -142,7 +142,8 @@ test('combat item rows reuse registry names, grouping, filtering and stable sing
   const g=fresh();g.run(`stats.items=Object.values(ITEM_REGISTRY).map(i=>createItem(i.name));stats.items.push(createItem('Potion'));`);
   const expected=J(g,'groupItems().filter(({item})=>!["component","field"].includes(item.type)).map(({name,count})=>({name,count}))');const before=state(g);choose(g,'item');
   assert.deepEqual(view(g).items.map(({name,count})=>({name,count})),expected);
-  assert.equal(view(g).items.length,56);
+  assert.equal(view(g).items.length,64);
+  for(const name of ['Dock Sabre','Pilot’s Bangle','Lock Blade','Quay Coat','Towpath Axe','Rigger’s Mail','Pitch Locket','Reed Brooch'])assert.equal(view(g).items.find(i=>i.name===name).count,1);
   assert.ok(view(g).items.some(row=>row.name==='Toastmaster’s Cuff'));
   for(const name of ['Estate Cup','Estate Knife','Estate Fork','Estate Spoon','Vennick Codicil'])assert.ok(!view(g).items.some(row=>row.name===name));
   for(const name of ['Fine Sabre','Balanced Staff','Reinforced Travel Coat','Woven Guard Coat','Reed Sabre','Waxed Field Coat','Willow Buckler','Charcoal Veil'])assert.equal(view(g).items.find(i=>i.name===name).count,1);assert.equal(view(g).items.find(i=>i.name==='Potion').count,2);

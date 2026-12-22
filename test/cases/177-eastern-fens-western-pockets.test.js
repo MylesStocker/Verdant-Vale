@@ -37,13 +37,9 @@ module.exports = {
     //    included) and Travellers' Rise stay encounter-free. ─────────────────
     assert.equal(g.run('WALKABLE[DEEP_REEDS]'), true);
     assert.equal(g.run('TILE_PROPERTIES[DEEP_REEDS].encounterEligible'), true);
-    // 22 main-route Eastern Fens chunks + 14 Great Fen chunks (1 converted
-    // entry chunk + 13 fresh) + 7 Valmere expanse chunks (1 converted entry
-    // chunk + 6 fresh) + 6 Eastern Shore/Southern Moraine chunks + the 2
-    // North Fen Zolom-gate chunks (7,0)/(8,0) that happen to use Deep Reeds
-    // and have encounters enabled = 192 after the mainland pass; 14 reserved Thornmere shore grids now reuse it.
-    assert.equal(g.run("Object.keys(REGIONAL_CHUNK_CATALOG).filter(function(id){return REGIONAL_CHUNK_CATALOG[id].map.some(function(r){return r.includes(127);})&&MAP_CATALOG[id].allowRandomEncounters===true;}).length"), 216,
-      '216 regional chunks with Deep Reeds retain encounter permission, including 14 sealed Thornmere shore chunks and 10 newly opened reed-bearing Valmere chunks');
+    // 216 prior grids plus 332 newly accessible reed-bearing grids.
+    assert.equal(g.run("Object.keys(REGIONAL_CHUNK_CATALOG).filter(function(id){return REGIONAL_CHUNK_CATALOG[id].map.some(function(r){return r.includes(127);})&&MAP_CATALOG[id].allowRandomEncounters===true;}).length"), 548,
+      '548 reed-bearing grids retain encounter permission');
     for (const id of Object.keys(POCKETS))
       assert.equal(g.run(`MAP_CATALOG['${id}'].allowRandomEncounters`), false, `${id} (exploration pocket) stays encounter-free`);
     // tile 127 is still confined to the Eastern Fens plus its directly-seamed

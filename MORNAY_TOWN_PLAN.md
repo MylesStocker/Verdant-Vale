@@ -324,7 +324,7 @@ NPC density counts below refer to exterior characters. Every street keeps its ma
 | `MORNAY_MIDDLE_UPPER_CENTRAL_EAST_MAP` | Regional administration | Regional IJC Office; courier desk; archives. Doors: Regional IJC Office (3,5) | 8 | Clear row 7, columns 7–8, doors and boundary cells | Queues; contractors; fees; redirected responsibility | Operational plot dialogue and sealed archives |
 | `MORNAY_MIDDLE_UPPER_EAST_MAP` | Waterworks and survey frontage | Closed hydrographic office; waterworks. Doors: Reed’s Net Room (3,9) | 6 | Clear row 7, columns 7–8, doors and boundary cells | Gauge readings, drainage repair, storm marks | Hydrographer and Esla history absent |
 | `MORNAY_MIDDLE_LOWER_WEST_MAP` | Freight yards, carts and fen products | Cart sheds; freight stores; smoking sheds. Doors: No usable door | 9 | Clear row 7, columns 7–8, doors and boundary cells | Peat, salt fish barrels, damaged harness | No freight quests |
-| `MORNAY_MIDDLE_LOWER_CENTRAL_WEST_MAP` | Workwear and ordinary commerce | Sorn Work Gear; cobbler and cloth fronts. Doors: Sorn Work Gear (3,5), Rann Workroom House (12,5) | 6 | Clear row 7, columns 7–8, doors and boundary cells | Used tools, repairs, oil, patched roofs | Equipment progression deferred |
+| `MORNAY_MIDDLE_LOWER_CENTRAL_WEST_MAP` | Workwear and ordinary commerce | Sorn Work Gear; cobbler and cloth fronts. Doors: Sorn Work Gear (3,5), Rann Workroom House (12,5) | 6 | Clear row 7, columns 7–8, doors and boundary cells | Used tools, repairs, oil, patched roofs | Road gear downstairs and specialist stock upstairs |
 | `MORNAY_MIDDLE_LOWER_CENTRAL_EAST_MAP` | Repair crafts and small printing | Rusk Workshop Court; cooper and forge fronts. Doors: Rusk Workshop Court (12,5), Glyn Household (3,5) | 8 | Clear row 7, columns 7–8, doors and boundary cells | Benches, wheel repair, pasted-over handbills | Printer and organizer hooks inert |
 | `MORNAY_MIDDLE_LOWER_EAST_MAP` | Worker housing and washing | Quill Laundry; East Ward Shared Court. Doors: Quill Laundry (3,5), East Ward Shared Court (3,9) | 2 | Clear row 7, columns 7–8, doors and boundary cells | Laundry, shared repairs, mutual aid, suspected meeting facade | Locked back stair; no headquarters |
 | `MORNAY_SOUTH_UPPER_WEST_MAP` | Ordinary care and inexpensive housing | Mornay Infirmary; Hume Boardinghouse. Doors: Mornay Infirmary (12,5), Hume Boardinghouse (3,10), Pate’s Kitchen (12,10) | 5 | Clear row 7, columns 7–8, doors and boundary cells | Beds, injured workers, linen, rent, shifts | No new medical or lodging quest |
@@ -412,9 +412,10 @@ Coordinates are zero-based tile columns/rows. Southward entry arrives at tile ce
 | Business | Deterministic existing stock / behavior |
 |---|---|
 | Kelm Provisions | Potion 30; Bait 6 |
-| Stern Apothecary | Potion 30; Elixir 80; Reed Remedy 50; Amethyst Dust 60 |
-| Sorn Work Gear | Bronze Knife 80; Leather Armor 120; Iron Shield 140; Iron Sword 160; Fen Cowl 240 |
-| Venn Chandlery and Secondhand | Bait 6; Throwing Knife 35; Leather Armor 120; Swift Bangle 180. Ordinary buying/selling only; no pledge ledger. |
+| Stern Apothecary | Potion 30; Elixir 80; Reed Remedy 50; Amethyst Dust 60; Dart Seed 4 |
+| Sorn Work Gear | Bronze Knife 80; Leather Armor 120; Iron Shield 140; Iron Sword 160; Fen Cowl 240; Riveted Cutlass 420; Quilted Coat 340; Braced Buckler 280; Lock Blade 520; Quay Coat 440; Dock Sabre 1,050 |
+| Henric’s private stock, Sorn Family Rooms | Serpentsmoke 60; Trollbane 15; Reed Remedy 50; Towpath Axe 1,250; Rigger’s Mail 1,100; Pitch Locket 820 |
+| Venn Chandlery and Secondhand | Bait 6; Throwing Knife 35; Leather Armor 120; Swift Bangle 180; Hauler’s Bangle 450; Pilot’s Bangle 900; Bullet Time 150; Reed Brooch 850. Hal sold his candles to the night watch. Ordinary buying/selling only; no pledge ledger. |
 | Wold’s Gate Inn | 30 gold, shared rooms and road/freight clientele |
 | Ledger House | 40 gold, respectable commercial lodging, separate upstairs rooms |
 | Mornay Infirmary | Ordinary physician, nurses, orderlies, dispenser, multiple beds and patients; one registered Bloommarked resonance healer. Existing pay-per-HP convention, one gold per HP restored, capped by missing HP and funds, selectable party member. No day or condition changes. |
@@ -1293,7 +1294,7 @@ characters are registered separately: Joran Beck (stoneworker, watchhouse bookin
 room until released, then Old Fort) and Joran Alden (freight contractor, Fen
 Warehouse). Existing Anric, Perris and Varda support the evidence trail.
 
-Anric separates mistaken accusations after four accounts; Beck gives a key to
+Anric separates mistaken accusations after four accounts and pays 500 gold and 3,400 XP. Beck gives a key to
 five Sapper Charges at the Old Fort. Local detention correction does not unlock
 the barred jail, activate Old Fort plot content or advance MQ5. The supply box
 uses an existing blocked wall cell; no floor plan, doorway or terrain changes.
@@ -1311,6 +1312,15 @@ The approach is a modest one-to-two-tile road, with grassy shoulders replacing e
 Follow-up to the road/marker pass: the two-by-three marker moves one row north within `EASTERN_FENS_MORNAY_TOWN_APPROACH_MAP` (now rows 0–2, columns 7–8). Its gates are at row 2; the former gate cells on row 3 become road. Water replaces grass at row 2, columns 6 and 9, preventing lateral entry. Nine tile values change in this follow-up; no other regional grid changes. Return landings remain (240,144)/(272,144), now two rows south of the gates, facing down. Town maps, cameras, seams and SAVE_VERSION 5 are unchanged. Exact deltas are in `test/fixtures/mornay-north-shift.json`; suite 338 tests side collisions, southern gate round trips/save-load and connected shore ground. See `Art/qa/mornay/north-shift-v1/README.md` for evidence.
 
 
+### Local work after Greybank
+
+The South Upper East board lists both jobs from the paid Greybank report onward. Speak directly to either resident to accept or decline. There is no deadline. Both use the existing town and regional roads.
+
+| Job | Giver | Route | Once-only rewards |
+| --- | --- | --- | --- |
+| The Third Knock | Mavis Tern, Fleck House, Net Lane | Ulric on the lower landing → Elsie in L1 → Orrin in L2 → three drain pulls → Reedbinder and Silt Leech → Mavis | 1,280 combat XP and ordinary spoils, then 800 gold and 2,600 XP |
+| One Bell Short | Porrin Beck, West Gate | Vilda → Hilda at East Gate → collar at the first bend south of West Gate → tracks at Mornay Threshold → Blackbriar Hound and Fen Rootworm → call Button → Hilda → Porrin | 1,378 combat XP and ordinary spoils, then 900 gold and 2,800 XP |
+
 ### Optional job board — 2026-10-29
 
 A walkable notice board at South Upper East local tile (7,5), centre (240,176),
@@ -1320,9 +1330,9 @@ Names, fees, stats and flavour are revisable content, not new metaphysical canon
 
 | Job | Existing giver | Destination / route | Reward |
 | --- | --- | --- | --- |
-| The Peat-Bed Maw | Iset Brill, peat stall, Middle Lower West | Willow Basin, Great Fen chunk (-3,-8), local tile (8,6); far northwest beyond the southern approaches | 250g from Iset; 210 combat XP |
-| The Ridgeback Snapper | Torlin Hesk, Rusk Workshop Court, Middle Lower Central East | Upper River Valley chunk (28,6), local tile (11,6); east by the lake and Reedbank crossing, then southeast | 300g from Torlin; 230 combat XP |
-| A Copy of a Copy | Gessa Tarn, Middle Upper West | Gessa → Arlis (Regional IJC Office) → Gessa → Maura (Harbour Office) → Gessa | 35g |
+| The Peat-Bed Maw | Iset Brill, peat stall, Middle Lower West | Southern Reed Beds, Great Fen chunk (-3,-8), local tile (8,6), northwest beyond the southern approaches | 1,750g and 6,500 XP from Iset plus 210 combat XP |
+| The Ridgeback Snapper | Torlin Hesk, Rusk Workshop Court, Middle Lower Central East | Upper River Valley chunk (28,6), local tile (11,6); east by the lake and Reedbank crossing, then southeast | 2,050g and 6,500 XP from Torlin plus 230 combat XP |
+| A Copy of a Copy | Gessa Tarn, Middle Upper West | Gessa → Arlis (Regional IJC Office) → Gessa → Maura (Harbour Office) → Gessa | 350g and 2,000 XP |
 
 The removals restore peat drying ground and timber stacking ground. Visible
 creatures and damaged material mark both sites. Each has a warning, explicit
@@ -1357,8 +1367,8 @@ Names and tuning remain revisable. Evidence: `Art/qa/mornay/maw-swallow-v1/READM
 ### Private fen supplies — revisable service content
 
 Henric Sorn sells private stock in his existing upstairs home over Sorn Work Gear
-in Middle Lower Central West: Serpentsmoke 60g, Trollbane 15g, Reed Remedy 50g.
-Messa Yule's MQ5 report dialogue tips the party to this shop. No new NPC, room,
+in Middle Lower Central West. His stock now includes heavy equipment and a curse ward alongside the original remedies.
+Hesta and Messa Yule’s MQ5 report dialogue both point to this shop. No new NPC, room,
 door, quest stage or discovery flag is added; the family remains present, and the
 shop is available through Henric's ordinary conversation. Serpentsmoke is a
 consumable escape from Fen Zolom fights, not a general boss escape. Price and

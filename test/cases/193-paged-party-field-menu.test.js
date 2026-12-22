@@ -27,7 +27,7 @@ function checkpointParty(){const g=fresh(false);g.run(`storyCheckpointLab.apply(
 
 test('solo menu recording, controls and absence of party hints remain exact',()=>{
  const g=fresh(false);g.run('menu.open=true;tick=32');const p=paint(g);
- assert.equal(crypto.createHash('sha256').update(JSON.stringify(p)).digest('hex'),'a60c3616e74f34800ff6e470ef209629547a7a69f1c8b326e77b6c78f5ac77d0');
+ assert.equal(crypto.createHash('sha256').update(JSON.stringify(p)).digest('hex'),'d4e315fb2c1d2340bfed161fd15a1ee7e31a6585abc96f4607c6f9981458e9f6');
  assert.doesNotMatch(texts(p).join(' '),/Member|1\/2|Esla|←\/→|◀/);g.press('r');assert.equal(g.run('menu.itemCursor'),0);
  g.press('ArrowRight');assert.equal(g.run('menu.itemCursor'),1);g.press('Escape');assert.equal(g.run('menu.open'),false);
 });
@@ -41,8 +41,8 @@ test('two-member pages open on Lely, wrap with L/R, reject repeats, and preserve
 
 test('both pages expose the same complete character-sheet geometry from immutable canonical views',()=>{
  const g=checkpointParty();open(g);const v=J(g,'persistentParty.getFieldView()'),lely=paint(g),lt=texts(lely);
- for(const value of ['LÉLY 1/2','Lv. 10','HP','120 / 120','XP','ATK '+v.members[0].effective.atk,'DEF '+v.members[0].effective.def,'SPD '+v.members[0].effective.spd,'Status  Normal','Weapon','Armor','Shield','Accessory','Dragon Blade','Shadow Cloak','Mithril Shield','Fen Mask'])assert.ok(lt.includes(value),value);
- assert.ok(lt.some(s=>s.startsWith('XP 18400 · NEXT ')));g.press('r');const esla=paint(g),et=texts(esla);
+ for(const value of ['LÉLY 1/2','Lv. 9','HP','110 / 110','XP','ATK '+v.members[0].effective.atk,'DEF '+v.members[0].effective.def,'SPD '+v.members[0].effective.spd,'Status  Normal','Weapon','Armor','Shield','Accessory','Dragon Blade','Shadow Cloak','Mithril Shield','Fen Mask'])assert.ok(lt.includes(value),value);
+ assert.ok(lt.some(s=>s.startsWith('XP 11200 · NEXT ')));g.press('r');const esla=paint(g),et=texts(esla);
  for(const value of ['ESLA 2/2','Lv. 11','HP','80 / 80','XP','ATK '+v.members[1].effective.atk,'DEF '+v.members[1].effective.def,'SPD '+v.members[1].effective.spd,'Status  Normal',...Object.values(expectedGear)])assert.ok(et.includes(value),value);
  const positions=(calls,labels)=>Object.fromEntries(labels.map(label=>{const c=calls.find(c=>c.type==='text'&&c.args[0]===label);return[label,c&&c.args.slice(1,3)]}));
  const labels=['HP','XP','Weapon','Armor','Shield','Accessory'];assert.deepEqual(positions(lely,labels),positions(esla,labels));

@@ -1612,10 +1612,16 @@ function exitDream() {
 const EDGE_TRANSITIONS = {
   MAINLAND_C9RN12_MAP: {
     north: [
-      { targetMap: 'MAINLAND_C9RN13_MAP', targetEdge: 'south', sourceRange: [1, 2] },
+      { targetMap: 'MAINLAND_C9RN13_MAP', targetEdge: 'south', sourceRange: [1, 3] },
     ],
     east: [
-      { targetMap: 'MAINLAND_C10RN12_MAP', targetEdge: 'west', sourceRange: [10, 10] },
+      { targetMap: 'MAINLAND_C10RN12_MAP', targetEdge: 'west', sourceRange: [9, 10] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C8RN12_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C9RN11_MAP', targetEdge: 'north', sourceRange: [0, 2] },
     ],
   },
   MAINLAND_C10RN9_MAP: {
@@ -1645,10 +1651,10 @@ const EDGE_TRANSITIONS = {
   },
   MAINLAND_C10RN12_MAP: {
     south: [
-      { targetMap: 'MAINLAND_C10RN11_MAP', targetEdge: 'north', sourceRange: [4, 4] },
+      { targetMap: 'MAINLAND_C10RN11_MAP', targetEdge: 'north', sourceRange: [4, 5] },
     ],
     west: [
-      { targetMap: 'MAINLAND_C9RN12_MAP', targetEdge: 'east', sourceRange: [10, 10] },
+      { targetMap: 'MAINLAND_C9RN12_MAP', targetEdge: 'east', sourceRange: [9, 10] },
     ],
   },
   MAINLAND_C10RN11_MAP: {
@@ -1656,7 +1662,7 @@ const EDGE_TRANSITIONS = {
       { targetMap: 'MAINLAND_C10RN10_MAP', targetEdge: 'north', sourceRange: [2, 10] },
     ],
     north: [
-      { targetMap: 'MAINLAND_C10RN12_MAP', targetEdge: 'south', sourceRange: [4, 4] },
+      { targetMap: 'MAINLAND_C10RN12_MAP', targetEdge: 'south', sourceRange: [4, 5] },
     ],
   },
   MAINLAND_C10RN10_MAP: {
@@ -1679,12 +1685,18 @@ const EDGE_TRANSITIONS = {
   },
   MAINLAND_C9RN13_MAP: {
     south: [
-      { targetMap: 'MAINLAND_C9RN12_MAP', targetEdge: 'north', sourceRange: [1, 2] },
+      { targetMap: 'MAINLAND_C9RN12_MAP', targetEdge: 'north', sourceRange: [1, 3] },
     ],
   },
   MAINLAND_C9RN11_MAP: {
     south: [
       { targetMap: 'MAINLAND_C9RN10_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C8RN11_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C9RN12_MAP', targetEdge: 'south', sourceRange: [0, 2] },
     ],
   },
   GREAT_FEN_ENVELOPE_C10RN1_MAP: {
@@ -1863,8 +1875,15 @@ const EDGE_TRANSITIONS = {
                 12
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C13RN5_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C13RN5_MAP', targetEdge: 'north', sourceRange: [7, 14] },
+    ],
+    west: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN6_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+  },
   VALMERE_EXPANSE_C14RN6_MAP: {
     "south": [
         {
@@ -1937,7 +1956,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "VALMERE_EXPANSE_C13RN3_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                3,
+                0,
                 15
             ]
         }
@@ -1947,12 +1966,19 @@ const EDGE_TRANSITIONS = {
             "targetMap": "VALMERE_EXPANSE_C14RN4_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                2,
+                1,
                 14
             ]
         }
-    ]
-},
+    ],
+    north: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C13RN5_MAP', targetEdge: 'south', sourceRange: [0, 14] },
+    ],
+    west: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN4_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN4_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+  },
   VALMERE_EXPANSE_C14RN4_MAP: {
     "north": [
         {
@@ -1979,7 +2005,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "VALMERE_EXPANSE_C13RN4_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                2,
+                1,
                 14
             ]
         }
@@ -1991,7 +2017,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "VALMERE_EXPANSE_C13RN2_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                3,
+                0,
                 15
             ]
         }
@@ -2001,7 +2027,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "VALMERE_EXPANSE_C13RN4_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                3,
+                0,
                 15
             ]
         }
@@ -2055,7 +2081,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "VALMERE_EXPANSE_C13RN1_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                3,
+                1,
                 5
             ]
         },
@@ -2073,7 +2099,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "VALMERE_EXPANSE_C13RN3_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                3,
+                0,
                 15
             ]
         }
@@ -2095,8 +2121,11 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
-},
+    ],
+    west: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN2_MAP', targetEdge: 'east', sourceRange: [4, 11] },
+    ],
+  },
   VALMERE_EXPANSE_C14RN2_MAP: {
     "west": [
         {
@@ -2151,7 +2180,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "VALMERE_EXPANSE_C13RN2_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                3,
+                1,
                 5
             ]
         },
@@ -2173,7 +2202,10 @@ const EDGE_TRANSITIONS = {
                 11
             ]
         }
-    ]
+    ],
+    west: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN1_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
 },
   EASTERN_FENS_ENVELOPE_C14RN1_MAP: {
     "west": [
@@ -2766,23 +2798,8 @@ const EDGE_TRANSITIONS = {
     ]
 },
   SOUTHERN_MORAINE_C16R7_MAP: {
-    "south": [
-        {
-            "targetMap": "MAINLAND_C16R8_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                0,
-                9
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_C16R8_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                14,
-                15
-            ]
-        }
+    south: [
+      { targetMap: 'MAINLAND_C16R8_MAP', targetEdge: 'north', sourceRange: [0, 15] },
     ],
     "north": [
         {
@@ -4397,11 +4414,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 4,
-                11
+                14
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN1R10_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+    ],
+  },
   MAINLAND_CN1R8_MAP: {
     "south": [
         {
@@ -4431,7 +4451,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 4,
-                11
+                14
             ]
         }
     ],
@@ -4440,8 +4460,8 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C0R10_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                3,
-                9
+                0,
+                11
             ]
         }
     ],
@@ -4485,17 +4505,14 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "east": [
-        {
-            "targetMap": "MAINLAND_C20R11_MAP",
-            "targetEdge": "west",
-            "sourceRange": [
-                0,
-                1
-            ]
-        }
-    ]
-},
+    east: [
+      { targetMap: 'MAINLAND_C20R11_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C20R11_MAP', targetEdge: 'west', sourceRange: [11, 13] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C19R12_MAP', targetEdge: 'north', sourceRange: [6, 9] },
+    ],
+  },
   MAINLAND_C19R10_MAP: {
     "south": [
         {
@@ -4579,15 +4596,9 @@ const EDGE_TRANSITIONS = {
     ]
 },
   MAINLAND_C20R11_MAP: {
-    "west": [
-        {
-            "targetMap": "MAINLAND_C19R11_MAP",
-            "targetEdge": "east",
-            "sourceRange": [
-                0,
-                1
-            ]
-        }
+    west: [
+      { targetMap: 'MAINLAND_C19R11_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C19R11_MAP', targetEdge: 'east', sourceRange: [11, 13] },
     ],
     "north": [
         {
@@ -4606,8 +4617,15 @@ const EDGE_TRANSITIONS = {
                 7
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C21R11_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C21R11_MAP', targetEdge: 'west', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C20R12_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+  },
   MAINLAND_C2RN12_MAP: {
     "north": [
         {
@@ -4674,7 +4692,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C1RN13_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
@@ -4684,12 +4702,15 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C3RN13_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                3,
+                0,
                 14
             ]
         }
-    ]
-},
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C2RN14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
   MAINLAND_C2RN11_MAP: {
     "north": [
         {
@@ -4919,7 +4940,7 @@ const EDGE_TRANSITIONS = {
       { targetMap: 'MAINLAND_C9RN7_MAP', targetEdge: 'north', sourceRange: [0, 15] },
     ],
     east: [
-      { targetMap: 'MAINLAND_C10RN8_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C10RN8_MAP', targetEdge: 'west', sourceRange: [0, 1] },
       { targetMap: 'MAINLAND_C10RN8_MAP', targetEdge: 'west', sourceRange: [3, 14] },
     ],
     north: [
@@ -5106,15 +5127,9 @@ const EDGE_TRANSITIONS = {
     ]
 },
   MAINLAND_C6RN12_MAP: {
-    "north": [
-        {
-            "targetMap": "MAINLAND_C6RN13_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                0,
-                10
-            ]
-        }
+    north: [
+      { targetMap: 'MAINLAND_C6RN13_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C6RN13_MAP', targetEdge: 'south', sourceRange: [14, 15] },
     ],
     "south": [
         {
@@ -5141,34 +5156,36 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C7RN12_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                3,
+                0,
                 12
             ]
         }
     ]
 },
   MAINLAND_C6RN13_MAP: {
-    "south": [
-        {
-            "targetMap": "MAINLAND_C6RN12_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                0,
-                10
-            ]
-        }
+    south: [
+      { targetMap: 'MAINLAND_C6RN12_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C6RN12_MAP', targetEdge: 'north', sourceRange: [14, 15] },
     ],
     "west": [
         {
             "targetMap": "MAINLAND_C5RN13_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7RN13_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C7RN13_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C6RN14_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C6RN14_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+  },
   MAINLAND_C6RN11_MAP: {
     "north": [
         {
@@ -5203,7 +5220,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C5RN11_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                14,
+                12,
                 14
             ]
         }
@@ -5270,14 +5287,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 5,
-                7
+                8
             ]
         },
         {
             "targetMap": "MAINLAND_C5RN11_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                12,
+                11,
                 15
             ]
         }
@@ -5307,22 +5324,22 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C6RN12_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                3,
+                0,
                 12
             ]
         }
     ],
-    "south": [
-        {
-            "targetMap": "MAINLAND_C7RN11_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                3,
-                12
-            ]
-        }
-    ]
-},
+    south: [
+      { targetMap: 'MAINLAND_C7RN11_MAP', targetEdge: 'north', sourceRange: [3, 12] },
+      { targetMap: 'MAINLAND_C7RN11_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8RN12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C7RN13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
   GREAT_FEN_ENVELOPE_C8RN5_MAP: {
     "north": [
         {
@@ -5353,7 +5370,10 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
+    ],
+    west: [
+      { targetMap: 'GREAT_FEN_ENVELOPE_C7RN5_MAP', targetEdge: 'east', sourceRange: [0, 4] },
+    ],
 },
   MAINLAND_C8RN6_MAP: {
     "south": [
@@ -5382,7 +5402,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                13
+                14
             ]
         }
     ],
@@ -5478,7 +5498,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C27R10_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                5,
+                4,
                 15
             ]
         }
@@ -5489,7 +5509,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 8,
-                9
+                10
             ]
         }
     ],
@@ -5550,7 +5570,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C27R9_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                5,
+                4,
                 15
             ]
         }
@@ -5578,7 +5598,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C26R10_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                5,
+                4,
                 14
             ]
         }
@@ -5601,7 +5621,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 8,
-                9
+                10
             ]
         }
     ],
@@ -5610,7 +5630,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C25R9_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                5,
+                4,
                 14
             ]
         }
@@ -5620,7 +5640,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C26R8_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                5,
+                4,
                 12
             ]
         }
@@ -5631,7 +5651,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 0,
-                10
+                11
             ]
         }
     ]
@@ -5666,18 +5686,16 @@ const EDGE_TRANSITIONS = {
                 12
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29R9_MAP', targetEdge: 'west', sourceRange: [6, 7] },
+      { targetMap: 'MAINLAND_C29R9_MAP', targetEdge: 'west', sourceRange: [10, 12] },
+    ],
+  },
   MAINLAND_C7RN11_MAP: {
-    "north": [
-        {
-            "targetMap": "MAINLAND_C7RN12_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                3,
-                12
-            ]
-        }
+    north: [
+      { targetMap: 'MAINLAND_C7RN12_MAP', targetEdge: 'south', sourceRange: [3, 12] },
+      { targetMap: 'MAINLAND_C7RN12_MAP', targetEdge: 'south', sourceRange: [14, 15] },
     ],
     "west": [
         {
@@ -5694,7 +5712,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C8RN11_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
@@ -6092,7 +6110,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN6RN7_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                2,
+                0,
                 15
             ]
         }
@@ -6113,7 +6131,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                11
+                14
             ]
         }
     ]
@@ -6134,7 +6152,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN7RN10_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                2,
+                0,
                 2
             ]
         },
@@ -6152,12 +6170,15 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN7RN8_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                3,
+                0,
                 15
             ]
         }
-    ]
-},
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN8RN9_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
   MAINLAND_CN5RN9_MAP: {
     "west": [
         {
@@ -6425,14 +6446,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                0
+                1
             ]
         },
         {
             "targetMap": "MAINLAND_C25R8_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                5,
+                4,
                 5
             ]
         },
@@ -6444,18 +6465,15 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C24R7_MAP', targetEdge: 'south', sourceRange: [3, 5] },
+    ],
 },
   MAINLAND_C10R10_MAP: {
-    "north": [
-        {
-            "targetMap": "MAINLAND_C10R9_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                0,
-                10
-            ]
-        }
+    north: [
+      { targetMap: 'MAINLAND_C10R9_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C10R9_MAP', targetEdge: 'south', sourceRange: [13, 15] },
     ],
     "west": [
         {
@@ -6463,21 +6481,22 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                11
+                14
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R10_MAP', targetEdge: 'west', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C11R10_MAP', targetEdge: 'west', sourceRange: [7, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C10R11_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
   MAINLAND_C10R9_MAP: {
-    "south": [
-        {
-            "targetMap": "MAINLAND_C10R10_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                0,
-                10
-            ]
-        }
+    south: [
+      { targetMap: 'MAINLAND_C10R10_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C10R10_MAP', targetEdge: 'north', sourceRange: [13, 15] },
     ],
     "north": [
         {
@@ -6485,7 +6504,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 12,
-                12
+                15
             ]
         }
     ],
@@ -6498,8 +6517,12 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R9_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C11R9_MAP', targetEdge: 'west', sourceRange: [9, 14] },
+    ],
+  },
   MAINLAND_C9R10_MAP: {
     "east": [
         {
@@ -6507,7 +6530,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                11
+                14
             ]
         }
     ],
@@ -6538,26 +6561,14 @@ const EDGE_TRANSITIONS = {
                 15
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C9R11_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+  },
   MAINLAND_C16R8_MAP: {
-    "north": [
-        {
-            "targetMap": "SOUTHERN_MORAINE_C16R7_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                0,
-                9
-            ]
-        },
-        {
-            "targetMap": "SOUTHERN_MORAINE_C16R7_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                14,
-                15
-            ]
-        }
+    north: [
+      { targetMap: 'SOUTHERN_MORAINE_C16R7_MAP', targetEdge: 'south', sourceRange: [0, 15] },
     ],
     "west": [
         {
@@ -6575,14 +6586,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                1
+                3
             ]
         },
         {
             "targetMap": "MAINLAND_C17R8_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                8,
+                6,
                 10
             ]
         }
@@ -6635,14 +6646,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                1
+                3
             ]
         },
         {
             "targetMap": "MAINLAND_C16R8_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                8,
+                6,
                 10
             ]
         }
@@ -6722,7 +6733,10 @@ const EDGE_TRANSITIONS = {
                 11
             ]
         }
-    ]
+    ],
+    east: [
+      { targetMap: 'GREAT_FEN_ENVELOPE_C8RN5_MAP', targetEdge: 'west', sourceRange: [0, 4] },
+    ],
 },
   MAINLAND_C7RN6_MAP: {
     "south": [
@@ -6761,23 +6775,8 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "north": [
-        {
-            "targetMap": "MAINLAND_C7RN7_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                0,
-                6
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_C7RN7_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                10,
-                15
-            ]
-        }
+    north: [
+      { targetMap: 'MAINLAND_C7RN7_MAP', targetEdge: 'south', sourceRange: [0, 15] },
     ],
     "east": [
         {
@@ -6785,7 +6784,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                13
+                14
             ]
         }
     ]
@@ -6859,15 +6858,9 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "south": [
-        {
-            "targetMap": "MAINLAND_C10R8_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                0,
-                8
-            ]
-        }
+    south: [
+      { targetMap: 'MAINLAND_C10R8_MAP', targetEdge: 'north', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_C10R8_MAP', targetEdge: 'north', sourceRange: [12, 15] },
     ],
     "west": [
         {
@@ -6878,8 +6871,12 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R7_MAP', targetEdge: 'west', sourceRange: [2, 3] },
+      { targetMap: 'MAINLAND_C11R7_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+  },
   MAINLAND_C10R6_MAP: {
     "south": [
         {
@@ -6915,21 +6912,18 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 0,
-                12
+                15
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R6_MAP', targetEdge: 'west', sourceRange: [0, 5] },
+    ],
+  },
   MAINLAND_C10R8_MAP: {
-    "north": [
-        {
-            "targetMap": "MAINLAND_C10R7_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                0,
-                8
-            ]
-        }
+    north: [
+      { targetMap: 'MAINLAND_C10R7_MAP', targetEdge: 'south', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_C10R7_MAP', targetEdge: 'south', sourceRange: [12, 15] },
     ],
     "south": [
         {
@@ -6937,7 +6931,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 12,
-                12
+                15
             ]
         }
     ],
@@ -6950,8 +6944,11 @@ const EDGE_TRANSITIONS = {
                 11
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R8_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+  },
   MAINLAND_C9R7_MAP: {
     "east": [
         {
@@ -7495,23 +7492,8 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "north": [
-        {
-            "targetMap": "MAINLAND_CN3RN11_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                1,
-                2
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_CN3RN11_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                6,
-                15
-            ]
-        }
+    north: [
+      { targetMap: 'MAINLAND_CN3RN11_MAP', targetEdge: 'south', sourceRange: [1, 15] },
     ],
     "east": [
         {
@@ -7834,7 +7816,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C9RN10_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                2,
+                0,
                 3
             ]
         },
@@ -7864,12 +7846,18 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C7RN11_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
-    ]
-},
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C8RN12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C9RN11_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+    ],
+  },
   MAINLAND_C8RN9_MAP: {
     "north": [
         {
@@ -7964,7 +7952,7 @@ const EDGE_TRANSITIONS = {
 },
   MAINLAND_C9RN10_MAP: {
     west: [
-      { targetMap: 'MAINLAND_C8RN10_MAP', targetEdge: 'east', sourceRange: [2, 3] },
+      { targetMap: 'MAINLAND_C8RN10_MAP', targetEdge: 'east', sourceRange: [0, 3] },
       { targetMap: 'MAINLAND_C8RN10_MAP', targetEdge: 'east', sourceRange: [13, 14] },
     ],
     south: [
@@ -8436,7 +8424,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C22R2_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                6,
+                3,
                 14
             ]
         }
@@ -8523,14 +8511,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 0,
-                5
+                6
             ]
         },
         {
             "targetMap": "MAINLAND_C19R9_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                13,
+                11,
                 15
             ]
         }
@@ -8559,14 +8547,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 5,
-                5
+                6
             ]
         },
         {
             "targetMap": "MAINLAND_C20R8_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                12,
+                11,
                 14
             ]
         }
@@ -8637,14 +8625,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 0,
-                5
+                6
             ]
         },
         {
             "targetMap": "MAINLAND_C19R8_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                13,
+                11,
                 15
             ]
         }
@@ -8673,14 +8661,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                4
+                5
             ]
         },
         {
             "targetMap": "MAINLAND_C18R9_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                12,
+                11,
                 14
             ]
         }
@@ -8761,14 +8749,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 5,
-                5
+                6
             ]
         },
         {
             "targetMap": "MAINLAND_C19R8_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                12,
+                11,
                 14
             ]
         }
@@ -8789,7 +8777,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 12,
-                12
+                14
             ]
         }
     ],
@@ -8798,7 +8786,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C21R8_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                4,
+                3,
                 14
             ]
         }
@@ -9052,7 +9040,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C21R7_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                11,
+                9,
                 15
             ]
         }
@@ -9072,7 +9060,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C20R8_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                4,
+                3,
                 14
             ]
         }
@@ -9108,8 +9096,11 @@ const EDGE_TRANSITIONS = {
                 8
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C21R11_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+    ],
+  },
   MAINLAND_C20R9_MAP: {
     "east": [
         {
@@ -9485,11 +9476,17 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                11
+                14
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN5RN5_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN6RN6_MAP', targetEdge: 'east', sourceRange: [14, 14] },
+    ],
+  },
   MAINLAND_CN6RN7_MAP: {
     "east": [
         {
@@ -9506,12 +9503,19 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN6RN8_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                2,
+                0,
                 15
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN6RN6_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN7RN7_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_CN7RN7_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+  },
   MAINLAND_CN4RN7_MAP: {
     "west": [
         {
@@ -9699,23 +9703,8 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "south": [
-        {
-            "targetMap": "MAINLAND_CN3RN10_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                1,
-                2
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_CN3RN10_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                6,
-                15
-            ]
-        }
+    south: [
+      { targetMap: 'MAINLAND_CN3RN10_MAP', targetEdge: 'north', sourceRange: [1, 15] },
     ],
     "west": [
         {
@@ -9829,23 +9818,8 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "south": [
-        {
-            "targetMap": "MAINLAND_C7RN6_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                0,
-                6
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_C7RN6_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                10,
-                15
-            ]
-        }
+    south: [
+      { targetMap: 'MAINLAND_C7RN6_MAP', targetEdge: 'north', sourceRange: [0, 15] },
     ],
     "west": [
         {
@@ -9911,15 +9885,9 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "west": [
-        {
-            "targetMap": "MAINLAND_C6RN8_MAP",
-            "targetEdge": "east",
-            "sourceRange": [
-                0,
-                2
-            ]
-        }
+    west: [
+      { targetMap: 'MAINLAND_C6RN8_MAP', targetEdge: 'east', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C6RN8_MAP', targetEdge: 'east', sourceRange: [12, 14] },
     ],
     "north": [
         {
@@ -10460,7 +10428,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN1RN6_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                3,
+                2,
                 15
             ]
         }
@@ -10470,12 +10438,16 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN2RN5_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                11,
-                11
+                4,
+                14
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN1RN4_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN1RN4_MAP', targetEdge: 'north', sourceRange: [4, 14] },
+    ],
+  },
   MAINLAND_C6R6_MAP: {
     "north": [
         {
@@ -10563,27 +10535,21 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 4,
-                5
+                6
             ]
         },
         {
             "targetMap": "MAINLAND_C18R9_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                13,
+                11,
                 15
             ]
         }
     ],
-    "west": [
-        {
-            "targetMap": "MAINLAND_C17R10_MAP",
-            "targetEdge": "east",
-            "sourceRange": [
-                9,
-                10
-            ]
-        }
+    west: [
+      { targetMap: 'MAINLAND_C17R10_MAP', targetEdge: 'east', sourceRange: [5, 5] },
+      { targetMap: 'MAINLAND_C17R10_MAP', targetEdge: 'east', sourceRange: [9, 10] },
     ],
     "east": [
         {
@@ -10806,8 +10772,8 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C1R10_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                7,
-                12
+                6,
+                14
             ]
         }
     ],
@@ -10816,12 +10782,16 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C3R10_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                6,
-                11
+                5,
+                14
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2R11_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C2R11_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
   MAINLAND_C2R9_MAP: {},
   MAINLAND_C1R10_MAP: {
     "east": [
@@ -10829,30 +10799,27 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C2R10_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                7,
-                12
+                6,
+                14
             ]
         }
     ],
-    "west": [
-        {
-            "targetMap": "MAINLAND_C0R10_MAP",
-            "targetEdge": "east",
-            "sourceRange": [
-                5,
-                9
-            ]
-        }
-    ]
-},
+    west: [
+      { targetMap: 'MAINLAND_C0R10_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1R11_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C1R11_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
   MAINLAND_C3R10_MAP: {
     "west": [
         {
             "targetMap": "MAINLAND_C2R10_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                6,
-                11
+                5,
+                14
             ]
         }
     ],
@@ -10870,7 +10837,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 4,
-                11
+                12
             ]
         }
     ],
@@ -10879,12 +10846,15 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C3R9_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                8,
+                6,
                 15
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3R11_MAP', targetEdge: 'north', sourceRange: [0, 8] },
+    ],
+  },
   MAINLAND_CN1RN7_MAP: {
     "east": [
         {
@@ -10942,7 +10912,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 6,
-                13
+                15
             ]
         }
     ]
@@ -10962,7 +10932,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 6,
-                13
+                15
             ]
         }
     ],
@@ -11253,7 +11223,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C21R8_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                11,
+                9,
                 15
             ]
         }
@@ -11271,7 +11241,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C20R7_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                14,
+                13,
                 14
             ]
         }
@@ -11355,7 +11325,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C4RN14_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                3,
+                0,
                 3
             ]
         },
@@ -11391,7 +11361,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C3RN13_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                3,
+                0,
                 14
             ]
         }
@@ -11421,7 +11391,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C4RN13_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                3,
+                0,
                 3
             ]
         },
@@ -11447,12 +11417,18 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C5RN14_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                3,
+                0,
                 8
             ]
         }
-    ]
-},
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C4RN15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
   MAINLAND_C4RN12_MAP: {
     "north": [
         {
@@ -11517,7 +11493,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C4RN13_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                3,
+                0,
                 14
             ]
         }
@@ -11527,7 +11503,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C2RN13_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                3,
+                0,
                 14
             ]
         }
@@ -11549,8 +11525,12 @@ const EDGE_TRANSITIONS = {
                 15
             ]
         }
-    ]
-},
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C3RN14_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C3RN14_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+  },
   MAINLAND_C5RN13_MAP: {
     "west": [
         {
@@ -11610,7 +11590,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 11,
-                12
+                15
             ]
         }
     ],
@@ -11619,7 +11599,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C6RN13_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
@@ -11749,7 +11729,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C6RN9_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                14,
+                13,
                 15
             ]
         }
@@ -11764,15 +11744,9 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "east": [
-        {
-            "targetMap": "MAINLAND_C7RN8_MAP",
-            "targetEdge": "west",
-            "sourceRange": [
-                0,
-                2
-            ]
-        }
+    east: [
+      { targetMap: 'MAINLAND_C7RN8_MAP', targetEdge: 'west', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C7RN8_MAP', targetEdge: 'west', sourceRange: [12, 14] },
     ]
 },
   MAINLAND_C2R8_MAP: {},
@@ -11793,7 +11767,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C3R10_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                8,
+                6,
                 15
             ]
         }
@@ -11824,7 +11798,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 0,
-                5
+                6
             ]
         },
         {
@@ -11854,7 +11828,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 0,
-                5
+                6
             ]
         },
         {
@@ -11951,7 +11925,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C25R6_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                8,
+                7,
                 15
             ]
         }
@@ -11961,7 +11935,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C25R8_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                5,
+                3,
                 15
             ]
         }
@@ -11972,7 +11946,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                1
+                5
             ]
         }
     ],
@@ -12009,7 +11983,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C25R7_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                8,
+                7,
                 15
             ]
         }
@@ -12057,7 +12031,10 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C25R5_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+    ],
 },
   MAINLAND_C25R8_MAP: {
     "north": [
@@ -12065,7 +12042,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C25R7_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                5,
+                3,
                 15
             ]
         }
@@ -12084,7 +12061,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 9,
-                10
+                11
             ]
         }
     ],
@@ -12094,7 +12071,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                9
+                10
             ]
         }
     ],
@@ -12104,14 +12081,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                0
+                1
             ]
         },
         {
             "targetMap": "MAINLAND_C24R8_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                5,
+                4,
                 5
             ]
         },
@@ -12132,7 +12109,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                1
+                5
             ]
         }
     ],
@@ -12171,7 +12148,10 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C24R8_MAP', targetEdge: 'north', sourceRange: [3, 5] },
+    ],
 },
   MAINLAND_C26R7_MAP: {
     "west": [
@@ -12237,7 +12217,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C2RN13_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
@@ -12247,7 +12227,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C0RN13_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
@@ -12261,8 +12241,11 @@ const EDGE_TRANSITIONS = {
                 15
             ]
         }
-    ]
-},
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C1RN14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
   MAINLAND_C8R11_MAP: {
     "north": [
         {
@@ -12283,8 +12266,11 @@ const EDGE_TRANSITIONS = {
                 11
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C9R11_MAP', targetEdge: 'west', sourceRange: [6, 6] },
+    ],
+  },
   MAINLAND_C8R10_MAP: {
     "south": [
         {
@@ -12378,11 +12364,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                11
+                14
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7R12_MAP', targetEdge: 'north', sourceRange: [0, 14] },
+    ],
+  },
   MAINLAND_C9R5_MAP: {
     "north": [
         {
@@ -12500,11 +12489,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 0,
-                12
+                15
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R5_MAP', targetEdge: 'west', sourceRange: [14, 14] },
+    ],
+  },
   MAINLAND_C8R6_MAP: {
     "north": [
         {
@@ -12679,7 +12671,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN4RN13_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
@@ -12689,7 +12681,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN6RN13_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                2,
+                0,
                 2
             ]
         },
@@ -12701,8 +12693,11 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
-},
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN5RN14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
   MAINLAND_CN5RN11_MAP: {
     "north": [
         {
@@ -12761,7 +12756,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN7RN12_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
@@ -12771,7 +12766,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN6RN13_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                2,
+                0,
                 15
             ]
         }
@@ -13102,7 +13097,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 9,
-                10
+                11
             ]
         }
     ],
@@ -13131,7 +13126,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C26R9_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                5,
+                4,
                 14
             ]
         }
@@ -13236,7 +13231,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 0,
-                14
+                15
             ]
         }
     ],
@@ -13258,7 +13253,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 0,
-                14
+                15
             ]
         }
     ],
@@ -13268,7 +13263,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 3,
-                11
+                13
             ]
         }
     ],
@@ -13321,7 +13316,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C3R6_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                8,
+                7,
                 15
             ]
         }
@@ -13336,23 +13331,8 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "south": [
-        {
-            "targetMap": "MAINLAND_C3R8_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                6,
-                6
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_C3R8_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                8,
-                15
-            ]
-        }
+    south: [
+      { targetMap: 'MAINLAND_C3R8_MAP', targetEdge: 'north', sourceRange: [5, 15] },
     ]
 },
   MAINLAND_CN3RN5_MAP: {
@@ -13366,35 +13346,21 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "west": [
-        {
-            "targetMap": "MAINLAND_CN4RN5_MAP",
-            "targetEdge": "east",
-            "sourceRange": [
-                0,
-                9
-            ]
-        }
+    west: [
+      { targetMap: 'MAINLAND_CN4RN5_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_CN4RN5_MAP', targetEdge: 'east', sourceRange: [12, 14] },
     ],
-    "east": [
-        {
-            "targetMap": "MAINLAND_CN2RN5_MAP",
-            "targetEdge": "west",
-            "sourceRange": [
-                0,
-                1
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_CN2RN5_MAP",
-            "targetEdge": "west",
-            "sourceRange": [
-                6,
-                8
-            ]
-        }
-    ]
-},
+    east: [
+      { targetMap: 'MAINLAND_CN2RN5_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN2RN5_MAP', targetEdge: 'west', sourceRange: [6, 8] },
+      { targetMap: 'MAINLAND_CN2RN5_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN3RN4_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_CN3RN4_MAP', targetEdge: 'north', sourceRange: [2, 3] },
+      { targetMap: 'MAINLAND_CN3RN4_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
   MAINLAND_CN3RN6_MAP: {
     "south": [
         {
@@ -13438,53 +13404,42 @@ const EDGE_TRANSITIONS = {
     ]
 },
   MAINLAND_CN4RN5_MAP: {
-    "east": [
-        {
-            "targetMap": "MAINLAND_CN3RN5_MAP",
-            "targetEdge": "west",
-            "sourceRange": [
-                0,
-                9
-            ]
-        }
+    east: [
+      { targetMap: 'MAINLAND_CN3RN5_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_CN3RN5_MAP', targetEdge: 'west', sourceRange: [12, 14] },
     ],
     "north": [
         {
             "targetMap": "MAINLAND_CN4RN6_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                2,
+                0,
                 15
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN4RN4_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN5RN5_MAP', targetEdge: 'east', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN5RN5_MAP', targetEdge: 'east', sourceRange: [9, 11] },
+      { targetMap: 'MAINLAND_CN5RN5_MAP', targetEdge: 'east', sourceRange: [14, 14] },
+    ],
+  },
   MAINLAND_CN2RN5_MAP: {
-    "west": [
-        {
-            "targetMap": "MAINLAND_CN3RN5_MAP",
-            "targetEdge": "east",
-            "sourceRange": [
-                0,
-                1
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_CN3RN5_MAP",
-            "targetEdge": "east",
-            "sourceRange": [
-                6,
-                8
-            ]
-        }
+    west: [
+      { targetMap: 'MAINLAND_CN3RN5_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN3RN5_MAP', targetEdge: 'east', sourceRange: [6, 8] },
+      { targetMap: 'MAINLAND_CN3RN5_MAP', targetEdge: 'east', sourceRange: [11, 14] },
     ],
     "east": [
         {
             "targetMap": "MAINLAND_CN1RN5_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                11,
-                11
+                4,
+                14
             ]
         }
     ],
@@ -13502,11 +13457,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 7,
-                14
+                15
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN2RN4_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
   MAINLAND_C25R4_MAP: {
     "north": [
         {
@@ -13721,7 +13679,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN7RN12_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                3,
+                0,
                 15
             ]
         }
@@ -13731,7 +13689,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN7RN10_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                2,
+                0,
                 15
             ]
         }
@@ -13745,15 +13703,18 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
-},
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN8RN11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
   MAINLAND_CN7RN12_MAP: {
     "south": [
         {
             "targetMap": "MAINLAND_CN7RN11_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                3,
+                0,
                 15
             ]
         }
@@ -13763,19 +13724,25 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN6RN12_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
-    ]
-},
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN7RN13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN8RN12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
   MAINLAND_CN7RN10_MAP: {
     "north": [
         {
             "targetMap": "MAINLAND_CN7RN11_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                2,
+                0,
                 15
             ]
         }
@@ -13785,7 +13752,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN7RN9_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                2,
+                0,
                 2
             ]
         },
@@ -13807,8 +13774,11 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
-},
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN8RN10_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
   MAINLAND_CN6RN11_MAP: {
     "west": [
         {
@@ -14243,7 +14213,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN4RN5_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                2,
+                0,
                 15
             ]
         }
@@ -14254,7 +14224,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                11
+                14
             ]
         }
     ]
@@ -14276,7 +14246,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                3
+                6
             ]
         }
     ],
@@ -14294,27 +14264,12 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 7,
-                14
-            ]
-        }
-    ],
-    "north": [
-        {
-            "targetMap": "MAINLAND_CN2RN7_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                0,
-                8
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_CN2RN7_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                12,
                 15
             ]
         }
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN2RN7_MAP', targetEdge: 'south', sourceRange: [0, 15] },
     ]
 },
   MAINLAND_C3R6_MAP: {
@@ -14323,7 +14278,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C3R7_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                8,
+                7,
                 15
             ]
         }
@@ -14334,7 +14289,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 3,
-                11
+                13
             ]
         }
     ],
@@ -14364,14 +14319,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 5,
-                7
+                8
             ]
         },
         {
             "targetMap": "MAINLAND_C5RN12_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                12,
+                11,
                 15
             ]
         }
@@ -14389,36 +14344,14 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C6RN11_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                14,
+                12,
                 14
             ]
         }
     ],
-    "south": [
-        {
-            "targetMap": "MAINLAND_C5RN10_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                0,
-                7
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_C5RN10_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                11,
-                11
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_C5RN10_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                15,
-                15
-            ]
-        }
+    south: [
+      { targetMap: 'MAINLAND_C5RN10_MAP', targetEdge: 'north', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C5RN10_MAP', targetEdge: 'north', sourceRange: [11, 15] },
     ],
     "west": [
         {
@@ -14445,7 +14378,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN3RN13_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                15,
+                14,
                 15
             ]
         }
@@ -14503,7 +14436,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN3RN12_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                15,
+                14,
                 15
             ]
         }
@@ -14542,14 +14475,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                2
+                4
             ]
         },
         {
             "targetMap": "MAINLAND_CN2RN13_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                14,
+                12,
                 14
             ]
         }
@@ -14629,7 +14562,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN1RN5_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                3,
+                2,
                 15
             ]
         }
@@ -14640,7 +14573,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                3
+                6
             ]
         }
     ],
@@ -14679,28 +14612,13 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN2RN8_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                6,
+                5,
                 11
             ]
         }
     ],
-    "south": [
-        {
-            "targetMap": "MAINLAND_CN2RN6_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                0,
-                8
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_CN2RN6_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                12,
-                15
-            ]
-        }
+    south: [
+      { targetMap: 'MAINLAND_CN2RN6_MAP', targetEdge: 'north', sourceRange: [0, 15] },
     ],
     "west": [
         {
@@ -14756,7 +14674,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 4,
-                11
+                12
             ]
         }
     ],
@@ -14809,7 +14727,10 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C4R8_MAP', targetEdge: 'south', sourceRange: [2, 8] },
+    ],
 },
   MAINLAND_C4R11_MAP: {
     "north": [
@@ -14828,11 +14749,17 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                11
+                14
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3R11_MAP', targetEdge: 'east', sourceRange: [4, 14] },
+    ],
+  },
   MAINLAND_C5R10_MAP: {
     "west": [
         {
@@ -14935,8 +14862,11 @@ const EDGE_TRANSITIONS = {
                 12
             ]
         }
-    ]
-},
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C24R11_MAP', targetEdge: 'east', sourceRange: [11, 11] },
+    ],
+  },
   MAINLAND_C24R10_MAP: {
     "east": [
         {
@@ -14996,7 +14926,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 0,
-                10
+                11
             ]
         }
     ],
@@ -15005,7 +14935,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C27R10_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                5,
+                4,
                 14
             ]
         }
@@ -15028,7 +14958,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 0,
-                1
+                2
             ]
         },
         {
@@ -15063,7 +14993,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C5RN10_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                11,
+                9,
                 14
             ]
         }
@@ -15233,8 +15163,11 @@ const EDGE_TRANSITIONS = {
                 11
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C16R11_MAP', targetEdge: 'north', sourceRange: [2, 9] },
+    ],
+  },
   MAINLAND_C17R9_MAP: {
     "west": [
         {
@@ -15283,7 +15216,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C23RN1_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                8,
+                7,
                 14
             ]
         }
@@ -15335,7 +15268,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C22RN1_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                8,
+                7,
                 14
             ]
         }
@@ -15383,7 +15316,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN4RN14_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                2,
+                0,
                 15
             ]
         }
@@ -15403,7 +15336,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN5RN13_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
@@ -15433,7 +15366,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN4RN13_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                2,
+                0,
                 15
             ]
         }
@@ -15443,12 +15376,19 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN3RN14_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                3,
+                0,
                 14
             ]
         }
-    ]
-},
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN4RN15_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_CN4RN15_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN5RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
   GREAT_FEN_ENVELOPE_C2RN6_MAP: {
     "north": [
         {
@@ -15572,14 +15512,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 4,
-                5
+                6
             ]
         },
         {
             "targetMap": "MAINLAND_C18R10_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                13,
+                11,
                 15
             ]
         }
@@ -15600,14 +15540,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                4
+                5
             ]
         },
         {
             "targetMap": "MAINLAND_C19R9_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                12,
+                11,
                 14
             ]
         }
@@ -15827,7 +15767,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C21R7_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                14,
+                13,
                 14
             ]
         }
@@ -15848,7 +15788,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 12,
-                12
+                14
             ]
         }
     ],
@@ -15877,7 +15817,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN7RN9_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                3,
+                0,
                 15
             ]
         }
@@ -15888,11 +15828,17 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                11
+                14
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN7RN7_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN8RN8_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
   MAINLAND_C6RN9_MAP: {
     "south": [
         {
@@ -15907,7 +15853,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C6RN8_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                14,
+                13,
                 15
             ]
         }
@@ -15918,7 +15864,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 0,
-                1
+                2
             ]
         },
         {
@@ -16034,14 +15980,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                1
+                4
             ]
         },
         {
             "targetMap": "MAINLAND_CN2RN8_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                13,
+                11,
                 14
             ]
         }
@@ -16260,10 +16206,13 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                10
+                12
             ]
         }
-    ]
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4R9_MAP', targetEdge: 'north', sourceRange: [2, 8] },
+    ],
 },
   MAINLAND_C28R8_MAP: {
     "south": [
@@ -16464,7 +16413,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 0,
-                13
+                15
             ]
         }
     ],
@@ -16477,8 +16426,14 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R1_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C29R0_MAP', targetEdge: 'south', sourceRange: [4, 7] },
+    ],
+  },
   MAINLAND_C29R2_MAP: {
     "north": [
         {
@@ -16486,7 +16441,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 0,
-                13
+                15
             ]
         }
     ],
@@ -16496,11 +16451,19 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                12
+                14
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R2_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R3_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C29R3_MAP', targetEdge: 'north', sourceRange: [7, 10] },
+      { targetMap: 'MAINLAND_C29R3_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
   MAINLAND_C28R1_MAP: {
     "east": [
         {
@@ -16570,7 +16533,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 3,
-                6
+                7
             ]
         },
         {
@@ -16581,7 +16544,10 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C25R6_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+    ],
 },
   MAINLAND_C24R4_MAP: {
     "east": [
@@ -16609,7 +16575,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C24R5_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                5,
+                3,
                 10
             ]
         }
@@ -16620,7 +16586,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                12
+                13
             ]
         }
     ]
@@ -16656,15 +16622,9 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "east": [
-        {
-            "targetMap": "MAINLAND_C18R10_MAP",
-            "targetEdge": "west",
-            "sourceRange": [
-                9,
-                10
-            ]
-        }
+    east: [
+      { targetMap: 'MAINLAND_C18R10_MAP', targetEdge: 'west', sourceRange: [5, 5] },
+      { targetMap: 'MAINLAND_C18R10_MAP', targetEdge: 'west', sourceRange: [9, 10] },
     ]
 },
   MAINLAND_C27R2_MAP: {
@@ -16684,7 +16644,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 6,
-                12
+                13
             ]
         }
     ],
@@ -16774,7 +16734,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 6,
-                12
+                13
             ]
         }
     ],
@@ -16836,15 +16796,9 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "south": [
-        {
-            "targetMap": "MAINLAND_C28R3_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                4,
-                8
-            ]
-        }
+    south: [
+      { targetMap: 'MAINLAND_C28R3_MAP', targetEdge: 'north', sourceRange: [3, 8] },
+      { targetMap: 'MAINLAND_C28R3_MAP', targetEdge: 'north', sourceRange: [14, 15] },
     ],
     "north": [
         {
@@ -16862,7 +16816,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                12
+                14
             ]
         }
     ]
@@ -16933,7 +16887,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C28R5_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                6,
+                4,
                 13
             ]
         }
@@ -17043,7 +16997,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C21R2_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                6,
+                3,
                 14
             ]
         }
@@ -17058,23 +17012,10 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "south": [
-        {
-            "targetMap": "MAINLAND_C22R3_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                0,
-                2
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_C22R3_MAP",
-            "targetEdge": "north",
-            "sourceRange": [
-                12,
-                15
-            ]
-        }
+    south: [
+      { targetMap: 'MAINLAND_C22R3_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C22R3_MAP', targetEdge: 'north', sourceRange: [4, 4] },
+      { targetMap: 'MAINLAND_C22R3_MAP', targetEdge: 'north', sourceRange: [12, 15] },
     ],
     "east": [
         {
@@ -17242,7 +17183,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 12,
-                12
+                13
             ]
         }
     ],
@@ -17298,23 +17239,10 @@ const EDGE_TRANSITIONS = {
     ]
 },
   MAINLAND_C22R3_MAP: {
-    "north": [
-        {
-            "targetMap": "MAINLAND_C22R2_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                0,
-                2
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_C22R2_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                12,
-                15
-            ]
-        }
+    north: [
+      { targetMap: 'MAINLAND_C22R2_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C22R2_MAP', targetEdge: 'south', sourceRange: [4, 4] },
+      { targetMap: 'MAINLAND_C22R2_MAP', targetEdge: 'south', sourceRange: [12, 15] },
     ],
     "south": [
         {
@@ -17350,7 +17278,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 8,
-                9
+                12
             ]
         }
     ]
@@ -17431,7 +17359,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 0,
-                13
+                15
             ]
         }
     ],
@@ -17458,7 +17386,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C26R0_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                2,
+                0,
                 11
             ]
         }
@@ -17667,7 +17595,7 @@ const EDGE_TRANSITIONS = {
       { targetMap: 'MAINLAND_C10RN7_MAP', targetEdge: 'north', sourceRange: [0, 12] },
     ],
     west: [
-      { targetMap: 'MAINLAND_C9RN8_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C9RN8_MAP', targetEdge: 'east', sourceRange: [0, 1] },
       { targetMap: 'MAINLAND_C9RN8_MAP', targetEdge: 'east', sourceRange: [3, 14] },
     ],
     north: [
@@ -17735,31 +17663,9 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "north": [
-        {
-            "targetMap": "MAINLAND_C5RN11_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                0,
-                7
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_C5RN11_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                11,
-                11
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_C5RN11_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                15,
-                15
-            ]
-        }
+    north: [
+      { targetMap: 'MAINLAND_C5RN11_MAP', targetEdge: 'south', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C5RN11_MAP', targetEdge: 'south', sourceRange: [11, 15] },
     ],
     "south": [
         {
@@ -17784,7 +17690,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C6RN10_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                11,
+                9,
                 14
             ]
         }
@@ -18124,7 +18030,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 8,
-                9
+                12
             ]
         }
     ],
@@ -18133,7 +18039,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C23R4_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                1,
+                0,
                 15
             ]
         }
@@ -18155,7 +18061,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C26R9_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                5,
+                4,
                 12
             ]
         }
@@ -18176,7 +18082,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                9
+                10
             ]
         }
     ]
@@ -18282,7 +18188,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 0,
-                4
+                6
             ]
         }
     ],
@@ -18292,7 +18198,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                12
+                13
             ]
         }
     ],
@@ -18301,7 +18207,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C23R3_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                1,
+                0,
                 15
             ]
         }
@@ -18364,7 +18270,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 11,
-                12
+                15
             ]
         }
     ],
@@ -18373,12 +18279,18 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C4RN14_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                3,
+                0,
                 8
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C5RN15_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+    ],
+  },
   MAINLAND_C13R8_MAP: {
     "north": [
         {
@@ -18407,8 +18319,11 @@ const EDGE_TRANSITIONS = {
                 11
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C13R9_MAP', targetEdge: 'north', sourceRange: [1, 2] },
+    ],
+  },
   MAINLAND_C25RN1_MAP: {
     "south": [
         {
@@ -18416,7 +18331,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 0,
-                13
+                15
             ]
         }
     ],
@@ -18437,8 +18352,13 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C26RN1_MAP', targetEdge: 'west', sourceRange: [3, 4] },
+      { targetMap: 'MAINLAND_C26RN1_MAP', targetEdge: 'west', sourceRange: [6, 9] },
+      { targetMap: 'MAINLAND_C26RN1_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+  },
   MAINLAND_C24R0_MAP: {
     "east": [
         {
@@ -18503,7 +18423,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C25R0_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                2,
+                0,
                 11
             ]
         }
@@ -18513,7 +18433,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C27R0_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                3,
+                0,
                 14
             ]
         }
@@ -18527,8 +18447,11 @@ const EDGE_TRANSITIONS = {
                 15
             ]
         }
-    ]
-},
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C26RN1_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
   MAINLAND_CN2RN8_MAP: {
     "north": [
         {
@@ -18553,7 +18476,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN2RN7_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                6,
+                5,
                 11
             ]
         }
@@ -18564,14 +18487,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                1
+                4
             ]
         },
         {
             "targetMap": "MAINLAND_CN3RN8_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                13,
+                11,
                 14
             ]
         }
@@ -18601,22 +18524,21 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C0R9_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                3,
-                9
+                0,
+                11
             ]
         }
     ],
-    "east": [
-        {
-            "targetMap": "MAINLAND_C1R10_MAP",
-            "targetEdge": "west",
-            "sourceRange": [
-                5,
-                9
-            ]
-        }
-    ]
-},
+    east: [
+      { targetMap: 'MAINLAND_C1R10_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0R11_MAP', targetEdge: 'north', sourceRange: [10, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN1R10_MAP', targetEdge: 'east', sourceRange: [3, 10] },
+    ],
+  },
   MAINLAND_C4R7_MAP: {
     "north": [
         {
@@ -18674,7 +18596,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 1,
-                12
+                15
             ]
         }
     ],
@@ -18683,12 +18605,18 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN2RN14_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                3,
+                0,
                 6
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C0RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN1RN15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
   MAINLAND_CN1RN13_MAP: {
     "north": [
         {
@@ -18696,7 +18624,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 1,
-                12
+                15
             ]
         }
     ],
@@ -18710,15 +18638,9 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "east": [
-        {
-            "targetMap": "MAINLAND_C0RN13_MAP",
-            "targetEdge": "west",
-            "sourceRange": [
-                11,
-                14
-            ]
-        }
+    east: [
+      { targetMap: 'MAINLAND_C0RN13_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C0RN13_MAP', targetEdge: 'west', sourceRange: [11, 14] },
     ],
     "south": [
         {
@@ -18737,7 +18659,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN1RN14_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                3,
+                0,
                 6
             ]
         }
@@ -18748,7 +18670,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 0,
-                1
+                2
             ]
         },
         {
@@ -18773,12 +18695,15 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN3RN14_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
-    ]
-},
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN2RN15_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+    ],
+  },
   MAINLAND_C2RN10_MAP: {
     "north": [
         {
@@ -18916,23 +18841,8 @@ const EDGE_TRANSITIONS = {
     ]
 },
   MAINLAND_C3R8_MAP: {
-    "north": [
-        {
-            "targetMap": "MAINLAND_C3R7_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                6,
-                6
-            ]
-        },
-        {
-            "targetMap": "MAINLAND_C3R7_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                8,
-                15
-            ]
-        }
+    north: [
+      { targetMap: 'MAINLAND_C3R7_MAP', targetEdge: 'south', sourceRange: [5, 15] },
     ],
     "east": [
         {
@@ -18940,21 +18850,15 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                10
+                12
             ]
         }
     ]
 },
   MAINLAND_C28R3_MAP: {
-    "north": [
-        {
-            "targetMap": "MAINLAND_C28R2_MAP",
-            "targetEdge": "south",
-            "sourceRange": [
-                4,
-                8
-            ]
-        }
+    north: [
+      { targetMap: 'MAINLAND_C28R2_MAP', targetEdge: 'south', sourceRange: [3, 8] },
+      { targetMap: 'MAINLAND_C28R2_MAP', targetEdge: 'south', sourceRange: [14, 15] },
     ],
     "south": [
         {
@@ -18962,7 +18866,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "north",
             "sourceRange": [
                 0,
-                12
+                15
             ]
         }
     ],
@@ -18975,8 +18879,12 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29R3_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C29R3_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+  },
   MAINLAND_C28R4_MAP: {
     "north": [
         {
@@ -18984,7 +18892,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 0,
-                12
+                15
             ]
         }
     ],
@@ -18997,8 +18905,14 @@ const EDGE_TRANSITIONS = {
                 6
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29R4_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C28R5_MAP', targetEdge: 'north', sourceRange: [13, 15] },
+    ],
+  },
   MAINLAND_CN3RN14_MAP: {
     "south": [
         {
@@ -19015,7 +18929,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN2RN14_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
@@ -19025,12 +18939,16 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN4RN14_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                3,
+                0,
                 14
             ]
         }
-    ]
-},
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN3RN15_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_CN3RN15_MAP', targetEdge: 'south', sourceRange: [10, 15] },
+    ],
+  },
   MAINLAND_CN2RN13_MAP: {
     "west": [
         {
@@ -19038,14 +18956,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                2
+                4
             ]
         },
         {
             "targetMap": "MAINLAND_CN3RN13_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                14,
+                12,
                 14
             ]
         }
@@ -19056,7 +18974,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 0,
-                1
+                2
             ]
         },
         {
@@ -19203,7 +19121,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C28RN1_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                2,
+                0,
                 6
             ]
         },
@@ -19211,8 +19129,8 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C28RN1_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                13,
-                13
+                12,
+                15
             ]
         }
     ],
@@ -19231,19 +19149,22 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C27R0_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29R0_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+    ],
+  },
   MAINLAND_C28RN1_MAP: {
     "south": [
         {
             "targetMap": "MAINLAND_C28R0_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                2,
+                0,
                 6
             ]
         },
@@ -19251,19 +19172,25 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C28R0_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                13,
-                13
+                12,
+                15
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29RN1_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C27RN1_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+  },
   MAINLAND_C27R0_MAP: {
     "east": [
         {
             "targetMap": "MAINLAND_C28R0_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
@@ -19283,19 +19210,22 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C26R0_MAP",
             "targetEdge": "east",
             "sourceRange": [
-                3,
+                0,
                 14
             ]
         }
-    ]
-},
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C27RN1_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
   MAINLAND_C28R5_MAP: {
     "south": [
         {
             "targetMap": "MAINLAND_C28R6_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                6,
+                4,
                 13
             ]
         }
@@ -19306,11 +19236,17 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 12,
-                12
+                13
             ]
         }
-    ]
-},
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29R5_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C28R4_MAP', targetEdge: 'south', sourceRange: [13, 15] },
+    ],
+  },
   MAINLAND_C27R6_MAP: {
     "east": [
         {
@@ -19371,8 +19307,11 @@ const EDGE_TRANSITIONS = {
                 12
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R9_MAP', targetEdge: 'north', sourceRange: [4, 7] },
+    ],
+  },
   MAINLAND_C0RN13_MAP: {
     "south": [
         {
@@ -19384,27 +19323,24 @@ const EDGE_TRANSITIONS = {
             ]
         }
     ],
-    "west": [
-        {
-            "targetMap": "MAINLAND_CN1RN13_MAP",
-            "targetEdge": "east",
-            "sourceRange": [
-                11,
-                14
-            ]
-        }
+    west: [
+      { targetMap: 'MAINLAND_CN1RN13_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN1RN13_MAP', targetEdge: 'east', sourceRange: [11, 14] },
     ],
     "east": [
         {
             "targetMap": "MAINLAND_C1RN13_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                2,
+                0,
                 14
             ]
         }
-    ]
-},
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C0RN14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
   MAINLAND_C0RN12_MAP: {
     "north": [
         {
@@ -19512,7 +19448,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "south",
             "sourceRange": [
                 0,
-                4
+                6
             ]
         }
     ],
@@ -19605,7 +19541,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_C24R4_MAP",
             "targetEdge": "south",
             "sourceRange": [
-                5,
+                3,
                 10
             ]
         }
@@ -19616,7 +19552,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 3,
-                6
+                7
             ]
         },
         {
@@ -19793,7 +19729,7 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN5RN13_MAP",
             "targetEdge": "west",
             "sourceRange": [
-                2,
+                0,
                 2
             ]
         },
@@ -19811,12 +19747,18 @@ const EDGE_TRANSITIONS = {
             "targetMap": "MAINLAND_CN6RN12_MAP",
             "targetEdge": "north",
             "sourceRange": [
-                2,
+                0,
                 15
             ]
         }
-    ]
-},
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN6RN14_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN7RN13_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+  },
   MAINLAND_C6R11_MAP: {
     "north": [
         {
@@ -19834,7 +19776,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                11
+                14
             ]
         }
     ],
@@ -19844,11 +19786,14 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                11
+                14
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
   MAINLAND_C10RN6_MAP: {
     "north": [
         {
@@ -19935,8 +19880,14 @@ const EDGE_TRANSITIONS = {
                 14
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C14R10_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C13R9_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+  },
   MAINLAND_C5R11_MAP: {
     "north": [
         {
@@ -19970,7 +19921,7 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "east",
             "sourceRange": [
                 0,
-                11
+                14
             ]
         }
     ],
@@ -19980,11 +19931,12315 @@ const EDGE_TRANSITIONS = {
             "targetEdge": "west",
             "sourceRange": [
                 0,
-                11
+                14
             ]
         }
-    ]
-},
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5R12_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C5R12_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  // Open mainland and Great Fen. Reciprocal, non-remapping edge ranges.
+  VALMERE_EXPANSE_ENVELOPE_C13RN5_MAP: {
+    north: [
+      { targetMap: 'VALMERE_EXPANSE_C13RN6_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+      { targetMap: 'VALMERE_EXPANSE_C13RN6_MAP', targetEdge: 'south', sourceRange: [7, 14] },
+    ],
+    west: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN5_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'VALMERE_EXPANSE_C13RN4_MAP', targetEdge: 'north', sourceRange: [0, 14] },
+    ],
+  },
+  VALMERE_EXPANSE_ENVELOPE_C12RN6_MAP: {
+    east: [
+      { targetMap: 'VALMERE_EXPANSE_C13RN6_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN5_MAP', targetEdge: 'north', sourceRange: [10, 15] },
+    ],
+  },
+  VALMERE_EXPANSE_ENVELOPE_C12RN5_MAP: {
+    north: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN6_MAP', targetEdge: 'south', sourceRange: [10, 15] },
+    ],
+    east: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C13RN5_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN4_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  VALMERE_EXPANSE_ENVELOPE_C12RN4_MAP: {
+    north: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN5_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    east: [
+      { targetMap: 'VALMERE_EXPANSE_C13RN4_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+      { targetMap: 'VALMERE_EXPANSE_C13RN4_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN3_MAP', targetEdge: 'north', sourceRange: [7, 14] },
+    ],
+  },
+  VALMERE_EXPANSE_ENVELOPE_C12RN3_MAP: {
+    north: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN4_MAP', targetEdge: 'south', sourceRange: [7, 14] },
+    ],
+    south: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN2_MAP', targetEdge: 'north', sourceRange: [8, 12] },
+    ],
+  },
+  VALMERE_EXPANSE_ENVELOPE_C12RN2_MAP: {
+    north: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN3_MAP', targetEdge: 'south', sourceRange: [8, 12] },
+    ],
+    east: [
+      { targetMap: 'VALMERE_EXPANSE_C13RN2_MAP', targetEdge: 'west', sourceRange: [4, 11] },
+    ],
+    south: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN1_MAP', targetEdge: 'north', sourceRange: [13, 15] },
+    ],
+  },
+  VALMERE_EXPANSE_ENVELOPE_C12RN1_MAP: {
+    north: [
+      { targetMap: 'VALMERE_EXPANSE_ENVELOPE_C12RN2_MAP', targetEdge: 'south', sourceRange: [13, 15] },
+    ],
+    east: [
+      { targetMap: 'VALMERE_EXPANSE_C13RN1_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+  },
+  MAINLAND_C0RN14_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN1RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C0RN15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0RN13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C6RN14_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C5RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C6RN15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6RN13_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C6RN13_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+  },
+  MAINLAND_C7RN13_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C6RN13_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C6RN13_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C7RN14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8RN13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7RN12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C8RN12_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C7RN12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C8RN13_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C9RN12_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C8RN11_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN7RN7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN7RN8_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN8RN7_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN6RN7_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_CN6RN7_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN7RN6_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_CN7RN6_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_CN6RN6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN6RN7_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN7RN6_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN5RN6_MAP', targetEdge: 'west', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN6RN5_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN5RN5_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN5RN6_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN6RN5_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN4RN5_MAP', targetEdge: 'west', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN4RN5_MAP', targetEdge: 'west', sourceRange: [9, 11] },
+      { targetMap: 'MAINLAND_CN4RN5_MAP', targetEdge: 'west', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN5RN4_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_CN4RN4_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN4RN5_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN5RN4_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN3RN4_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_CN3RN4_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN3RN5_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_CN3RN5_MAP', targetEdge: 'south', sourceRange: [2, 3] },
+      { targetMap: 'MAINLAND_CN3RN5_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN4RN4_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN2RN4_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_CN2RN4_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN2RN5_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN3RN4_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN1RN4_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_CN1RN4_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN1RN5_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN1RN5_MAP', targetEdge: 'south', sourceRange: [4, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN2RN4_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C26RN1_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C25RN1_MAP', targetEdge: 'east', sourceRange: [3, 4] },
+      { targetMap: 'MAINLAND_C25RN1_MAP', targetEdge: 'east', sourceRange: [6, 9] },
+      { targetMap: 'MAINLAND_C25RN1_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C27RN1_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C26R0_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C29RN1_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C28RN1_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30RN1_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R0_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C29R0_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C28R0_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C29RN1_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R0_MAP', targetEdge: 'west', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C30R0_MAP', targetEdge: 'west', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R1_MAP', targetEdge: 'north', sourceRange: [4, 7] },
+    ],
+  },
+  MAINLAND_C30R1_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C29R1_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C30R0_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R1_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R2_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C30R2_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_C30R2_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C29R2_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C30R1_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C30R1_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R2_MAP', targetEdge: 'west', sourceRange: [0, 10] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R3_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_C29R3_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C29R2_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C29R2_MAP', targetEdge: 'south', sourceRange: [7, 10] },
+      { targetMap: 'MAINLAND_C29R2_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C28R3_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C28R3_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R3_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R4_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+    ],
+  },
+  MAINLAND_C29R4_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C28R4_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C29R3_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R4_MAP', targetEdge: 'west', sourceRange: [1, 6] },
+      { targetMap: 'MAINLAND_C30R4_MAP', targetEdge: 'west', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R5_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C29R5_MAP', targetEdge: 'north', sourceRange: [10, 15] },
+    ],
+  },
+  MAINLAND_C11R5_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C10R5_MAP', targetEdge: 'east', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C11R6_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C11R6_MAP', targetEdge: 'north', sourceRange: [7, 11] },
+    ],
+  },
+  MAINLAND_C29R5_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C28R5_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C29R4_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C29R4_MAP', targetEdge: 'south', sourceRange: [10, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R5_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R6_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C11R6_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C10R6_MAP', targetEdge: 'east', sourceRange: [0, 5] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C11R5_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C11R5_MAP', targetEdge: 'south', sourceRange: [7, 11] },
+    ],
+  },
+  MAINLAND_C11R7_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C10R7_MAP', targetEdge: 'east', sourceRange: [2, 3] },
+      { targetMap: 'MAINLAND_C10R7_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C11R8_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C11R8_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C10R8_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C11R7_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C11R9_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C13R9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C13R8_MAP', targetEdge: 'south', sourceRange: [1, 2] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C14R9_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C13R10_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_C29R9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C29R8_MAP', targetEdge: 'south', sourceRange: [4, 7] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C28R9_MAP', targetEdge: 'east', sourceRange: [6, 7] },
+      { targetMap: 'MAINLAND_C28R9_MAP', targetEdge: 'east', sourceRange: [10, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R9_MAP', targetEdge: 'west', sourceRange: [1, 7] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R10_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_CN1R10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN1R9_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN2R10_MAP', targetEdge: 'east', sourceRange: [2, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C0R10_MAP', targetEdge: 'west', sourceRange: [3, 10] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN1R11_MAP', targetEdge: 'north', sourceRange: [4, 5] },
+      { targetMap: 'MAINLAND_CN1R11_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_C11R9_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C10R9_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C10R9_MAP', targetEdge: 'east', sourceRange: [9, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C11R8_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C11R10_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C11R10_MAP', targetEdge: 'north', sourceRange: [10, 10] },
+    ],
+  },
+  MAINLAND_C14R10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C14R9_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C13R10_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C14R11_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C0R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0R10_MAP', targetEdge: 'south', sourceRange: [10, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN1R11_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN1R11_MAP', targetEdge: 'east', sourceRange: [12, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0R12_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_C1R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1R10_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C1R10_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C0R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C2R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2R10_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C2R10_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C3R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3R10_MAP', targetEdge: 'south', sourceRange: [0, 8] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4R11_MAP', targetEdge: 'west', sourceRange: [4, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C9R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C9R10_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C8R11_MAP', targetEdge: 'east', sourceRange: [6, 6] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C10R11_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C10R11_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C9R12_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C9R12_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_C11R10_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C10R10_MAP', targetEdge: 'east', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C10R10_MAP', targetEdge: 'east', sourceRange: [7, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C11R9_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C11R9_MAP', targetEdge: 'south', sourceRange: [10, 10] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C11R11_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C11R11_MAP', targetEdge: 'north', sourceRange: [7, 11] },
+    ],
+  },
+  MAINLAND_C10R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C10R10_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C9R11_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C9R11_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C10R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C16R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C16R10_MAP', targetEdge: 'south', sourceRange: [2, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C15R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C16R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C21R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C21R10_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C20R11_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C20R11_MAP', targetEdge: 'east', sourceRange: [14, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C22R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C21R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C4R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4R13_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C5R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5R11_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C5R11_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C4R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5R13_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C5R13_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_C6R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C6R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C5R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6R13_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C6R13_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C7R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C7R11_MAP', targetEdge: 'south', sourceRange: [0, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C6R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C19R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C19R11_MAP', targetEdge: 'south', sourceRange: [6, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C18R12_MAP', targetEdge: 'east', sourceRange: [0, 10] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C20R12_MAP', targetEdge: 'west', sourceRange: [1, 4] },
+      { targetMap: 'MAINLAND_C20R12_MAP', targetEdge: 'west', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C19R13_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+  },
+  MAINLAND_C20R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C20R11_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C19R12_MAP', targetEdge: 'east', sourceRange: [1, 4] },
+      { targetMap: 'MAINLAND_C19R12_MAP', targetEdge: 'east', sourceRange: [14, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C21R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C20R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN5RN15_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN4RN15_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN5RN14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN6RN15_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_CN6RN15_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN5RN16_MAP', targetEdge: 'south', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_CN5RN16_MAP', targetEdge: 'south', sourceRange: [13, 14] },
+    ],
+  },
+  MAINLAND_CN4RN15_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN5RN15_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN3RN15_MAP', targetEdge: 'west', sourceRange: [1, 9] },
+      { targetMap: 'MAINLAND_CN3RN15_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN4RN14_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_CN4RN14_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_CN5RN14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN5RN15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN4RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN5RN13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN6RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN3RN15_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN4RN15_MAP', targetEdge: 'east', sourceRange: [1, 9] },
+      { targetMap: 'MAINLAND_CN4RN15_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN2RN15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN3RN14_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_CN3RN14_MAP', targetEdge: 'north', sourceRange: [10, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN3RN16_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+  },
+  MAINLAND_CN2RN15_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN3RN15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN2RN14_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN2RN16_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_CN1RN15_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_C0RN15_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C0RN15_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN1RN14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN1RN16_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_C0RN15_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN1RN15_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN1RN15_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1RN15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0RN14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C0RN16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C1RN15_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C0RN15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2RN15_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C2RN15_MAP', targetEdge: 'west', sourceRange: [9, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1RN14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C1RN16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C1RN14_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C0RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1RN13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C1RN15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C3RN15_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_C4RN15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3RN14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2RN15_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C2RN15_MAP', targetEdge: 'east', sourceRange: [4, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C3RN16_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C3RN16_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_C4RN15_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C3RN15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5RN15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4RN14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C4RN16_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C4RN16_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_C3RN14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3RN15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3RN13_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C3RN13_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_C5RN15_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C4RN15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6RN15_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5RN14_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C5RN16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C6RN15_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C5RN15_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7RN15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6RN14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C6RN16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C7RN15_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C6RN15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7RN14_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C7RN16_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+    ],
+  },
+  MAINLAND_C7RN14_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C6RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8RN14_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7RN13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C7RN15_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_CN7RN14_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN6RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN7RN13_MAP', targetEdge: 'north', sourceRange: [2, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN7RN15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN8RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN6RN14_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN7RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN5RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN6RN13_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN6RN15_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_CN6RN15_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+  },
+  MAINLAND_CN7RN13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN7RN14_MAP', targetEdge: 'south', sourceRange: [2, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN6RN13_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN7RN12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN8RN13_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+  },
+  MAINLAND_C2RN14_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C1RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2RN13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C2RN15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C8RN14_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C7RN14_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C8RN13_MAP', targetEdge: 'north', sourceRange: [0, 7] },
+    ],
+  },
+  MAINLAND_C8RN13_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C7RN13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C8RN12_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C8RN14_MAP', targetEdge: 'south', sourceRange: [0, 7] },
+    ],
+  },
+  MAINLAND_CN8RN13_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN7RN13_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN12_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN8RN12_MAP', targetEdge: 'north', sourceRange: [10, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN8RN14_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN8RN14_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN9RN13_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN9RN13_MAP', targetEdge: 'east', sourceRange: [7, 14] },
+    ],
+  },
+  MAINLAND_CN8RN12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN8RN13_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN8RN13_MAP', targetEdge: 'south', sourceRange: [10, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN11_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_CN8RN11_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN9RN12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN8RN11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN8RN12_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_CN8RN12_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN10_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN8RN10_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN9RN11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN8RN10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN8RN11_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN8RN11_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN10_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN9_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_CN8RN9_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN9RN10_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN8RN9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN8RN10_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_CN8RN10_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN9_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN8_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN9RN9_MAP', targetEdge: 'east', sourceRange: [0, 3] },
+    ],
+  },
+  MAINLAND_CN8RN8_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN8RN9_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN8_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN7_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN8RN7_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN9RN8_MAP', targetEdge: 'east', sourceRange: [7, 14] },
+    ],
+  },
+  MAINLAND_CN8RN7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN8RN8_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN8RN8_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN7_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN6_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN9RN7_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN8RN6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN8RN7_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN6_MAP', targetEdge: 'west', sourceRange: [9, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN5_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN9RN6_MAP', targetEdge: 'east', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_CN7RN6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN7RN7_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_CN7RN7_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN6RN6_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN7RN5_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN7RN5_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN8RN6_MAP', targetEdge: 'east', sourceRange: [9, 14] },
+    ],
+  },
+  MAINLAND_CN7RN5_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN7RN6_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN7RN6_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN8RN5_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN6RN5_MAP', targetEdge: 'west', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_CN6RN5_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN6RN6_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN5RN5_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN7RN5_MAP', targetEdge: 'east', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_CN5RN4_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN4RN4_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN5RN5_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_C27RN1_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C26RN1_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C28RN1_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C27R0_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C30RN1_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C29RN1_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31RN1_MAP', targetEdge: 'west', sourceRange: [3, 10] },
+      { targetMap: 'MAINLAND_C31RN1_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R0_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C30R0_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_C30R0_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C29R0_MAP', targetEdge: 'east', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C29R0_MAP', targetEdge: 'east', sourceRange: [10, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R0_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R1_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C30RN1_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C30RN1_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_C31R0_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C30R0_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C31RN1_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R0_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R1_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C31R1_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C30R1_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C31R0_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R1_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R2_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+    ],
+  },
+  MAINLAND_C31R2_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C30R2_MAP', targetEdge: 'east', sourceRange: [0, 10] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C31R1_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R2_MAP', targetEdge: 'west', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R3_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_C30R3_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R2_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C29R3_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R4_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C30R4_MAP', targetEdge: 'north', sourceRange: [4, 11] },
+    ],
+  },
+  MAINLAND_C30R4_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R3_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C30R3_MAP', targetEdge: 'south', sourceRange: [4, 11] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C29R4_MAP', targetEdge: 'east', sourceRange: [1, 6] },
+      { targetMap: 'MAINLAND_C29R4_MAP', targetEdge: 'east', sourceRange: [10, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R4_MAP', targetEdge: 'west', sourceRange: [4, 6] },
+      { targetMap: 'MAINLAND_C31R4_MAP', targetEdge: 'west', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R5_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C30R5_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C29R5_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C30R4_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R5_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R6_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C29R6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C29R5_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R6_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_C30R6_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C29R6_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R6_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R7_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C30R5_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C31R6_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C30R6_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C31R5_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R6_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C32R6_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R7_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C30R7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R6_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R7_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R8_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C31R7_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C30R7_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C31R6_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R7_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R8_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C30R8_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R7_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R8_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R9_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_C31R8_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C30R8_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C31R7_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R8_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R9_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C30R9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R8_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C29R9_MAP', targetEdge: 'east', sourceRange: [1, 7] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R9_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C31R9_MAP', targetEdge: 'west', sourceRange: [4, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R10_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_C13R10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C13R9_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C14R10_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C13R11_MAP', targetEdge: 'north', sourceRange: [6, 15] },
+    ],
+  },
+  MAINLAND_C29R10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C29R9_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R10_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R11_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C31R9_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C30R9_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C30R9_MAP', targetEdge: 'east', sourceRange: [4, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C31R8_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R9_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R10_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C30R10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R9_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C29R10_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R10_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R11_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C30R11_MAP', targetEdge: 'north', sourceRange: [13, 15] },
+    ],
+  },
+  MAINLAND_CN2R10_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN1R10_MAP', targetEdge: 'west', sourceRange: [2, 11] },
+    ],
+  },
+  MAINLAND_CN1R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN1R10_MAP', targetEdge: 'south', sourceRange: [4, 5] },
+      { targetMap: 'MAINLAND_CN1R10_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C0R11_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C0R11_MAP', targetEdge: 'west', sourceRange: [12, 12] },
+    ],
+  },
+  MAINLAND_C11R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C11R10_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C11R10_MAP', targetEdge: 'south', sourceRange: [7, 11] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C10R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C12R11_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C11R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C13R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C13R10_MAP', targetEdge: 'south', sourceRange: [6, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C14R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C13R12_MAP', targetEdge: 'north', sourceRange: [4, 15] },
+    ],
+  },
+  MAINLAND_C14R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C14R10_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C15R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C14R12_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+      { targetMap: 'MAINLAND_C14R12_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C13R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_C29R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C29R10_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C28R11_MAP', targetEdge: 'east', sourceRange: [0, 4] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R11_MAP', targetEdge: 'west', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C30R11_MAP', targetEdge: 'west', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R12_MAP', targetEdge: 'north', sourceRange: [6, 15] },
+    ],
+  },
+  MAINLAND_C0R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0R11_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1R12_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0R13_MAP', targetEdge: 'north', sourceRange: [1, 14] },
+    ],
+  },
+  MAINLAND_C1R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C0R12_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1R13_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_C2R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3R12_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C3R12_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C3R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2R12_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C2R12_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+  },
+  MAINLAND_C9R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C9R11_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C9R11_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C8R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C10R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C9R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C10R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C10R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C9R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C10R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C12R11_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C11R11_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C12R12_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+    ],
+  },
+  MAINLAND_C11R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C11R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C10R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C12R12_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C11R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C15R11_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C14R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C16R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C15R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C14R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C14R11_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+      { targetMap: 'MAINLAND_C14R11_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C13R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C15R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C14R13_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C14R13_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+  },
+  MAINLAND_C15R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C15R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C14R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C16R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C15R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C16R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C16R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C17R12_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C16R13_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C15R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_C22R11_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C21R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C23R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C22R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C21R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C21R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C20R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C22R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C21R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C23R11_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C22R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C24R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C23R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C22R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C22R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C21R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C23R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C22R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C24R11_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C23R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C25R11_MAP', targetEdge: 'west', sourceRange: [11, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C24R12_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+    ],
+  },
+  MAINLAND_C23R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C23R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C22R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C24R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C23R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C24R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C24R11_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C25R12_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C24R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C23R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_C28R11_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_C29R11_MAP', targetEdge: 'west', sourceRange: [0, 4] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C28R12_MAP', targetEdge: 'north', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_C28R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C28R11_MAP', targetEdge: 'south', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29R12_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C28R13_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_C30R11_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C29R11_MAP', targetEdge: 'east', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C29R11_MAP', targetEdge: 'east', sourceRange: [10, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C30R10_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C30R10_MAP', targetEdge: 'south', sourceRange: [13, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R12_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C30R12_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_C29R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C29R11_MAP', targetEdge: 'south', sourceRange: [6, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C28R12_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R12_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R13_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C29R13_MAP', targetEdge: 'north', sourceRange: [2, 8] },
+    ],
+  },
+  MAINLAND_C3R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2R13_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C2R13_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C4R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4R12_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5R13_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4R14_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C4R14_MAP', targetEdge: 'north', sourceRange: [13, 15] },
+    ],
+  },
+  MAINLAND_C5R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5R12_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C5R12_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C4R13_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5R14_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C5R14_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_C6R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C6R12_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C6R12_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C5R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6R14_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C6R14_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+  },
+  MAINLAND_C8R12_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C7R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C9R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C8R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C7R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C7R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C6R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C8R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C8R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C7R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C9R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C8R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C9R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C9R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C8R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C10R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C9R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C17R12_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C16R12_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C18R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C17R13_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C16R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C16R12_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C15R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C17R13_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C16R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C18R12_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C17R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C19R12_MAP', targetEdge: 'west', sourceRange: [0, 10] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C18R13_MAP', targetEdge: 'north', sourceRange: [0, 8] },
+    ],
+  },
+  MAINLAND_C17R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C17R12_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C16R13_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C18R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C17R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C18R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C18R12_MAP', targetEdge: 'south', sourceRange: [0, 8] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C17R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C19R13_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C18R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C20R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C20R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C19R13_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C19R13_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C21R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C20R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C21R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C21R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C20R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C22R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C21R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C25R12_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C24R12_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C26R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C25R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C24R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C24R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C23R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C25R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C24R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C26R12_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C25R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C27R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C26R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C25R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C25R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C24R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C26R13_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C25R14_MAP', targetEdge: 'north', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_C27R12_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C26R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C27R13_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C26R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C26R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C25R13_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C27R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C26R14_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+  },
+  MAINLAND_C27R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C27R12_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C26R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C27R14_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C28R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C28R12_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C28R14_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+  },
+  MAINLAND_CN8RN15_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN7RN15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN14_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN8RN14_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN8RN16_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN8RN16_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN9RN15_MAP', targetEdge: 'east', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_CN7RN15_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN8RN15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN6RN15_MAP', targetEdge: 'west', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN6RN15_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN7RN14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN7RN16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN8RN14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN8RN15_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN8RN15_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN13_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN8RN13_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN9RN14_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_CN9RN14_MAP', targetEdge: 'east', sourceRange: [10, 14] },
+    ],
+  },
+  MAINLAND_CN6RN15_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN7RN15_MAP', targetEdge: 'east', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN7RN15_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN5RN15_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_CN5RN15_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN6RN14_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_CN6RN14_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN6RN16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C2RN15_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C1RN15_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C1RN15_MAP', targetEdge: 'east', sourceRange: [9, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3RN15_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C3RN15_MAP', targetEdge: 'west', sourceRange: [4, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2RN14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C2RN16_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_CN8RN5_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN8RN6_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN5_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN9RN5_MAP', targetEdge: 'east', sourceRange: [8, 10] },
+    ],
+  },
+  MAINLAND_C31RN1_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C30RN1_MAP', targetEdge: 'east', sourceRange: [3, 10] },
+      { targetMap: 'MAINLAND_C30RN1_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32RN1_MAP', targetEdge: 'west', sourceRange: [2, 8] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R0_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_C31R4_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C30R4_MAP', targetEdge: 'east', sourceRange: [4, 6] },
+      { targetMap: 'MAINLAND_C30R4_MAP', targetEdge: 'east', sourceRange: [10, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C31R3_MAP', targetEdge: 'south', sourceRange: [5, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R4_MAP', targetEdge: 'west', sourceRange: [4, 8] },
+      { targetMap: 'MAINLAND_C32R4_MAP', targetEdge: 'west', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R5_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C31R5_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C30R5_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C31R4_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R5_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R6_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_C31R10_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C30R10_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C31R9_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R10_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R11_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C12R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C12R11_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C11R12_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+    ],
+  },
+  MAINLAND_C13R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C13R11_MAP', targetEdge: 'south', sourceRange: [4, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C14R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C13R13_MAP', targetEdge: 'north', sourceRange: [2, 15] },
+    ],
+  },
+  MAINLAND_C31R11_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C30R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C31R10_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R12_MAP', targetEdge: 'north', sourceRange: [0, 7] },
+    ],
+  },
+  MAINLAND_C30R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R11_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C30R11_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C29R12_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C0R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0R12_MAP', targetEdge: 'south', sourceRange: [1, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1R13_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0R14_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_C1R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1R12_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C0R13_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C2R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3R13_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C3R13_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C10R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C10R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C9R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C10R14_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C10R14_MAP', targetEdge: 'north', sourceRange: [6, 15] },
+    ],
+  },
+  MAINLAND_C11R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C11R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C10R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C11R14_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_C13R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C13R12_MAP', targetEdge: 'south', sourceRange: [2, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C14R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C13R14_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+  },
+  MAINLAND_C14R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C14R12_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C14R12_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C13R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C15R13_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C14R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C15R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C15R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C14R13_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C16R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C15R14_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C22R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C22R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C21R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C23R13_MAP', targetEdge: 'west', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_C23R13_MAP', targetEdge: 'west', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C22R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C23R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C23R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C22R13_MAP', targetEdge: 'east', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_C22R13_MAP', targetEdge: 'east', sourceRange: [10, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C24R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C23R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C29R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C29R12_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C29R12_MAP', targetEdge: 'south', sourceRange: [2, 8] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C28R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R13_MAP', targetEdge: 'west', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R14_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C29R14_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_C31R12_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C30R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C31R11_MAP', targetEdge: 'south', sourceRange: [0, 7] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R12_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C30R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C29R13_MAP', targetEdge: 'east', sourceRange: [6, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN9RN16_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN8RN16_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN9RN17_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN8RN16_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN9RN16_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN15_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN8RN15_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN8RN17_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_CN9RN15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN15_MAP', targetEdge: 'west', sourceRange: [0, 10] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN14_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN7RN16_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN8RN16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN6RN16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN7RN15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN7RN17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN6RN16_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN7RN16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN5RN16_MAP', targetEdge: 'west', sourceRange: [1, 8] },
+      { targetMap: 'MAINLAND_CN5RN16_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN6RN15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN6RN17_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_CN5RN16_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN6RN16_MAP', targetEdge: 'east', sourceRange: [1, 8] },
+      { targetMap: 'MAINLAND_CN6RN16_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN4RN16_MAP', targetEdge: 'west', sourceRange: [1, 6] },
+      { targetMap: 'MAINLAND_CN4RN16_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN5RN15_MAP', targetEdge: 'north', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_CN5RN15_MAP', targetEdge: 'north', sourceRange: [13, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN5RN17_MAP', targetEdge: 'south', sourceRange: [2, 14] },
+    ],
+  },
+  MAINLAND_CN4RN16_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN5RN16_MAP', targetEdge: 'east', sourceRange: [1, 6] },
+      { targetMap: 'MAINLAND_CN5RN16_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN4RN17_MAP', targetEdge: 'south', sourceRange: [2, 7] },
+    ],
+  },
+  MAINLAND_CN3RN16_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN2RN16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN3RN15_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN3RN17_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+  },
+  MAINLAND_CN2RN16_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN3RN16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN2RN15_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN2RN17_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_CN1RN16_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_C0RN16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN1RN15_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN1RN17_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C0RN16_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN1RN16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1RN16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0RN15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C0RN17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C1RN16_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C0RN16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1RN15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C1RN17_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_C2RN16_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_C3RN16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2RN15_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C2RN17_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C3RN16_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C2RN16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4RN16_MAP', targetEdge: 'west', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C4RN16_MAP', targetEdge: 'west', sourceRange: [9, 11] },
+      { targetMap: 'MAINLAND_C4RN16_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3RN15_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C3RN15_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C3RN17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C4RN16_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C3RN16_MAP', targetEdge: 'east', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C3RN16_MAP', targetEdge: 'east', sourceRange: [9, 11] },
+      { targetMap: 'MAINLAND_C3RN16_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5RN16_MAP', targetEdge: 'west', sourceRange: [8, 8] },
+      { targetMap: 'MAINLAND_C5RN16_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4RN15_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C4RN15_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C4RN17_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C4RN17_MAP', targetEdge: 'south', sourceRange: [5, 6] },
+    ],
+  },
+  MAINLAND_C5RN16_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C4RN16_MAP', targetEdge: 'east', sourceRange: [8, 8] },
+      { targetMap: 'MAINLAND_C4RN16_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6RN16_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5RN15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C5RN17_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C6RN16_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C5RN16_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7RN16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6RN15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C6RN17_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C7RN16_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C6RN16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7RN15_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C7RN17_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+    ],
+  },
+  MAINLAND_CN9RN14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN15_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN14_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_CN8RN14_MAP', targetEdge: 'west', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN13_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN9RN13_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN9RN13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN14_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN9RN14_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN13_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN8RN13_MAP', targetEdge: 'west', sourceRange: [7, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN12_MAP', targetEdge: 'north', sourceRange: [3, 9] },
+      { targetMap: 'MAINLAND_CN9RN12_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN13_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_CN9RN12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN13_MAP', targetEdge: 'south', sourceRange: [3, 9] },
+      { targetMap: 'MAINLAND_CN9RN13_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN11_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN12_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+  },
+  MAINLAND_CN9RN11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN10_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN11_MAP', targetEdge: 'east', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_CN10RN11_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+  },
+  MAINLAND_CN9RN10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN10_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN9_MAP', targetEdge: 'north', sourceRange: [4, 7] },
+      { targetMap: 'MAINLAND_CN9RN9_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN10_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN9RN9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN10_MAP', targetEdge: 'south', sourceRange: [4, 7] },
+      { targetMap: 'MAINLAND_CN9RN10_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN9_MAP', targetEdge: 'west', sourceRange: [0, 3] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN8_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN9_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+  },
+  MAINLAND_CN9RN8_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN9_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN8_MAP', targetEdge: 'west', sourceRange: [7, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN7_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN8_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN9RN7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN8_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN7_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN6_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN7_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN9RN6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN7_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN6_MAP', targetEdge: 'west', sourceRange: [0, 10] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN5_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN6_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN9RN5_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN6_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN5_MAP', targetEdge: 'west', sourceRange: [8, 10] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN5_MAP', targetEdge: 'east', sourceRange: [0, 5] },
+    ],
+  },
+  MAINLAND_C32RN1_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C31RN1_MAP', targetEdge: 'east', sourceRange: [2, 8] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33RN1_MAP', targetEdge: 'west', sourceRange: [2, 6] },
+      { targetMap: 'MAINLAND_C33RN1_MAP', targetEdge: 'west', sourceRange: [9, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R0_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+  },
+  MAINLAND_C32R0_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C31R0_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C32RN1_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R0_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R1_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C32R1_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C31R1_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C32R0_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R1_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R2_MAP', targetEdge: 'north', sourceRange: [0, 7] },
+    ],
+  },
+  MAINLAND_C32R2_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C31R2_MAP', targetEdge: 'east', sourceRange: [14, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C32R1_MAP', targetEdge: 'south', sourceRange: [0, 7] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R3_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_C31R3_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C31R2_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R3_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C32R3_MAP', targetEdge: 'west', sourceRange: [8, 10] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R4_MAP', targetEdge: 'north', sourceRange: [5, 14] },
+    ],
+  },
+  MAINLAND_C32R3_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C31R3_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C31R3_MAP', targetEdge: 'east', sourceRange: [8, 10] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C32R2_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R3_MAP', targetEdge: 'west', sourceRange: [5, 10] },
+      { targetMap: 'MAINLAND_C33R3_MAP', targetEdge: 'west', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R4_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C32R4_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C31R4_MAP', targetEdge: 'east', sourceRange: [4, 8] },
+      { targetMap: 'MAINLAND_C31R4_MAP', targetEdge: 'east', sourceRange: [14, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C32R3_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R4_MAP', targetEdge: 'west', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C33R4_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R5_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C32R5_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C31R5_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C32R4_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R5_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R6_MAP', targetEdge: 'north', sourceRange: [12, 14] },
+    ],
+  },
+  MAINLAND_C32R6_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C31R6_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C31R6_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C32R5_MAP', targetEdge: 'south', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R6_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R7_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C32R7_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C31R7_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C32R6_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R7_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R8_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C32R8_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C31R8_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C32R7_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R8_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R9_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C32R9_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_C32R9_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C31R9_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C32R8_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C32R8_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R9_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R10_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C32R10_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C31R10_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C32R9_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R10_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+    ],
+  },
+  MAINLAND_C32R12_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C31R12_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C32R11_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C31R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C31R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C30R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C0R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0R13_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0R15_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_C1R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C0R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C2R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3R14_MAP', targetEdge: 'west', sourceRange: [0, 3] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2R15_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C3R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2R14_MAP', targetEdge: 'east', sourceRange: [0, 3] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3R15_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C4R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4R13_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C4R13_MAP', targetEdge: 'south', sourceRange: [13, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C5R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5R13_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C5R13_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C4R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5R15_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C5R15_MAP', targetEdge: 'north', sourceRange: [10, 15] },
+    ],
+  },
+  MAINLAND_C6R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C6R13_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C6R13_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C5R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7R14_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6R15_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C7R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C7R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C6R14_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7R15_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C8R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C8R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C7R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C9R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C8R15_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C8R15_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_C9R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C9R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C8R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C10R14_MAP', targetEdge: 'west', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C10R14_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C9R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C10R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C10R13_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C10R13_MAP', targetEdge: 'south', sourceRange: [6, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C9R14_MAP', targetEdge: 'east', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C9R14_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C10R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C11R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C11R13_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C10R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C12R14_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C11R15_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C11R15_MAP', targetEdge: 'north', sourceRange: [10, 15] },
+    ],
+  },
+  MAINLAND_C13R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C13R13_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C14R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C13R15_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_C14R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C14R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C13R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C15R14_MAP', targetEdge: 'west', sourceRange: [2, 3] },
+      { targetMap: 'MAINLAND_C15R14_MAP', targetEdge: 'west', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C14R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C15R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C15R13_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C14R14_MAP', targetEdge: 'east', sourceRange: [2, 3] },
+      { targetMap: 'MAINLAND_C14R14_MAP', targetEdge: 'east', sourceRange: [6, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C16R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C15R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C16R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C16R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C15R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C17R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C16R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C17R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C17R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C16R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C18R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C17R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C19R13_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C18R13_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C20R13_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C20R13_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C19R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C19R12_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+  },
+  MAINLAND_C18R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C18R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C17R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C19R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C18R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C19R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C19R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C18R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C20R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C19R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C20R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C20R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C19R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C21R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C20R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C21R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C21R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C20R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C22R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C21R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C22R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C22R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C21R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C23R14_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C23R14_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C22R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C23R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C23R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C22R14_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C22R14_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C24R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C23R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C24R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C24R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C23R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C25R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C24R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C25R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C25R13_MAP', targetEdge: 'south', sourceRange: [0, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C24R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C26R14_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C25R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C26R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C26R13_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C25R14_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C27R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C26R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C27R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C27R13_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C26R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C27R15_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C28R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C28R13_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29R14_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C28R15_MAP', targetEdge: 'north', sourceRange: [4, 12] },
+    ],
+  },
+  MAINLAND_C29R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C29R13_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C29R13_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C28R14_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R14_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R15_MAP', targetEdge: 'north', sourceRange: [2, 12] },
+    ],
+  },
+  MAINLAND_C30R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C29R14_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R15_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C32R13_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C31R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C32R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C31R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C31R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C30R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN12RN19_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN11RN19_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN11RN19_MAP', targetEdge: 'west', sourceRange: [4, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN12RN20_MAP', targetEdge: 'south', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_CN12RN20_MAP', targetEdge: 'south', sourceRange: [13, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN19_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_CN13RN19_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+  },
+  MAINLAND_CN11RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN12RN19_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN12RN19_MAP', targetEdge: 'east', sourceRange: [4, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN19_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN10RN19_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN11RN20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN12RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN10RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN11RN19_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN11RN19_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN18_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_CN10RN18_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN10RN20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN11RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN9RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN10RN19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN18_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN9RN20_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_CN9RN20_MAP', targetEdge: 'south', sourceRange: [7, 9] },
+    ],
+  },
+  MAINLAND_CN10RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN19_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_CN10RN19_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN18_MAP', targetEdge: 'west', sourceRange: [0, 3] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN17_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_CN10RN17_MAP', targetEdge: 'north', sourceRange: [9, 12] },
+    ],
+  },
+  MAINLAND_CN9RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN19_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN18_MAP', targetEdge: 'east', sourceRange: [0, 3] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN17_MAP', targetEdge: 'north', sourceRange: [7, 9] },
+    ],
+  },
+  MAINLAND_CN8RN19_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN7RN19_MAP', targetEdge: 'west', sourceRange: [0, 4] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN8RN20_MAP', targetEdge: 'south', sourceRange: [2, 6] },
+      { targetMap: 'MAINLAND_CN8RN20_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_CN7RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN8RN19_MAP', targetEdge: 'east', sourceRange: [0, 4] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN6RN19_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN7RN20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN6RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN7RN19_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN5RN19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN6RN18_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN6RN20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN5RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN6RN19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN5RN18_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_CN5RN18_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN5RN20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN6RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN6RN19_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN7RN18_MAP', targetEdge: 'east', sourceRange: [2, 5] },
+      { targetMap: 'MAINLAND_CN7RN18_MAP', targetEdge: 'east', sourceRange: [9, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN5RN18_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN5RN18_MAP', targetEdge: 'west', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN6RN17_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_CN6RN17_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+  },
+  MAINLAND_CN5RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN5RN19_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_CN5RN19_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN6RN18_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN6RN18_MAP', targetEdge: 'east', sourceRange: [6, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN4RN18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN5RN17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN4RN19_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN3RN19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN4RN18_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN4RN20_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_CN3RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN4RN19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN2RN19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN3RN18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN3RN20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN4RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN4RN19_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN5RN18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN3RN18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN4RN17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN2RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN3RN19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN1RN19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN2RN18_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN2RN18_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN2RN20_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN2RN20_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+  },
+  MAINLAND_CN3RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN3RN19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN4RN18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN2RN18_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_CN2RN18_MAP', targetEdge: 'west', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN3RN17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN1RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN2RN19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C0RN19_MAP', targetEdge: 'west', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C0RN19_MAP', targetEdge: 'west', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN1RN18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN1RN20_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN1RN20_MAP', targetEdge: 'south', sourceRange: [6, 7] },
+      { targetMap: 'MAINLAND_CN1RN20_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_CN2RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN2RN19_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN2RN19_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN3RN18_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_CN3RN18_MAP', targetEdge: 'east', sourceRange: [14, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN1RN18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN2RN17_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_CN2RN17_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+  },
+  MAINLAND_C0RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN1RN19_MAP', targetEdge: 'east', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_CN1RN19_MAP', targetEdge: 'east', sourceRange: [14, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1RN19_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0RN18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C0RN20_MAP', targetEdge: 'south', sourceRange: [0, 8] },
+    ],
+  },
+  MAINLAND_CN1RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN1RN19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN2RN18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C0RN18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN1RN17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C1RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C0RN19_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2RN19_MAP', targetEdge: 'west', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C2RN19_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1RN18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C1RN20_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C0RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0RN19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN1RN18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1RN18_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C1RN18_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0RN17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C2RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C1RN19_MAP', targetEdge: 'east', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C1RN19_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3RN19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2RN18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C2RN20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C1RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1RN19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C0RN18_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C0RN18_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2RN18_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C2RN18_MAP', targetEdge: 'west', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1RN17_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C1RN17_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_C3RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C2RN19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4RN19_MAP', targetEdge: 'west', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C4RN19_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3RN18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C3RN20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C2RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2RN19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1RN18_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C1RN18_MAP', targetEdge: 'east', sourceRange: [10, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3RN18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2RN17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C4RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C3RN19_MAP', targetEdge: 'east', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C3RN19_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5RN19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4RN18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C4RN20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C3RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3RN19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2RN18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4RN18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3RN17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C5RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C4RN19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6RN19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5RN18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C5RN20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C4RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4RN19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3RN18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5RN18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4RN17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C6RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C5RN19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7RN19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6RN18_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C6RN18_MAP', targetEdge: 'north', sourceRange: [4, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C6RN20_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C6RN20_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_C5RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5RN19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C4RN18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6RN18_MAP', targetEdge: 'west', sourceRange: [0, 5] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5RN17_MAP', targetEdge: 'north', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_C7RN19_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C6RN19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7RN18_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C7RN20_MAP', targetEdge: 'south', sourceRange: [0, 8] },
+    ],
+  },
+  MAINLAND_C6RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C6RN19_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C6RN19_MAP', targetEdge: 'south', sourceRange: [4, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C5RN18_MAP', targetEdge: 'east', sourceRange: [0, 5] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7RN18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6RN17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C7RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C7RN19_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C6RN18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7RN17_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+    ],
+  },
+  MAINLAND_CN12RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN11RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN10RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN18_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_CN10RN18_MAP', targetEdge: 'south', sourceRange: [9, 12] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN9RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN18_MAP', targetEdge: 'south', sourceRange: [7, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN17_MAP', targetEdge: 'west', sourceRange: [2, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN16_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+    ],
+  },
+  MAINLAND_CN8RN18_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN7RN18_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN7RN18_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN17_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_CN7RN18_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN8RN18_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN8RN18_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN6RN18_MAP', targetEdge: 'west', sourceRange: [2, 5] },
+      { targetMap: 'MAINLAND_CN6RN18_MAP', targetEdge: 'west', sourceRange: [9, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN7RN17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN8RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN8RN18_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN9RN17_MAP', targetEdge: 'east', sourceRange: [2, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN16_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_CN7RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN7RN18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN8RN17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN6RN17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN7RN16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN6RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN6RN18_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_CN6RN18_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN7RN17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN5RN17_MAP', targetEdge: 'west', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_CN5RN17_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN6RN16_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_CN5RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN5RN18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN6RN17_MAP', targetEdge: 'east', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_CN6RN17_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN4RN17_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN5RN16_MAP', targetEdge: 'north', sourceRange: [2, 14] },
+    ],
+  },
+  MAINLAND_CN4RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN4RN18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN5RN17_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN3RN17_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN4RN16_MAP', targetEdge: 'north', sourceRange: [2, 7] },
+    ],
+  },
+  MAINLAND_CN3RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN3RN18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN4RN17_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN2RN17_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_CN2RN17_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN3RN16_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+  },
+  MAINLAND_CN2RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN2RN18_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_CN2RN18_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN3RN17_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_CN3RN17_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN1RN17_MAP', targetEdge: 'west', sourceRange: [0, 10] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN2RN16_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_CN1RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN1RN18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN2RN17_MAP', targetEdge: 'east', sourceRange: [0, 10] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C0RN17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN1RN16_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C0RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0RN18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN1RN17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1RN17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0RN16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C1RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1RN18_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C1RN18_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C0RN17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2RN17_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1RN16_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_C2RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2RN18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1RN17_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3RN17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2RN16_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C3RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3RN18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2RN17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4RN17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3RN16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C4RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4RN18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3RN17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5RN17_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4RN16_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C4RN16_MAP', targetEdge: 'north', sourceRange: [5, 6] },
+    ],
+  },
+  MAINLAND_C5RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5RN18_MAP', targetEdge: 'south', sourceRange: [0, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C4RN17_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5RN16_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C6RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C6RN18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6RN16_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7RN17_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C7RN17_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+  },
+  MAINLAND_C7RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C7RN18_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7RN16_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C6RN17_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C6RN17_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+  },
+  MAINLAND_CN12RN16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN11RN16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN10RN16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN12RN15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN11RN15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN10RN15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN12RN14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN11RN14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN13_MAP', targetEdge: 'north', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_CN11RN13_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_CN10RN14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN12RN13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN12_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+      { targetMap: 'MAINLAND_CN12RN12_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN11RN13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN14_MAP', targetEdge: 'south', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_CN11RN14_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN10RN13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN13_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN12_MAP', targetEdge: 'north', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN12RN12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN13_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+      { targetMap: 'MAINLAND_CN12RN13_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN11_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN11RN12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN11_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN10RN12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN13_MAP', targetEdge: 'south', sourceRange: [0, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN12_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN11_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN12RN11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN10_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN11_MAP', targetEdge: 'east', sourceRange: [0, 8] },
+    ],
+  },
+  MAINLAND_CN11RN11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN10_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN10RN11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN11_MAP', targetEdge: 'west', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_CN9RN11_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN10_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN12RN10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN11_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN10_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN9_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN10_MAP', targetEdge: 'east', sourceRange: [0, 4] },
+    ],
+  },
+  MAINLAND_CN11RN10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN10_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN10_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN9_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN10RN10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN10_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN10_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN9_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN12RN9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN10_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN9_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN8_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN9_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN11RN9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN10_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN9_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN9_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN8_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_CN10RN9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN10_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN9_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN9_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN8_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_CN12RN8_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN9_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN8_MAP', targetEdge: 'west', sourceRange: [0, 10] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN7_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN8_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN11RN8_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN9_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN8_MAP', targetEdge: 'east', sourceRange: [0, 10] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN8_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN7_MAP', targetEdge: 'north', sourceRange: [4, 15] },
+    ],
+  },
+  MAINLAND_CN10RN8_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN9_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN8_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN8_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN7_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN12RN7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN8_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN7_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN6_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN7_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN11RN7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN8_MAP', targetEdge: 'south', sourceRange: [4, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN7_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN7_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN6_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN10RN7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN8_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN7_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN7_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN6_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN12RN6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN7_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN6_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN5_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN6_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN11RN6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN7_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN6_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN6_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN5_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN10RN6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN7_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN6_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN6_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN5_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN12RN5_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN6_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN5_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN5_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_CN11RN5_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN6_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN5_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN5_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_CN10RN5_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN6_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN5_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN5_MAP', targetEdge: 'west', sourceRange: [0, 5] },
+    ],
+  },
+  MAINLAND_C33RN1_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C32RN1_MAP', targetEdge: 'east', sourceRange: [2, 6] },
+      { targetMap: 'MAINLAND_C32RN1_MAP', targetEdge: 'east', sourceRange: [9, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34RN1_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R0_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C34RN1_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C33RN1_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35RN1_MAP', targetEdge: 'west', sourceRange: [2, 2] },
+      { targetMap: 'MAINLAND_C35RN1_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R0_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C33R0_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33RN1_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R0_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R0_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R1_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C35RN1_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34RN1_MAP', targetEdge: 'east', sourceRange: [2, 2] },
+      { targetMap: 'MAINLAND_C34RN1_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C35RN2_MAP', targetEdge: 'south', sourceRange: [2, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36RN1_MAP', targetEdge: 'west', sourceRange: [0, 5] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R0_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C35R0_MAP', targetEdge: 'north', sourceRange: [7, 7] },
+      { targetMap: 'MAINLAND_C35R0_MAP', targetEdge: 'north', sourceRange: [9, 14] },
+    ],
+  },
+  MAINLAND_C34R0_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34RN1_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R0_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R0_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R1_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C34R1_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_C33R1_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R0_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R1_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R1_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R2_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C35R0_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R0_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C35RN1_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C35RN1_MAP', targetEdge: 'south', sourceRange: [7, 7] },
+      { targetMap: 'MAINLAND_C35RN1_MAP', targetEdge: 'south', sourceRange: [9, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R0_MAP', targetEdge: 'west', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R1_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C34R1_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R0_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C34R0_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R1_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R1_MAP', targetEdge: 'west', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_C35R1_MAP', targetEdge: 'west', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R2_MAP', targetEdge: 'north', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C34R2_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_C33R2_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R1_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R2_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C34R2_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R3_MAP', targetEdge: 'north', sourceRange: [10, 15] },
+    ],
+  },
+  MAINLAND_C35R1_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R1_MAP', targetEdge: 'east', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_C34R1_MAP', targetEdge: 'east', sourceRange: [10, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C35R0_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R1_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R2_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C35R2_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C34R2_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R1_MAP', targetEdge: 'south', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C34R1_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R2_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C33R2_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R2_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C35R2_MAP', targetEdge: 'west', sourceRange: [4, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R3_MAP', targetEdge: 'north', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C34R3_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+  },
+  MAINLAND_C33R3_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R2_MAP', targetEdge: 'south', sourceRange: [10, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R3_MAP', targetEdge: 'east', sourceRange: [5, 10] },
+      { targetMap: 'MAINLAND_C32R3_MAP', targetEdge: 'east', sourceRange: [14, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R3_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R4_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C35R2_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R2_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C34R2_MAP', targetEdge: 'east', sourceRange: [4, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C35R1_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C35R1_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R2_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C36R2_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R3_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C35R3_MAP', targetEdge: 'north', sourceRange: [4, 4] },
+      { targetMap: 'MAINLAND_C35R3_MAP', targetEdge: 'north', sourceRange: [10, 15] },
+    ],
+  },
+  MAINLAND_C34R3_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R2_MAP', targetEdge: 'south', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C34R2_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R3_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R3_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R4_MAP', targetEdge: 'north', sourceRange: [0, 8] },
+    ],
+  },
+  MAINLAND_C33R4_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R3_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R4_MAP', targetEdge: 'east', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C32R4_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R4_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C34R4_MAP', targetEdge: 'west', sourceRange: [3, 8] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R5_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C35R3_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R3_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C35R2_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C35R2_MAP', targetEdge: 'south', sourceRange: [4, 4] },
+      { targetMap: 'MAINLAND_C35R2_MAP', targetEdge: 'south', sourceRange: [10, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R3_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R4_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_C34R4_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R3_MAP', targetEdge: 'south', sourceRange: [0, 8] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R4_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C33R4_MAP', targetEdge: 'east', sourceRange: [3, 8] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R4_MAP', targetEdge: 'west', sourceRange: [5, 12] },
+    ],
+  },
+  MAINLAND_C33R5_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R4_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R5_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R5_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R6_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_C35R4_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R4_MAP', targetEdge: 'east', sourceRange: [5, 12] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C35R3_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R4_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C34R5_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C33R5_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R5_MAP', targetEdge: 'west', sourceRange: [4, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R6_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C33R6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R5_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R6_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R6_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R7_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C35R5_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R5_MAP', targetEdge: 'east', sourceRange: [4, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R5_MAP', targetEdge: 'west', sourceRange: [7, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R6_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C34R6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R5_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R6_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R6_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R7_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C33R7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R6_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R7_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R7_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R8_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C35R6_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R6_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C35R5_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R6_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R7_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C35R7_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C34R7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R6_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R7_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R7_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C35R7_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R8_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C34R8_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+  },
+  MAINLAND_C33R8_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R7_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R8_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R8_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R9_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C35R7_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R7_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C34R7_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C35R6_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C35R6_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R7_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R8_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C34R8_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R7_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C34R7_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R8_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R8_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C35R8_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R9_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C33R9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R8_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R9_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R9_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R10_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C35R8_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R8_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C34R8_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C35R7_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R8_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R9_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C34R9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R8_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R9_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R9_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R10_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C33R10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R9_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R10_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R10_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R11_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C35R9_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R9_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C35R8_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R9_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R10_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C34R10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R9_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R10_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R10_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R11_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_C33R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R10_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R11_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R12_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C33R12_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+  },
+  MAINLAND_C35R10_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R10_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C35R9_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R10_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R11_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C34R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R10_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R11_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C32R11_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_C33R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R12_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+  },
+  MAINLAND_C33R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R11_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C33R11_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C35R11_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C35R10_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C34R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R12_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R13_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+    ],
+  },
+  MAINLAND_C33R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C35R12_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R12_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C35R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R12_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_C34R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R12_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R14_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C32R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C32R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C31R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C33R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C34R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R13_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R14_MAP', targetEdge: 'west', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R15_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_C0R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0R14_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0R16_MAP', targetEdge: 'north', sourceRange: [2, 15] },
+    ],
+  },
+  MAINLAND_C1R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C0R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C2R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2R14_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C3R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3R14_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C4R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C5R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5R14_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C5R14_MAP', targetEdge: 'south', sourceRange: [10, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C4R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5R16_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C5R16_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C6R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C6R14_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C5R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7R15_MAP', targetEdge: 'west', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6R16_MAP', targetEdge: 'north', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C6R16_MAP', targetEdge: 'north', sourceRange: [13, 15] },
+    ],
+  },
+  MAINLAND_C7R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C7R14_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C6R15_MAP', targetEdge: 'east', sourceRange: [10, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C8R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C8R14_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C8R14_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C7R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C9R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C8R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C9R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C9R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C8R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C10R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C9R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C10R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C10R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C9R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C10R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C12R14_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C11R14_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C12R15_MAP', targetEdge: 'north', sourceRange: [0, 8] },
+    ],
+  },
+  MAINLAND_C11R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C11R14_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C11R14_MAP', targetEdge: 'south', sourceRange: [10, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C10R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C12R15_MAP', targetEdge: 'west', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C12R15_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C11R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C12R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C12R14_MAP', targetEdge: 'south', sourceRange: [0, 8] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C11R15_MAP', targetEdge: 'east', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C11R15_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C12R16_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_C13R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C13R14_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C14R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C13R16_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_C14R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C14R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C13R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C15R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C14R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C15R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C15R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C14R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C16R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C15R16_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C15R16_MAP', targetEdge: 'north', sourceRange: [6, 15] },
+    ],
+  },
+  MAINLAND_C16R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C16R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C15R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C17R15_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C17R15_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C16R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C17R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C17R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C16R15_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C16R15_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C18R15_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C17R16_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_C18R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C18R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C17R15_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C19R15_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C18R16_MAP', targetEdge: 'north', sourceRange: [6, 14] },
+    ],
+  },
+  MAINLAND_C19R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C19R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C18R15_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C20R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C19R16_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_C20R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C20R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C19R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C21R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C20R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C21R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C21R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C20R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C22R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C21R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C22R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C22R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C21R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C23R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C22R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C23R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C23R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C22R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C24R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C23R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C24R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C24R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C23R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C25R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C24R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C25R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C25R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C24R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C26R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C25R16_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C25R16_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_C26R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C26R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C25R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C27R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C26R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C27R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C27R14_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C26R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C27R16_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C27R16_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C28R15_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+  },
+  MAINLAND_C28R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C28R14_MAP', targetEdge: 'south', sourceRange: [4, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29R15_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C28R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C27R15_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+  },
+  MAINLAND_C29R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C29R14_MAP', targetEdge: 'south', sourceRange: [2, 12] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C28R15_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R16_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C29R16_MAP', targetEdge: 'north', sourceRange: [10, 15] },
+    ],
+  },
+  MAINLAND_C30R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R14_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C29R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R16_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C30R16_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_C31R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C31R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C30R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C32R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C32R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C31R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C33R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C35R14_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R14_MAP', targetEdge: 'east', sourceRange: [6, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C35R13_MAP', targetEdge: 'south', sourceRange: [2, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R15_MAP', targetEdge: 'north', sourceRange: [9, 12] },
+      { targetMap: 'MAINLAND_C35R15_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+  },
+  MAINLAND_C34R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R14_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R16_MAP', targetEdge: 'north', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_C0R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0R15_MAP', targetEdge: 'south', sourceRange: [2, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1R16_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C1R16_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0R17_MAP', targetEdge: 'north', sourceRange: [4, 15] },
+    ],
+  },
+  MAINLAND_C1R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C0R16_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C0R16_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2R16_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C2R16_MAP', targetEdge: 'west', sourceRange: [4, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C2R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1R16_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C1R16_MAP', targetEdge: 'east', sourceRange: [4, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C3R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4R16_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3R17_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C4R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3R16_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5R16_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C5R16_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4R17_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C5R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5R15_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C5R15_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C4R16_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C4R16_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5R17_MAP', targetEdge: 'north', sourceRange: [0, 7] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6R16_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+    ],
+  },
+  MAINLAND_C6R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C6R15_MAP', targetEdge: 'south', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C6R15_MAP', targetEdge: 'south', sourceRange: [13, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6R17_MAP', targetEdge: 'north', sourceRange: [4, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C5R16_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+    ],
+  },
+  MAINLAND_C7R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C7R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C6R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7R17_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C7R17_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+  },
+  MAINLAND_C8R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C8R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C7R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C9R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C8R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C9R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C9R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C8R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C10R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C9R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C10R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C10R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C9R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C10R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C11R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C11R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C10R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C12R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C11R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C12R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C12R15_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C11R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C12R17_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C13R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C13R15_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C14R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C13R17_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_C14R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C14R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C13R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C15R16_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C15R16_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C14R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C15R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C15R15_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C15R15_MAP', targetEdge: 'south', sourceRange: [6, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C14R16_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C14R16_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C16R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C15R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C16R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C16R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C15R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C17R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C16R17_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C16R17_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_C17R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C17R15_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C16R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C18R16_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C17R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C18R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C18R15_MAP', targetEdge: 'south', sourceRange: [6, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C17R16_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C19R16_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C18R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C20R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C20R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C19R16_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C19R16_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C21R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C20R17_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C20R17_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_C21R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C21R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C20R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C22R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C21R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C22R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C22R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C21R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C23R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C22R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C23R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C23R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C22R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C24R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C23R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C24R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C24R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C23R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C25R16_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C25R16_MAP', targetEdge: 'west', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C24R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C25R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C25R15_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C25R15_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C24R16_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C24R16_MAP', targetEdge: 'east', sourceRange: [14, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C26R16_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C26R16_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C25R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C26R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C26R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C25R16_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C25R16_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C27R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C26R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C27R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C27R15_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C27R15_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C26R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C28R16_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C28R16_MAP', targetEdge: 'west', sourceRange: [8, 8] },
+      { targetMap: 'MAINLAND_C28R16_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C27R17_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C27R17_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_C28R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C28R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C27R16_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C27R16_MAP', targetEdge: 'east', sourceRange: [8, 8] },
+      { targetMap: 'MAINLAND_C27R16_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C28R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C29R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C29R15_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C29R15_MAP', targetEdge: 'south', sourceRange: [10, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C28R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R16_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C30R16_MAP', targetEdge: 'west', sourceRange: [5, 8] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R17_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C30R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R15_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C30R15_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C29R16_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C29R16_MAP', targetEdge: 'east', sourceRange: [5, 8] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R17_MAP', targetEdge: 'north', sourceRange: [6, 8] },
+      { targetMap: 'MAINLAND_C30R17_MAP', targetEdge: 'north', sourceRange: [13, 15] },
+    ],
+  },
+  MAINLAND_C31R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C31R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C30R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C32R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C32R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C31R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C33R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C34R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R15_MAP', targetEdge: 'south', sourceRange: [0, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R16_MAP', targetEdge: 'west', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C0R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0R16_MAP', targetEdge: 'south', sourceRange: [4, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0R18_MAP', targetEdge: 'north', sourceRange: [1, 8] },
+      { targetMap: 'MAINLAND_C0R18_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+  },
+  MAINLAND_C1R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C0R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2R17_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C2R17_MAP', targetEdge: 'west', sourceRange: [9, 11] },
+      { targetMap: 'MAINLAND_C2R17_MAP', targetEdge: 'west', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C2R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1R17_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C1R17_MAP', targetEdge: 'east', sourceRange: [9, 11] },
+      { targetMap: 'MAINLAND_C1R17_MAP', targetEdge: 'east', sourceRange: [14, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3R17_MAP', targetEdge: 'west', sourceRange: [0, 3] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2R18_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+    ],
+  },
+  MAINLAND_C3R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3R16_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2R17_MAP', targetEdge: 'east', sourceRange: [0, 3] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4R17_MAP', targetEdge: 'west', sourceRange: [3, 7] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3R18_MAP', targetEdge: 'north', sourceRange: [1, 10] },
+    ],
+  },
+  MAINLAND_C4R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4R16_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3R17_MAP', targetEdge: 'east', sourceRange: [3, 7] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4R18_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+  },
+  MAINLAND_C5R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5R16_MAP', targetEdge: 'south', sourceRange: [0, 7] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C4R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5R18_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C5R18_MAP', targetEdge: 'north', sourceRange: [8, 9] },
+    ],
+  },
+  MAINLAND_C6R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C6R16_MAP', targetEdge: 'south', sourceRange: [4, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7R17_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C7R17_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6R18_MAP', targetEdge: 'north', sourceRange: [2, 15] },
+    ],
+  },
+  MAINLAND_C7R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C7R16_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C7R16_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C6R17_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C6R17_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7R18_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C7R18_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+  },
+  MAINLAND_C8R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C8R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C7R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C9R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C8R18_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C8R18_MAP', targetEdge: 'north', sourceRange: [11, 12] },
+      { targetMap: 'MAINLAND_C8R18_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+  },
+  MAINLAND_C9R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C9R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C8R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C10R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C9R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C10R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C10R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C9R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C10R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C11R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C11R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C10R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C12R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C11R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C12R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C12R16_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C11R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C12R18_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C13R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C13R16_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C14R17_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C14R17_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C13R18_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_C14R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C14R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C13R17_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C13R17_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C15R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C14R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C15R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C15R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C14R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C16R17_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C15R18_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C15R18_MAP', targetEdge: 'north', sourceRange: [5, 9] },
+    ],
+  },
+  MAINLAND_C16R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C16R16_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C16R16_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C15R17_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C17R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C16R18_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C17R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C17R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C16R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C18R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C17R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C19R16_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C18R16_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C20R16_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C20R16_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C19R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C19R15_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_C18R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C18R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C17R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C19R17_MAP', targetEdge: 'west', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_C19R17_MAP', targetEdge: 'west', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C18R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C19R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C19R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C18R17_MAP', targetEdge: 'east', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_C18R17_MAP', targetEdge: 'east', sourceRange: [10, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C20R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C19R18_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C19R18_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_C20R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C20R16_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C20R16_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C19R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C21R17_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C21R17_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C20R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C21R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C21R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C20R17_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C20R17_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C22R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C21R18_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C21R18_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_C22R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C22R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C21R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C23R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C22R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C23R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C23R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C22R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C24R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C23R18_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C23R18_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+  },
+  MAINLAND_C24R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C24R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C23R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C25R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C24R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C25R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C25R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C24R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C26R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C25R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C26R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C26R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C25R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C27R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C26R18_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C26R18_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_C27R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C27R16_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C27R16_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C26R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C28R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C27R18_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C27R18_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_C28R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C28R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C27R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C28R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C29R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C29R16_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C28R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R17_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R18_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C29R18_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+  },
+  MAINLAND_C30R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R16_MAP', targetEdge: 'south', sourceRange: [6, 8] },
+      { targetMap: 'MAINLAND_C30R16_MAP', targetEdge: 'south', sourceRange: [13, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C29R17_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R17_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R18_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C30R18_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_C31R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C31R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C30R17_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R18_MAP', targetEdge: 'north', sourceRange: [2, 12] },
+      { targetMap: 'MAINLAND_C31R18_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+  },
+  MAINLAND_C32R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C32R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C31R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C33R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C35R16_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R16_MAP', targetEdge: 'east', sourceRange: [6, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C35R15_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C34R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R17_MAP', targetEdge: 'west', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C35R17_MAP', targetEdge: 'west', sourceRange: [9, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN16RN24_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN15RN24_MAP', targetEdge: 'west', sourceRange: [3, 6] },
+      { targetMap: 'MAINLAND_CN15RN24_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN23_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_CN15RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN16RN24_MAP', targetEdge: 'east', sourceRange: [3, 6] },
+      { targetMap: 'MAINLAND_CN16RN24_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN14RN24_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN23_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN16RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN24_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN23_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN22_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_CN14RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN15RN24_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN24_MAP', targetEdge: 'west', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN23_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN15RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN24_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN23_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN14RN23_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN14RN23_MAP', targetEdge: 'west', sourceRange: [5, 5] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN22_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_CN13RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN14RN24_MAP', targetEdge: 'east', sourceRange: [10, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN24_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN23_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN13RN23_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_CN14RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN24_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN15RN23_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN15RN23_MAP', targetEdge: 'east', sourceRange: [5, 5] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN23_MAP', targetEdge: 'west', sourceRange: [0, 10] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN22_MAP', targetEdge: 'north', sourceRange: [2, 4] },
+    ],
+  },
+  MAINLAND_CN12RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN13RN24_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN24_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN23_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN13RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN24_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN13RN24_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN23_MAP', targetEdge: 'east', sourceRange: [0, 10] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN23_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_CN12RN23_MAP', targetEdge: 'west', sourceRange: [5, 11] },
+    ],
+  },
+  MAINLAND_CN11RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN12RN24_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN24_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN23_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN12RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN24_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN23_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_CN13RN23_MAP', targetEdge: 'east', sourceRange: [5, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN23_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN22_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_CN10RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN11RN24_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN24_MAP', targetEdge: 'west', sourceRange: [1, 2] },
+      { targetMap: 'MAINLAND_CN9RN24_MAP', targetEdge: 'west', sourceRange: [7, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN23_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_CN10RN23_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+  },
+  MAINLAND_CN11RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN24_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN23_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN23_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN22_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN9RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN10RN24_MAP', targetEdge: 'east', sourceRange: [1, 2] },
+      { targetMap: 'MAINLAND_CN10RN24_MAP', targetEdge: 'east', sourceRange: [7, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN24_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN23_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN10RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN24_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_CN10RN24_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN23_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN23_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN22_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+    ],
+  },
+  MAINLAND_CN8RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN9RN24_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN24_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN23_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN9RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN24_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN23_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN23_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN22_MAP', targetEdge: 'north', sourceRange: [2, 15] },
+    ],
+  },
+  MAINLAND_CN7RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN8RN24_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN6RN24_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN7RN23_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN8RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN8RN24_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN9RN23_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN23_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN22_MAP', targetEdge: 'north', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN6RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN7RN24_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN5RN24_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN6RN23_MAP', targetEdge: 'north', sourceRange: [2, 15] },
+    ],
+  },
+  MAINLAND_CN7RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN7RN24_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN8RN23_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_CN5RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN6RN24_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN4RN24_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN5RN23_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN6RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN6RN24_MAP', targetEdge: 'south', sourceRange: [2, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN5RN23_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN6RN22_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_CN4RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN5RN24_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN3RN24_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN4RN23_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN5RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN5RN24_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN6RN23_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN4RN23_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN5RN22_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN3RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN4RN24_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN3RN23_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_CN4RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN4RN24_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN5RN23_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN3RN23_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN4RN22_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN3RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN3RN24_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN4RN23_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN2RN23_MAP', targetEdge: 'west', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN3RN22_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN2RN24_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN1RN24_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN2RN23_MAP', targetEdge: 'north', sourceRange: [2, 10] },
+      { targetMap: 'MAINLAND_CN2RN23_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_CN1RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN2RN24_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C0RN24_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN1RN23_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN2RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN2RN24_MAP', targetEdge: 'south', sourceRange: [2, 10] },
+      { targetMap: 'MAINLAND_CN2RN24_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN3RN23_MAP', targetEdge: 'east', sourceRange: [10, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN1RN23_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN2RN22_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_CN2RN22_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_C0RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN1RN24_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1RN24_MAP', targetEdge: 'west', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0RN23_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN1RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN1RN24_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN2RN23_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C0RN23_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN1RN22_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C1RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C0RN24_MAP', targetEdge: 'east', sourceRange: [10, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2RN24_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1RN23_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C1RN23_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_C0RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0RN24_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN1RN23_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1RN23_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0RN22_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C2RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C1RN24_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3RN24_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2RN23_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C1RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1RN24_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C1RN24_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C0RN23_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2RN23_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+    ],
+  },
+  MAINLAND_C3RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C2RN24_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4RN24_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3RN23_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C2RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2RN24_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1RN23_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3RN23_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2RN22_MAP', targetEdge: 'north', sourceRange: [4, 14] },
+    ],
+  },
+  MAINLAND_C4RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C3RN24_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5RN24_MAP', targetEdge: 'west', sourceRange: [3, 8] },
+      { targetMap: 'MAINLAND_C5RN24_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4RN23_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_C3RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3RN24_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2RN23_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4RN23_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3RN22_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+  },
+  MAINLAND_C5RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C4RN24_MAP', targetEdge: 'east', sourceRange: [3, 8] },
+      { targetMap: 'MAINLAND_C4RN24_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6RN24_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5RN23_MAP', targetEdge: 'north', sourceRange: [4, 5] },
+      { targetMap: 'MAINLAND_C5RN23_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_C4RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4RN24_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3RN23_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5RN23_MAP', targetEdge: 'west', sourceRange: [6, 6] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4RN22_MAP', targetEdge: 'north', sourceRange: [0, 7] },
+    ],
+  },
+  MAINLAND_C6RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C5RN24_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7RN24_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6RN23_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C5RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5RN24_MAP', targetEdge: 'south', sourceRange: [4, 5] },
+      { targetMap: 'MAINLAND_C5RN24_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C4RN23_MAP', targetEdge: 'east', sourceRange: [6, 6] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6RN23_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5RN22_MAP', targetEdge: 'north', sourceRange: [10, 15] },
+    ],
+  },
+  MAINLAND_C7RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C6RN24_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8RN24_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7RN23_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C6RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C6RN24_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C5RN23_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7RN23_MAP', targetEdge: 'west', sourceRange: [0, 10] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6RN22_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C8RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C7RN24_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C9RN24_MAP', targetEdge: 'west', sourceRange: [2, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C8RN23_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C7RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C7RN24_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C6RN23_MAP', targetEdge: 'east', sourceRange: [0, 10] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8RN23_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7RN22_MAP', targetEdge: 'north', sourceRange: [0, 8] },
+    ],
+  },
+  MAINLAND_C9RN24_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C8RN24_MAP', targetEdge: 'east', sourceRange: [2, 12] },
+    ],
+  },
+  MAINLAND_C8RN23_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C8RN24_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C7RN23_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_CN16RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN23_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN22_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN21_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_CN15RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN23_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN22_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN21_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_CN14RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN23_MAP', targetEdge: 'south', sourceRange: [2, 4] },
+    ],
+  },
+  MAINLAND_CN12RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN23_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN22_MAP', targetEdge: 'east', sourceRange: [7, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN22_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN21_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+  },
+  MAINLAND_CN11RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN23_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN22_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN22_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN10RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN23_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN22_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN22_MAP', targetEdge: 'west', sourceRange: [8, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN21_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_CN9RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN23_MAP', targetEdge: 'south', sourceRange: [2, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN22_MAP', targetEdge: 'east', sourceRange: [8, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN22_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN21_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_CN8RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN8RN23_MAP', targetEdge: 'south', sourceRange: [0, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN9RN22_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN22_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN6RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN6RN23_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN7RN22_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN5RN22_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN6RN21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN5RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN5RN23_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN6RN22_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN4RN22_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN5RN21_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_CN4RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN4RN23_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN5RN22_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN3RN22_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN4RN21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN3RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN3RN23_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN4RN22_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN2RN22_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN3RN21_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_CN2RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN2RN23_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_CN2RN23_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN3RN22_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN1RN22_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN2RN21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN1RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN1RN23_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN2RN22_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C0RN22_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN1RN21_MAP', targetEdge: 'north', sourceRange: [4, 9] },
+      { targetMap: 'MAINLAND_CN1RN21_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C0RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0RN23_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN1RN22_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1RN22_MAP', targetEdge: 'west', sourceRange: [2, 5] },
+      { targetMap: 'MAINLAND_C1RN22_MAP', targetEdge: 'west', sourceRange: [8, 9] },
+      { targetMap: 'MAINLAND_C1RN22_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0RN21_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C0RN21_MAP', targetEdge: 'north', sourceRange: [13, 14] },
+    ],
+  },
+  MAINLAND_C2RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2RN23_MAP', targetEdge: 'south', sourceRange: [4, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1RN22_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3RN22_MAP', targetEdge: 'west', sourceRange: [3, 7] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2RN21_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+    ],
+  },
+  MAINLAND_C3RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3RN23_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2RN22_MAP', targetEdge: 'east', sourceRange: [3, 7] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4RN22_MAP', targetEdge: 'west', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C4RN22_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+  },
+  MAINLAND_C4RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4RN23_MAP', targetEdge: 'south', sourceRange: [0, 7] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3RN22_MAP', targetEdge: 'east', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C3RN22_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5RN22_MAP', targetEdge: 'west', sourceRange: [9, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4RN21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C5RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5RN23_MAP', targetEdge: 'south', sourceRange: [10, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C4RN22_MAP', targetEdge: 'east', sourceRange: [9, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6RN22_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C6RN22_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5RN21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C6RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C6RN23_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C5RN22_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C5RN22_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7RN22_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6RN21_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C6RN21_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_C7RN22_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C7RN23_MAP', targetEdge: 'south', sourceRange: [0, 8] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C6RN22_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8RN22_MAP', targetEdge: 'west', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7RN21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN16RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN22_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN21_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_CN15RN21_MAP', targetEdge: 'west', sourceRange: [12, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN20_MAP', targetEdge: 'north', sourceRange: [2, 3] },
+      { targetMap: 'MAINLAND_CN16RN20_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_CN15RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN22_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN21_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_CN16RN21_MAP', targetEdge: 'east', sourceRange: [12, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN14RN21_MAP', targetEdge: 'west', sourceRange: [2, 12] },
+      { targetMap: 'MAINLAND_CN14RN21_MAP', targetEdge: 'west', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN20_MAP', targetEdge: 'north', sourceRange: [2, 15] },
+    ],
+  },
+  MAINLAND_CN13RN22_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN12RN22_MAP', targetEdge: 'west', sourceRange: [7, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN21_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_CN13RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN22_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN21_MAP', targetEdge: 'east', sourceRange: [4, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN21_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN12RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN22_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN21_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN21_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN11RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN22_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN21_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN21_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN10RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN22_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN21_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN21_MAP', targetEdge: 'west', sourceRange: [4, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN9RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN22_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN21_MAP', targetEdge: 'east', sourceRange: [4, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN20_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN8RN21_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+    ],
+  },
+  MAINLAND_CN7RN22_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN8RN22_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN6RN22_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN7RN21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN8RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN8RN22_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN21_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN20_MAP', targetEdge: 'north', sourceRange: [4, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN9RN21_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+    ],
+  },
+  MAINLAND_CN7RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN7RN22_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN8RN21_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN6RN21_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN7RN20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN6RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN6RN22_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN7RN21_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN5RN21_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN6RN20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN5RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN5RN22_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN6RN21_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN4RN21_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN5RN20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN4RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN4RN22_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN5RN21_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN3RN21_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN4RN20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN3RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN3RN22_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN4RN21_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN2RN21_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN3RN20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN2RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN2RN22_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN3RN21_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN1RN21_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN2RN20_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+    ],
+  },
+  MAINLAND_CN1RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN1RN22_MAP', targetEdge: 'south', sourceRange: [4, 9] },
+      { targetMap: 'MAINLAND_CN1RN22_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN2RN21_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C0RN21_MAP', targetEdge: 'west', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C0RN21_MAP', targetEdge: 'west', sourceRange: [9, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN1RN20_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+  },
+  MAINLAND_C1RN22_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C0RN22_MAP', targetEdge: 'east', sourceRange: [2, 5] },
+      { targetMap: 'MAINLAND_C0RN22_MAP', targetEdge: 'east', sourceRange: [8, 9] },
+      { targetMap: 'MAINLAND_C0RN22_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2RN22_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1RN21_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C1RN21_MAP', targetEdge: 'north', sourceRange: [8, 8] },
+      { targetMap: 'MAINLAND_C1RN21_MAP', targetEdge: 'north', sourceRange: [10, 15] },
+    ],
+  },
+  MAINLAND_C0RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0RN22_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C0RN22_MAP', targetEdge: 'south', sourceRange: [13, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN1RN21_MAP', targetEdge: 'east', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_CN1RN21_MAP', targetEdge: 'east', sourceRange: [9, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1RN21_MAP', targetEdge: 'west', sourceRange: [2, 3] },
+      { targetMap: 'MAINLAND_C1RN21_MAP', targetEdge: 'west', sourceRange: [5, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0RN20_MAP', targetEdge: 'north', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_C1RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1RN22_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C1RN22_MAP', targetEdge: 'south', sourceRange: [8, 8] },
+      { targetMap: 'MAINLAND_C1RN22_MAP', targetEdge: 'south', sourceRange: [10, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C0RN21_MAP', targetEdge: 'east', sourceRange: [2, 3] },
+      { targetMap: 'MAINLAND_C0RN21_MAP', targetEdge: 'east', sourceRange: [5, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2RN21_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C2RN21_MAP', targetEdge: 'west', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1RN20_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+  },
+  MAINLAND_C2RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2RN22_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1RN21_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C1RN21_MAP', targetEdge: 'east', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2RN20_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C4RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4RN22_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3RN21_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5RN21_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4RN20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C5RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5RN22_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C4RN21_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6RN21_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5RN20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C6RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C6RN22_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C6RN22_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C5RN21_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7RN21_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6RN20_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C6RN20_MAP', targetEdge: 'north', sourceRange: [13, 15] },
+    ],
+  },
+  MAINLAND_C8RN22_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C7RN22_MAP', targetEdge: 'east', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C8RN21_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+    ],
+  },
+  MAINLAND_C7RN21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C7RN22_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C6RN21_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8RN21_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7RN20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN16RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN21_MAP', targetEdge: 'south', sourceRange: [2, 3] },
+      { targetMap: 'MAINLAND_CN16RN21_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN20_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN19_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_CN14RN21_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN15RN21_MAP', targetEdge: 'east', sourceRange: [2, 12] },
+      { targetMap: 'MAINLAND_CN15RN21_MAP', targetEdge: 'east', sourceRange: [14, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN21_MAP', targetEdge: 'west', sourceRange: [4, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN15RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN21_MAP', targetEdge: 'south', sourceRange: [2, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN20_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN14RN20_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN14RN20_MAP', targetEdge: 'west', sourceRange: [4, 8] },
+      { targetMap: 'MAINLAND_CN14RN20_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN14RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN21_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN15RN20_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN15RN20_MAP', targetEdge: 'east', sourceRange: [4, 8] },
+      { targetMap: 'MAINLAND_CN15RN20_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN20_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN19_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+    ],
+  },
+  MAINLAND_CN13RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN21_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN20_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN19_MAP', targetEdge: 'north', sourceRange: [10, 15] },
+    ],
+  },
+  MAINLAND_CN12RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN12RN21_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN13RN20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN11RN20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN12RN19_MAP', targetEdge: 'north', sourceRange: [0, 8] },
+      { targetMap: 'MAINLAND_CN12RN19_MAP', targetEdge: 'north', sourceRange: [13, 15] },
+    ],
+  },
+  MAINLAND_CN11RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN11RN21_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN12RN20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN10RN20_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_CN10RN20_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN11RN19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN10RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN10RN21_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN11RN20_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_CN11RN20_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN9RN20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN10RN19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN9RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN9RN21_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN10RN20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN9RN19_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_CN9RN19_MAP', targetEdge: 'north', sourceRange: [7, 9] },
+    ],
+  },
+  MAINLAND_CN8RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN8RN21_MAP', targetEdge: 'south', sourceRange: [4, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN7RN20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN8RN19_MAP', targetEdge: 'north', sourceRange: [2, 6] },
+      { targetMap: 'MAINLAND_CN8RN19_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_CN7RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN7RN21_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN8RN20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN6RN20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN7RN19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN6RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN6RN21_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN7RN20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN5RN20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN6RN19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN5RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN5RN21_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN6RN20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN4RN20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN5RN19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN4RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN4RN21_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN5RN20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN3RN20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN4RN19_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_CN3RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN3RN21_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN4RN20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN2RN20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN3RN19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN2RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN2RN21_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN3RN20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN1RN20_MAP', targetEdge: 'west', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN2RN19_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_CN2RN19_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+  },
+  MAINLAND_CN1RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN1RN21_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN2RN20_MAP', targetEdge: 'east', sourceRange: [10, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C0RN20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN1RN19_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_CN1RN19_MAP', targetEdge: 'north', sourceRange: [6, 7] },
+      { targetMap: 'MAINLAND_CN1RN19_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_C0RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0RN21_MAP', targetEdge: 'south', sourceRange: [0, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN1RN20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1RN20_MAP', targetEdge: 'west', sourceRange: [3, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0RN19_MAP', targetEdge: 'north', sourceRange: [0, 8] },
+    ],
+  },
+  MAINLAND_C1RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1RN21_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C0RN20_MAP', targetEdge: 'east', sourceRange: [3, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2RN20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1RN19_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C2RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2RN21_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1RN20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3RN20_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2RN19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C3RN21_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_C4RN21_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3RN20_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_C3RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3RN21_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2RN20_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4RN20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3RN19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C4RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4RN21_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3RN20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5RN20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4RN19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C5RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5RN21_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C4RN20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6RN20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5RN19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C6RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C6RN21_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C6RN21_MAP', targetEdge: 'south', sourceRange: [13, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C5RN20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7RN20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6RN19_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C6RN19_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_C8RN21_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C7RN21_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C8RN20_MAP', targetEdge: 'north', sourceRange: [0, 8] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C8RN22_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+    ],
+  },
+  MAINLAND_C7RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C7RN21_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C6RN20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8RN20_MAP', targetEdge: 'west', sourceRange: [0, 8] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7RN19_MAP', targetEdge: 'north', sourceRange: [0, 8] },
+    ],
+  },
+  MAINLAND_C8RN20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C8RN21_MAP', targetEdge: 'south', sourceRange: [0, 8] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C7RN20_MAP', targetEdge: 'east', sourceRange: [0, 8] },
+    ],
+  },
+  MAINLAND_CN16RN19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN20_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN18_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_CN15RN19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN14RN19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN14RN19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN20_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN15RN19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN19_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN13RN19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN20_MAP', targetEdge: 'south', sourceRange: [10, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN19_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN19_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_CN12RN19_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN16RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN19_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN18_MAP', targetEdge: 'west', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_CN15RN18_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN17_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_CN15RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN18_MAP', targetEdge: 'east', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_CN16RN18_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN14RN18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN14RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN15RN18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN17_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN13RN18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN17_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN13RN17_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_CN16RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN18_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN16_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_CN15RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN14RN17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN14RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN15RN17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN13RN17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN18_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_CN13RN18_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN16RN16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN17_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN15_MAP', targetEdge: 'north', sourceRange: [2, 15] },
+    ],
+  },
+  MAINLAND_CN15RN16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN14RN16_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN15_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+    ],
+  },
+  MAINLAND_CN14RN16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN15RN16_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN16_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_CN13RN16_MAP', targetEdge: 'west', sourceRange: [7, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN15_MAP', targetEdge: 'north', sourceRange: [2, 15] },
+    ],
+  },
+  MAINLAND_CN13RN16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN16_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_CN14RN16_MAP', targetEdge: 'east', sourceRange: [7, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN16RN15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN16_MAP', targetEdge: 'south', sourceRange: [2, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN14_MAP', targetEdge: 'north', sourceRange: [2, 15] },
+    ],
+  },
+  MAINLAND_CN15RN15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN16_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN14_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+    ],
+  },
+  MAINLAND_CN14RN15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN16_MAP', targetEdge: 'south', sourceRange: [2, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN14_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+  },
+  MAINLAND_CN13RN15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN16RN14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN15_MAP', targetEdge: 'south', sourceRange: [2, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN13_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_CN15RN14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN15_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN14RN14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN15_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN13RN14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN13_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_CN16RN13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN14_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN12_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_CN13RN13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN14_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN13_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN16RN12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN13_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN11_MAP', targetEdge: 'north', sourceRange: [3, 12] },
+    ],
+  },
+  MAINLAND_CN14RN13_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN13RN13_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN12_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_CN14RN12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN13_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN11_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_CN13RN12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN11_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN16RN11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN12_MAP', targetEdge: 'south', sourceRange: [3, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN10_MAP', targetEdge: 'north', sourceRange: [2, 9] },
+    ],
+  },
+  MAINLAND_CN14RN11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN12_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN15RN11_MAP', targetEdge: 'east', sourceRange: [4, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN11_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN10_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_CN13RN11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN11_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN11_MAP', targetEdge: 'west', sourceRange: [0, 8] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN10_MAP', targetEdge: 'north', sourceRange: [6, 7] },
+    ],
+  },
+  MAINLAND_CN16RN10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN11_MAP', targetEdge: 'south', sourceRange: [2, 9] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN10_MAP', targetEdge: 'west', sourceRange: [7, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN9_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_CN15RN11_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_CN14RN11_MAP', targetEdge: 'west', sourceRange: [4, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN10_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_CN15RN10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN11_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN10_MAP', targetEdge: 'east', sourceRange: [7, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN14RN10_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN9_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN14RN10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN11_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN15RN10_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN10_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN9_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN16RN9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN10_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN9_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN8_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_CN15RN9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN10_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN9_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN14RN9_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN8_MAP', targetEdge: 'north', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN13RN10_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_CN14RN10_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN10_MAP', targetEdge: 'west', sourceRange: [0, 4] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN9_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_CN13RN9_MAP', targetEdge: 'north', sourceRange: [13, 14] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_CN13RN11_MAP', targetEdge: 'south', sourceRange: [6, 7] },
+    ],
+  },
+  MAINLAND_CN14RN9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN10_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN15RN9_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN9_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_CN13RN9_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN8_MAP', targetEdge: 'north', sourceRange: [1, 3] },
+      { targetMap: 'MAINLAND_CN14RN8_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_CN13RN9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN10_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_CN13RN10_MAP', targetEdge: 'south', sourceRange: [13, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN9_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_CN14RN9_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN9_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN8_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_CN13RN8_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_CN16RN8_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN9_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN8_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN7_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_CN15RN8_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN9_MAP', targetEdge: 'south', sourceRange: [0, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN8_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN14RN8_MAP', targetEdge: 'west', sourceRange: [1, 3] },
+      { targetMap: 'MAINLAND_CN14RN8_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN7_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN14RN8_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN9_MAP', targetEdge: 'south', sourceRange: [1, 3] },
+      { targetMap: 'MAINLAND_CN14RN9_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN15RN8_MAP', targetEdge: 'east', sourceRange: [1, 3] },
+      { targetMap: 'MAINLAND_CN15RN8_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN8_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN7_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_CN13RN8_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN9_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_CN13RN9_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN8_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN8_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN7_MAP', targetEdge: 'north', sourceRange: [3, 3] },
+      { targetMap: 'MAINLAND_CN13RN7_MAP', targetEdge: 'north', sourceRange: [6, 15] },
+    ],
+  },
+  MAINLAND_CN16RN7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN8_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN7_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN6_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_CN15RN7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN8_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN7_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN14RN7_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN6_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN14RN7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN8_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN15RN7_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN7_MAP', targetEdge: 'west', sourceRange: [2, 2] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN6_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+    ],
+  },
+  MAINLAND_CN13RN7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN8_MAP', targetEdge: 'south', sourceRange: [3, 3] },
+      { targetMap: 'MAINLAND_CN13RN8_MAP', targetEdge: 'south', sourceRange: [6, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN7_MAP', targetEdge: 'east', sourceRange: [2, 2] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN7_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN6_MAP', targetEdge: 'north', sourceRange: [2, 15] },
+    ],
+  },
+  MAINLAND_CN16RN6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN7_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN6_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN16RN5_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_CN15RN6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN7_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN6_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN14RN6_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN15RN5_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_CN14RN6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN7_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN15RN6_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN6_MAP', targetEdge: 'west', sourceRange: [3, 12] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN14RN5_MAP', targetEdge: 'north', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_CN13RN6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN7_MAP', targetEdge: 'south', sourceRange: [2, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN6_MAP', targetEdge: 'east', sourceRange: [3, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN6_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_CN13RN5_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+  },
+  MAINLAND_CN16RN5_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN16RN6_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN15RN5_MAP', targetEdge: 'west', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_CN15RN5_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN15RN6_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN16RN5_MAP', targetEdge: 'east', sourceRange: [0, 10] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN14RN5_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+    ],
+  },
+  MAINLAND_CN14RN5_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN14RN6_MAP', targetEdge: 'south', sourceRange: [0, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN15RN5_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN13RN5_MAP', targetEdge: 'west', sourceRange: [2, 8] },
+    ],
+  },
+  MAINLAND_CN13RN5_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_CN13RN6_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_CN14RN5_MAP', targetEdge: 'east', sourceRange: [2, 8] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_CN12RN5_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C35RN2_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_C36RN2_MAP', targetEdge: 'west', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35RN1_MAP', targetEdge: 'north', sourceRange: [2, 15] },
+    ],
+  },
+  MAINLAND_C36RN2_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C35RN2_MAP', targetEdge: 'east', sourceRange: [10, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36RN1_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C36RN1_MAP', targetEdge: 'north', sourceRange: [2, 5] },
+    ],
+  },
+  MAINLAND_C36RN1_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36RN2_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C36RN2_MAP', targetEdge: 'south', sourceRange: [2, 5] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35RN1_MAP', targetEdge: 'east', sourceRange: [0, 5] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37RN1_MAP', targetEdge: 'west', sourceRange: [9, 11] },
+    ],
+  },
+  MAINLAND_C37RN2_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_C38RN2_MAP', targetEdge: 'west', sourceRange: [12, 13] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37RN1_MAP', targetEdge: 'north', sourceRange: [14, 14] },
+    ],
+  },
+  MAINLAND_C38RN2_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C37RN2_MAP', targetEdge: 'east', sourceRange: [12, 13] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38RN1_MAP', targetEdge: 'north', sourceRange: [7, 14] },
+    ],
+  },
+  MAINLAND_C38RN1_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38RN2_MAP', targetEdge: 'south', sourceRange: [7, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R0_MAP', targetEdge: 'north', sourceRange: [1, 12] },
+    ],
+  },
+  MAINLAND_C37RN1_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C36RN1_MAP', targetEdge: 'east', sourceRange: [9, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R0_MAP', targetEdge: 'north', sourceRange: [2, 15] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C37RN2_MAP', targetEdge: 'south', sourceRange: [14, 14] },
+    ],
+  },
+  MAINLAND_C37R0_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37RN1_MAP', targetEdge: 'south', sourceRange: [2, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R0_MAP', targetEdge: 'east', sourceRange: [6, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R0_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R1_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C38R0_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38RN1_MAP', targetEdge: 'south', sourceRange: [1, 12] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R0_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R1_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C36R0_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C35R0_MAP', targetEdge: 'east', sourceRange: [6, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R0_MAP', targetEdge: 'west', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R1_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C36R1_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R0_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R1_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R1_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R2_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C37R1_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R0_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R1_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R1_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R2_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C37R2_MAP', targetEdge: 'north', sourceRange: [13, 15] },
+    ],
+  },
+  MAINLAND_C38R1_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R0_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R1_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R2_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C36R2_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R1_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R2_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C35R2_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R2_MAP', targetEdge: 'west', sourceRange: [0, 4] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R3_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+    ],
+  },
+  MAINLAND_C37R2_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R1_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C37R1_MAP', targetEdge: 'south', sourceRange: [13, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R2_MAP', targetEdge: 'east', sourceRange: [0, 4] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R2_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C38R2_MAP', targetEdge: 'west', sourceRange: [2, 3] },
+      { targetMap: 'MAINLAND_C38R2_MAP', targetEdge: 'west', sourceRange: [5, 8] },
+      { targetMap: 'MAINLAND_C38R2_MAP', targetEdge: 'west', sourceRange: [10, 11] },
+    ],
+  },
+  MAINLAND_C38R2_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R1_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R2_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C37R2_MAP', targetEdge: 'east', sourceRange: [2, 3] },
+      { targetMap: 'MAINLAND_C37R2_MAP', targetEdge: 'east', sourceRange: [5, 8] },
+      { targetMap: 'MAINLAND_C37R2_MAP', targetEdge: 'east', sourceRange: [10, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R3_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C36R3_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R2_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R3_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R4_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+    ],
+  },
+  MAINLAND_C38R3_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R2_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R3_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_C36R4_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R3_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R4_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R4_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R5_MAP', targetEdge: 'north', sourceRange: [12, 14] },
+    ],
+  },
+  MAINLAND_C37R3_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_C38R3_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R4_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+    ],
+  },
+  MAINLAND_C37R4_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R3_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R4_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+    ],
+  },
+  MAINLAND_C36R5_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R4_MAP', targetEdge: 'south', sourceRange: [12, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R5_MAP', targetEdge: 'east', sourceRange: [7, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R5_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R6_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C37R5_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C36R5_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R5_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R6_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C36R6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R5_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R6_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R6_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R7_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C38R5_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C37R5_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R6_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C37R6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R5_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R6_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R6_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R7_MAP', targetEdge: 'north', sourceRange: [2, 15] },
+    ],
+  },
+  MAINLAND_C38R6_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R5_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R6_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R7_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C36R7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R6_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R7_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R7_MAP', targetEdge: 'west', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R8_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C37R7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R6_MAP', targetEdge: 'south', sourceRange: [2, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R7_MAP', targetEdge: 'east', sourceRange: [6, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R7_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R8_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C38R7_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R6_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R7_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R8_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C36R8_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R7_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R8_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R8_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C37R8_MAP', targetEdge: 'west', sourceRange: [7, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R9_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C37R8_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R7_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R8_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C36R8_MAP', targetEdge: 'east', sourceRange: [7, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R8_MAP', targetEdge: 'west', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C38R8_MAP', targetEdge: 'west', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R9_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C38R8_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R7_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R8_MAP', targetEdge: 'east', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C37R8_MAP', targetEdge: 'east', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R9_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+    ],
+  },
+  MAINLAND_C36R9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R8_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R9_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R9_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R10_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C37R9_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R8_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R9_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R9_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C38R9_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R10_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C36R10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R9_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R10_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R10_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R11_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C38R9_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C37R9_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C37R9_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R10_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+    ],
+    north: [
+      { targetMap: 'MAINLAND_C38R8_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+    ],
+  },
+  MAINLAND_C37R10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R9_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R10_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R10_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C38R10_MAP', targetEdge: 'west', sourceRange: [7, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R11_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C38R10_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R9_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R10_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C37R10_MAP', targetEdge: 'east', sourceRange: [7, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R11_MAP', targetEdge: 'north', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_C36R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R10_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C37R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R10_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R11_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R12_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C38R11_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R10_MAP', targetEdge: 'south', sourceRange: [0, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R11_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R12_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C36R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R12_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R12_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C37R12_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R13_MAP', targetEdge: 'north', sourceRange: [4, 9] },
+      { targetMap: 'MAINLAND_C36R13_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+  },
+  MAINLAND_C37R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R11_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R12_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C36R12_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R12_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R13_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C38R12_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R11_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R12_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R13_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C38R13_MAP', targetEdge: 'north', sourceRange: [6, 9] },
+    ],
+  },
+  MAINLAND_C36R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R12_MAP', targetEdge: 'south', sourceRange: [4, 9] },
+      { targetMap: 'MAINLAND_C36R12_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R13_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C37R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R12_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R13_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R14_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C38R13_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R12_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C38R12_MAP', targetEdge: 'south', sourceRange: [6, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R13_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R14_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C35R13_MAP: {
+    east: [
+      { targetMap: 'MAINLAND_C36R13_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R14_MAP', targetEdge: 'north', sourceRange: [2, 15] },
+    ],
+  },
+  MAINLAND_C36R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R14_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C37R14_MAP', targetEdge: 'west', sourceRange: [7, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R15_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C36R15_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_C37R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R13_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R14_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C36R14_MAP', targetEdge: 'east', sourceRange: [7, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R14_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R15_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C38R14_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R13_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R14_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R15_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C35R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C35R14_MAP', targetEdge: 'south', sourceRange: [9, 12] },
+      { targetMap: 'MAINLAND_C35R14_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R16_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+  },
+  MAINLAND_C36R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R14_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C36R14_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R16_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C36R16_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_C37R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R14_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R15_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R16_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C38R15_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R14_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R15_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R16_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C36R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R15_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C36R15_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R16_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C37R16_MAP', targetEdge: 'west', sourceRange: [8, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R17_MAP', targetEdge: 'north', sourceRange: [0, 4] },
+    ],
+  },
+  MAINLAND_C37R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R15_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R16_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C36R16_MAP', targetEdge: 'east', sourceRange: [8, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R16_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R17_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C38R16_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R15_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R16_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R17_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C35R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C35R16_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C34R17_MAP', targetEdge: 'east', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C34R17_MAP', targetEdge: 'east', sourceRange: [9, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C36R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R16_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R18_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C36R18_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C37R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R16_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R17_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R18_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C38R17_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R16_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R17_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R18_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C0R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0R17_MAP', targetEdge: 'south', sourceRange: [1, 8] },
+      { targetMap: 'MAINLAND_C0R17_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0R19_MAP', targetEdge: 'north', sourceRange: [6, 15] },
+    ],
+  },
+  MAINLAND_C1R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C0R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C2R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2R17_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3R18_MAP', targetEdge: 'west', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C3R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3R17_MAP', targetEdge: 'south', sourceRange: [1, 10] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2R18_MAP', targetEdge: 'east', sourceRange: [6, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C4R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4R17_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5R18_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4R19_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C5R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5R17_MAP', targetEdge: 'south', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C5R17_MAP', targetEdge: 'south', sourceRange: [8, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C4R18_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6R18_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5R19_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_C6R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C6R17_MAP', targetEdge: 'south', sourceRange: [2, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C5R18_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6R19_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C6R19_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_C7R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C7R17_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C7R17_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C6R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8R18_MAP', targetEdge: 'west', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C8R18_MAP', targetEdge: 'west', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C7R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C8R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C8R17_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C8R17_MAP', targetEdge: 'south', sourceRange: [11, 12] },
+      { targetMap: 'MAINLAND_C8R17_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C7R18_MAP', targetEdge: 'east', sourceRange: [0, 4] },
+      { targetMap: 'MAINLAND_C7R18_MAP', targetEdge: 'east', sourceRange: [6, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C9R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C8R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C9R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C9R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C8R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C10R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C9R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C10R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C10R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C9R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C10R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C11R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C11R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C10R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C12R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C11R19_MAP', targetEdge: 'north', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C11R19_MAP', targetEdge: 'north', sourceRange: [13, 15] },
+    ],
+  },
+  MAINLAND_C12R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C12R17_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C11R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C12R19_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_C13R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C13R17_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C14R18_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+      { targetMap: 'MAINLAND_C14R18_MAP', targetEdge: 'west', sourceRange: [14, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C13R19_MAP', targetEdge: 'north', sourceRange: [6, 15] },
+    ],
+  },
+  MAINLAND_C14R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C14R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C13R18_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+      { targetMap: 'MAINLAND_C13R18_MAP', targetEdge: 'east', sourceRange: [14, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C15R18_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C15R18_MAP', targetEdge: 'west', sourceRange: [4, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C14R19_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+      { targetMap: 'MAINLAND_C14R19_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C15R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C15R17_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C15R17_MAP', targetEdge: 'south', sourceRange: [5, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C14R18_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C14R18_MAP', targetEdge: 'east', sourceRange: [4, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C16R18_MAP', targetEdge: 'west', sourceRange: [1, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C15R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C16R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C16R17_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C15R18_MAP', targetEdge: 'east', sourceRange: [1, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C17R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C16R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C17R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C17R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C16R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C18R18_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C17R19_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+    ],
+  },
+  MAINLAND_C18R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C18R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C17R18_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C19R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C18R19_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C18R19_MAP', targetEdge: 'north', sourceRange: [6, 15] },
+    ],
+  },
+  MAINLAND_C19R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C19R17_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C19R17_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C18R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C20R18_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C20R18_MAP', targetEdge: 'west', sourceRange: [9, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C19R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C20R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C20R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C19R18_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C19R18_MAP', targetEdge: 'east', sourceRange: [9, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C21R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C20R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C21R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C21R17_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C21R17_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C20R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C22R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C21R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C22R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C22R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C21R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C23R18_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C23R18_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C22R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C23R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C23R17_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C23R17_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C22R18_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C22R18_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C24R18_MAP', targetEdge: 'west', sourceRange: [0, 10] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C23R19_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_C24R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C24R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C23R18_MAP', targetEdge: 'east', sourceRange: [0, 10] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C25R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C24R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C25R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C25R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C24R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C26R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C25R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C26R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C26R17_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C26R17_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C25R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C27R18_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C27R18_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C26R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C27R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C27R17_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C27R17_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C26R18_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C26R18_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C28R18_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C28R18_MAP', targetEdge: 'west', sourceRange: [13, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C27R19_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C27R19_MAP', targetEdge: 'north', sourceRange: [13, 15] },
+    ],
+  },
+  MAINLAND_C28R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C28R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C27R18_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C27R18_MAP', targetEdge: 'east', sourceRange: [13, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C28R19_MAP', targetEdge: 'north', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C28R19_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_C29R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C29R17_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C29R17_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C28R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R18_MAP', targetEdge: 'west', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C30R18_MAP', targetEdge: 'west', sourceRange: [9, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R19_MAP', targetEdge: 'north', sourceRange: [0, 13] },
+      { targetMap: 'MAINLAND_C29R19_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C30R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R17_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C30R17_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C29R18_MAP', targetEdge: 'east', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C29R18_MAP', targetEdge: 'east', sourceRange: [9, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C31R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C31R17_MAP', targetEdge: 'south', sourceRange: [2, 12] },
+      { targetMap: 'MAINLAND_C31R17_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C30R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R18_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R19_MAP', targetEdge: 'north', sourceRange: [0, 8] },
+    ],
+  },
+  MAINLAND_C32R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C32R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C31R18_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R19_MAP', targetEdge: 'north', sourceRange: [7, 12] },
+      { targetMap: 'MAINLAND_C32R19_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C33R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C34R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C35R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C35R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C34R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C36R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R17_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C36R17_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R18_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R19_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C37R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R17_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R18_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R18_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C38R18_MAP', targetEdge: 'west', sourceRange: [11, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R19_MAP', targetEdge: 'north', sourceRange: [0, 14] },
+    ],
+  },
+  MAINLAND_C38R18_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R17_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R18_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C37R18_MAP', targetEdge: 'east', sourceRange: [11, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R19_MAP', targetEdge: 'north', sourceRange: [0, 5] },
+    ],
+  },
+  MAINLAND_C0R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0R18_MAP', targetEdge: 'south', sourceRange: [6, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1R19_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0R20_MAP', targetEdge: 'north', sourceRange: [2, 10] },
+    ],
+  },
+  MAINLAND_C1R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C0R19_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C2R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C3R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C4R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4R18_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4R20_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C4R20_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5R19_MAP', targetEdge: 'west', sourceRange: [11, 14] },
+    ],
+  },
+  MAINLAND_C5R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5R18_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5R20_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C4R19_MAP', targetEdge: 'east', sourceRange: [11, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6R19_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+    ],
+  },
+  MAINLAND_C6R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C6R18_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C6R18_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7R19_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C5R19_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+    ],
+  },
+  MAINLAND_C7R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C7R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C6R19_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8R19_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C8R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C8R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C7R19_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C9R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C8R20_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C9R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C9R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C8R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C10R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C9R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C10R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C10R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C9R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C10R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C11R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C11R18_MAP', targetEdge: 'south', sourceRange: [0, 11] },
+      { targetMap: 'MAINLAND_C11R18_MAP', targetEdge: 'south', sourceRange: [13, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C10R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C12R19_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C12R19_MAP', targetEdge: 'west', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C11R20_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C11R20_MAP', targetEdge: 'north', sourceRange: [8, 15] },
+    ],
+  },
+  MAINLAND_C12R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C12R18_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C11R19_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C11R19_MAP', targetEdge: 'east', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C12R20_MAP', targetEdge: 'north', sourceRange: [0, 8] },
+    ],
+  },
+  MAINLAND_C13R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C13R18_MAP', targetEdge: 'south', sourceRange: [6, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C14R19_MAP', targetEdge: 'west', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C14R19_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C13R20_MAP', targetEdge: 'north', sourceRange: [7, 10] },
+      { targetMap: 'MAINLAND_C13R20_MAP', targetEdge: 'north', sourceRange: [14, 15] },
+    ],
+  },
+  MAINLAND_C14R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C14R18_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+      { targetMap: 'MAINLAND_C14R18_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C13R19_MAP', targetEdge: 'east', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C13R19_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C15R19_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C14R20_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C15R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C15R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C14R19_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C16R19_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C16R19_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C15R20_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C16R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C16R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C15R19_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C15R19_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C17R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C16R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C17R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C17R18_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C16R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C18R19_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C17R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C18R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C18R18_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C18R18_MAP', targetEdge: 'south', sourceRange: [6, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C17R19_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C19R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C18R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C19R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C19R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C18R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C20R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C19R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C20R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C20R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C19R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C21R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C20R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C21R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C21R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C20R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C22R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C21R20_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C21R20_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C22R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C22R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C21R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C23R19_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C23R19_MAP', targetEdge: 'west', sourceRange: [7, 10] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C22R20_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+    ],
+  },
+  MAINLAND_C23R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C23R18_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C22R19_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C22R19_MAP', targetEdge: 'east', sourceRange: [7, 10] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C24R19_MAP', targetEdge: 'west', sourceRange: [9, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C23R20_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C24R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C24R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C23R19_MAP', targetEdge: 'east', sourceRange: [9, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C25R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C24R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C25R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C25R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C24R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C26R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C25R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C26R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C26R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C25R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C27R19_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C27R19_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C26R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C27R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C27R18_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C27R18_MAP', targetEdge: 'south', sourceRange: [13, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C26R19_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C26R19_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C28R19_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C28R19_MAP', targetEdge: 'west', sourceRange: [9, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C27R20_MAP', targetEdge: 'north', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C27R20_MAP', targetEdge: 'north', sourceRange: [10, 15] },
+    ],
+  },
+  MAINLAND_C28R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C28R18_MAP', targetEdge: 'south', sourceRange: [0, 0] },
+      { targetMap: 'MAINLAND_C28R18_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C27R19_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C27R19_MAP', targetEdge: 'east', sourceRange: [9, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C28R20_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C28R20_MAP', targetEdge: 'north', sourceRange: [11, 15] },
+    ],
+  },
+  MAINLAND_C29R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C29R18_MAP', targetEdge: 'south', sourceRange: [0, 13] },
+      { targetMap: 'MAINLAND_C29R18_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C28R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R19_MAP', targetEdge: 'west', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C30R19_MAP', targetEdge: 'west', sourceRange: [8, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C30R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C29R19_MAP', targetEdge: 'east', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C29R19_MAP', targetEdge: 'east', sourceRange: [8, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R19_MAP', targetEdge: 'west', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C31R19_MAP', targetEdge: 'west', sourceRange: [5, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C31R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C31R18_MAP', targetEdge: 'south', sourceRange: [0, 8] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C30R19_MAP', targetEdge: 'east', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C30R19_MAP', targetEdge: 'east', sourceRange: [5, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R19_MAP', targetEdge: 'west', sourceRange: [2, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C32R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C32R18_MAP', targetEdge: 'south', sourceRange: [7, 12] },
+      { targetMap: 'MAINLAND_C32R18_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C31R19_MAP', targetEdge: 'east', sourceRange: [2, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R20_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C33R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R19_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R20_MAP', targetEdge: 'north', sourceRange: [0, 2] },
+    ],
+  },
+  MAINLAND_C34R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R19_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R19_MAP', targetEdge: 'west', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C35R19_MAP', targetEdge: 'west', sourceRange: [5, 7] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R20_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_C35R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C35R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C34R19_MAP', targetEdge: 'east', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C34R19_MAP', targetEdge: 'east', sourceRange: [5, 7] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C35R20_MAP', targetEdge: 'north', sourceRange: [7, 15] },
+    ],
+  },
+  MAINLAND_C36R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R18_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R19_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R20_MAP', targetEdge: 'north', sourceRange: [0, 7] },
+    ],
+  },
+  MAINLAND_C37R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R18_MAP', targetEdge: 'south', sourceRange: [0, 14] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R19_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R19_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R20_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C38R19_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R18_MAP', targetEdge: 'south', sourceRange: [0, 5] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R19_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C38R20_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C0R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0R19_MAP', targetEdge: 'south', sourceRange: [2, 10] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C1R20_MAP', targetEdge: 'west', sourceRange: [4, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C0R21_MAP', targetEdge: 'north', sourceRange: [5, 11] },
+    ],
+  },
+  MAINLAND_C1R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C0R20_MAP', targetEdge: 'east', sourceRange: [4, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C1R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C2R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C2R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C3R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C3R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C4R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4R19_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C4R19_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C5R20_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C4R21_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+    ],
+  },
+  MAINLAND_C5R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5R19_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C4R20_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C5R21_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C8R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C8R19_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C9R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C8R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C9R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C9R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C8R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C10R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C9R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C10R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C10R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C9R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C10R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C11R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C11R19_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C11R19_MAP', targetEdge: 'south', sourceRange: [8, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C10R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C12R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C11R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C12R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C12R19_MAP', targetEdge: 'south', sourceRange: [0, 8] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C11R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C12R21_MAP', targetEdge: 'north', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C13R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C13R19_MAP', targetEdge: 'south', sourceRange: [7, 10] },
+      { targetMap: 'MAINLAND_C13R19_MAP', targetEdge: 'south', sourceRange: [14, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C14R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C13R21_MAP', targetEdge: 'north', sourceRange: [3, 15] },
+    ],
+  },
+  MAINLAND_C14R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C14R19_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C13R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C15R20_MAP', targetEdge: 'west', sourceRange: [9, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C14R21_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C14R21_MAP', targetEdge: 'north', sourceRange: [5, 15] },
+    ],
+  },
+  MAINLAND_C15R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C15R19_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C14R20_MAP', targetEdge: 'east', sourceRange: [9, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C16R20_MAP', targetEdge: 'west', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C16R20_MAP', targetEdge: 'west', sourceRange: [6, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C15R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C16R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C16R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C15R20_MAP', targetEdge: 'east', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C15R20_MAP', targetEdge: 'east', sourceRange: [6, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C17R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C16R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C17R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C17R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C16R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C18R20_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C18R20_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C17R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C18R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C18R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C17R20_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+      { targetMap: 'MAINLAND_C17R20_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C19R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C18R21_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C18R21_MAP', targetEdge: 'north', sourceRange: [9, 15] },
+    ],
+  },
+  MAINLAND_C19R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C19R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C18R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C20R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C19R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C20R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C20R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C19R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C21R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C20R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C21R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C21R19_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C21R19_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C20R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C22R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C21R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C22R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C22R19_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C21R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C23R20_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C22R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C23R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C23R19_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C22R20_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C23R21_MAP', targetEdge: 'north', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_C24R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C24R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C25R20_MAP', targetEdge: 'west', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C25R20_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C24R21_MAP', targetEdge: 'north', sourceRange: [1, 10] },
+      { targetMap: 'MAINLAND_C24R21_MAP', targetEdge: 'north', sourceRange: [12, 15] },
+    ],
+  },
+  MAINLAND_C25R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C25R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C24R20_MAP', targetEdge: 'east', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C24R20_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C26R20_MAP', targetEdge: 'west', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C26R20_MAP', targetEdge: 'west', sourceRange: [12, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C25R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C26R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C26R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C25R20_MAP', targetEdge: 'east', sourceRange: [0, 6] },
+      { targetMap: 'MAINLAND_C25R20_MAP', targetEdge: 'east', sourceRange: [12, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C27R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C26R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C27R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C27R19_MAP', targetEdge: 'south', sourceRange: [0, 1] },
+      { targetMap: 'MAINLAND_C27R19_MAP', targetEdge: 'south', sourceRange: [10, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C26R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C28R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C27R21_MAP', targetEdge: 'north', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C27R21_MAP', targetEdge: 'north', sourceRange: [5, 7] },
+      { targetMap: 'MAINLAND_C27R21_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C28R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C28R19_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C28R19_MAP', targetEdge: 'south', sourceRange: [11, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C27R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C28R21_MAP', targetEdge: 'north', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C28R21_MAP', targetEdge: 'north', sourceRange: [15, 15] },
+    ],
+  },
+  MAINLAND_C29R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C29R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C28R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C29R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C30R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C29R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C30R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C31R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C31R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C30R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C31R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C32R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C32R19_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C31R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R20_MAP', targetEdge: 'west', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C32R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C33R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R19_MAP', targetEdge: 'south', sourceRange: [0, 2] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R20_MAP', targetEdge: 'west', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C33R21_MAP', targetEdge: 'north', sourceRange: [0, 15] },
+    ],
+  },
+  MAINLAND_C34R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R19_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R20_MAP', targetEdge: 'east', sourceRange: [3, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C34R21_MAP', targetEdge: 'north', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_C35R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C35R19_MAP', targetEdge: 'south', sourceRange: [7, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C36R20_MAP', targetEdge: 'west', sourceRange: [0, 1] },
+    ],
+  },
+  MAINLAND_C36R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R19_MAP', targetEdge: 'south', sourceRange: [0, 7] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C35R20_MAP', targetEdge: 'east', sourceRange: [0, 1] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R20_MAP', targetEdge: 'west', sourceRange: [4, 13] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C36R21_MAP', targetEdge: 'north', sourceRange: [10, 14] },
+    ],
+  },
+  MAINLAND_C37R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R19_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R20_MAP', targetEdge: 'east', sourceRange: [4, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C38R20_MAP', targetEdge: 'west', sourceRange: [0, 4] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C37R21_MAP', targetEdge: 'north', sourceRange: [1, 15] },
+    ],
+  },
+  MAINLAND_C38R20_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C38R19_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C37R20_MAP', targetEdge: 'east', sourceRange: [0, 4] },
+    ],
+  },
+  MAINLAND_C0R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C0R20_MAP', targetEdge: 'south', sourceRange: [5, 11] },
+    ],
+  },
+  MAINLAND_C1R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C1R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C2R21_MAP', targetEdge: 'west', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C2R21_MAP', targetEdge: 'west', sourceRange: [12, 13] },
+    ],
+  },
+  MAINLAND_C2R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C2R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C1R21_MAP', targetEdge: 'east', sourceRange: [0, 10] },
+      { targetMap: 'MAINLAND_C1R21_MAP', targetEdge: 'east', sourceRange: [12, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C3R21_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C3R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C3R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C2R21_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C4R21_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C4R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C4R20_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C3R21_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C6R20_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C5R20_MAP', targetEdge: 'east', sourceRange: [0, 14] },
+    ],
+    south: [
+      { targetMap: 'MAINLAND_C6R21_MAP', targetEdge: 'north', sourceRange: [0, 6] },
+    ],
+  },
+  MAINLAND_C5R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C5R20_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C6R21_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C6R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C6R20_MAP', targetEdge: 'south', sourceRange: [0, 6] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C5R21_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C7R21_MAP', targetEdge: 'west', sourceRange: [7, 11] },
+    ],
+  },
+  MAINLAND_C8R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C8R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C7R21_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C9R21_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C9R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C9R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C8R21_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C10R21_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C10R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C10R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C9R21_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C11R21_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C11R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C11R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C10R21_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C12R21_MAP', targetEdge: 'west', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C12R21_MAP', targetEdge: 'west', sourceRange: [10, 13] },
+    ],
+  },
+  MAINLAND_C12R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C12R20_MAP', targetEdge: 'south', sourceRange: [0, 12] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C11R21_MAP', targetEdge: 'east', sourceRange: [0, 5] },
+      { targetMap: 'MAINLAND_C11R21_MAP', targetEdge: 'east', sourceRange: [10, 13] },
+    ],
+  },
+  MAINLAND_C13R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C13R20_MAP', targetEdge: 'south', sourceRange: [3, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C14R21_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C14R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C14R20_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C14R20_MAP', targetEdge: 'south', sourceRange: [5, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C13R21_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C15R21_MAP', targetEdge: 'west', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C15R21_MAP', targetEdge: 'west', sourceRange: [5, 13] },
+    ],
+  },
+  MAINLAND_C15R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C15R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C14R21_MAP', targetEdge: 'east', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C14R21_MAP', targetEdge: 'east', sourceRange: [5, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C16R21_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C16R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C16R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C15R21_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C17R21_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C17R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C17R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C16R21_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C18R21_MAP', targetEdge: 'west', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C18R21_MAP', targetEdge: 'west', sourceRange: [5, 11] },
+    ],
+  },
+  MAINLAND_C18R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C18R20_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C18R20_MAP', targetEdge: 'south', sourceRange: [9, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C17R21_MAP', targetEdge: 'east', sourceRange: [0, 2] },
+      { targetMap: 'MAINLAND_C17R21_MAP', targetEdge: 'east', sourceRange: [5, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C19R21_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C19R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C19R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C18R21_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C20R21_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C20R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C20R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C19R21_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C21R21_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C21R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C21R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C20R21_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C22R21_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C22R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C22R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C21R21_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C23R21_MAP', targetEdge: 'west', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_C23R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C23R20_MAP', targetEdge: 'south', sourceRange: [0, 10] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C22R21_MAP', targetEdge: 'east', sourceRange: [0, 10] },
+    ],
+  },
+  MAINLAND_C24R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C24R20_MAP', targetEdge: 'south', sourceRange: [1, 10] },
+      { targetMap: 'MAINLAND_C24R20_MAP', targetEdge: 'south', sourceRange: [12, 15] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C25R21_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C25R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C25R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C24R21_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C26R21_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C26R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C26R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C25R21_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C27R21_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C27R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C27R20_MAP', targetEdge: 'south', sourceRange: [0, 3] },
+      { targetMap: 'MAINLAND_C27R20_MAP', targetEdge: 'south', sourceRange: [5, 7] },
+      { targetMap: 'MAINLAND_C27R20_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C26R21_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C28R21_MAP', targetEdge: 'west', sourceRange: [0, 9] },
+    ],
+  },
+  MAINLAND_C28R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C28R20_MAP', targetEdge: 'south', sourceRange: [0, 7] },
+      { targetMap: 'MAINLAND_C28R20_MAP', targetEdge: 'south', sourceRange: [15, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C27R21_MAP', targetEdge: 'east', sourceRange: [0, 9] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C29R21_MAP', targetEdge: 'west', sourceRange: [0, 11] },
+    ],
+  },
+  MAINLAND_C29R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C29R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C28R21_MAP', targetEdge: 'east', sourceRange: [0, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C30R21_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C30R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C30R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C29R21_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C31R21_MAP', targetEdge: 'west', sourceRange: [0, 13] },
+    ],
+  },
+  MAINLAND_C31R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C31R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C30R21_MAP', targetEdge: 'east', sourceRange: [0, 13] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C32R21_MAP', targetEdge: 'west', sourceRange: [0, 5] },
+    ],
+  },
+  MAINLAND_C32R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C32R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C31R21_MAP', targetEdge: 'east', sourceRange: [0, 5] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C33R21_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C33R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C33R20_MAP', targetEdge: 'south', sourceRange: [0, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C32R21_MAP', targetEdge: 'east', sourceRange: [0, 12] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C34R21_MAP', targetEdge: 'west', sourceRange: [0, 4] },
+    ],
+  },
+  MAINLAND_C34R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C34R20_MAP', targetEdge: 'south', sourceRange: [0, 9] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C33R21_MAP', targetEdge: 'east', sourceRange: [0, 4] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C35R21_MAP', targetEdge: 'west', sourceRange: [5, 11] },
+    ],
+  },
+  MAINLAND_C36R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C36R20_MAP', targetEdge: 'south', sourceRange: [10, 14] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C37R21_MAP', targetEdge: 'west', sourceRange: [4, 13] },
+    ],
+  },
+  MAINLAND_C37R21_MAP: {
+    north: [
+      { targetMap: 'MAINLAND_C37R20_MAP', targetEdge: 'south', sourceRange: [1, 15] },
+    ],
+    west: [
+      { targetMap: 'MAINLAND_C36R21_MAP', targetEdge: 'east', sourceRange: [4, 13] },
+    ],
+  },
+  MAINLAND_C7R21_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C6R21_MAP', targetEdge: 'east', sourceRange: [7, 11] },
+    ],
+    east: [
+      { targetMap: 'MAINLAND_C8R21_MAP', targetEdge: 'west', sourceRange: [0, 12] },
+    ],
+  },
+  MAINLAND_C35R21_MAP: {
+    west: [
+      { targetMap: 'MAINLAND_C34R21_MAP', targetEdge: 'east', sourceRange: [5, 11] },
+    ],
+  },
 };
 window.EDGE_TRANSITIONS = EDGE_TRANSITIONS;
 
@@ -20065,19 +32320,32 @@ window.REGIONAL_POINT_CROSSINGS = REGIONAL_POINT_CROSSINGS;
 // Applies the exact clamp + edge-mapping formula tryEdgeTransition() uses at
 // runtime, so save restore, edge validation, and the transition audit can all
 // reason about the SAME landing a real crossing would produce — without
-// duplicating the arithmetic. Every map is COLS×ROWS, so the fixed one-tile-
-// inside-border rows/cols come from the global grid. Returns { col, row, facing }
-// or null for an unrecognised targetEdge.
+// duplicating the arithmetic. Prefer the traditional one-tile inset.
+// An indexed, reciprocal seam can instead use its own border square when
+// the bank is only one tile wide. Never search sideways or skip an obstacle.
 function edgeTransitionLanding(seg, along) {
   const [tgtMin, tgtMax] = seg.targetRange || seg.sourceRange;
   const clamped = Math.min(Math.max(along, tgtMin), tgtMax);
+  let col = clamped, row = clamped, facing, direction, dx = 0, dy = 0;
   switch (seg.targetEdge) {
-    case 'south': return { col: clamped,   row: ROWS - 2, facing: 'up' };    // one tile inside south border
-    case 'north': return { col: clamped,   row: 1,        facing: 'down' };  // one tile inside north border
-    case 'west':  return { col: 1,         row: clamped,  facing: 'right' }; // one tile inside west border
-    case 'east':  return { col: COLS - 2,  row: clamped,  facing: 'left' };  // one tile inside east border
+    case 'south': row = ROWS - 2; facing = 'up';    direction = 'north'; dy =  1; break;
+    case 'north': row = 1;        facing = 'down';  direction = 'south'; dy = -1; break;
+    case 'west':  col = 1;        facing = 'right'; direction = 'east';  dx = -1; break;
+    case 'east':  col = COLS - 2; facing = 'left';  direction = 'west';  dx =  1; break;
+    default: return null;
   }
-  return null;
+  const target = typeof seg.targetMap === 'string' && mapRefForId(seg.targetMap);
+  if (target && clamped === along && !isTileWalkable(target[row]?.[col]) &&
+      isTileWalkable(target[row+dy]?.[col+dx]) && typeof eligibleContinuousSeam === 'function') {
+    // Require the actual registered segment. A synthetic, one-way, remapped
+    // or malformed exit must still fail its normal landing validation.
+    const back = eligibleContinuousSeam(seg.targetMap, seg.targetEdge, along);
+    if (back && back.range[0] === seg.sourceRange[0] && back.range[1] === seg.sourceRange[1] &&
+        EDGE_TRANSITIONS[back.to]?.[direction]?.includes(seg) && classifyContinuousSegment(seg).ok) {
+      return { col: col + dx, row: row + dy, facing };
+    }
+  }
+  return { col, row, facing };
 }
 if (typeof window !== 'undefined') window.edgeTransitionLanding = edgeTransitionLanding;
 

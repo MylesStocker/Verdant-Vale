@@ -194,10 +194,10 @@ module.exports = {
     assert.equal(g.run('MAP_METADATA.RODDON_WAY_MAP.allowSave'), true);
     g.run(`
       activeMap = RODDON_WAY_MAP; __reconcileCanonicalForTest(); dialogue.open = false;
-      menu.open = true; menu.screen = 'saveConfirm'; menu.saveCursor = 0;
+      menu.open = true; menu.screen = 'main'; menu.itemCursor = fieldInventoryGroups().length;
       menu.saveMessage = 0; menu.saveBlockedMessage = 0;
     `);
-    g.press('Enter');
+    for (const k of ['Enter','Enter','ArrowLeft','Enter']) g.press(k);
     assert.ok(g.run('menu.saveMessage > 0'), 'saving on Roddon Way must succeed normally, not be refused');
     assert.equal(g.run('menu.saveBlockedMessage'), 0, 'no "won\'t hold" banner should appear here');
     g.run('menu.open = false;');

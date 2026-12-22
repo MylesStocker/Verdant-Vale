@@ -140,7 +140,7 @@ function handlePartyCombatLabInput(command) {
     case 'item':
       if (command === 'up') partyCombatLab.moveItem('previous');
       else if (command === 'down') partyCombatLab.moveItem('next');
-      else if (command === 'confirm') partyCombatLab.confirmItem();
+      else if (command === 'confirm' && canConfirmPartyItem(view)) partyCombatLab.confirmItem();
       else if (command === 'cancel') partyCombatLab.cancelItem();
       break;
     case 'targeting':
@@ -173,17 +173,132 @@ function handlePartyCombatLabInput(command) {
   return true;
 }
 
+// The field and Mercury Lake pause screens own separate, short-lived pickers.
+// Remember the last successful manual selection only for this play session.
+const manualSlotPicker = (() => {
+  let lastSlot = 1;
+  function open(mode) {
+    const rows = MANUAL_SAVE_KEYS.map((_, i) => readManualSlot(i + 1));
+    const first = rows.findIndex(row => row.status === 'ready');
+    const slot = mode === 'load' && rows[lastSlot - 1].status !== 'ready' && first >= 0
+      ? first + 1 : lastSlot;
+    return { mode, rows, slot, confirming: false, no: false, notice: '' };
+  }
+
+  function key(p, k) {
+    const cancel = ['Escape','b','B','m','M'].includes(k);
+    const confirm = k === 'Enter' || k === ' ';
+    if (cancel || (confirm && p.confirming && p.no)) {
+      if (!p.confirming) return 'cancelled';
+      p.confirming = false;
+      return;
+    }
+    if (!confirm) {
+      if (p.confirming) {
+        if (['ArrowLeft','a','A'].includes(k)) p.no = false;
+        if (['ArrowRight','d','D'].includes(k)) p.no = true;
+      } else {
+        if (['ArrowUp','w','W'].includes(k)) p.slot = Math.max(1, p.slot - 1);
+        if (['ArrowDown','s','S'].includes(k)) p.slot = Math.min(p.rows.length, p.slot + 1);
+        p.notice = '';
+      }
+      return;
+    }
+
+    // Recheck the selected entry, including an apparently empty destination.
+    // Another tab may have saved after the list or confirmation was opened.
+    const row = p.rows[p.slot - 1];
+    const current = saveStorage.read(manualSaveKey(p.slot));
+    if (!current.ok || current.value !== row.raw) {
+      p.rows[p.slot - 1] = readManualSlot(p.slot);
+      p.confirming = false;
+      p.notice = current.ok ? 'Slot changed. Select it again.' : 'Save storage unavailable';
+      return;
+    }
+    if (p.mode === 'load' && row.status !== 'ready') {
+      p.notice = loadResultMessage(row.status);
+      return;
+    }
+    if (!p.confirming) {
+      p.confirming = true;
+      p.no = p.mode === 'save' && (row.status !== 'nosave' || persistentParty.hasSpots(true));
+      p.notice = '';
+      return;
+    }
+    let result;
+    if (p.mode === 'save') {
+      if (!canSaveHere()) return 'blocked';
+      result = saveGame(p.slot) ? 'saved' : 'failed';
+    } else {
+      result = loadGameResult(p.slot);
+    }
+    if (result === 'saved' || result === 'loaded') lastSlot = p.slot;
+    return result;
+  }
+
+  function openField(mode) {
+    menu.saveMessage = menu.saveBlockedMessage = menu.loadMessage = 0;
+    if (mode === 'save' && !canSaveHere()) {
+      menu.saveBlockedMessage = 120;
+      return;
+    }
+    menu.slotPicker = open(mode);
+    menu.screen = mode + 'Slots';
+  }
+
+  function fieldInput(e) {
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    e.preventDefault();
+    const p = menu.slotPicker;
+    const result = key(p, e.key);
+    if (!result) {
+      if (p.mode === 'load' && p.notice) menu.loadStatus = p.rows[p.slot - 1].status;
+      return;
+    }
+    menu.slotPicker = null;
+    menu.screen = 'main';
+    if (result === 'cancelled') return;
+    if (p.mode === 'load') {
+      menu.loadStatus = result;
+      menu.loadMessage = menu.open ? 120 : 0;
+      if (result === 'loaded') {
+        partyFieldMenu.reset();
+        // A different inventory may put Load on a different row.
+        menu.itemCursor = fieldInventoryGroups().length + 1;
+        fieldInventoryGrid.reconcile(menu.itemCursor + 1);
+      }
+    } else if (result === 'blocked') {
+      menu.saveBlockedMessage = 120;
+    } else if (result === 'failed') {
+      menu.saveStatus = 'failed';
+      menu.saveMessage = 120;
+    }
+  }
+
+  return Object.freeze({ open, key, openField, fieldInput });
+})();
+
 window.addEventListener('keydown', e => {
   if (gameRuntimeFailure.isActive()) {
     // Freeze game input without swallowing the browser's reload/devtools keys.
     if (!e.ctrlKey && !e.metaKey && (e.key.startsWith('Arrow') || e.key === ' ')) e.preventDefault();
     return;
   }
-  if (debugPromisePreview.isOpen()) {
+  if (sl2.isActive()) {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    e.preventDefault();
+    if (!pressedKeys[e.key] && !e.repeat) {
+      pressedKeys[e.key]=true;
+      sl2.key(e.key);
+    }
+    return;
+  }
+  const preview = debugShorePreview.isOpen() ? debugShorePreview : debugPromisePreview;
+  if (preview.isOpen()) {
     const held=pressedKeys[e.key];pressedKeys[e.key]=true;
     if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.isComposing){
       e.preventDefault();
-      if(!held&&!e.repeat)debugPromisePreview.keyDown(e.key);
+      if(!held&&!e.repeat)preview.keyDown(e.key);
     }
     return;
   }
@@ -354,6 +469,8 @@ window.addEventListener('keydown', e => {
     }
     return;
   }
+  // A key held across focus loss must be pressed afresh.
+  if (e.repeat && !pressedKeys[e.key]) return;
   if (!pressedKeys[e.key]) {  // fire-once for all action keys
     if (seraLioraCutscene.active) {
       // The opening is fully locked until its final page closes. The brief
@@ -390,7 +507,7 @@ window.addEventListener('keydown', e => {
         if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); handleCombatAction(); }
       } else if (combat.phase === 'item') {
         // cursor 0..groups.length-1 = grouped item rows, groups.length = Back
-        const last = fieldInventoryGroups().length;
+        const last = battleItemGroups().length;
         if (e.key === 'ArrowUp'   || e.key === 'w') combat.itemCursor = Math.max(0, combat.itemCursor - 1);
         if (e.key === 'ArrowDown' || e.key === 's') combat.itemCursor = Math.min(last, combat.itemCursor + 1);
         if (e.key === 'b' || e.key === 'B' || e.key === 'Escape') { e.preventDefault(); combat.phase = 'choose'; }
@@ -408,52 +525,8 @@ window.addEventListener('keydown', e => {
       if (menu.open) {
         if (partyFieldMenu.handleInput(e)) {
           // Multi-member navigation shares this listener and physical-key latch.
-        } else if (menu.screen === 'saveConfirm') {
-          // ── Save-confirm navigation ─────────────────────────────────────
-          if (e.key === 'ArrowLeft'  || e.key === 'a') menu.saveCursor = 0;
-          if (e.key === 'ArrowRight' || e.key === 'd') menu.saveCursor = 1;
-          if (e.key === ' ' || e.key === 'Enter') {
-            e.preventDefault();
-            if (menu.saveCursor === 0) {
-              // canSaveHere() (save.js) is the single authoritative check --
-              // consulted here for the banner, and again inside saveGame()
-              // itself so a save can never be written from a blocked map by
-              // any path. Maps flagged allowSave: false (the unmarked
-              // chamber, the Sunken Gallery — no town/bed/healing/shelter
-              // there) refuse with a banner instead of writing a save.
-              if (!canSaveHere()) {
-                menu.saveBlockedMessage = 120;
-                menu.screen = 'main';
-              } else {
-                saveGame();
-              }
-            } else {
-              menu.screen = 'main';
-            }
-          }
-          if (e.key === 'Escape' || e.key === 'm' || e.key === 'M' || e.key === 'b' || e.key === 'B') {
-            e.preventDefault(); menu.screen = 'main';
-          }
-        } else if (menu.screen === 'loadConfirm') {
-          // ── Load-confirm navigation ─────────────────────────────────────
-          if (e.key === 'ArrowLeft'  || e.key === 'a') menu.loadCursor = 0;
-          if (e.key === 'ArrowRight' || e.key === 'd') menu.loadCursor = 1;
-          if (e.key === ' ' || e.key === 'Enter') {
-            e.preventDefault();
-            if (menu.loadCursor === 0) {
-              menu.loadStatus = null;
-              const ok = loadGame();
-              menu.loadMessage = 120;
-              menu.loadStatus  = ok ? 'loaded' : (menu.loadStatus === 'unavailable' ? 'unavailable' : 'nosave');
-              menu.screen      = 'main';
-              // Keep menu open so the banner is visible; player closes with M / Esc.
-            } else {
-              menu.screen = 'main';
-            }
-          }
-          if (e.key === 'Escape' || e.key === 'm' || e.key === 'M' || e.key === 'b' || e.key === 'B') {
-            e.preventDefault(); menu.screen = 'main';
-          }
+        } else if (menu.slotPicker) {
+          manualSlotPicker.fieldInput(e);
         } else if (menu.screen === 'notebook') {
           // ── Notebook navigation ─────────────────────────────────────────
           // A cursor moves over every row (so quest notes still scroll into
@@ -494,6 +567,7 @@ window.addEventListener('keydown', e => {
             const grouped = fieldInventoryGroups();
             if (menu.itemCursor < grouped.length) {
               const { name, item: it } = grouped[menu.itemCursor];
+              if(mornayJobs.offerDeposit(name))return;
               if (it.battleOnly) {
                 // Combat-only consumable (e.g. Bullet Time): not usable from the
                 // field menu. Do nothing — it is neither consumed nor equipped
@@ -519,9 +593,9 @@ window.addEventListener('keydown', e => {
               menu.itemCursor = Math.min(menu.itemCursor, newGLen);
               fieldInventoryGrid.reconcile(newGLen + 2);
             } else if (menu.itemCursor === grouped.length) {
-              menu.screen = 'saveConfirm'; menu.saveCursor = 0;
+              manualSlotPicker.openField('save');
             } else if (menu.itemCursor === grouped.length + 1) {
-              menu.screen = 'loadConfirm'; menu.loadCursor = 0;
+              manualSlotPicker.openField('load');
             }
           }
           if (e.key === 'n' || e.key === 'N') { e.preventDefault(); menu.screen = 'notebook'; menu.notebookOffset = 0; menu.notebookCursor = 0; }
@@ -603,7 +677,7 @@ window.addEventListener('keydown', e => {
         // 7 Validate Data, 8 Home on Defeat, 9 Legacy Regional Fallback,
         // 10 Play Sera/Liora Cutaway
         // 11 DEV: Formation Combat Lab, 12 DEV: Party Combat Lab,
-        // 13 DEV: Story Checkpoint Lab, 14 Pinky Promise Animation
+        // 13 DEV: Story Checkpoint Lab, 14 Pinky Promise Animation, 15 Blood Moon Shore
         e.preventDefault();
         if (e.key === 'ArrowUp'   || e.key === 'w') debugMenu.cursor = Math.max(0, debugMenu.cursor - 1);
         if (e.key === 'ArrowDown' || e.key === 's') debugMenu.cursor = Math.min(DEBUG_MENU_ROW_COUNT - 1, debugMenu.cursor + 1);
@@ -674,6 +748,8 @@ window.addEventListener('keydown', e => {
             storyCheckpointLab.open();
           } else if (debugMenu.cursor === 14) {
             debugPromisePreview.open();
+          } else if (debugMenu.cursor === 15 && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing) {
+            debugShorePreview.open();
           }
         }
         if (e.key === 'Escape' || e.key === '`') { debugMenu.open = false; }
@@ -770,4 +846,13 @@ window.addEventListener('keydown', e => {
   }
   keys[e.key] = true;
 });
-window.addEventListener('keyup', e => { keys[e.key] = false; });
+window.addEventListener('keyup', e => {
+  keys[e.key] = false;
+  if (sl2.isActive()) sl2.release(e.key);
+});
+window.addEventListener('blur', () => {
+  // Browsers may send keyup to another window. Release the shared
+  // action latch and movement projection even outside the holiday.
+  for (const key of Object.keys(pressedKeys)) pressedKeys[key]=false;
+  if (sl2.isActive()) sl2.pause();
+});

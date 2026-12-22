@@ -245,9 +245,11 @@ test('geographic routing preserves selection RNG and supports solo Wraith Snuff'
     assert.equal(g.run('selected.length'),2,id);const shared=count===2||id==='enemy_shade_wraith';assert.equal(g.run('canonicalPartyCombat.isActive()'),shared,id);assert.equal(g.run('combat.active'),!shared,id);
   }
   const g=fresh();
-  // Every pool except the two Eastern Fens Mornay weighted-formation pools is
-  // flat raw templates (unchanged legacy shape).
-  assert.equal(g.run('ENEMY_TEMPLATE_POOLS.filter(p=>!["pool_eastern_fens_mornay_easy","pool_eastern_fens_mornay_hard","pool_great_fen"].includes(p.id)).every(p=>p.templates.every(t=>!Object.hasOwn(t,"enemies")))'),true);
+  // Check both sides of the flat / weighted pool contract.
+  assert.equal(g.run(`ENEMY_TEMPLATE_POOLS.every(p=>{
+    const weighted=["pool_eastern_fens_mornay_easy","pool_eastern_fens_mornay_hard","pool_great_fen","pool_fen_loggers"].includes(p.id);
+    return p.templates.every(t=>Object.hasOwn(t,"enemies")===weighted);
+  })`),true);
 });
 
 test('Pass 4C prepares atomically while scripted lifecycles remain explicitly rejected',()=>{

@@ -126,7 +126,7 @@ test('late failure after one technique retains its damage and Strain, locks retr
 });
 
 test('offensive definitions add no caller beyond the authorized breakfast adapter',()=>{
- for(const file of scriptOrderFromIndexHtml()){if(['story-battle.js','sera-liora-breakfast-battle.js'].includes(file))continue;assert.doesNotMatch(fs.readFileSync(path.join(ROOT,file),'utf8'),/storyBattle\.(createContext|begin|act|complete)\s*\(/,file);}
+ for(const file of scriptOrderFromIndexHtml()){if(['story-battle.js','sera-liora-breakfast-battle.js','sl2-battle.js'].includes(file))continue;assert.doesNotMatch(fs.readFileSync(path.join(ROOT,file),'utf8'),/storyBattle\.(createContext|begin|act|complete)\s*\(/,file);}
  const g=context();assert.equal(g.run('storyBattle.hasContext()'),false);assert.equal(g.run('combatPlayerState.hasParty()'),false);assert.equal(g.run('SAVE_VERSION'),5);
 });
 test('an actor killed before its scheduled technique skips without damage or Strain',()=>{

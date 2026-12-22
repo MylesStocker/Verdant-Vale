@@ -53,23 +53,13 @@
    for(let n=0;canonicalPartyCombat.isActive();n++){
     check(n<800,'combat terminates');partyBattleQuickbloomAnimation.update(v(),10);
     if(v().phase==='awaiting_action'){
-     for(let j=0;v().selectedCommand!=='attack';j++){check(j<8,'attack command available');press('ArrowRight');}
-     press('Enter');if(v().phase==='targeting')press('Enter');
+     chooseRouteAction(v,press,'enemy_mudwrack_snapper');
     }else if(v().phase==='ready'){rounds++;press('Enter');}
     else if(v().phase==='defeat'||v().phase==='escape')throw Error('Unexpected '+v().phase+' fight '+id);
     else {check(v().phase!=='fault','no combat fault');press('Enter');}
    }
    close(null,scale);check(!!(greybank_wins&(1<<id)),'authenticated win '+id);result.battles.push({scale,id,rounds,hp:stats.hp,esla:persistentParty.getMember('esla')?.hp});
-   // Spend the checkpoint's ordinary healing inventory through the actual menu.
-   for(const who of ['lely','esla']){
-    const member=()=>persistentParty.getFieldView().members.find(m=>m.characterId===who);
-    for(let n=0;member().hp>0&&member().hp<member().maxHp;n++){
-     check(n<12,'bounded healing');press('m');const index=groupItems().findIndex(i=>i.name==='Elixir');check(index>=0,'existing healing supplies');
-     for(let j=0;menu.itemCursor!==index;j++){check(j<50,'item reachable');press(menu.itemCursor<index?'ArrowDown':'ArrowUp');}
-     press('Enter');for(let j=0;partyFieldMenu.getView().selectedTargetId!==who;j++){check(j<4,'healing target');press('ArrowDown');}press('Enter');press('m');
-    }
-   }
-
+   healRouteParty(press);
   };
   result.battles=[];
   for(const scale of [1,2]){

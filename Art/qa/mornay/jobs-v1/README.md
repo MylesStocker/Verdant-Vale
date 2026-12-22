@@ -23,15 +23,29 @@ All jobs require MQ5 or later, independently of one another.
   → Gessa → Maura in Harbour Office → Gessa. 35g once. The packet appears in
   Notebook Special Items until delivered. The hoist stays condemned.
 
-Both removal sites are connected to Mornay through existing ordinary land
-routes. They are deep in wilderness, not in the town approach. Hunt dialogue and
-journal give the named terrain, broad directions and survey square. Neither
-creature enters a random pool. Warnings precede explicit confrontation; retreat
-and defeat do not clear the job. Payments require returning to the giver.
+Both removal sites are deep in the wilderness. Neither creature enters a
+random pool. Warnings precede explicit confrontation. Retreat and defeat leave
+the job open. Payments require returning to the giver.
 
-Existing NPC identities, population, grids, doors, seams, camera settings,
-encounter pools, main quest and story reservations are unchanged. SAVE_VERSION
-is 5; three default-zero quest fields preserve progress in existing v5 saves.
+## Ridgeback bridge follow-up
+
+From Greybank (21,7), follow the southwest trail, turn east at (17,10)
+and head north to the bridge at (24,8). The docket at (21,7) tile (4,12),
+packing slip at (20,10) tile (8,1) and sketch at (24,9) tile (8,6) explain
+the toll. All three are optional and rereadable. Coordinates are zero-based.
+
+Stand on the brass soles at (24,8) tile (13,1), open the field menu, select
+Potion and confirm the deposit. Escape cancels. A tool chest at (7,8) on
+the same map holds one spare. Both chests use existing version 5 opened
+chest IDs. The toll stays paid. Clearing the hunt and getting paid still
+require Torlin's contract. Players can cross the bridge before taking it.
+
+The approach at (20,7) gained one grass tile at (15,13). Row 1 gained a
+second lane of deck over water at (24,8) columns 14–15 and (25,8) columns
+0–4. Each seam widened by one tile in both directions. Suite 389 covers
+the gate, clues, supply, inventory, saves, both party sizes and both views.
+Also check walking to (28,6) and back with encounters on. The earlier
+preview below uses direct placement and cannot check the bridge.
 
 ## Evidence
 
@@ -88,7 +102,7 @@ uniqueness, round-trip or failure checks.
    marked remote clearing, decline confrontation once, then enter combat.
 3. Try retreat and return, defeat/retry if desired, then win and revisit the
    giver. Confirm the creature stays gone and repeat conversations cannot pay.
-4. Repeat for the other removal, using the eastern Reedbank crossing route.
+4. Repeat for the other removal. Use the bridge route above for the Snapper.
 5. Accept Gessa's errand, follow the notebook through both desks and back, saving
    midway. Confirm Special Items contains the packet until Gessa pays 35g.
 6. With Esla present, check her green words and ordinary UI colours. Verify MQ5

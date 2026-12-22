@@ -114,13 +114,12 @@
   function fieldSave(loadAgain = false) {
     function selectStorageRow(offset) {
       press('m');
-      const target = groupItems().length + offset;
-      for (let i=0; menu.itemCursor !== target; i++) {
-        if (i > target + groupItems().length + 5) throw Error('Storage row unreachable');
-        press(menu.itemCursor < target ? 'ArrowDown' : 'ArrowUp');
-      }
+      parent.moveFieldCursor(menu, fieldInventoryGroups().length + offset, press);
       press('Enter');
-      check(menu.screen === (offset ? 'loadConfirm' : 'saveConfirm'), 'Actual field storage confirmation');
+      check(menu.screen === (offset ? 'loadSlots' : 'saveSlots'), 'Actual field storage picker');
+      press('Enter');
+      check(menu.slotPicker.confirming && menu.slotPicker.slot === 1, 'Confirm the selected slot');
+      if (menu.slotPicker.no) press('ArrowLeft');
       press('Enter');
       if (menu.open) press('m');
     }
@@ -130,6 +129,7 @@
     check(localStorage.length > 0 && menu.saveStatus === 'saved', 'Saved via real field menu');
     if (loadAgain) {
       selectStorageRow(1); close();
+      check(menu.loadStatus === 'loaded', 'Loaded via real field menu');
       check(state() === expected, 'Reloaded exact location, progression, vision, furniture and rewards');
     }
   }

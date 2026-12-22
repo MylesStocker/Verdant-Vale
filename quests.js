@@ -1,5 +1,16 @@
 'use strict';
 
+// Call only from the owning stage's guarded completion. One receipt covers
+// both fee and experience. Eligibility and growth stay with persistentParty.
+function payChapterTwoJob(id, gold, xp) {
+  const result = persistentParty.awardRewards({id:'job_'+id, gold, xp, items:[]});
+  if (result.applied) {
+    const levels = result.members.filter(m=>m.after.level>m.before.level)
+      .map(m=>m.after.name+' Lv.'+m.after.level);
+    showWorldToast([gold ? gold+'g' : '', xp+' XP', ...levels].filter(Boolean).join(' · '));
+  }
+}
+
 // ─── Quest flags ──────────────────────────────────────────────────────────────
 // Mutable quest-progress state shared across main.js and interactions.js.
 // Loaded after data.js and before main.js so all scripts see the same bindings.
@@ -104,6 +115,8 @@ let mornay_ridge_hunt = 0;
 let mornay_calendar_claims = 0; // Five stable one-time calendar opportunity bits.
 let mornay_dayoff_music = 0; // 0 new, 1 Enna, 2 Hessa, 3 return to Vessa, 4 paid
 let fenmark_post_stage = 0; // 0 new, 1 witness, 2 site, 3 bag, 4 letter, 5 address, 6 receipt, 7 paid
+let mornay_knock = 0; // Fleck House, including partial rope sequence
+let mornay_bell = 0; // West Gate pack train
 let mornay_hoist_errand = 0; // 0 new, 1–4 packet deliveries, 5 paid
 let two_jorans_stage = 0; // 0 new, 1 evidence, 2 cleared, 3 key given, 4 supplies claimed
 let two_jorans_evidence = 0; // Beck, Perris, Varda, Alden: bits 1/2/4/8
@@ -543,6 +556,8 @@ function syncQuestFlagsToWindow() {
   window.mornay_calendar_claims = mornay_calendar_claims;
   window.mornay_dayoff_music = mornay_dayoff_music;
   window.fenmark_post_stage = fenmark_post_stage;
+  window.mornay_knock = mornay_knock;
+  window.mornay_bell = mornay_bell;
   window.mornay_hoist_errand = mornay_hoist_errand;
   window.two_jorans_stage = two_jorans_stage;
   window.two_jorans_evidence = two_jorans_evidence;
@@ -833,6 +848,9 @@ function getSpecialItemInspectAction(name) {
 
 // Pure: reads quest flags / stats.items / day but mutates nothing.
 function getActiveQuestNotes() {
+  const petraHint = chit => isDayOff()
+    ? 'Take the ' + chit + ' to Petra in the Calwick office tomorrow, after Dayoff.'
+    : 'Take the ' + chit + ' to Petra in the Calwick office.';
   const notes = [];
   notes.push(...mornayJobs.notes(),...mornayCalendar.notes(),...fenmarkPost.notes());
   const willNote=toastEstate.note();
@@ -847,7 +865,7 @@ function getActiveQuestNotes() {
   } else if (dispatch_delivered && !dispatch_pay_ticket_ready && !dispatch_rewarded) {
     notes.push({ title: "Supervisor's Errand", body: "Return to your supervisor in Calwick — the letter reached Drenwick." });
   } else if (dispatch_pay_ticket_ready && !dispatch_rewarded) {
-    notes.push({ title: "Supervisor's Errand", body: "Take the pay chit to Petra at the Calwick market." });
+    notes.push({ title: "Supervisor's Errand", body: petraHint('pay chit') });
   }
   // Sluice job
   if (sluice_job_started && !sluice_fixed) {
@@ -855,7 +873,7 @@ function getActiveQuestNotes() {
   } else if (sluice_fixed && !sluice_pay_ticket_ready && !sluice_reward_given) {
     notes.push({ title: 'Sluice Repair', body: "Report back — the East Sluice valve is repaired." });
   } else if (sluice_pay_ticket_ready && !sluice_reward_given) {
-    notes.push({ title: 'Sluice Repair', body: "Take the work chit to Petra at the Calwick market." });
+    notes.push({ title: 'Sluice Repair', body: petraHint('work chit') });
   }
   // Briar Warden contract
   if (warden_quest_started && !warden_quest_defeated) {
@@ -869,7 +887,7 @@ function getActiveQuestNotes() {
   } else if (fort_quest_stage === 4 || fort_quest_stage === 5) {
     notes.push({ title: 'Fort Investigation', body: "Report your findings to your supervisor in Calwick." });
   } else if (fort_quest_stage === 6 && fort_pay_ticket_ready) {
-    notes.push({ title: 'Fort Investigation', body: "Take the pay ticket to Petra at the Calwick market." });
+    notes.push({ title: 'Fort Investigation', body: petraHint('pay ticket') });
   }
   // Rest week after the old fort case, then the reservoir bed assignment
   if (mq4_available_day > 0 && day < mq4_available_day) {
@@ -900,7 +918,8 @@ function getActiveQuestNotes() {
     notes.push({
       title: 'Request for Assistance',
       body: mq5_report_delivered
-        ? 'Completed: Magistrate Voss received the Supervisor’s signed request and heard your account. Dreyfuss’s death and Garrick’s disappearance are acknowledged; no assistance or timetable was promised.'
+        ? 'Completed: Magistrate Voss received the Supervisor’s signed request and heard your account. Dreyfuss’s death and Garrick’s disappearance are acknowledged; no assistance or timetable was promised.' +
+          (greybank_stage===0 ? ' Ask Voss at the Mornay regional office what work is holding up your request.' : '')
         : persistentParty.getAbsence('esla')
         ? 'Deliver the Supervisor’s request to Magistrate Voss at Mornay’s Regional IJC Office. You can report alone; Esla is waiting at the Ledger House.'
         : travellers_rise_ambush_complete
@@ -927,7 +946,10 @@ function getActiveQuestNotes() {
   if (weight_quest_stage === 1) {
     notes.push({ title: 'The Weight Discrepancy', body: "Take Harbormaster Renn's cargo query to Aldric at the Calwick district office." });
   } else if (weight_quest_stage === 2 && !weight_note_signed) {
-    notes.push({ title: 'The Weight Discrepancy', body: "Ask Corvin to countersign Renn's cargo-weight correction at the Calwick district office." });
+    notes.push({ title: 'The Weight Discrepancy', body: corvin_favor_started && !corvin_favor_done
+      ? (struck_entry_stage>=3 ? "Give Corvin the news about Heddra at the Calwick office, then speak to him again about Renn’s note."
+        : "Corvin is waiting for word of Heddra. Follow The Struck Entry, then ask Corvin to countersign Renn’s correction at the Calwick office.")
+      : "Ask Corvin to countersign Renn's cargo-weight correction at the Calwick district office." });
   } else if (weight_quest_stage === 2) {
     notes.push({ title: 'The Weight Discrepancy', body: "File Corvin's countersigned note in his section of the cabinet by the window at the Calwick district office." });
   } else if (weight_quest_stage === 3) {

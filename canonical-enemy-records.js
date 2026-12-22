@@ -31,7 +31,15 @@ const canonicalEnemyRecords=(()=>{
     },
     claimScriptedFactory(){
       if(scriptedClaimed)fail();scriptedClaimed=true;
-      return (template,hp)=>{
+      return (template,hp,lead)=>{
+        // Only the scripted owner can issue a local formation leader.
+        // Retain the catalog identity, capabilities, rewards and speed.
+        if(lead){
+          if(!template||ENEMY_TEMPLATE_REGISTRY[template.id]!==template||hp!==lead.hp||
+              ![hp,lead.atk,lead.def].every(v=>Number.isSafeInteger(v)&&v>0))fail();
+          requireCanonicalEnemyCapabilities(template);
+          return issue({...template,hp,maxHp:hp,atk:lead.atk,def:lead.def},'scripted',[]);
+        }
         if(!template||ENEMY_TEMPLATE_REGISTRY[template.id]!==template||!Number.isSafeInteger(hp)||hp<=0||hp>template.maxHp)fail();
         requireCanonicalEnemyCapabilities(template);
         return issue({...template,hp},'scripted',[]);

@@ -352,6 +352,11 @@ for(const [i,d] of g.run('REEDBANK_DOORS.map(d=>({...d}))').entries()) {
   check(`Reedbank door ${i}: ${d.source} -> ${d.target}`,setup+'reedbankTryDoor();',{group:'reedbank-buildings'});
 }
 
+for(const d of g.run('FEN_LOGGERS_HUT.doors')){
+  const setup=`transitionToLocation({mapId:${esc(d.source)},x:${(d.col+.5)*32},y:${(d.row+.5)*32},facing:'down'});`;
+  check(`Logger's hut: ${d.source} -> ${d.target}`,setup+'suddenSpots.tryDoor();',{group:'fen-loggers-hut'});
+}
+
 // Fen cavern passages: the same active physical-cell dispatcher as walking.
 for(const [i,d] of g.run('FEN_CAVE_DOORS.map(d=>({...d}))').entries()) {
   const setup=`transitionToLocation({mapId:${esc(d.source)},x:${(d.col+.5)*32},y:${(d.row+.5)*32},facing:'down'});`;

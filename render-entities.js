@@ -412,6 +412,10 @@ function drawWaterTravelPresentation(view) {
 
 // ─── Player Drawing ───────────────────────────────────────────────────────────
 function drawPlayer() {
+  drawLelyFigure(ctx, player);
+}
+
+function drawLelyFigure(ctx, player) {
   const px = Math.round(player.x);
   const py = Math.round(player.y);
   const frame = (player.step >> 3) & 1; // flips every 8 steps
@@ -2492,7 +2496,7 @@ function drawShop() {
   ctx.fillStyle = 'rgba(0,0,0,0.60)';
   ctx.fillRect(0, 0, 512, 480);
 
-  const BW = 320, BH = 300;
+  const BW = 320, BH = shop.screen==='buy' ? Math.max(300,100+shop.stock.length*22) : 300;
   const BX = Math.floor((512 - BW) / 2);
   const BY = Math.floor((480 - BH) / 2);
   const PAD = 16;
@@ -2551,6 +2555,19 @@ function drawShop() {
     ctx.fillStyle = '#5a8898';
     ctx.font = 'bold 11px "Courier New", monospace';
     ctx.fillText('BUY', BX + PAD, BY + 44);
+    const offer=shop.stock[shop.cursor];
+    if((shop.stock===MORNAY_SHOPS.workgear.stock||shop.stock===MORNAY_SHOPS.chandler.stock||shop.stock===MORNAY_SHOPS.hidden_supplies.stock)
+        && offer && ['weapon','armor','shield','accessory'].includes(offer.type)){
+      const stat=offer.type==='weapon'?'ATK':offer.type==='accessory'?'SPD':'DEF';
+      const changes=persistentParty.getView().members.map(m=>{
+        const current=ITEM_REGISTRY[m.equipment[offer.type]];
+        const delta=offer.bonus-(current?.bonus||0);
+        const loss=current?.evadeAll?' -evade':(current?.preventsCursed&&!offer.preventsCursed)||(current?.preventsPoison&&!offer.preventsPoison)?' -ward':'';
+        return m.name+' '+(delta>0?'+':'')+delta+loss;
+      });
+      ctx.fillStyle='#b4d3c9';
+      ctx.fillText(stat+'   '+changes.join('   '),BX+PAD+35,BY+44,BW-2*PAD-35);
+    }
 
     shop.stock.forEach((it, i) => {
       const sel = i === shop.cursor;
@@ -2561,7 +2578,9 @@ function drawShop() {
       // Stat label
       ctx.fillStyle = sel ? '#c8d898' : '#5a7868';
       ctx.font = '11px "Courier New", monospace';
-      ctx.fillText(itemStatLabel(it), BX + PAD + 134, iy);
+      const label = it.name==='Throwing Knife' && shop.stock===MORNAY_SHOPS.chandler.stock
+        ? 'Physical · 1 foe' : it.preventsPoison ? `SPD +${it.bonus} · Poison ward` : it.preventsCursed ? `SPD +${it.bonus} · Curse ward` : itemStatLabel(it);
+      ctx.fillText(label, BX + PAD + 134, iy, 104);
       // Price — red if can't afford
       ctx.fillStyle = stats.gold >= it.price ? (sel ? '#f0d050' : '#a08020') : '#a04040';
       ctx.textAlign = 'right';
@@ -2796,6 +2815,10 @@ function drawEslaFigureBody(px, py, scale = 1) {
 // retaining her authored proportions and palette. The stationary helper above
 // remains untouched and therefore pixel-identical everywhere else.
 function drawWalkingEslaFigure(pos,facing,step) {
+  drawEslaPose(ctx,pos,facing,step);
+}
+
+function drawEslaPose(ctx,pos,facing,step) {
   const px=Math.round(pos.x),py=Math.round(pos.y),frame=(step>>3)&1;
   const horizontal=facing==='left'||facing==='right';
   const dir=facing==='left'?-1:facing==='right'?1:0;

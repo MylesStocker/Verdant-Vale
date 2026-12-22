@@ -192,14 +192,13 @@ const menu = {
   open:         false,
   itemCursor:   0,
   scrollOffset: 0,
-  screen:       'main',  // 'main' | 'saveConfirm' | 'loadConfirm' | 'notebook'
-  saveCursor:   0,        // 0 = Yes, 1 = No
+  screen:       'main',  // 'main' | 'saveSlots' | 'loadSlots' | 'notebook' | party screens
+  slotPicker:   null,     // transient manual save/load selection and confirmation
   saveStatus: 'saved',    // transient result only; never serialized
   saveMessage:  0,        // frame countdown for "Game Saved" banner
   saveBlockedMessage: 0,  // frame countdown for the "won't hold" banner (maps with MAP_METADATA allowSave: false — see input.js's save-confirm guard)
-  loadCursor:   0,        // 0 = Yes, 1 = No
   loadMessage:  0,        // frame countdown for load result banner
-  loadStatus:     null,     // 'loaded' | 'nosave' | 'unavailable' — set alongside loadMessage
+  loadStatus:     null,     // loadGameResult() status for the current banner
   notebookOffset: 0,        // scroll offset for notebook screen
   notebookCursor: 0,        // selected row in the notebook (special-item rows are inspectable)
 };
@@ -209,13 +208,14 @@ const menu = {
 // 5 Advance Day +1 (action), 6 Warp to... (opens warpMenu), 7 Validate Data
 // (action, runs validateGameData()), 8 Home on Defeat (toggle), 9 Legacy
 // Regional Fallback (toggle), 10 Play Sera/Liora Cutaway (action), 11 Formation
-// Combat Lab, 12 Party Combat Lab, 13 Story Checkpoint Lab, 14 Promise Preview. See
+// Combat Lab, 12 Party Combat Lab, 13 Story Checkpoint Lab, 14 Promise Preview,
+// 15 Blood Moon Shore. See
 // render-ui.js's drawDebugMenu() for the row list and input.js for handling.
 const debugMenu = {
   open:   false,
   cursor: 0,
 };
-const DEBUG_MENU_ROW_COUNT = 15; // final row: standalone three-second promise preview
+const DEBUG_MENU_ROW_COUNT = 16;
 
 // ─── Debug map inspector state ─────────────────────────────────────────────────
 // A lightweight, always-updating HUD overlay (not a modal menu — doesn't
@@ -285,7 +285,7 @@ function toggleMenu() {
     menu.itemCursor   = 0;
     menu.scrollOffset = 0;
     menu.screen       = 'main';
-    menu.saveCursor   = 0;
+    menu.slotPicker   = null;
     if (persistentParty.getView().members.length > 1) partyFieldMenu.reset();
   }
 }
@@ -382,12 +382,12 @@ function validateSpeakerDialoguePages(records) {
   return Object.freeze({pages:Object.freeze(pages),speakers:Object.freeze(speakers)});
 }
 
-function setSpeakerDialoguePages(records) {
+function setSpeakerDialoguePages(records, target = dialogue) {
   const prepared=validateSpeakerDialoguePages(records);
-  dialogue.pages = prepared.pages;
-  dialogue.pageSpeakers = prepared.speakers;
-  dialogue._speakerPagesFor = dialogue.pages;
-  return dialogue.pages;
+  target.pages = prepared.pages;
+  target.pageSpeakers = prepared.speakers;
+  target._speakerPagesFor = target.pages;
+  return target.pages;
 }
 
 function setUniformSpeakerDialoguePages(pages, speakerId) {
@@ -396,15 +396,15 @@ function setUniformSpeakerDialoguePages(pages, speakerId) {
   return setSpeakerDialoguePages(Array.from(pages, lines => ({speakerId,lines})));
 }
 
-function dialoguePagePresentation() {
-  if (dialogue._speakerPagesFor === dialogue.pages && dialogue.pageSpeakers &&
-      dialogue.page >= 0 && dialogue.page < dialogue.pageSpeakers.length) {
-    const speakerId = dialogue.pageSpeakers[dialogue.page];
+function dialoguePagePresentation(source = dialogue) {
+  if (source._speakerPagesFor === source.pages && source.pageSpeakers &&
+      source.page >= 0 && source.page < source.pageSpeakers.length) {
+    const speakerId = source.pageSpeakers[source.page];
     if (speakerId === null) return {name:'',styleId:null,speakerId:null};
     const speaker = dialogueSpeakerDefinition(speakerId);
     return {name:speaker.name,styleId:speaker.dialogueStyleId,speakerId};
   }
-  return {name:dialogue.name,styleId:dialogue.styleId,speakerId:null};
+  return {name:source.name,styleId:source.styleId,speakerId:null};
 }
 
 // ─── Continent map overlay state ──────────────────────────────────────────────

@@ -34,8 +34,9 @@ module.exports={name:'Mainland navigation: connected playable/reserved component
   for(const c of d.chunks){if(c.playerAccessible===false||(!c.mapId.startsWith('MAINLAND_')&&!invariant.reauthoredIds.includes(c.mapId)))continue;
    for(let y=0;y<15;y++)for(let x=0;x<16;x++)if(d.tiles[c.map[y][x]].walkable){const p=net.key(c.mapId,x,y);assert.ok(west[p]||middle[p]||east[p]||sealed[p]||oldIslands.has(c.mapId+':'+x+','+y),c.mapId+' return path '+x+','+y);}
   }
+  const previous=require("../fixtures/open-country-history").beforeOpenCountry(d.chunks);
   for(const [id,fp]of Object.entries(invariant.protectedGrids)){
-   const c=beforeNorthShift(beforeAccessChunks(beforeRockyChunks(d.chunks))).find(c=>c.mapId===id),original=c.map.map(r=>r.slice());
+   const c=beforeNorthShift(beforeAccessChunks(beforeRockyChunks(previous))).find(c=>c.mapId===id),original=c.map.map(r=>r.slice());
    // Reverse only the explicitly reviewed later road/marker cells. Preserve the
    // original geography baseline and its assertions everywhere else.
    for(const delta of markerDeltas.filter(v=>v.mapId===id)){

@@ -153,7 +153,7 @@ test('partial and faulted contexts remain canonical-independent and reset invali
 });
 
 test('Eclipse has no ambient startup or caller beyond the authorized breakfast adapter',()=>{
- for(const file of scriptOrderFromIndexHtml()){if(['story-battle.js','sera-liora-breakfast-battle.js'].includes(file))continue;assert.doesNotMatch(fs.readFileSync(path.join(ROOT,file),'utf8'),/storyBattle\.(createContext|begin|act|complete)\s*\(/,file);}
+ for(const file of scriptOrderFromIndexHtml()){if(['story-battle.js','sera-liora-breakfast-battle.js','sl2-battle.js'].includes(file))continue;assert.doesNotMatch(fs.readFileSync(path.join(ROOT,file),'utf8'),/storyBattle\.(createContext|begin|act|complete)\s*\(/,file);}
  assert.doesNotMatch(fs.readFileSync(path.join(ROOT,'sera-liora-breakfast.js'),'utf8'),/storyBattle|eclipse/i);const g=context();assert.equal(g.run('storyBattle.hasContext()'),false);assert.equal(g.run('SAVE_VERSION'),5);
 });
 

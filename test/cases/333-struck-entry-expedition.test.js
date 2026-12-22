@@ -16,7 +16,17 @@ function fight(g,outcome='victory'){
  g.run('Math=Object.create(Math);Math.random=()=>0.5;');
  for(let rounds=0;view(g).active;rounds++){
   assert.ok(rounds<80,'fight resolves');
-  while(view(g).phase==='awaiting_action')command(g,outcome==='escape'?'run':outcome==='defeat'?'observe':'attack');
+  while(view(g).phase==='awaiting_action'){
+   const v=view(g),target=v.enemies.find(e=>e.hp>0);
+   const lure=target.id==='enemy_blackbriar_hound'&&target.unusual.fen.lure==='none';
+   const pin=target.id==='enemy_reedbinder'&&target.hp*3<=target.maxHp*2;
+   if(outcome==='victory'&&(pin||lure)&&v.currentAlly.characterId==='lely'){
+    command(g,'item');
+    const item=lure?'Bait':'Throwing Knife';
+    for(let i=0;view(g).selectedItemId!==item;i++){assert.ok(i<60,'need '+item);input(g,'down');}
+    input(g,'confirm');if(view(g).phase==='targeting')input(g,'confirm');
+   }else command(g,outcome==='escape'?'run':outcome==='defeat'?'observe':'attack');
+  }
   if(view(g).phase==='ready')input(g,'confirm');
   for(let i=0;view(g).phase==='playback';i++){assert.ok(i<160);input(g,'confirm');}
   if(view(g).phase==='playback_complete')input(g,'confirm');

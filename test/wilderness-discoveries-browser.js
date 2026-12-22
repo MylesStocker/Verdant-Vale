@@ -33,8 +33,15 @@
    for(let r=0;view().active;r++){
     check(r<25,'battle resolves');
     while(view().phase==='awaiting_action'){
-     for(let n=0;view().selectedCommand!=='attack';n++){check(n<8,'attack available');input('right');}
-     input('confirm');if(view().phase==='targeting')input('confirm');
+     const target=view().enemies.find(e=>e.hp>0);
+     const pin=target.id==='enemy_reedbinder'&&target.hp<=fenCombat.knotHp(target);
+     for(let n=0;view().selectedCommand!==(pin?'item':'attack');n++){check(n<8,'command available');input('right');}
+     input('confirm');
+     if(pin){
+      for(let n=0;view().selectedItemId!=='Throwing Knife';n++){check(n<60,'knife available');input('down');}
+      input('confirm');
+     }
+     if(view().phase==='targeting')input('confirm');
     }
     if(view().phase==='ready')input('confirm');
     for(let n=0;view().phase==='playback';n++){check(n<160,'playback resolves');input('confirm');}
@@ -67,6 +74,7 @@
      if(d.col===10&&d.row===9&&!legacy){walk(10,10);capture('grass-supply',scale);walk(10,9);}
      press(' ');dismiss();check(PICKUP_REGISTRY[d.id].picked,'examine collects '+d.id);
     }else{
+     if(d.enemies.includes('enemy_reedbinder'))grantItem('Throwing Knife');
      press(' ');dismiss();check(choice.open,'choice opens');if(!legacy)capture(d.id+'-choice',scale);
      for(let n=0;n<choice.options.length-1;n++)press('ArrowDown');press('Enter');
      check(!PICKUP_REGISTRY[d.id].picked&&!view().active,'leave is harmless');

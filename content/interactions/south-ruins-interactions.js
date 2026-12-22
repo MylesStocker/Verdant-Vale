@@ -332,7 +332,7 @@ function interactDungeon8EastSecret() {
       const it = DUNGEON8_EAST_SECRET_CHEST.item;
       grantItem(it.name);
       dialogue.name  = '';
-      dialogue.pages = [['The vault chest opens.', `${it.name}  ${itemStatParen(it)}  — added to items.`]];
+      dialogue.pages = [['The vault chest opens.', `${it.name}  ${itemStatParen(ITEM_REGISTRY[it.name])}  — added to items.`]];
       dialogue.open  = true;
       dialogue.page  = 0;
       return true;

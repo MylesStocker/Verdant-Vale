@@ -58,6 +58,7 @@ module.exports = {
   name: 'Sera/Liora raster integration: cache, anchors, bed layers, portraits, cold wait, fallback',
   async run() {
     const expected = {
+      debug_shore_classic: ['assets/previews/Blood-Moon-Classic.png',2432,320,null,null,6],
       debug_pinky_promise_v2_a: ['assets/previews/sera-liora/pinky-promise-v2-a.png',1586,992,null,null,2],
       debug_pinky_promise_v2_b: ['assets/previews/sera-liora/pinky-promise-v2-b.png',1585,992,null,null,2],
       debug_pinky_promise_v2_c: ['assets/previews/sera-liora/pinky-promise-v2-c.png',1586,992,null,null,2],

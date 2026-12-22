@@ -22,7 +22,7 @@ module.exports = {
     g.press('Enter');
     installImmediateImages(g);
 
-    assert.equal(g.run('DEBUG_MENU_ROW_COUNT'), 15);
+    assert.equal(g.run('DEBUG_MENU_ROW_COUNT'), 16);
     g.run(`
       __debugLabels = [];
       ctx.fillText = function(text) { __debugLabels.push(String(text)); };

@@ -129,14 +129,18 @@ const mornayCalendar = (() => {
     if(n.id===musician && stage>0) {say(n,[[n.id,notes()[0].body]]);return true;}
     return opportunity(n);
   }
-  function boardPages() {
-    const pages=[[null,'Dayoff help wanted: sixty gold for gathering the neighbours’ supper requests. Speak to Vessa in South Rows, ground floor, room 2, on any Dayoff. Once accepted, the job can be finished on any day.']];
+  function boardPages(deferred) {
+    const pages=[],later=deferred||[];
+    const supper=mornay_dayoff_music===4?'A Song the Floor Can Bear — paid. 60 gold.':
+      mornay_dayoff_music?'Supper requests in progress. See your notebook for the next address.':
+      'Dayoff help wanted: sixty gold for gathering the neighbours’ supper requests. Speak to Vessa in South Rows, ground floor, room 2, on any Dayoff. Once accepted, the job can be finished on any day.';
+    (mornay_dayoff_music===4||!mornay_dayoff_music&&!isDayOff()?later:pages).push([null,supper]);
     for(const o of MORNAY_CALENDAR_OPPORTUNITIES) {
       if(mornay_calendar_claims&o.bit)continue;
       const timing=o.lastDay ? (day>o.lastDay?'Notice crossed out; clearance finished.':`Available through Day ${o.lastDay} only.`) : `Ready from Day ${o.firstDay}; no collection deadline.`;
-      pages.push([null,`${o.title}. ${o.place}. ${timing}`]);
+      (inWindow(o)?pages:later).push([null,`${o.title}. ${o.place}. ${timing}`]);
     }
-    return pages;
+    return deferred?pages:pages.concat(later);
   }
   return Object.freeze({interact,notes,boardPages,invariantErrors});
 })();

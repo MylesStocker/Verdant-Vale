@@ -1,4 +1,5 @@
 'use strict';
+const {beforeRidgeEdges}=require('../fixtures/world-border-history');
 const {beforeWorldFillChunks}=require('../fixtures/world-map-infill-history');
 const {beforeWesternChunks}=require('../fixtures/western-map-history');
 const assert=require('assert/strict');
@@ -13,7 +14,7 @@ const route=[['FEN_CAVE_ROOTS_MAP',7,3,'ArrowUp'],['FEN_CAVE_POOL_MAP',4,11,'Arr
 module.exports={name:'Fen caverns: northern approach → three chambers → ruined rise and return by controls, every floor reachable, saves and unchanged progression',route,run(){
  const g=createContext(),d=J(g,'({chunks:_REGIONAL_CHUNK_DEFINITIONS,edges:EDGE_TRANSITIONS,tiles:TILE_PROPERTIES})');
  assert.equal(sha(beforeFenCavernsChunks(beforeWesternChunks(beforeWorldFillChunks(d.chunks)))),baseline.chunksSha256,'exactly four existing terrain cells change; all existing metadata/cameras persist');
- assert.equal(sha(d.edges),baseline.edgesSha256,'no changed seams or starting-area exits');assert.equal(sha(d.tiles),baseline.tilesSha256,'no new or redefined tile types');
+ assert.equal(sha(beforeRidgeEdges(d.edges)),baseline.edgesSha256,'no changed seams or starting-area exits');assert.equal(sha(d.tiles),baseline.tilesSha256,'no new or redefined tile types');
  const net=graph(d),east=net.flood('EASTERN_FENS_WIDE_WATER_MAP',1,8),early=net.flood('MAP3',8,11);
  assert.equal(east[net.key('MAINLAND_CN3RN14_MAP',7,3)],1,'ordinary northern fen approach is reachable');assert.equal(early[net.key('MAINLAND_CN3RN14_MAP',7,3)],0,'cave cannot bypass early progression');
  assert.equal(g.run("mapIdForChunk('overworld',3,-1)"),'FEN_RUIN_RISE_MAP');assert.equal(g.run("typeof window.FEN_RUIN_RISE_MAP"),'undefined','no regional map alias');

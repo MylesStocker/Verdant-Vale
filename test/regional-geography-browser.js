@@ -22,10 +22,22 @@
    for(const c of Object.values(REGIONAL_CHUNK_CATALOG))if(c.chunkY===Math.floor(row/15)&&c.chunkX>=21&&c.chunkX<=27)for(let col=0;col<16;col++)if(c.map[row%15][col]===BRIDGE_DECK)cells.push(c.chunkX*16+col);
    const left=Math.min(...cells),right=Math.max(...cells),start=left-1,end=right+1,id=mapIdForChunk('overworld',Math.floor(start/16),Math.floor(row/15));
    check(Number.isFinite(left),'River bridge '+row);place(id,(start-Math.floor(start/16)*16+.5)*32,(row%15+.5)*32);
+   if(row===120 && !RIDGE_TOLL_CHEST.opened){
+    const tap=k=>{press(k,true);press(k,false);};
+    const potions=()=>stats.items.filter(i=>i.name==='Potion').length;
+    const before=potions();
+    walk('ArrowRight',()=>player.x===432,'Ridge bridge approach');
+    walk('ArrowDown',()=>player.y===48,'Stand on collection plate');
+    tap('m');moveFieldCursor(menu,fieldInventoryGroups().findIndex(g=>g.name==='Potion'),tap);
+    tap('Enter');check(choice.open&&choice.title==='Bridge collection chest','Offer a Potion for passage');
+    tap('Enter');for(let n=0;dialogue.open;n++){check(n<10,'Bounded toll dialogue');tap('Enter');}
+    check(RIDGE_TOLL_CHEST.opened&&potions()===before-1,'One Potion opens the crossing');
+    // Remain on the walkable southern lane of the bridge after payment.
+   }
    walk('ArrowRight',()=>regionalWorldPosition().worldPxX>=(end+.5)*32,'Complete river crossing '+row+' legacy='+legacy);
   }
   forceLegacyRegionalView=false;
-  const views=[[10,-11,'valmere-fen-bank'],[-6,-10,'western-willow-fen'],[4,-12,'northern-peat-fans'],[-1,-8,'negative-column-fen'],[4,8,'thornmere-east-bank'],[0,8,'thornmere-west-bank'],[2,10,'thornmere-south-shore'],[9,8,'southern-woodland'],[22,0,'river-mouth'],[22,3,'lower-river-crossing'],[25,8,'moraine-river-gap'],[28,10,'upper-river-country'],[24,0,'lake-headland']];
+  const views=[[12,-4,'valmere-western-cove'],[10,-11,'valmere-fen-bank'],[-6,-10,'western-willow-fen'],[4,-12,'northern-peat-fans'],[-1,-8,'negative-column-fen'],[4,8,'thornmere-east-bank'],[0,8,'thornmere-west-bank'],[2,10,'thornmere-south-shore'],[9,8,'southern-woodland'],[22,0,'river-mouth'],[22,3,'lower-river-crossing'],[25,8,'moraine-river-gap'],[28,10,'upper-river-country'],[24,0,'lake-headland']];
   for(const scale of [1,2]){
    canvas.style.width=512*scale+'px';canvas.style.height=480*scale+'px';
    for(const [x,y,label]of views){const id=mapIdForChunk('overworld',x,y);check(mapPlayerAccessible(id),'Accessible view '+label);safe(id);capture(label+'-'+scale+'x');check(saveGame()&&loadGame(),'View save/load '+label);dialogue.open=false;}
@@ -46,7 +58,7 @@
   // These deliberately bypass neither placement nor camera rules: only tile art
   // is painted into the QA canvas, with canonical gameplay state held unchanged.
   const beforeScenery=JSON.stringify({position:regionalWorldPosition(),map:mapIdForRef(activeMap),x:player.x,y:player.y});
-  for(const scale of [1,2])for(const [cx,cy,label]of [[-3,5,'wetwoods-stream'],[-5,5,'wetwoods-clearing'],[-7,9,'wetwoods-southern-woods'],[2,8,'thornmere-open-water'],[12,-4,'valmere-western-cove'],[13,-7,'valmere-spit-tip'],[27,-2,'valmere-eastern-headland']]){
+  for(const scale of [1,2])for(const [cx,cy,label]of [[-3,5,'wetwoods-stream'],[-5,5,'wetwoods-clearing'],[-7,9,'wetwoods-southern-woods'],[2,8,'thornmere-open-water'],[11,-4,'valmere-western-water'],[13,-7,'valmere-spit-tip'],[27,-2,'valmere-eastern-headland']]){
    const id=mapIdForChunk('overworld',cx,cy);check(!mapPlayerAccessible(id),'Scenery stays inaccessible '+label);
    ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#162630';ctx.fillRect(0,0,512,480);
    ctx.setTransform(1,0,0,1,-cx*512,-cy*480);

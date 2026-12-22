@@ -8,11 +8,55 @@ const manifest=require('../../Art/qa/world-border-expansion/added-chunks.json');
 const deltas=require('../../Art/qa/world-border-expansion/grid-deltas.json');
 const approved=require('./world-border-before.json');
 const outsideNovember7Bounds = c => c.chunkX < -9 || c.chunkX > 31 || c.chunkY < -16 || c.chunkY > 13;
-function beforeThreeChunkExpansion(chunks) {
+// The later Ridgeback approach changed only these eight cells and widened two
+// reciprocal ranges. Verify every new value before recovering earlier snapshots.
+function beforeRidgeChunks(chunks){
+ const prior=new Map();
+ for(const [id,row,start,end,current,old] of [
+  ['MAINLAND_C20R7_MAP',13,15,15,0,3],
+  ['MAINLAND_C24R8_MAP',1,14,15,58,1],
+  ['MAINLAND_C25R8_MAP',1,0,4,58,1],
+ ]){
+  const matches=chunks.filter(c=>c.mapId===id);
+  assert.equal(matches.length,1,id+' unique bridge record');
+  const c=matches[0],map=c.map.map(r=>r.slice());
+  for(let x=start;x<=end;x++){
+   assert.equal(map[row][x],current,id+' reviewed bridge tile '+x+','+row);
+   map[row][x]=old;
+  }
+  prior.set(id,{...c,map});
+ }
+ return chunks.map(c=>prior.get(c.mapId)||c);
+}
+const {beforeOpenCountry,beforeOpenEdges,opened,priorNames}=require('./open-country-history');
+function beforeRidgeEdges(edges){
+ const copy=beforeOpenEdges(edges);
+ for(const [left,right,index,range,original] of [
+  ['MAINLAND_C20R7_MAP','MAINLAND_C21R7_MAP',1,[13,14],[14,14]],
+  ['MAINLAND_C24R8_MAP','MAINLAND_C25R8_MAP',0,[0,1],[0,0]],
+ ]){
+  for(const [from,dir,targetMap,targetEdge] of [[left,'east',right,'west'],[right,'west',left,'east']]){
+   const segment=copy[from][dir][index];
+   assert.deepEqual(segment,{targetMap,targetEdge,sourceRange:range},from+' reviewed bridge seam');
+   segment.sourceRange=original.slice();
+  }
+ }
+ return copy;
+}
+function beforeOuterBelt(current) {
+ const chunks=beforeOpenCountry(current);
+ const outside = c => c.chunkX < -12 || c.chunkX > 34 || c.chunkY < -19 || c.chunkY > 16;
+ const belt=chunks.filter(outside);
+ assert.equal(belt.length,838);
+ assert.equal(sha(belt),'e9eed623b737c6aeef4179243b88958bbd966fde9cffcc241a0f21fd3452fced','55 by 46 outer terrain and metadata');
+ return chunks.filter(c=>!outside(c));
+}
+function beforeThreeChunkExpansion(current) {
+ const chunks=beforeOuterBelt(current);
  const additions = chunks.filter(outsideNovember7Bounds);
  assert.equal(additions.length,462);
  assert.equal(sha(additions),'0ff20de71dbac7d257aa8f8373f988100df137a8c129bf19a1b488ca2036ed6f','approved outer scenery records');
- return chunks.filter(c => !outsideNovember7Bounds(c));
+ return beforeRidgeChunks(chunks.filter(c => !outsideNovember7Bounds(c)));
 }
 function beforeWorldBorderChunks(chunks){
  assert.equal(sha(manifest.addedChunks),approved.additionsSha256,'approved border records');
@@ -77,6 +121,10 @@ function beforeWorldBorderMetadata(metadata,chunks){
  const old=beforeWorldBorderChunks(chunks),byId=new Map(old.map(c=>[c.mapId,c]));
  const ids=new Set(manifest.addedChunks.map(c=>c.mapId));
  const copy=beforeShingleMetadata(beforeEarlyPlaytestTuning(metadata));
+ // Validate the complete later hut record, including terrain and encounter
+ // weights, before comparing the maps that existed at the border snapshot.
+ assert.equal(sha(copy.FEN_LOGGERS_HUT_MAP),'7e6e60763f0b8f740decf94564702151d452f226f069d414c0247dd724f2740c','approved logger hut');
+ delete copy.FEN_LOGGERS_HUT_MAP;
  // These seven discrete locations were added after the world-border snapshot.
  // Strip only those exact keys; all regional entries still participate in the
  // historical hash, including every pre-existing meadow and Wetwoods record.
@@ -94,8 +142,21 @@ function beforeWorldBorderMetadata(metadata,chunks){
  const currentById=new Map(chunks.map(c=>[c.mapId,c]));
  for(const [id,c]of byId)if(copy[id]?.map){
   assert.deepEqual(copy[id].map,currentById.get(id).map,id+' metadata grid matches canonical grid');
+  if(!opened(id)&&priorNames.has(id)){
+   assert.equal(copy[id].displayName,currentById.get(id).displayName);
+   copy[id].displayName=priorNames.get(id);
+  }
+  if(opened(id)){
+   const live=currentById.get(id);
+   assert.equal(copy[id].allowSave,true);
+   assert.equal(copy[id].allowRandomEncounters,true);
+   assert.equal(copy[id].displayName,live.displayName);
+   assert.equal(copy[id].notes,live.notes);
+   const pool=copy.MAINLAND_CN8R0_MAP.encounterPool;
+   Object.assign(copy[id],{allowSave:false,allowRandomEncounters:false,displayName:c.displayName,notes:c.notes,encounterPool:pool});
+  }
   copy[id].map=c.map;
  }
  return copy;
 }
-module.exports={beforeThreeChunkExpansion,beforeWorldBorderChunks,beforeWorldBorderMetadata};
+module.exports={beforeOuterBelt,beforeRidgeEdges,beforeThreeChunkExpansion,beforeWorldBorderChunks,beforeWorldBorderMetadata};

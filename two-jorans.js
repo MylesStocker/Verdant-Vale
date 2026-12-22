@@ -39,7 +39,7 @@ const twoJorans = (() => {
    if(two_jorans_stage===1&&two_jorans_evidence===15){
     say(n,TWO_JORANS_CONTENT.correction,()=>{
      if(!nearby(n)||two_jorans_stage!==1||two_jorans_evidence!==15||!valid())return;
-     two_jorans_stage=2;changed();
+     payChapterTwoJob('jorans',500,3400);two_jorans_stage=2;changed();
     });return true;
    }
    say(n,two_jorans_stage===1?[[ids.officer,'I need both men’s accounts, Perris’s work record at the Old Fort, and Varda’s original warehouse statement. Your notebook lists what is still missing.']]:TWO_JORANS_CONTENT.officerDone);return true;

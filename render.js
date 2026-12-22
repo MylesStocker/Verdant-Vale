@@ -101,6 +101,7 @@ function drawActiveMapContent() {
   southRuinsDepths.draw();
   struckEntry.draw();
   mornayJobs.draw();
+  suddenSpots.drawHut();
   fenmarkPost.draw();
   meatPaw.draw();
   if (!isMornayRoomView()) drawSimpleNPCs();
@@ -218,6 +219,8 @@ function drawContinuousWorld() {
 // ─── Render ───────────────────────────────────────────────────────────────────
 function render() {
   if (gameRuntimeFailure.isActive()) { gameRuntimeFailure.draw(); return; }
+  if (sl2.isActive()) { sl2.draw(ctx); return; }
+  if (debugShorePreview.isOpen()) { debugShorePreview.draw(); return; }
   titleEl.textContent = locationName();
   if (debugPromisePreview.draw()) return;
 
@@ -313,6 +316,7 @@ function render() {
 
   carriedLight.drawOverlay(lightPoint);
   carriedLight.drawIndicator();
+  suddenSpots.drawWarning();
   travellersRiseNight.drawNight();
   drawSeraLioraBreakfastFade();
   drawDialogue();

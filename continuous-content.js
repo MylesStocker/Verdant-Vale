@@ -68,6 +68,21 @@ function outdoorContentKeyInfo(mapId) {
 // read canonical story/location state but never mutate it. Player-relative
 // hints/prompts are NOT here — they stay in the active-only draw functions.
 const OUTDOOR_MAP_DECOR = {
+  // Show the lip of the channel even with the adjacent screen out of view.
+  GREAT_FEN_ENVELOPE_C10RN1_MAP: function () {
+    const edge = ROWS * TILE;
+    for (let x=0; x<12*TILE; x+=4) {
+      const depth=5+Math.round(2*Math.sin(x/19)+2*Math.cos(x/11));
+      ctx.fillStyle='#453a29';
+      ctx.fillRect(x,edge-depth-3,4,4);
+      ctx.fillStyle='#344f64';
+      ctx.fillRect(x,edge-depth,4,depth);
+      if (x%28===0) {
+        ctx.fillStyle='#739392';
+        ctx.fillRect(x,edge-depth,4,1);
+      }
+    }
+  },
   [ESTATE_GATE.source]: function(){estateHouse.drawEntry();},
   MAINLAND_C21R0_MAP: function(){shingleUnderpass.drawEntry(10,4);},
   MAINLAND_C22R0_MAP: function(){shingleUnderpass.drawEntry(9,5);},

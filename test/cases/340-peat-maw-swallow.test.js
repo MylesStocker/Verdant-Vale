@@ -48,7 +48,9 @@ module.exports={name:'Peat-Bed Maw: six full rounds, authenticated Swallow, fina
   for(let n=1;n<=6;n++){
    while(view(q).phase==='awaiting_action'){
     const esla=view(q).currentAlly.characterId==='esla';
-    command(q,prepared&&esla&&n<=5?'item':'attack',prepared&&esla&&n<=5?(n===1?'Bomb':'Sapper Charge'):undefined);
+    const useItem = prepared && (esla ? n <= 5 : n <= 2);
+    if (useItem) command(q,'item',esla && n === 1 ? 'Bomb' : 'Sapper Charge');
+    else command(q,'attack');
    }
    input(q,'confirm');result=J(q,'__mawResult');acknowledge(q);if(result.outcome!=='ongoing')break;
   }

@@ -4,8 +4,7 @@ const {createContext}=require('../harness');
 const checks=[],test=(name,run)=>checks.push({name,run});
 const J=(g,source)=>JSON.parse(g.run('JSON.stringify('+source+')'));
 const expectedEquipment={weapon:'Dragon Blade',armor:'Shadow Cloak',shield:'Mithril Shield',accessory:'Fen Mask'};
-const expectedInventory={'Potion':20,'Elixir':10,'Reed Remedy':10,'Amethyst Dust':10,'Bullet Time':5,
-  'Throwing Knife':10,'Bomb':5,'Sapper Charge':5,'Henbane Sprig':5,'Jackbane Vial':5,'Trollbane':5};
+const expectedInventory={'Potion':15,'Elixir':5,'Sapper Charge':2};
 function fresh(){const g=createContext();g.run('dialogue.open=false;dialogue.callbacks=null;Math=Object.create(Math);var checkpointRolls=0;Math.random=()=>{checkpointRolls++;throw Error("checkpoint used RNG")};');return g;}
 function snapshot(g){return g.run(`JSON.stringify({stats,statusEffects,slitherSpd,party:persistentParty.serialize(),
  flags:Object.fromEntries(QUEST_FLAG_BINDINGS.map(b=>[b.key,b.get()])),location:snapshotLocationState(),map:mapIdForRef(activeMap),
@@ -21,7 +20,7 @@ function closeDialogue(g){g.run(`var guard=0;while(dialogue.open||mq5AssignmentC
 test('debug menu discovers the world and scene checkpoints and Cancel mutates nothing',()=>{
  const g=fresh(),before=snapshot(g),calls=g.run('checkpointRolls'),seq=g.run('combatEnemyInstanceSequence');
  g.press('`');g.run('debugMenu.cursor=13');g.press('Enter');
- assert.equal(g.run('storyCheckpointLab.isOpen()'),true);assert.deepEqual(J(g,'storyCheckpointLab.list()'),[{id:'mq5_assignment_ready',label:'MQ5 — Assignment Ready'},{id:'mq5_campfire_ready',label:'MQ5 — Campfire Ready'},{id:'sera_liora_battle_ready',label:'Sera/Liora — Breakfast Battle'},{id:'mq5_mornay_report_ready',label:'MQ5 — Mornay Report Ready'},{id:'mq7_lantern_house_ready',label:'MQ7 — Missing Practitioner Ready'},{id:'terms_of_the_will_ready',label:'Terms of the Will'}]);
+ assert.equal(g.run('storyCheckpointLab.isOpen()'),true);assert.deepEqual(J(g,'storyCheckpointLab.list()'),[{id:'mq5_assignment_ready',label:'MQ5 — Assignment Ready'},{id:'mq5_campfire_ready',label:'MQ5 — Campfire Ready'},{id:'sera_liora_battle_ready',label:'Sera/Liora — Breakfast Battle'},{id:'mq5_mornay_report_ready',label:'MQ5 — Mornay Report Ready'},{id:'mq7_lantern_house_ready',label:'MQ7 — Missing Practitioner Ready'},{id:'terms_of_the_will_ready',label:'Terms of the Will'},{id:'chapter_two_departure',label:'Chapter 2 — Ready to Depart'},{id:'sl2_holiday',label:'SL2 — Mercury Lake'}]);
  g.press('Enter');assert.equal(g.run('storyCheckpointLab.getView().phase'),'confirm');g.press('ArrowRight');g.press('Enter');
  assert.equal(g.run('storyCheckpointLab.getView().phase'),'list');g.press('Escape');assert.equal(g.run('storyCheckpointLab.isOpen()'),false);
  g.run('debugMenu.open=false');assert.equal(snapshot(g),before);assert.equal(g.run('checkpointRolls'),calls);assert.equal(g.run('combatEnemyInstanceSequence'),seq);
@@ -36,7 +35,7 @@ test('confirmed Apply closes developer UI without touching storage or allocation
 });
 test('application installs the exact deterministic MQ5 pre-assignment fixture',()=>{
  const g=fresh();apply(g);const stats=J(g,'stats'),party=J(g,'persistentParty.serialize()');
- assert.deepEqual([stats.level,stats.xp,stats.hp,stats.maxHp,stats.atk,stats.def,stats.spd,stats.gold],[10,18400,120,120,35,29,16,1000]);
+ assert.deepEqual([stats.level,stats.xp,stats.hp,stats.maxHp,stats.atk,stats.def,stats.spd,stats.gold],[9,11200,110,110,24,18,11,1000]);
  assert.deepEqual(Object.fromEntries(Object.keys(expectedEquipment).map(slot=>[slot,stats[slot].name])),expectedEquipment);
  assert.deepEqual(inventory(g),expectedInventory);assert.deepEqual(party,{order:['lely'],characters:[],rewards:[]});
  assert.deepEqual(J(g,'statusEffects'),[]);assert.equal(g.run('slitherSpd'),1);assert.equal(g.run('MainQuest'),4);
@@ -119,13 +118,55 @@ test('fresh New Game remains unchanged and the Lab renderer is scale-independent
 
 test('Campfire Ready navigation wraps and cancellation preserves all runtime and stored data',()=>{
  const g=fresh(),before=snapshot(g);g.press('`');g.run('debugMenu.cursor=13');g.press('Enter');
- g.press('ArrowUp');assert.equal(g.run('storyCheckpointLab.getView().cursor'),5);
+ g.press('ArrowUp');assert.equal(g.run('storyCheckpointLab.getView().cursor'),7);
+ assert.equal(g.run('storyCheckpointLab.getView().checkpoints[7].id'),'sl2_holiday');
  g.press('ArrowDown');assert.equal(g.run('storyCheckpointLab.getView().cursor'),0);
  g.press('ArrowDown');g.press('Enter');g.press('ArrowRight');g.press('Enter');g.press('Escape');
  g.run('debugMenu.open=false');assert.equal(snapshot(g),before);assert.equal(g.run('checkpointRolls'),0);
  assert.equal(g.run('combatEnemyInstanceSequence'),0);
 });
-test('Campfire Ready installs the same generous party fixture after victory, without replaying rewards',()=>{
+test('Chapter 2 departure loads both characters from the menu with the ferry ready and the ambush ahead',()=>{
+ const g=fresh();
+ g.press('`');g.run('debugMenu.cursor=13');g.press('Enter');g.press('ArrowUp');g.press('ArrowUp');
+ assert.equal(g.run('storyCheckpointLab.getView().cursor'),6);
+ g.press('Enter');g.press('Enter');
+ assert.equal(g.run('worldToast'),'DEV CHECKPOINT LOADED: CHAPTER 2 — READY TO DEPART');
+ assert.deepEqual(J(g,'persistentParty.getFieldView().members.map(m=>[m.characterId,m.level,m.effective.atk,m.effective.def,m.effective.spd])'),
+   [['lely',9,36,32,16],['esla',11,28,21,16]]);
+ assert.deepEqual(inventory(g),{...expectedInventory,'Dart Seed':10});
+ assert.deepEqual(J(g,'[mapIdForRef(activeMap),MainQuest,travellers_rise_ambush_complete,travellers_rise_camp_stage]'),['OFFICE_MAP',5,false,0]);
+ assert.notEqual(g.run('SIMPLE_NPCS.find(n=>n.id==="causeway_ferry_operator").map'),null);
+ assert.equal(g.run('saveGame() && loadGame()'),true);
+ assert.deepEqual(inventory(g),{...expectedInventory,'Dart Seed':10});
+ for(const id of ['mq5_mornay_report_ready','mq7_lantern_house_ready','terms_of_the_will_ready']){
+   assert.equal(g.run('storyCheckpointLab.apply('+JSON.stringify(id)+')'),true);
+   assert.deepEqual(inventory(g),{...expectedInventory,'Dart Seed':10});
+   assert.deepEqual(J(g,'persistentParty.getFieldView().members.map(m=>m.level)'),[9,11]);
+ }
+});
+test('departure preserves completed local jobs and both cross-ferry leads through a normal save',()=>{
+ const g=fresh();g.run("storyCheckpointLab.apply('chapter_two_departure')");
+ assert.equal(g.run('saveGame()'),true);
+ apply(g);
+ assert.equal(g.run('BOSS.defeated || DEN_WRAITH.defeated || corvin_favor_started'),false);
+ assert.equal(g.run('loadGame()'),true);
+ assert.equal(g.run('BOSS.defeated && DEN_WRAITH.defeated && schilling_returned && den_wraith_rewarded'),true);
+ assert.equal(g.run('letter_quest_stage===7 && cat_quest_stage===3 && drama_stage===5 && wine_quest_rewarded'),true);
+ assert.equal(g.run('warden_quest_rewarded && sentry_quest_rewarded && pale_sentry_hp===0 && sickle_quest_stage===4'),true);
+ assert.equal(g.run('fenmark_post_stage===7 && fourteenth_file_stage===2 && lighthouse_quest_stage===LIGHTHOUSE_QUEST_STAGE.POLWICK_COMPLETED'),true);
+ const notes=J(g,'getActiveQuestNotes()');
+ assert.match(notes.find(n=>n.title.includes('Struck Entry')).body,/Sedge Hollow.*Heddra/);
+ assert.match(notes.find(n=>n.title==='The Weight Discrepancy').body,/Corvin to countersign/);
+ assert.match(notes.find(n=>n.title==='The Last Collection').body,/paid 150g/);
+ assert.equal(g.run('DRENWICK_JOB_BOARD_NOTICES.some(line=>line.includes("CARGO QUERY") && line.includes("IN PROGRESS"))'),true);
+ assert.equal(g.run('mornay_peat_hunt || fine_needlework_stage || two_jorans_stage || mornay_dayoff_music'),0);
+ g.run("const clerk=SIMPLE_NPCS.find(n=>n.id==='corvin');placeAtLocation('OFFICE_MAP',clerk.x,clerk.y)");
+ g.press('Enter');
+ assert.match(g.run('dialogue.pages.flat().join(" ")'),/Heddra.*safe/);
+ closeDialogue(g);
+ assert.equal(g.run('corvin_favor_done || weight_note_signed || cabinetCaseFlag'),false);
+});
+test('Campfire Ready installs the Chapter 2 party fixture after victory, without replaying rewards',()=>{
  const g=fresh();apply(g);g.run('completeMq5Assignment()');const expected=J(g,'persistentParty.serialize()'),expectedStats=J(g,'stats');
  g.run("localStorage.setItem('verdantVale_save','preserve me');storyCheckpointLab.apply('mq5_campfire_ready')");
  assert.deepEqual(J(g,'persistentParty.serialize()'),expected);assert.deepEqual(J(g,'stats'),expectedStats);
@@ -152,7 +193,7 @@ test('new checkpoint reaches the real campfire scene, rests once and saves norma
  for(let n=0;g.run('travellersRiseNight.isActive()');n++){
   assert.ok(n<2000);if(g.run('dialogue.open'))g.run('finishDialogue()');else g.frames(1);
  }
- assert.deepEqual(J(g,'[MainQuest,day,travellers_rise_camp_stage,stats.gold,stats.hp,persistentParty.getMember("esla").hp]'),[5,7,2,1000,120,80]);
+ assert.deepEqual(J(g,'[MainQuest,day,travellers_rise_camp_stage,stats.gold,stats.hp,persistentParty.getMember("esla").hp]'),[5,7,2,1000,110,80]);
  assert.equal(g.run('travellersRiseCamp.blocksEast()'),false);assert.equal(g.run('checkpointRolls'),0);
  assert.equal(g.run('combatEnemyInstanceSequence'),0);assert.equal(g.run('saveGame()'),true);assert.equal(g.run('loadGame()'),true);
  assert.deepEqual(J(g,'[travellers_rise_camp_stage,day]'),[2,7]);

@@ -54,27 +54,13 @@
    for(let n=0;canonicalPartyCombat.isActive();n++){
     check(n<800,'combat terminates');partyBattleQuickbloomAnimation.update(v(),10);
     if(v().phase==='awaiting_action'){
-     const stalker=id===4&&v().enemies[0].hp>0;
-     const cmd=stalker?'item':'attack';
-     for(let j=0;v().selectedCommand!==cmd;j++){check(j<8,'tactical command available');press('ArrowRight');}
-     press('Enter');
-     if(stalker){for(let j=0;v().selectedItemId!=='Sapper Charge';j++){check(j<50,'existing thrown supplies available');press('ArrowDown');}press('Enter');}
-     if(v().phase==='targeting')press('Enter');
+     chooseRouteAction(v,press,'enemy_willow_veiled_stalker');
     }else if(v().phase==='ready'){rounds++;press('Enter');}
     else if(v().phase==='defeat'||v().phase==='escape')throw Error('Unexpected '+v().phase+' fight '+id);
     else {check(v().phase!=='fault','no combat fault');press('Enter');}
    }
    close(null,scale);check(!!(lantern_wins&(1<<id)),'authenticated win '+id);result.battles.push({scale,id,rounds,hp:stats.hp,esla:persistentParty.getMember('esla')?.hp});
-   // Spend the checkpoint's ordinary healing inventory through the actual menu.
-   for(const who of ['lely','esla']){
-    const member=()=>persistentParty.getFieldView().members.find(m=>m.characterId===who);
-    for(let n=0;member().hp>0&&member().hp<member().maxHp;n++){
-     check(n<12,'bounded healing');press('m');const index=groupItems().findIndex(i=>i.name==='Elixir');check(index>=0,'existing healing supplies');
-     for(let j=0;menu.itemCursor!==index;j++){check(j<50,'item reachable');press(menu.itemCursor<index?'ArrowDown':'ArrowUp');}
-     press('Enter');for(let j=0;partyFieldMenu.getView().selectedTargetId!==who;j++){check(j<4,'healing target');press('ArrowDown');}press('Enter');press('m');
-    }
-   }
-
+   healRouteParty(press);
   };
   result.battles=[];
   const talk=(id,scale,label)=>{const n=NPC_REGISTRY[id];check(n.map===currentContentLocationKey(),'NPC physically present '+id);walk(n.x,n.y+24);press('Enter');check(dialogue.open,'talk '+id);close(label,scale);};
@@ -104,7 +90,7 @@
    // Skip only the overland hike; every underground connection is walked.
    check(transitionToLocation({mapId:'MAINLAND_C21R0_MAP',x:336,y:176,facing:'up'}),'western mouth fixture');capture('cave-west-mouth',scale);
    door(10,5,'ArrowUp','LANTERN_CAVE_01_MAP');capture('cave-unlit',scale);
-   press('Escape');menu.itemCursor=groupItems().findIndex(g=>g.name==='Torch');press('Enter');press('Escape');check(carriedLight.serialize().remainingFuel>0,'use supplied torch');
+   press('Escape');moveFieldCursor(menu,fieldInventoryGroups().findIndex(g=>g.name==='Torch'),press);press('Enter');press('Escape');check(carriedLight.serialize().remainingFuel>0,'use supplied torch');
    for(let n=1;n<=14;n++){
     if(n===2||n===7){
      walk(n===7?240:208,n===7?208:240);capture('cart-'+n+'-before',scale);
@@ -115,7 +101,7 @@
     if(n===12)battle(5,scale);
     const d=SHINGLE_CAVE_DOORS.find(d=>d.source===mapIdForRef(activeMap)&&d.target===(n===14?'MAINLAND_C22R0_MAP':'LANTERN_CAVE_'+String(n+1).padStart(2,'0')+'_MAP'));
     door(d.col,d.row+1,'ArrowUp',d.target);
-    if(n<14&&carriedLight.serialize().remainingFuel===0){press('Escape');menu.itemCursor=groupItems().findIndex(g=>g.name==='Torch');press('Enter');press('Escape');}
+    if(n<14&&carriedLight.serialize().remainingFuel===0){press('Escape');moveFieldCursor(menu,fieldInventoryGroups().findIndex(g=>g.name==='Torch'),press);press('Enter');press('Escape');}
    }
    check(lantern_passage_clear,'far mouth completes route');capture('cave-east-mouth',scale);
    for(const n of [15,16,17,18,19,20]){check(transitionToLocation({mapId:'LANTERN_CAVE_'+n+'_MAP',x:240,y:368}),'optional-room review fixture');capture('underpass-room-'+n,scale);}

@@ -150,7 +150,7 @@ test('storage read failures cannot crash Load or rendering, including denied sto
   assert.equal(g.run('loadGame()'), false);
   assert.equal(g.run('menu.loadStatus'), 'unavailable');
   assert.deepEqual(J(g, '{stats,party:persistentParty.serialize(),day}'), before);
-  g.run('menu.open=true;menu.screen="loadConfirm";menu.loadCursor=0;');
+  g.run('menu.open=true;manualSlotPicker.openField("load");');
   assert.doesNotThrow(() => g.press('Enter'));
   assert.equal(g.run('menu.loadStatus'), 'unavailable');
   g.run('var labels=[];ctx.fillText=(text)=>labels.push(text);render();');

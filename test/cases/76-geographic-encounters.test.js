@@ -40,7 +40,7 @@ module.exports = {
       }
       return JSON.stringify(out);
     })()`);
-    assert.equal(all.length, 1692, 'all 1692 placed regional maps considered');
+    assert.equal(all.length, 2530, 'all 2530 placed regional maps considered');
     for (const r of all) {
       assert.ok(r.ok && r.right, `${r.mapId} resolves from its own chunk centre to itself`);
       assert.ok(r.poolMatch, `${r.mapId} resolves to the canonical chunk/standing-terrain pool (incl. empty/absent)`);

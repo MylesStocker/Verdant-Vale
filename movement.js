@@ -15,6 +15,7 @@ const player = {
 
 // Returns the display name shown above the canvas for the current location.
 function locationName() {
+  if(activeMap===FEN_LOGGERS_HUT.map)return MAP_METADATA[FEN_LOGGERS_HUT.id].displayName;
   if (southDepthMap(mapIdForRef(activeMap))) return MAP_METADATA[mapIdForRef(activeMap)].displayName;
   if (ESTATE_CONTENT_KEYS[mapIdForRef(activeMap)] || LANTERN_CONTENT_KEYS[mapIdForRef(activeMap)]) return MAP_METADATA[mapIdForRef(activeMap)].displayName;
   if (GREYBANK_CONTENT_KEYS[mapIdForRef(activeMap)]) return MAP_METADATA[mapIdForRef(activeMap)].displayName;
@@ -130,6 +131,7 @@ function locationName() {
 // 'house:<houseId>', per-apartment keys, and town-building/state distinctions
 // ('west', 'drenwick_civic', …). See MAP_CATALOG (data.js) for physical map ids.
 function currentContentLocationKey() {
+  if(activeMap===FEN_LOGGERS_HUT.map)return 'fen_loggers_hut';
   if(ESTATE_CONTENT_KEYS[mapIdForRef(activeMap)])return ESTATE_CONTENT_KEYS[mapIdForRef(activeMap)];
   if(LANTERN_CONTENT_KEYS[mapIdForRef(activeMap)])return LANTERN_CONTENT_KEYS[mapIdForRef(activeMap)];
   if(GREYBANK_CONTENT_KEYS[mapIdForRef(activeMap)])return GREYBANK_CONTENT_KEYS[mapIdForRef(activeMap)];
@@ -250,7 +252,7 @@ function canWalk(cx, cy) {
     if (!isTileWalkable(tileAt(px, py))) return false;
   }
   if(typeof travellersRiseAmbush!=='undefined'&&travellersRiseAmbush.blocksPosition(cx,cy))return false;
-  if(shingleUnderpass.blocks(cx,cy)||estateFurniture.blocks(cx,cy))return false;
+  if(shingleUnderpass.blocks(cx,cy)||estateFurniture.blocks(cx,cy)||mornayJobs.bridgeBlocks(cx,cy))return false;
   // These overlays sit on ordinary floor; use their drawn bounds, not solid
   // replacement tiles, so appearance and existing room grids remain unchanged.
   const ruralFurniture=activeMap===HOLLIS_FARMHOUSE_MAP?HOLLIS_FARMHOUSE_FURNITURE:
@@ -761,6 +763,8 @@ function warnFenZolomArrival() {
 }
 
 function update(deltaSeconds, presentationSeconds = deltaSeconds) {
+  if (sl2.isActive()) { sl2.update(presentationSeconds); return; }
+  if (debugShorePreview.isOpen()) { debugShorePreview.update(presentationSeconds); return; }
   if(dialogue.open||menu.open||choice.open||shop.open||debugMenu.open||warpMenu.open||activityOwnership.conflicts([]).length){shingleUnderpass.reset();estateFurniture.resetPressure();}
   if (gameRuntimeFailure.isActive()) return;
   if (debugPromisePreview.isOpen()) {debugPromisePreview.update(presentationSeconds);return;}
@@ -937,10 +941,16 @@ function update(deltaSeconds, presentationSeconds = deltaSeconds) {
         }
       }
 
-      if (edgeTransitioned) {carriedLight.walked(lightMapId,Math.hypot(walkedX,walkedY),litOnDeparture);return;} // landing displacement is never fuel
+      if (edgeTransitioned) {
+        const distance=Math.hypot(walkedX,walkedY); // exclude landing displacement
+        carriedLight.walked(lightMapId,distance,litOnDeparture);
+        persistentParty.walkSpots(distance);
+        return;
+      }
     }
 
     carriedLight.walked(lightMapId,Math.hypot(walkedX,walkedY),litOnDeparture);
+    if(persistentParty.walkSpots(Math.hypot(walkedX,walkedY)))return;
     if(meatPaw.tryTrigger())return;
     // Waking visions interrupt before step damage, encounter RNG or pickups.
     if(wildernessDreams.tryStep(dreamStepFrom) || greybank.tryVision() || lanternHouse.tryVision(caveDreamFrom) || estateChimneyVision.tryStep(caveDreamFrom)) return;
@@ -964,7 +974,7 @@ function update(deltaSeconds, presentationSeconds = deltaSeconds) {
     }
 
     // Map transitions
-    if (estateHouse.tryDoor() || lanternHouse.tryDoor() || southRuinsDepths.tryDoor() || greybank.tryDoor() || fenCaverns.tryDoor() || struckEntry.tryDoor() || reedbankTryDoor()) return;
+    if (suddenSpots.tryDoor() || estateHouse.tryDoor() || lanternHouse.tryDoor() || southRuinsDepths.tryDoor() || greybank.tryDoor() || fenCaverns.tryDoor() || struckEntry.tryDoor() || reedbankTryDoor()) return;
     const ttx = Math.floor(player.x / TILE);
     const tty = Math.floor(player.y / TILE);
     const curTile = activeMap[tty] ? activeMap[tty][ttx] : -1;
@@ -1437,7 +1447,7 @@ function update(deltaSeconds, presentationSeconds = deltaSeconds) {
       const encounterChance = inSluiceSealedRoom() ? SLUICE_SECRET_ENCOUNTER_CHANCE
                             : inSluice              ? SLUICE_ENCOUNTER_CHANCE
                             : inLighthouse          ? LIGHTHOUSE_ENCOUNTER_CHANCE
-                            :                         ENCOUNTER_CHANCE;
+                            : southRuinsDepths.encounterChance(mapIdForRef(activeMap),ENCOUNTER_CHANCE);
       if (!debugMode && locationAllowsEncounters && onEncounterTile && geoOk && Math.random() < encounterChance) startCombat();
     }
   }
@@ -1627,6 +1637,37 @@ function resetMovementNpc(id) {
 function resetAllMovers() {
   for (const id in MOVEMENT_HOMES) resetMovementNpc(id);
 }
+// A save may be on a tile vacated by an auto-mover. Restore the player
+// exactly and seat only conflicting movers elsewhere on their authored
+// route or inside their bounds. Reset everyone first so occupancy checks
+// see this timeline's neighbours. No random draws or saved route state.
+function restoreMoversAfterLoad() {
+  resetAllMovers();
+  const map = currentContentLocationKey();
+  for (const npc of SIMPLE_NPCS) {
+    if (!MOVEMENT_HOMES[npc.id] || !npc.solid || npc.map !== map ||
+        npcExplicitOwnershipMismatchesActive(npc) ||
+        Math.abs(npc.x - player.x) >= 18 || Math.abs(npc.y - player.y) >= 18) continue;
+    const mv = npc.movement;
+    if (mv.type === 'patrol') {
+      const point = mv.waypoints.find(p => npcRouteCanOccupy(npc, p.x * TILE, p.y * TILE));
+      if (point) { npc.x = point.x * TILE; npc.y = point.y * TILE; }
+    } else {
+      const {minCol, maxCol, minRow, maxRow} = mv.bounds;
+      let best = Infinity, dest = null;
+      for (let row = minRow; row <= maxRow; row++) for (let col = minCol; col <= maxCol; col++) {
+        const x = (col + 0.5) * TILE, y = (row + 0.5) * TILE;
+        const distance = Math.abs(x - npc.x) + Math.abs(y - npc.y);
+        if (distance < best && npcRouteCanOccupy(npc, x, y)) {
+          best = distance;
+          dest = {x, y};
+        }
+      }
+      if (dest) { npc.x = dest.x; npc.y = dest.y; }
+    }
+  }
+}
+
 // Back-compat aliases (older call sites / tests referred to the patrol-only
 // names; the behaviour is now the generic all-movers reset).
 const resetPatrolNpc = resetMovementNpc;
@@ -1876,7 +1917,10 @@ function startNpcRoute(id) {
     })),
     speed: mv.speed,
     loop,
-    idx: 0, pauseLeft: 0, step: 0,
+    // A restored patrol may have been seated on a later waypoint.
+    idx: mv.type === 'patrol' ? Math.max(0, mv.waypoints.findIndex(p =>
+      p.x * TILE === npc.x && p.y * TILE === npc.y)) : 0,
+    pauseLeft: 0, step: 0,
     moving: true, done: false, frozen: false, resumeDelay: 0,
     facing: npc.facing,
   };

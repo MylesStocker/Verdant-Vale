@@ -36,5 +36,15 @@ const southRuinsDepths=(()=>{
    if(Math.hypot(player.x-c.x,player.y-c.y)<TALK_RADIUS){ctx.save();ctx.font='bold 10px monospace';ctx.textAlign='center';ctx.fillStyle='#fff2bf';ctx.fillText('SPACE',c.x,c.y-18);ctx.restore();}
   }
  }
- return Object.freeze({tryDoor,inspect,draw});
+ // Each coffer marks the way back through its pair of floors. Reuse saved
+ // receipts so a reload or a later visit gives the same quieter return.
+ function encounterChance(id,ordinary){
+  const floor=byMap.has(id)&&southDepthMap(id);
+  if(!floor||floor.vault)return ordinary;
+  const through=SOUTH_DEPTH_CHESTS.reduce((level,c)=>c.opened?Math.max(level,southDepthMap(c.mapId).level):level,0);
+  if(through>=floor.level)return ordinary/3;
+  // Taking the second detour also thins the long final stretch.
+  return through>=4 ? ordinary*2/3 : ordinary;
+ }
+ return Object.freeze({tryDoor,inspect,draw,encounterChance});
 })();

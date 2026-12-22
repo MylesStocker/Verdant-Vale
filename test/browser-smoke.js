@@ -272,6 +272,17 @@
       }
       for(const town of ['calwick','drenwick']){enterTownAt(town,'south');capture('compatibility-'+town+'-'+scale+'x');check(canWalk(player.x,player.y,9),'Earlier town arrival remains walkable '+town);}
     }
+    // Simulate loss of focus without a corresponding keyup.
+    const down=(key,repeat=false)=>window.dispatchEvent(new KeyboardEvent('keydown',{key,repeat}));
+    const blur=()=>window.dispatchEvent(new Event('blur'));
+    const start=[player.x,player.y];
+    down('ArrowLeft');check(keys.ArrowLeft,'Movement key held before blur');
+    blur();down('ArrowLeft',true);
+    for(let i=0;i<6;i++)update(1/60);
+    check(!keys.ArrowLeft&&player.x===start[0]&&player.y===start[1],'Blur stops motion even with a stale repeat');
+    down('m');check(menu.open,'First menu press opens');
+    blur();down('m',true);check(menu.open,'Stale key repeat cannot dismiss the menu');
+    press('m');check(!menu.open,'Fresh press after blur works without old keyup');
     check(result.errors.length===0,'No browser errors');result.ok=true;
   }catch(error){result.ok=false;result.errors.push(error.stack||String(error));}
   document.getElementById('results').textContent=JSON.stringify(result);

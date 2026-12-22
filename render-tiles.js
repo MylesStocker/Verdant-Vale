@@ -1822,6 +1822,152 @@ function drawSluiceExit(x, y) {
   ctx.textAlign = 'left';
 }
 
+// Each row marks a stand of wetland vegetation in world space. A patch can
+// continue onto the next screen. Sprays only grow on passable fen ground,
+// pads only on open water and old trees only on an existing tree footprint.
+// Values are [screen X/Y, centre tile X/Y, horizontal/vertical radius].
+const FEN_STANDS = {
+  cotton: [
+    [-16,-24,10,6,11,7], [-14,-23,6,8,10,5], [-15,-20,8,7,9,5],
+    [-14,-18,8,6,18,8], [-12,-19,6,8,13,6], [-13,-17,5,2,9,5],
+    [-11,-22,7,9,12,7], [-10,-15,2,10,8,4], [-8,-14,4,9,13,7],
+    [-5,-18,7,5,10,6], [-2,-23,3,10,13,7], [-12,-12,2,14,12,6],
+  ],
+  iris: [
+    [-8,-12,10,8,14,7], [-7,-10,9,4,13,8], [-6,-10,11,12,9,8],
+    [-5,-9,8,9,10,6], [-4,-8,5,2,8,4], [-3,-11,6,6,9,6],
+    [-14,-8,7,6,12,6], [-15,-10,4,4,8,8], [-13,-11,8,7,11,7],
+    [-2,-14,11,10,9,5], [-5,-20,9,5,12,5], [-10,-23,13,8,10,5],
+  ],
+  rush: [
+    [-16,-15,4,6,11,9], [-16,-12,10,6,9,8], [-14,-14,10,2,13,7],
+    [-11,-13,11,3,12,5], [-10,-9,9,4,9,6], [-7,-15,10,6,9,4],
+    [-5,-13,8,7,11,6], [-2,-9,10,5,12,8], [-1,-16,4,10,9,5],
+    [-8,-16,3,7,9,6], [-9,-19,7,7,10,6], [-7,-23,6,6,12,8],
+  ],
+  lily: [
+    [-14,-22,8,7,9,6], [-13,-22,3,3,7,4], [-11,-16,8,6,8,5],
+    [-15,-16,9,7,6,5], [-14,-14,8,7,8,5], [-16,-12,13,7,7,6],
+    [-5,-18,8,5,6,5], [-7,-23,8,7,7,4], [-2,-19,8,7,6,4],
+  ],
+  snag: [
+    [-16,-24,10,6,1,1], [-15,-20,8,8,1,1], [-11,-16,8,7,1,1],
+    [-15,-16,6,9,1,1], [-14,-14,10,2,1,1], [-15,-10,4,4,1,1],
+    [-8,-14,4,9,1,1], [-9,-19,7,7,1,1], [-5,-18,7,5,1,1],
+    [-7,-15,10,6,1,1], [-2,-14,11,10,1,1], [-2,-19,6,7,1,1],
+  ],
+};
+
+function drawFenStands(chunk, map, ox, oy, left, top, right, bottom) {
+  const rect = (colour,x,y,w,h) => { ctx.fillStyle = colour; ctx.fillRect(x,y,w,h); };
+  for (const kind in FEN_STANDS) {
+    for (const [cx,cy,i,j,rx,ry] of FEN_STANDS[kind]) {
+      const u=(cx-chunk.chunkX)*COLS+i, v=(cy-chunk.chunkY)*ROWS+j;
+      if (u+rx<left || u-rx>=right || v+ry<top || v-ry>=bottom) continue;
+      for (let r=Math.max(top,v-ry); r<Math.min(bottom,v+ry+1); r++) {
+        for (let c=Math.max(left,u-rx); c<Math.min(right,u+rx+1); c++) {
+          const tile=map[r][c], x=ox+c*TILE, y=oy+r*TILE;
+          const dx=c-u, dy=r-v;
+          if (kind==='snag') {
+            if (dx || dy || (tile!==TREE && tile!==TREE_IN_WATER)) continue;
+            // Split silver trunks above a mossy root flare.
+            if (tile===TREE_IN_WATER) drawWater(x,y);
+            else rect('#293f31',x,y,32,32);
+            rect('#152f2c',x+4,y+24,25,5);
+            for (let h=0;h<7;h++) {
+              const p=x+12+(h<4?h:7-h), q=y+22-3*h;
+              rect('#453c30',p,q,8,5); rect('#b39e77',p+1,q,4,4);
+              rect('#e1cea0',p+1,q,2,3);
+              for (const side of [-1,1]) {
+                const a=x+16+side*(3+h*2), b=y+15-h*2+(side<0?3:0);
+                rect('#3b332d',a-2,b,4,4); rect('#d3b987',a-2,b,2,3);
+                rect('#786945',a-2,y+21+h,4,2);
+              }
+            }
+            rect('#e7d6ae',x+12,y+1,2,6); rect('#6e893e',x+9,y+22,11,4);
+            rect('#a3af58',x+10,y+22,6,2);
+            continue;
+          }
+          let h = Math.imul(dx+cx*17,377291) ^ Math.imul(dy+cy*13,92821);
+          h = Math.imul(h ^ (h>>>16), 0x45d9f3b) >>> 0;
+          const d = (dx/rx)**2 + ((dy-.28*dx)/ry)**2;
+          if (d > .45+(h%61)/100 || h%5<2) continue;
+          if (kind==='lily') {
+            if (tile!==WATER) continue;
+            for (let k=0;k<1+(h%3);k++) {
+              const a=x+2+((h>>>(4*k))%18), b=y+6+((h>>>(6*k+2))%21);
+              rect('#25413a',a,b,11,5); rect('#689353',a+1,b-1,9,5);
+              rect('#95ac69',a+2,b-1,5,2);
+              if (!k && h%3===1) {
+                rect('#e7af9f',a+2,b-4,7,4); rect('#fff0c5',a+4,b-6,3,5);
+              }
+            }
+          } else if (tile===REEDS || tile===DEEP_REEDS || tile===GRASS || tile===BASIN_MUD) {
+            const cotton=kind==='cotton', rush=kind==='rush';
+            for (let k=0;k<1+((h>>>12)%3);k++) {
+              const a=x+3+((h>>>(k*7))%25), b=y+5+((h>>>(k*7+3))%16);
+              rect('#24432e',a,b+1,3,11); rect('#a0b05a',a,b,1,10);
+              rect('#779648',a-2,b+5,2,3); rect('#85a453',a+1,b+7,2,2);
+              rect(cotton?'#bdaf86':rush?'#833b23':'#564276',a-2,b-1,5,4);
+              rect(cotton?'#fff5cd':rush?'#d37932':'#bb91db',a-1,b-4,3,5);
+              rect(cotton?'#fffce8':rush?'#ffbf4c':'#f5dd91',a-2,b-2,rush?2:4,2);
+              if (!rush && !cotton) rect('#9570bd',a+2,b-3,2,5);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Fen tussocks grow in loose clumps. World tile coordinates keep the same
+// seed heads and pools underfoot in both continuous and fixed-screen views.
+function drawFenGround(id, x, y, seed) {
+  const dense = id === DEEP_REEDS, mud = id === BASIN_MUD, grass = id === GRASS;
+  ctx.fillStyle = mud ? '#685a3d' : grass ? '#516a3a' : dense ? '#30472e' : '#405836';
+  ctx.fillRect(x,y,TILE,TILE);
+
+  // Broken patches of wet peat. Keep the blue of impassable open water clear.
+  for (let i=0; i<3; i++) {
+    const bits = seed >>> (i * 7);
+    const px = x + 2 + (bits & 15), py = y + i*9 + 1 + (bits >> 4 & 3);
+    ctx.fillStyle = mud ? '#514633' : grass ? '#405831' : '#273e30';
+    ctx.fillRect(px-2,py+2,15,3);
+    ctx.fillRect(px+2,py,8,7);
+    if (!grass && (bits & 64)) {
+      ctx.fillStyle = mud ? '#4a5140' : '#365553';
+      ctx.fillRect(px,py+2,12,3);
+      ctx.fillStyle = '#7f9e80';
+      ctx.fillRect(px+4,py+2,6,1);
+    }
+  }
+
+  const stalks = (dense ? 7 : mud ? 0 : grass ? 2 : 5) + (seed >>> 8 & 1);
+  const shift = seed >>> 1 & 3;
+  for (let i=0; i<stalks; i++) {
+    seed = Math.imul(seed, 1664525) + 1013904223 | 0;
+    const px = x + 2 + ((i+shift)%4)*7 + (seed >>> 18 & 3);
+    const foot = y + 13 + (i<4 ? 0 : 8) + (seed >>> 21 & 7);
+    const height = (grass || mud ? 3 : dense ? 11 : 7) + (seed >>> 25 & 7);
+    const top = Math.max(y+1, foot-height);
+    ctx.fillStyle = '#243b26';
+    ctx.fillRect(px-2,foot,6,2);
+    ctx.fillStyle = dense ? '#637c3c' : '#779449';
+    ctx.fillRect(px,top,2,foot-top);
+    ctx.fillRect(px-2,foot-4,2,3);
+    ctx.fillRect(px+2,foot-6,2,4);
+    if (dense) ctx.fillRect(px-1,top+4,1,foot-top-3);
+    ctx.fillStyle = (seed & 256) ? '#a4ad58' : '#92ac5e';
+    ctx.fillRect(px,top,1,foot-top-2);
+    if (!grass && !mud && (seed >>> 29) < 2) {
+      ctx.fillStyle = '#916336';
+      ctx.fillRect(px-1,top-1,3,4);
+      ctx.fillStyle = '#d6a858';
+      ctx.fillRect(px-1,top-1,2,2);
+    }
+  }
+}
+
 // Wetland reeds — dark muddy base with vertical reed stalks and seed heads
 function drawReeds(x, y) {
   ctx.fillStyle = '#384e2c';
@@ -2614,12 +2760,20 @@ function drawMapTiles(map, originPxX, originPxY, range) {
     if (range.startCol !== undefined) startCol = Math.max(0, range.startCol);
     if (range.endCol   !== undefined) endCol   = Math.min(cols, range.endCol);
   }
+  const chunk = typeof mapIdForRef === 'function' && REGIONAL_CHUNK_CATALOG[mapIdForRef(map)];
+  const fen = chunk && chunk.region === 'Great Fen';
   for (let r = startRow; r < endRow; r++) {
     const row = map[r];
     for (let c = startCol; c < endCol; c++) {
-      drawTile(row[c], originPxX + c * TILE, originPxY + r * TILE);
+      const id = row[c];
+      const x = originPxX + c * TILE, y = originPxY + r * TILE;
+      if (fen && (id === REEDS || id === DEEP_REEDS || id === BASIN_MUD || id === GRASS)) {
+        const seed = Math.imul(chunk.chunkX * COLS + c, 73856093) ^ Math.imul(chunk.chunkY * ROWS + r, 19349663);
+        drawFenGround(id, x, y, seed ^ (seed >>> 13));
+      } else drawTile(id, x, y);
     }
   }
+  if (fen) drawFenStands(chunk, map, originPxX, originPxY, startCol, startRow, endCol, endRow);
 }
 
 function drawTile(id, x, y) {

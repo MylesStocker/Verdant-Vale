@@ -1,4 +1,6 @@
 'use strict';
+const {opened:nowOpen}=require('../fixtures/open-country-history');
+const {beforeRidgeEdges}=require('../fixtures/world-border-history');
 const assert=require('assert/strict');
 const {createContext}=require('../harness');
 const {sha}=require('../regional-atlas');
@@ -11,21 +13,22 @@ module.exports={name:'World border: exact 41 by 30 scenery ring, preserved world
  const g=createContext(),J=s=>JSON.parse(g.run('JSON.stringify('+s+')'));
  const d=J('({chunks:_REGIONAL_CHUNK_DEFINITIONS,edges:EDGE_TRANSITIONS,tiles:TILE_PROPERTIES,metadata:MAP_METADATA})');
  const detachedBefore=JSON.stringify(d.chunks),old=beforeWorldBorderChunks(d.chunks);
- const wrongAddition=JSON.parse(detachedBefore);wrongAddition.find(c=>c.mapId===manifest.addedChunks[0].mapId).allowSave=true;
+ const wrongAddition=JSON.parse(detachedBefore);const altered=wrongAddition.find(c=>c.mapId===manifest.addedChunks[0].mapId);altered.allowSave=!altered.allowSave;
  assert.throws(()=>beforeWorldBorderChunks(wrongAddition),'historical normalization rejects altered addition');
  const wrongDelta=JSON.parse(detachedBefore),firstDelta=deltas[0];
  assert.ok(firstDelta,'river extension changes existing scenery');
- wrongDelta.find(c=>c.mapId===firstDelta.mapId).map[firstDelta.row][firstDelta.col]=firstDelta.fromTile;
+ const alteredRow=wrongDelta.find(c=>c.mapId===firstDelta.mapId).map[firstDelta.row];
+ alteredRow[firstDelta.col]=alteredRow[firstDelta.col]===firstDelta.fromTile?firstDelta.toTile:firstDelta.fromTile;
  assert.throws(()=>beforeWorldBorderChunks(wrongDelta),'historical normalization rejects missing/altered approved delta');
  assert.equal(JSON.stringify(d.chunks),detachedBefore,'normalization never mutates live or supplied records');
  assert.equal(sha(old),before.chunkRecordsSha256,'all prior grids and metadata recovered exactly');
- assert.equal(sha(d.edges),before.edgesSha256,'structural graph unchanged');
+ assert.equal(sha(beforeRidgeEdges(d.edges)),before.edgesSha256,'structural graph unchanged');
  assert.equal(sha(d.tiles),before.tilesSha256,'tile properties and IDs unchanged');
  assert.equal(sha(beforeWorldBorderMetadata(d.metadata,d.chunks)),before.metadataSha256,'all preexisting runtime metadata unchanged');
  d.chunks=beforeThreeChunkExpansion(d.chunks);
  const oldById=new Map(old.map(c=>[c.mapId,c])),added=d.chunks.filter(c=>!oldById.has(c.mapId));
  assert.equal(old.length,1092);assert.equal(added.length,138);assert.equal(d.chunks.length,1230);
- assert.equal(J('Object.keys(MAP_CATALOG).length'),1978);
+ assert.equal(J('Object.keys(MAP_CATALOG).length'),2817);
  assert.equal(d.chunks.filter(c=>c.playerAccessible!==false).length,489);
  assert.equal(d.chunks.filter(c=>c.allowRandomEncounters!==false).length,469);
  const at=new Map(d.chunks.map(c=>[c.chunkX+','+c.chunkY,c]));assert.equal(at.size,1230);
@@ -42,9 +45,11 @@ module.exports={name:'World border: exact 41 by 30 scenery ring, preserved world
   assert.equal(g.run(`typeof OUTDOOR_MAP_DECOR['${c.mapId}']`),'undefined');
   assert.equal(g.run(`typeof MAP_FEATURES['${c.mapId}']`),'undefined');
   assert.equal(g.run(`SIMPLE_NPCS.some(n=>n.location==='${c.contentKey}'||n.mapId==='${c.mapId}'||physicalMapIdForNpc(n)==='${c.mapId}')`),false);
-  assert.equal(g.run(`debugDestinationById('outdoor:${c.mapId}').disabled`),true);
+  assert.equal(g.run(`debugDestinationById('outdoor:${c.mapId}').disabled`),nowOpen(c.mapId)?undefined:true);
+  if(!nowOpen(c.mapId)){
   assert.ok(!d.edges[c.mapId]);
   assert.equal(g.run(`continuousSeamEntries().some(e=>e.from==='${c.mapId}'||e.to==='${c.mapId}')`),false);
+  }
  }
  // The border inherits adjacent old terrain without a new seam or abrupt strip.
  for(const c of added)for(const [dx,dy]of [[-1,0],[1,0],[0,-1],[0,1]]){
@@ -84,7 +89,8 @@ module.exports={name:'World border: exact 41 by 30 scenery ring, preserved world
  for(const legacy of [false,true]){
   g.run(`storyCheckpointLab.apply('mq5_assignment_ready');dialogue.open=false;forceLegacyRegionalView=${legacy};saveGame()`);
   const original=g.run('JSON.stringify({world:regionalWorldPosition(),map:mapIdForRef(activeMap),x:player.x,y:player.y,facing:player.facing})'),goodSave=g.run("localStorage.getItem('verdantVale_save')");
-  for(const c of added){
+  // Live scenery still rejects placement. Suite 392 exercises the promoted screens.
+  for(const c of added.filter(c=>!nowOpen(c.mapId))){
    const p=Math.max(0,c.map.flat().findIndex(t=>d.tiles[t].walkable));
    const x=(p%16)*32+16,y=Math.floor(p/16)*32+16,wx=c.chunkX*512+x,wy=c.chunkY*480+y;
    assert.equal(g.run(`placeAtLocation('${c.mapId}',${x},${y})`),false);

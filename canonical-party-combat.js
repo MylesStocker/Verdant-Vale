@@ -107,6 +107,7 @@ const canonicalPartyCombat = (() => {
       const receipt=copy({outcome:session.phase,members:battle.memberIds,writeback:battle.writeback,rewards,progression});
       if(battle.scriptedToken){stage='scripted_finalization';scriptedPartyEncounters.finalize(battle.scriptedToken,
         {outcome:session.phase,enemies:session.enemies,rewards,receipt});}
+      if(battle.bites?.size)suddenSpots.report();
       stage='cleanup';combat.cooldown=ENCOUNTER_COOLDOWN;
       lastReceipt=receipt;
       const successors=session.phase!=='defeat'&&cleared?[...(battle.tail||[]),...rewardSlots.map(slot=>battle.templates[slot])
@@ -142,16 +143,29 @@ const canonicalPartyCombat = (() => {
       // Only the real world encounter owner applies this exploration effect.
       // Detached resolution, replay, Labs and Sera/Liora never touch the torch.
       const event=result?.playbackFrame?.currentEvent;
+      // Only a landed hit on the live reel can transmit Sudden Spots.
+      if(battle.rats&&method==='advancePlayback'&&event?.type==='attack'&&event.appliedDamage>0&&
+            battle.rats.has(event.actorId))battle.bites.add(event.targetId);
       if(event?.type==='ruins_action'&&event.role==='snuff')carriedLight.extinguish();
       return result;
     }catch(error){fault(error,method);throw error;}
   };
   const install=(prepared,tail,handoff=null)=>{
     partyBattleQuickbloomAnimation.reset();partyBattleSwallowAnimation.reset();partyBattleRuinsAnimation.reset();battle={...prepared,tail};lastReceipt=null;
-    try{persistentParty.beginCombat(prepared.templates,{escape:prepared.escape},handoff,prepared.scriptedToken);reconcileFormationLabKeys();return view();}
+    try{
+      persistentParty.beginCombat(prepared.templates,{escape:prepared.escape},handoff,prepared.scriptedToken);
+      reconcileFormationLabKeys();
+      const initial=view();
+      if(!prepared.scriptedToken&&activeMap===FEN_LOGGERS_HUT.map){
+        battle.rats=new Set(initial.enemies.filter(e=>e.id==='enemy_marsh_rat').map(e=>e.instanceId));
+        battle.bites=new Set();
+      }
+      return initial;
+    }
     catch(error){fault(error,'entry');throw error;}
   };
   return Object.freeze({
+    bittenByRat(id){return !!(battle?.completing&&battle.bites?.has(id));},
     hasPendingHandoff(){return pendingHandoff!==null||typeof scriptedPartyEncounters!=='undefined'&&scriptedPartyEncounters.hasPending();},
     resetForStoryCheckpoint(){partyBattleQuickbloomAnimation.reset();partyBattleSwallowAnimation.reset();partyBattleRuinsAnimation.reset();battle=null;lastReceipt=null;pendingHandoff=null;return true;},
     permitsHandoff(token){
@@ -203,6 +217,7 @@ const canonicalPartyCombat = (() => {
         ['targeting','moveTarget','confirmTarget','cancelTargeting',['left','right']],
       ])if(v.phase===phase){
         if(arrows.includes(command))return operate(move,direction);
+        if(command==='confirm' && phase==='item' && !canConfirmPartyItem(v))return false;
         if(command==='confirm')return operate(confirm);
         if(command==='cancel')return operate(cancel);
       }

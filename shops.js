@@ -26,13 +26,13 @@ const TRAVELLER_STOCK = [
 // Mornay shops reuse registered goods and the ordinary purchase/sale controller.
 // The fishing rod is deliberately absent: its registered identity is a quest item.
 const MORNAY_SHOPS = Object.freeze({
-  hidden_supplies:Object.freeze({id:'mornay_hidden_supplies',label:'HENRIC’S PRIVATE STOCK',stock:['Serpentsmoke','Trollbane','Reed Remedy'].map(createItem)}),
+  hidden_supplies:Object.freeze({id:'mornay_hidden_supplies',label:'HENRIC’S PRIVATE STOCK',stock:['Serpentsmoke','Trollbane','Reed Remedy','Towpath Axe','Rigger’s Mail','Pitch Locket'].map(createItem)}),
   fleck_tavern:Object.freeze({id:'mornay_fleck_tavern',label:'THE CROOKED OAR',stock:['Smoked Lake Fish','Mushroom Wine'].map(createItem)}),
   fleck_smoker:Object.freeze({id:'mornay_fleck_smoker',label:'NERYS SMOKEHOUSE',stock:['Smoked Lake Fish','Bait'].map(createItem)}),
   provisioner: Object.freeze({id:'mornay_provisioner',label:'KELM PROVISIONS',stock:['Potion','Bait'].map(createItem)}),
   apothecary: Object.freeze({id:'mornay_apothecary',label:'STERN APOTHECARY',stock:['Potion','Elixir','Reed Remedy','Amethyst Dust','Dart Seed'].map(createItem)}),
-  workgear: Object.freeze({id:'mornay_workgear',label:'SORN WORK GEAR',stock:['Bronze Knife','Leather Armor','Iron Shield','Iron Sword','Fen Cowl','Riveted Cutlass','Quilted Coat','Braced Buckler'].map(createItem)}),
-  chandler: Object.freeze({id:'mornay_chandler',label:'VENN CHANDLERY',stock:['Bait','Throwing Knife','Leather Armor','Swift Bangle','Hauler’s Bangle'].map(createItem)})
+  workgear: Object.freeze({id:'mornay_workgear',label:'SORN WORK GEAR',stock:['Bronze Knife','Leather Armor','Iron Shield','Iron Sword','Fen Cowl','Riveted Cutlass','Quilted Coat','Braced Buckler','Lock Blade','Quay Coat','Dock Sabre'].map(createItem)}),
+  chandler: Object.freeze({id:'mornay_chandler',label:'VENN CHANDLERY',stock:['Bait','Throwing Knife','Leather Armor','Swift Bangle','Hauler’s Bangle','Pilot’s Bangle','Bullet Time','Reed Brooch'].map(createItem)})
 });
 
 // ─── Shop registry ────────────────────────────────────────────────────────────

@@ -10,6 +10,21 @@ const scriptedPartyEncounters=(()=>{
   const fail=message=>{throw Error('Scripted party encounter: '+message);};
   const origin=()=>JSON.stringify({location:snapshotLocationState(),regional:regionalWorldPosition(),
     mapId:mapIdForRef(activeMap),x:player.x,y:player.y,day,defeatWakeAtHome});
+  function commission(sites) {
+    return Object.freeze({
+      formation(id){
+        const {enemies,lead}=sites()[id];
+        const group=enemies.map(key=>ENEMY_TEMPLATE_REGISTRY[key]);
+        if(lead){
+          validateCanonicalFormationDescriptors(enemies.map((enemyId,slot)=>({enemyId,slot})));
+          group[0]=scriptedEnemy(group[0],lead.hp,lead);
+        }
+        return group;
+      },
+      rewards:id=>({mode:'ordinary',clearXp:sites()[id].clearXp}),
+      escape:'fastest_living',lifecycle:[],
+    });
+  }
   const definitions=Object.freeze({
     fenmark_mail:Object.freeze({formation:()=>FENMARK_MAIL_SITE.enemies.map(id=>ENEMY_TEMPLATE_REGISTRY[id]),escape:'fastest_living',lifecycle:[]}),
     wilderness_discovery:Object.freeze({formation:i=>WILDERNESS_DISCOVERIES[i].enemies.map(id=>ENEMY_TEMPLATE_REGISTRY[id]),escape:'fastest_living',lifecycle:[]}),
@@ -18,9 +33,10 @@ const scriptedPartyEncounters=(()=>{
     estate_gallery:Object.freeze({formation:()=>ESTATE_RAFTER_BATS.map(key=>ENEMY_TEMPLATE_REGISTRY[key]),
       rewards:()=>({mode:'none',clearXp:0}),escape:'fastest_living',lifecycle:[]}),
     meat_paw:Object.freeze({formation:()=>[ENEMY_TEMPLATE_REGISTRY.enemy_meat_paw],escape:'blocked',lifecycle:[]}),
+    mornay_contract:commission(()=>MORNAY_CONTRACT_BATTLES),
     mornay_removal:Object.freeze({formation:id=>[MORNAY_REMOVAL_TEMPLATES[id]],escape:'fastest_living',lifecycle:[]}),
-    lantern_house:Object.freeze({formation:id=>LANTERN_BATTLES[id].enemies.map(key=>ENEMY_TEMPLATE_REGISTRY[key]),escape:'fastest_living',lifecycle:[]}),
-    greybank:Object.freeze({formation:id=>GREYBANK_BATTLES[id].enemies.map(key=>ENEMY_TEMPLATE_REGISTRY[key]),escape:'fastest_living',lifecycle:[]}),
+    lantern_house:commission(()=>LANTERN_BATTLES),
+    greybank:commission(()=>GREYBANK_BATTLES),
     struck_entry:Object.freeze({formation:id=>STRUCK_ENTRY_BATTLES[id].enemies.map(key=>ENEMY_TEMPLATE_REGISTRY[key]),escape:'fastest_living',lifecycle:[]}),
     pale_sentry:Object.freeze({template:()=>PALE_SENTRY_TEMPLATE,escape:'fastest_living',lifecycle:['persistent_hp_lifecycle']}),
     startWardenCombat:Object.freeze({template:()=>BRIAR_WARDEN_TEMPLATE,escape:'fastest_living',lifecycle:['warden_lifecycle']}),
@@ -44,6 +60,7 @@ const scriptedPartyEncounters=(()=>{
     if(name==='estate_room')return toastEstateCombat.eligible(remaining);
     if(name==='estate_gallery')return remaining===undefined&&toastEstateCombat.hasConfirmedMistake();
     if(name==='meat_paw')return remaining===undefined&&meatPaw.eligible();
+    if(name==='mornay_contract')return mornayJobs.contracts.eligible(remaining);
     if(name==='mornay_removal')return mornayJobs.eligible(remaining);
     if(name==='lantern_house')return lanternHouse.eligible(remaining);
     if(name==='greybank')return greybank.eligible(remaining);
@@ -93,7 +110,7 @@ const scriptedPartyEncounters=(()=>{
   };
   const request=(templates,escape)=>({enemies:templates,escape});
   const canonicalSolo=new Set(['fenmark_mail','estate_room','estate_gallery','meat_paw','lantern_house','greybank',
-    'wilderness_discovery','struck_entry','mornay_removal']);
+    'wilderness_discovery','struck_entry','mornay_contract','mornay_removal']);
   const usesLegacySolo=name=>!canonicalSolo.has(name)&&!canonicalPartyCombat.hasMultipleMembers();
   const validate=(name,remaining)=>{
     if(usesLegacySolo(name))return scriptedCombatEntry.preflight(name,remaining);
@@ -204,6 +221,17 @@ const scriptedPartyEncounters=(()=>{
     }
     if(record.name==='meat_paw'){
       if(victory){if(!meatPaw.eligible())fail('stale Meat Paw victory');meat_paw_stage=2;}
+      return true;
+    }
+    if(record.name==='mornay_contract'){
+      if(victory){
+        if(!mornayJobs.contracts.eligible(record.remaining))fail('stale Mornay contract victory');
+        if(record.remaining===0)mornay_knock=8;else mornay_bell=5;
+        syncQuestFlagsToWindow();
+        show('',[[record.remaining===0
+          ?'The water runs out. For the first time in weeks, Ulric sets his bucket down. Tell Mavis upstairs.'
+          :'The grass stirs by the torn pack. Two long ears poke up. Go closer and call Button.']]);
+      }
       return true;
     }
     if(record.name==='mornay_removal'){

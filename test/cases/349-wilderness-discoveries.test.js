@@ -1,4 +1,5 @@
 'use strict';
+const {beforeRidgeEdges}=require('../fixtures/world-border-history');
 const {beforeWorldFillChunks}=require('../fixtures/world-map-infill-history');
 const {beforeWesternChunks}=require('../fixtures/western-map-history');
 const assert=require('assert/strict');
@@ -8,6 +9,7 @@ const {walk}=require('./311-mornay-furnished-door-walks.test');
 const {graph}=require('./317-mainland-navigation.test');
 const {sha}=require('../regional-atlas');
 const {beforeDiscoveriesChunks}=require('../fixtures/wilderness-discoveries-history');
+const {beforeShoreline}=require('../fixtures/open-country-history');
 const baseline=require('../../Art/qa/wilderness-discoveries/baseline.json');
 function setup(party=false){const g=fresh();g.run('debugMode=true;stats.hp=stats.maxHp=600;stats.atk=1000;stats.def=50;stats.spd=100;');if(party)g.run('persistentParty.joinEsla()');return g;}
 function visit(g,d){local(g,d.mapId,d.col*32+16,d.row*32+16);}
@@ -18,10 +20,14 @@ module.exports={name:'Wilderness discoveries: real examine/choice input, solo/pa
  const g=setup(),sites=J(g,'WILDERNESS_DISCOVERIES'),data=J(g,'({chunks:_REGIONAL_CHUNK_DEFINITIONS,edges:EDGE_TRANSITIONS,tiles:TILE_PROPERTIES})');
  assert.equal(sites.length,10);assert.equal(new Set(sites.map(s=>s.id)).size,10);
  assert.equal(sha(beforeDiscoveriesChunks(beforeWesternChunks(beforeWorldFillChunks(data.chunks)))),baseline.chunksSha256,'only ten item-set bindings/notes and six secret cells change');
- assert.equal(sha(data.edges),baseline.edgesSha256);assert.equal(sha(data.tiles),baseline.tilesSha256);
+ assert.equal(sha(beforeRidgeEdges(data.edges)),baseline.edgesSha256);assert.equal(sha(data.tiles),baseline.tilesSha256);
  const net=graph(data),east=net.flood('EASTERN_FENS_WIDE_WATER_MAP',1,8),early=net.flood('MAP3',8,11);
  for(const d of sites){assert.equal(east[net.key(d.mapId,d.col,d.row)],1,d.id+' reachable after the Rise');assert.equal(early[net.key(d.mapId,d.col,d.row)],0,'no starting-region access');assert.ok(g.run(`PICKUP_REGISTRY['${d.id}']===MAP_METADATA['${d.mapId}'].items[0]`));}
- const old=graph({...data,chunks:beforeDiscoveriesChunks(data.chunks)}),was=old.flood('EASTERN_FENS_WIDE_WATER_MAP',1,8);
+ // The Greybank history checks its original river labels. Restore only those
+ // names on the detached copy, keeping live terrain and crossings on both sides.
+ const previous=beforeShoreline(data.chunks);
+ const named=data.chunks.map((c,i)=>({...c,displayName:previous[i].displayName}));
+ const old=graph({...data,chunks:beforeDiscoveriesChunks(named)}),was=old.flood('EASTERN_FENS_WIDE_WATER_MAP',1,8);
  for(const c of data.chunks)for(let y=0;y<15;y++)for(let x=0;x<16;x++){
   if(c.mapId==='MAINLAND_C24R2_MAP'&&[4,5,6,7].includes(y)&&[4,5].includes(x))continue;
   assert.equal(east[net.key(c.mapId,x,y)],was[old.key(c.mapId,x,y)],'no new route beyond secret pocket');
@@ -38,6 +44,7 @@ module.exports={name:'Wilderness discoveries: real examine/choice input, solo/pa
   const v=setup(party),i=sites.indexOf(d),story=flags(v);
   assert.equal(v.run(`scriptedPartyEncounters.start('wilderness_discovery',${i})`),false,'remote battle rejected');
   choose(v,d,d.safe?2:1);assert.equal(v.run('canonicalPartyCombat.isActive()'),false);assert.equal(v.run(`PICKUP_REGISTRY['${d.id}'].picked`),false,'declining preserves site');
+  if(d.enemies.includes('enemy_reedbinder'))v.run('grantItem("Throwing Knife")');
   const before=count(v,d.name);choose(v,d,0);assert.equal(v.run('canonicalPartyCombat.isActive()'),true);
   assert.deepEqual(J(v,'canonicalPartyCombat.getView().enemies.map(e=>e.id)'),d.enemies);
   assert.throws(()=>v.run("scriptedPartyEncounters.finalize({}, {outcome:'victory',enemies:[]})"),'no forged reward');

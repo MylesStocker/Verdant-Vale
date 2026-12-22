@@ -49,7 +49,7 @@ test('every projected road actor responds to ordinary input in both regional pre
 });
 
 test('real trigger and battle inputs award existing XP, gold and drops once and visibly acknowledge them before camp',()=>{
- const g=fresh();g.run('stats.atk=10000;Math.random=()=>.05');const xp=g.run('stats.xp'),gold=g.run('stats.gold'),items=g.run('stats.items.length');
+ const g=fresh();g.run('stats.atk=10000;stats.spd=100;Math.random=()=>.05');const xp=g.run('stats.xp'),gold=g.run('stats.gold'),items=g.run('stats.items.length');
  const esla=g.run("persistentParty.getMember('esla').xp");trigger(g);assert.equal(g.run('stats.gold'),gold);win(g);
  const receipt=J(g,'canonicalPartyCombat.getReceipt()');assert.equal(receipt.rewards.xp,1200);assert.equal(receipt.rewards.gold,300);
  assert.deepEqual(receipt.rewards.items,['Potion','Potion','Potion']);assert.equal(g.run('stats.xp'),xp+1200);

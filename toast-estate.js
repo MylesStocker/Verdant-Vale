@@ -103,8 +103,8 @@ const toastEstate = (() => {
       say([[nephew,'His seal. There ought to be a direction for me on the back.'],
         [null,'In Aldred’s hand: “If you employed someone competent, pay them before congratulating yourself.”']], () => {
         if (!atStage(2) || !owns(ESTATE_PROOF) || !Number.isSafeInteger(stats.gold + 2500)) return;
+        payChapterTwoJob('estate',2500,2500);
         stats.items.splice(stats.items.findIndex(item => item.name === ESTATE_PROOF),1);
-        stats.gold += 2500;
         toast_stage = 3;
         say([[nephew,'Two thousand five hundred. Count it. The executor has the rest put by for me.'],
           ['lely','Congratulations, then.'],[nephew,'Thank you. I did do the stones.']]);

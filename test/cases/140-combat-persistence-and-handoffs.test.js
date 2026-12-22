@@ -129,9 +129,11 @@ test('supported keys cannot save or load during any battle phase or entrance fla
     }
   }
   // Even a stale menu cannot route around the outer combat guard.
-  for (const screen of ['saveConfirm','loadConfirm']) {
+  for (const mode of ['save','load']) {
     const t = fresh();
-    t.step('stale menu', [], `saveGame();stats.gold=77;startWardenCombat();combat.phase='message';combat.messageQueue=['waiting','still waiting'];combat.flashTimer=0;menu.open=true;menu.screen='${screen}';`);
+    t.step('stale menu', [], `saveGame();stats.gold=77;menu.open=true;manualSlotPicker.openField('${mode}');
+      manualSlotPicker.key(menu.slotPicker,'Enter');manualSlotPicker.key(menu.slotPicker,'ArrowLeft');
+      startWardenCombat();combat.phase='message';combat.messageQueue=['waiting','still waiting'];combat.flashTimer=0;`);
     const stored = t.g.run("localStorage.getItem('verdantVale_save')");
     t.press('combat consumes Enter');
     assert.equal(t.g.run('stats.gold'), 77);

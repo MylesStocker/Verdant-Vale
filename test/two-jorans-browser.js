@@ -87,7 +87,8 @@ function reachable(g) {
    canvas.style.width=512*scale+'px';canvas.style.height=480*scale+'px';
    check(storyCheckpointLab.apply('mq5_assignment_ready'),'checkpoint');dialogue.open=false;completeMq5Assignment();day=1;
    two_jorans_stage=0;two_jorans_evidence=0;stats.items=stats.items.filter(i=>i.name!=='Joran’s Supply Key'&&i.name!=='Sapper Charge');syncQuestFlagsToWindow();
-   const baseline=JSON.stringify({MainQuest,party:persistentParty.serialize(),gold:stats.gold});
+   const paymentState=()=>({MainQuest,party:persistentParty.serialize(),gold:stats.gold,xp:stats.xp});
+   const expected=structuredClone(paymentState());
    place('MORNAY_EAST_GATE_MAP',240,240);until('ArrowUp','MORNAY_SOUTH_UPPER_EAST_MAP');
    walk(g,400,304,'watchhouse approach');until('ArrowDown','MORNAY_WATCHHOUSE_MAP');snap('booking-room');
    talk('mornay_anric_fell');snap('anrics-mixup');close();tap('Enter');close();check(two_jorans_stage===1,'case accepted');
@@ -112,7 +113,11 @@ function reachable(g) {
    check(two_jorans_stage===4&&stats.items.filter(i=>i.name==='Sapper Charge').length===5,'five registered charges awarded');
    check(!stats.items.some(i=>i.name==='Joran’s Supply Key'),'key consumed');snap('empty-supply-box');
    check(saveGame()&&loadGame(),'completed save/load');dialogue.open=false;tap(' ');close();check(stats.items.filter(i=>i.name==='Sapper Charge').length===5,'reload cannot repeat reward');
-   check(JSON.stringify({MainQuest,party:persistentParty.serialize(),gold:stats.gold})===baseline,'MQ5 party and money isolated');
+   expected.gold+=500;
+   expected.xp+=3400;
+   expected.party.characters.find(c=>c.characterId==='esla').xp+=3400;
+   expected.party.rewards.push({id:'job_jorans',xp:3400,gold:500,items:[]});
+   check(JSON.stringify(paymentState())===JSON.stringify(expected),'Exact one-time reward after reload, MQ5 and other party state preserved');
   }
   check(validateGameData().errors===0,'live game data validates');result.ok=true;
  }catch(e){result.errors.push(e.stack||String(e));result.ok=false;}

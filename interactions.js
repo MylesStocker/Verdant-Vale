@@ -353,11 +353,13 @@ function tryMapFeatures() {
   return false;
 }
 
+// Occupancy belongs to this play session. A successful load clears it
+// independently of the saved once-only discovery flags.
+const occupiedMapTriggers = new Set();
+
 // Checks 'trigger' zones on the current map; opens dialogue on the frame
 // the player's tile position transitions from outside a zone to inside it
-// (not every frame spent standing inside one -- see the `_wasInside`
-// per-feature runtime flag below, which is transient/unsaved state, not
-// part of the save schema). Called from the tail of movement.js's update(),
+// (not every frame spent standing inside one). Called from movement.js's update(),
 // inside the same `if (player.moving)` block the encounter roll and item-
 // pickup checks already live in, and gated the same way tryMapFeatures()
 // is: only when nothing else already opened dialogue this frame.
@@ -372,9 +374,9 @@ function checkMapFeatureTriggers() {
     if (!r) continue;
 
     const inside = tx >= r.x1 && tx <= r.x2 && ty >= r.y1 && ty <= r.y2;
-    const wasInside = !!feature._wasInside;
-    feature._wasInside = inside;
-    if (!inside || wasInside) continue; // only fire on the outside -> inside transition
+    if (!inside) { occupiedMapTriggers.delete(feature); continue; }
+    if (occupiedMapTriggers.has(feature)) continue;
+    occupiedMapTriggers.add(feature);
 
     if (!evaluateMapFeatureCondition(feature)) continue;
 
@@ -394,7 +396,7 @@ function checkMapFeatureTriggers() {
 // drawDebugInspector()): how many MAP_FEATURES exist on the current map,
 // the nearest in-range 'inspect' feature (if any), and the 'trigger' zone
 // the player is currently standing inside (if any). Read-only -- never
-// mutates _wasInside or onceFlag state, so opening the inspector overlay
+// mutates trigger occupancy or onceFlag state, so opening the inspector overlay
 // can't itself affect trigger-zone firing.
 function debugMapFeatureInfo() {
   const features = currentMapFeatures();
@@ -1997,7 +1999,10 @@ function interactHouseInterior() {
               ];
           dialogue.callbacks = [function() {
             const giftItemName = gift === 'case' ? 'Case of Mushroom Wine' : 'Bottle of Mushroom Wine';
-            stats.items = stats.items.filter(i => i.name !== giftItemName);
+            if (!wine_quest_started || wine_quest_delivered) return;
+            const index = stats.items.findIndex(i => i.name === giftItemName);
+            if (index < 0) return;
+            stats.items.splice(index, 1);
             grantItem('Thank-You Note');
             wine_quest_delivered = true;
             wine_quest_gift      = gift;

@@ -21,22 +21,22 @@ function third(){
  seed(g,'payload.party.order.push("fixture_third");payload.party.characters.push({characterId:"fixture_third",hp:5,maxHp:20,atk:4,def:1,spd:5,level:1,xp:0,statuses:[],equipment:{weapon:null,armor:null,shield:null,accessory:null},slitherSpeed:1})');return g;
 }
 
-// Reviewed two-column inventory recordings; character sheets and overlays retain
-// their existing presentation. No drawing operations are filtered.
+// Two-column inventory and manual slot list recordings. Load stays available
+// even when every slot is empty. No drawing operations are filtered.
 const SOLO_HASHES={
-  "empty": "a60c3616e74f34800ff6e470ef209629547a7a69f1c8b326e77b6c78f5ac77d0",
-  "loaded": "a15573fc6318dbee26d9a9a1590655cd1966294098878d112fce5aa6b25e7e8d",
-  "scroll": "c78d74ec3d95cca41c75fad91e7fcbef04ca8fba6f350ba2462b315645c4ca82",
-  "ailments": "3c591e02d60e7fcf776ce1461fd05e26b7c67dd66ad0dde8f0d3ae34c2b32a25",
-  "save": "84affee9d03b581fa5bf702438216c49aa974d36aeda72fc0ee3243496fa85cb",
-  "load": "4c314959864bc4058957a9b63a331862348fca0d27cac80d88f075756f8e9322",
+  "empty": "d4e315fb2c1d2340bfed161fd15a1ee7e31a6585abc96f4607c6f9981458e9f6",
+  "loaded": "6c93f088a90a82cd8574dab5f42b23f3b318a6ab7e125c63b39168f30f0b22a1",
+  "scroll": "c6a291f69978f2f7da0e1476dd20f604235a747f7f11ab85c1b5d18fa3594d22",
+  "ailments": "713f8b48979a6433de35f721a75600494acb00b114891031228c8671f4fde8da",
+  "save": "460e8c6f44e4590db6ba56ca2ee0243ee700bdd5399ab054cee95aaae17ba564",
+  "load": "74e01ec975f800d09b0436ea15bd90cd24a13c065a333e2d02ca4c44fa8825eb",
   "notebook": "ee4c77ee66dab5f02d6c4f4f8ebcd3ed947f0039e5ea222f09ebc08b7a54ce71",
-  "fallen": "dd2a7cc21c09e18825c17fa37e152f8af4e721c076dbf1a96e54e428a43f3b9f"
+  "fallen": "9faa03bb4c8baa2ed9be4b1b10b4b688940c5ec397903a1b9b1723bab57e515d"
 };
 const SOLO_CASES={empty:'',loaded:'stats.hp=11;stats.xp=42;stats.gold=73;stats.items=["Potion","Potion","Iron Sword","Elixir","Bait","Reed Remedy"].map(createItem);',
  scroll:'stats.items=["Potion","Elixir","Iron Sword","Bait","Reed Remedy","Amethyst Dust","Iron Shield"].map(createItem);menu.itemCursor=5;menu.scrollOffset=2;',
  ailments:'statusEffects=["cursed","muddied","slither","poison"];slitherSpd=13;stats.weapon=createItem("Iron Sword");stats.accessory=createItem("Fen Mask");',
- save:'menu.screen="saveConfirm";',load:'menu.screen="loadConfirm";',notebook:'menu.screen="notebook";',fallen:'stats.hp=0;'};
+ save:'manualSlotPicker.openField("save");',load:'manualSlotPicker.openField("load");',notebook:'menu.screen="notebook";',fallen:'stats.hp=0;'};
 test('eight solo menu recordings cover the two-column grid without future-party hints',()=>{
  for(const [name,setup]of Object.entries(SOLO_CASES)){
   const g=fresh(false);g.run('menu.open=true;tick=32;'+setup);const p=draw(g);
@@ -48,8 +48,8 @@ test('solo grid navigation retains direct heal/equip, save/load and Notebook beh
  const g=fresh(false);g.run('stats.hp=1;stats.items=["Potion","Iron Sword"].map(createItem)');open(g);
  g.press('Enter');assert.equal(g.run('stats.hp'),21);assert.equal(g.run('menu.screen'),'main');
  g.press('Enter');assert.equal(g.run('stats.weapon.name'),'Iron Sword');assert.equal(g.run('stats.items.length'),0);
- g.press('n');assert.equal(g.run('menu.screen'),'notebook');g.press('b');g.press('Enter');assert.equal(g.run('menu.screen'),'saveConfirm');
- g.press('Enter');assert.equal(g.run('menu.screen'),'main');g.press('ArrowRight');g.press('Enter');assert.equal(g.run('menu.screen'),'loadConfirm');g.press('b');g.press('Escape');assert.equal(g.run('menu.open'),false);
+ g.press('n');assert.equal(g.run('menu.screen'),'notebook');g.press('b');g.press('Enter');assert.equal(g.run('menu.screen'),'saveSlots');
+ g.press('Enter');assert.ok(g.run('menu.slotPicker.confirming'));g.press('Enter');assert.equal(g.run('menu.screen'),'main');g.press('ArrowRight');g.press('Enter');assert.equal(g.run('menu.screen'),'loadSlots');g.press('b');g.press('Escape');assert.equal(g.run('menu.open'),false);
 });
 test('two-member character page opens on Lely, fits the canvas and mutates nothing',()=>{
  const g=fresh();open(g);const before=state(g),nav=g.run('JSON.stringify(menu)');const p=draw(g);bounds(p);
@@ -154,19 +154,23 @@ test('Fallen cures remove only statuses without revival; healing does not replac
 test('all party screens and overlays fit native and nearest-neighbour 2x geometry',()=>{
  for(const count of [2,3]){
   const g=count===3?third():fresh();g.run('stats.items=["Potion","Iron Sword","Steel Sword","Iron Shield","Fen Mask","Cat Armor"].map(createItem)');open(g);
-  for(const phase of ['main','partyUnequip','partyStatus','saveConfirm','loadConfirm']){
-   g.run('menu.screen='+JSON.stringify(phase));bounds(draw(g));
+  for(const phase of ['main','partyUnequip','partyStatus','saveSlots','loadSlots']){
+   if (phase.endsWith('Slots')) {
+    g.run('manualSlotPicker.openField('+JSON.stringify(phase.slice(0,4))+')');
+    bounds(draw(g));g.press('Enter');
+   } else g.run('menu.slotPicker=null;menu.screen='+JSON.stringify(phase));
+   bounds(draw(g));
    g.run('paint=[];ctx.save();ctx.scale(2,2);drawMenu();ctx.restore()');
    for(const c of J(g,'paint'))if(c.bounds)assert.ok(c.bounds[0]>=0&&c.bounds[1]>=0&&c.bounds[2]<=1024&&c.bounds[3]<=960,phase);
   }
-  g.run('menu.screen="main"');item(g,'Potion');bounds(draw(g));
+  g.run('menu.slotPicker=null;menu.screen="main"');item(g,'Potion');bounds(draw(g));
  }
 });
 test('multi-member list navigation, empty gear, save/load and Notebook cancel paths',()=>{
  const g=fresh();open(g);g.press('ArrowDown');g.press('Enter');assert.equal(g.run('menu.screen'),'partyUnequip');
  assert.equal(texts(draw(g)).filter(t=>t==='Empty').length,4);const empty=state(g);g.press('Enter');assert.equal(state(g),empty);g.press('b');
- extra(g,0);g.press('b');assert.equal(g.run('menu.screen'),'main');extra(g,0);g.press('Enter');assert.equal(g.run('menu.screen'),'main');
- extra(g,1);g.press('b');assert.equal(g.run('menu.screen'),'main');extra(g,1);g.press('Enter');assert.equal(g.run('menu.screen'),'main');
+ extra(g,0);g.press('b');assert.equal(g.run('menu.screen'),'main');extra(g,0);g.press('Enter');assert.ok(g.run('menu.slotPicker.confirming'));g.press('Enter');assert.equal(g.run('menu.screen'),'main');
+ extra(g,1);g.press('b');assert.equal(g.run('menu.screen'),'main');extra(g,1);g.press('Enter');assert.ok(g.run('menu.slotPicker.confirming'));g.press('Enter');assert.equal(g.run('menu.screen'),'main');
  g.press('n');assert.equal(g.run('menu.screen'),'notebook');g.press('b');g.press('Escape');assert.equal(g.run('menu.open'),false);
  g.run('stats.items=["Potion","Elixir","Iron Sword","Steel Sword","Iron Shield","Fen Mask"].map(createItem)');open(g);
  for(let i=0;i<4;i++)g.press('ArrowDown');assert.equal(g.run('menu.scrollOffset'),2);g.press('ArrowUp');g.press('ArrowUp');g.press('ArrowRight');assert.equal(g.run('menu.itemCursor'),5);

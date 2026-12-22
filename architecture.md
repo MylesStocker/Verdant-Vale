@@ -1256,14 +1256,61 @@ follower-dialogue framework, save flag or renderer path is introduced.
 
 Recruitment activates canonical party routing for supported ordinary encounters.
 
+### SL2 holiday handoff and Mercury Lake
+
+The future Chapter 2 ending should release its closing dream, dialogue and
+input ownership at a saveable world position, then call `sl2.beginStory()`
+on the black frame. It returns false on ownership conflict or an existing
+route. There is no quest, map or ship trigger yet. The future chapter
+controller should test `sl2.completed()` at this boundary, including after
+load, and move its own chapter stage forward once. Completion persists
+across saves. It cannot launch another holiday in that playthrough.
+
+`sl2.js` owns the session and choice. Keep unbuilt destinations out of
+the live list. For each of the two future trips, register a distinct
+playable ID, label and first checkpoint and supply that route's stage
+validation, controller and rendering. Test 386 exercises three available
+destinations with one unavailable fixture. The player sees only Mercury Lake.
+
+The optional version-5 `sl2Trip` record holds `route`, `stage` and, when
+nonzero, the timed walk ticks at the start of the gallery. Missing means
+unchosen. Pressing S while paused opens the shared manual slot picker.
+Loading resumes paused at the gallery entrance. The transient fight
+never writes resources or serializes a battle. The completed record keeps
+just the route and `complete`. The Lab uses a separate in-memory preview,
+blocks save/load and restores the same list row on exit or Escape then Q.
+
+`sl2-course.js` uses 60 fixed steps per second and a 240-sample history
+for both actors. Dialogue, pause and focus loss suspend the course.
+The upper walk is one 4,260-pixel course. Feet, one-way steps, bridges,
+shutters and recorded poses all use world coordinates. Only drawing
+subtracts the camera position. Walking into another station retains the
+same actors, recording and camera, including the break for Flashkip.
+Gold reads current positions. Blue reads recorded ones. Bells and the
+fork trigger on entry, so a stationary image cannot pulse twice.
+At Counterpoint the live star on bell two winds the first bell.
+Retry or load reconstructs the current station with earlier crossings
+secured and an empty history. The original stage IDs remain valid.
+`quartet` now starts at the final arch after Flashkip. `shutter`,
+`prism` and `tableau` are additional stops in the same save field.
+`sl2-render.js` draws the targets and input cues over `sl2-gallery.js`.
+`sl2-actors.js` takes the recorded pose and clock for each silver image.
+`sl2-music.js` owns a disposable Web Audio loop. `sl2-battle.js` asks
+`storyBattle` for the SL1 opening profiles and runs Flashkip on the
+Ridgeback Snapper stat line. Open hits add their full value to the 240
+distraction goal and echo in full against the mirror. New hits on glass
+add half now (rounded up) and the remainder when the screen opens.
+The underlying battle resolves each live hit once against its single
+temporary target. The optical replay never submits commands or
+writes HP, inventory, rewards or strain. Six unsuccessful rounds or a
+fallen team permit immediate retry. Test 387 exercises these boundaries.
+
 ### Developer Story Checkpoint Lab
 
 `story-checkpoint-lab.js` owns a closed, immutable registry of developer story
 fixtures and the one whole-session replacement boundary used by the backtick
-menu. The registry contains `mq5_assignment_ready` (**MQ5 — Assignment Ready**)
-and `mq5_campfire_ready` (**MQ5 — Campfire Ready**). A checkpoint is a developer convenience for
-mechanics, story and playability checks; its deliberately generous resources
-are not a balance-testing save.
+menu. The Chapter 2 departure checkpoint installs the active MQ5 party at the
+Calwick office. Assignment Ready retains the playable recruitment scene.
 
 The authority validates the complete definition before mutation: stable map and
 item IDs, legal shop equipment slots, canonical level/XP and reachable Lely stat
@@ -1275,17 +1322,14 @@ It consumes no RNG or combat identities. The registry entry supplies data; menu,
 confirmation, validation and reset machinery are shared, so a later authorized
 checkpoint requires another bounded registry record rather than another menu.
 
-The MQ5 checkpoint installs Lely at level 10 and 18,400 XP with the maximum
-legal deterministic gains from nine ordinary level advances (120 HP, 35 ATK,
-29 DEF, 16 SPD). Lely equips `Dragon Blade`, `Shadow Cloak`, `Mithril Shield`
-and `Fen Mask`, the strongest general-purpose ordinary equipment sold before
-MQ5 in each slot. The same four IDs are the canonical level-11 Esla recruitment
-loadout in `persistent-party.js`; checkpoint application never patches Esla
-after recruitment. The fixture sets 1,000 shared gold and its explicitly
-authored consumable/reagent inventory, while leaving Esla absent until the real
-Supervisor callback.
+The shared Chapter 2 baseline uses level-9 Lély with average growth (110 HP,
+24 base ATK, 18 base DEF and 11 base SPD). Her equipment is Dragon Blade,
+Shadow Cloak, Mithril Shield and Fen Mask. Esla uses her level-11 recruitment
+profile. Shared resources are 1,000g, 15 Potions, 5 Elixirs and 2 Sapper Charges.
+Recruitment supplies the 10 Dart Seeds in the pre-assignment route. Party-ready
+checkpoints install those seeds directly.
 
-The checkpoint sits in `OFFICE_MAP` at local pixels `(384,104)`, immediately
+The pre-assignment checkpoint sits in `OFFICE_MAP` at local pixels `(384,104)`, immediately
 south of the Supervisor. It derives the journal and ferry projection from the
 normal quest state: `MainQuest` stays 4, the completed reservoir/Receiver/dream/
 cutaway prerequisites are true, and the ferry remains absent until MQ5 is
@@ -1295,7 +1339,7 @@ The transient on-screen confirmation is intentionally unsaved.
 Unadapted specials and scripted encounters reject with diagnostics; they cannot
 silently route a recruited roster through Lely-only reward/recovery flows.
 
-The Campfire Ready developer checkpoint uses the same level-10 Lely, shared
+The Campfire Ready developer checkpoint uses the same level-9 Lély, shared
 inventory, 1,000 gold and day 6 as Assignment Ready. It includes canonical
 level-11 Esla (29,200 XP, 80/80 HP and her production recruitment equipment),
 sets MQ5 to 5 and the ambush victory flag to complete, with no payment receipt
@@ -3160,6 +3204,12 @@ different units. The set is derived, not hand-listed.
   transition for an eligible in-range seam (`continuousSeamSuppressLegacyEdge`),
   letting `canWalk()` walk the player up to the edge until footprint contact
   engages the seamless path.
+- **Fixed view at a narrow bank.** `edgeTransitionLanding` keeps the usual
+  one-tile inset wherever it is walkable. If that inset is blocked, a
+  registered reciprocal continuous seam may land at the centre of the
+  walkable border tile at the same offset. This never searches sideways
+  or jumps over an obstacle. The same resolver serves movement, restore
+  checks and the transition audit.
 - **World-aware collision** reuses `canWalk()`'s exact footprint (same
   `footprintCorners`) in world pixels (`continuousFootprintWalkable(regionId,
   worldPxX, worldPxY)`): a corner in the standing chunk uses ordinary tile
@@ -3989,9 +4039,9 @@ Void Shard restoration exceptions remain. New registered items/metadata need no
 save-specific name list. This does not enable new combat capabilities.
 
 `saveStorage.read/write` contain browser storage exceptions and return explicit
-results. Load-row rendering reads without mutation or exception leakage. A failed
-Save/Load reports unavailable storage through existing menu banners; it cannot
-report a successful save or delete/replace the old stored value on failed writes.
+results. Slot inspection reports unavailable storage in the picker and refuses
+to overwrite an unreadable destination. Failed writes report failure and
+preserve the previous stored value.
 The storage methods rely on the browser's atomic `setItem` contract.
 
 `gameRuntimeFailure` is a transient first-fault latch owned by `game-loop.js`.
@@ -4068,6 +4118,23 @@ than a hand-copied list: binding keys are unique, `QUEST_FLAG_SCHEMA` equals
 callable `get`/`set`, and no getter throws. (The old migration-coverage check is
 gone — v4 has no migration path.) There is no longer a maintained reverse-direction
 copy of the synced-flag list to keep in step.
+
+### Manual save slots
+
+The solo and party field commands share the picker in input.js with the
+Mercury Lake pause menu. Up/down chooses a slot. Enter or Space opens its
+confirmation. Left/right selects Yes or No. B or Escape backs out one step.
+An occupied destination, including malformed or incompatible data, defaults
+to No. The existing Sudden Spots warning also defaults to No in empty slots.
+
+The original browser key is Slot 1, `verdantVale_save`. Slots 2 through 5 use
+`verdantVale_save_02` through `verdantVale_save_05`. Direct calls to
+`saveGame()` and `loadGame()` default to Slot 1. No slot metadata is written.
+The picker remembers the last successful selection for this session only.
+Opening it runs the same candidate checks as loading. Rendering uses those
+previews without reading storage. Input rechecks the chosen bytes before
+confirmation and again before acting. Changed data requires a fresh decision.
+Only a confirmed load commits a newly validated candidate to the live game.
 
 ### Save version 5 — persistent party, no migration, never deleted
 
@@ -5034,7 +5101,7 @@ Mornay room orientation is derived by `mornayInteriorEntrance(building)` from th
 
 ### Expanded regional mainland authority
 
-`MAINLAND_REGIONAL_CHUNK_DEFINITIONS` in `content/maps/mainland-maps.js` is the additional geographic fragment for the northern/western Great Fen, southern countryside, eastern mainland and open-lake/fringe scenery. Its 690 inline records join the existing fragment assembler and use the established `_regionalChunkCatalogEntry()` projection. No standalone map variables or `window` aliases are added. Existing map IDs/coordinates remain owned by their prior files. The current live catalogue has 934 regional chunks; older counts in historical implementation sections describe earlier checkpoints.
+`MAINLAND_REGIONAL_CHUNK_DEFINITIONS` in `content/maps/mainland-maps.js` is the additional geographic fragment for the northern/western Great Fen, southern countryside, eastern mainland and open-lake/fringe scenery. Its 2,285 inline records join the existing fragment assembler and use the established `_regionalChunkCatalogEntry()` projection. No standalone map variables or `window` aliases are added. Existing map IDs/coordinates remain owned by their prior files. The current live catalogue has 2,530 regional chunks across 55 columns and 46 rows. Older counts in historical implementation sections describe earlier checkpoints.
 
 Negative columns use the existing floor-based world conversion and canonical pixel position; no movement/save extension is needed. `validateEncounterGeography()` tests an unplaced point beyond the actual western bound. `legacyBoundaryCrossingErrors()` requires player crossings only for accessible neighbours; scenery neighbours still require camera-exclusion metadata. This preserves the fixed-screen home while expanded bounds expose new framing. Seams remain reciprocal structural data with existing base-walkable border/inset landings. The river, bridges and warning bars are existing terrain tiles, not new movement or water authorities.
 
@@ -5297,6 +5364,8 @@ presentation and candidate/runtime invariants. `interactions.js` dispatches to
 it after the existing optional cases; `render.js` calls its read-only renderer.
 The board and creature overlays use existing drawing functions, not terrain IDs.
 
+`mornay-contracts.js` supplies the two post-Greybank jobs through the same board, interaction, journal and drawing hooks. The default-zero v5 bindings `mornay_knock` and `mornay_bell` include the partial puzzle steps. The `mornay_contract` scripted encounter owner authenticates the site and advances only on victory. Turn-ins use party receipts `job_knock` and `job_bell`. No quest prop enters the item bag.
+
 `enemy-catalog.js` registers two ordinary static removal templates, with existing
 sprite dispatch in `render-battle.js`. `scripted-party-encounters.js` owns the
 `mornay_removal` entry, exact target/origin authentication and victory receipt.
@@ -5335,6 +5404,8 @@ victory, escape, defeat/retry, replay and animation isolation, and MQ5 loadout
 balance witnesses. SAVE_VERSION remains 5.
 
 ### Great Fen tactical encounters
+
+Showing Bait attracts every hidden Blackbriar Hound. Each hound misses its next lunge, leaves cover and remains vulnerable until combat ends. Bait stays in inventory. Reedbinders protect the last two-thirds of their HP until a Throwing Knife or Seed Dart hits the already bare knot. Both mechanics read the authenticated action in the live resolver and playback verifier. Observe supplies hints without changing these defences or setting the Drownlight XP marker.
 
 `fen-combat.js` owns a pure reducer for the closed `fen_tactics` capability.
 Runtime state lives inside command-round `unusual.fen` records; no save authority

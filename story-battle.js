@@ -66,8 +66,10 @@ const storyBattle = (() => {
     try{fault=combatPlayerState.session.getView()?.phase==='fault';}catch(_){fault=true;}
     if(fault)ctx.fault=String(error?.message||error).slice(0,180);
   };
+  const ownsHoliday=()=>sl2.isActive()&&sl2.getView().phase==='battle';
   const createContext=(options,sceneOwner=null)=>{
-      if(context||combat.mode!==null||combat.enemies.length||activityOwnership.conflicts(sceneOwner?.()===true?['cutaway']:[]).length)fail('another activity owns the session');
+      const allowed=sceneOwner?.()===true?[sceneOwner===ownsHoliday?'sl2':'cutaway']:[];
+      if(context||combat.mode!==null||combat.enemies.length||activityOwnership.conflicts(allowed).length)fail('another activity owns the session');
       const input=record(options,['id','party','inventory'],['resonance']);
       if(typeof input.id!=='string'||!input.id.trim()||input.id.length>120)fail('invalid context id');
       const data=resources({party:input.party,inventory:input.inventory});
@@ -107,6 +109,12 @@ const storyBattle = (() => {
     hasContext(){return context!==null;},
     isActive(){return context!==null&&context.battle!==null;},
     createContext(options){return createContext(options);},
+    // Separate fixed entry authority. No caller-supplied eligibility callback.
+    createHolidayContext(){
+      if(!ownsHoliday())fail('holiday does not own entry');
+      return createContext({id:'mercury_lake',party:SERA_LIORA_OPENING_PROFILES,
+        inventory:SERA_LIORA_OPENING_INVENTORY,resonance:SERA_LIORA_OPENING_RESONANCE},ownsHoliday);
+    },
     // Claimed once by the authored scene controller. Generic/headless callers
     // retain strict modal exclusion; no caller-supplied boolean grants entry.
     claimSceneBridge(ownsScene){
@@ -142,6 +150,7 @@ const storyBattle = (() => {
       try{
         const view=combatPlayerState.session.getView();
         if(!methods[method].includes(view.phase))return false;
+        if(method==='confirmItem' && !canConfirmPartyItem(view))return false;
         combatPlayerState.session[method](...args);
         return this.getView(token);
       }catch(error){noteFault(ctx,error);throw error;}

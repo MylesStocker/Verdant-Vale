@@ -80,6 +80,9 @@ const persistentParty = (() => {
   const memberView=(m,slot)=>({...m,slot,name:PERSISTENT_CHARACTER_DEFINITIONS[m.characterId].name});
   const available=id=>order.includes(id)&&!absences.some(a=>a.characterId===id);
   const activeCharacters=()=>characters.filter(m=>available(m.characterId));
+  const hasSpots=(includeAbsent=false)=>statusEffects.includes('sudden_spots')||
+    characters.some(m=>(includeAbsent||available(m.characterId))&&m.statuses.includes('sudden_spots'));
+  let spotsDistance=0; // fractional walking only, never a saved timer
   const roster=()=>[lely(),...characters.map((m,i)=>memberView(m,i+1))];
   const snapshot=()=>copy({members:roster().filter(m=>available(m.characterId)).map((m,slot)=>({...m,slot})),
     inventory:stats.items.map(i=>i.name),gold:stats.gold,defeated:[stats,...activeCharacters()].every(m=>m.hp===0)});
@@ -191,6 +194,35 @@ const persistentParty = (() => {
     return [];
   };
   return Object.freeze({
+    hasSpots,
+    walkSpots(distance){
+      if(!hasSpots()){spotsDistance=0;return false;}
+      if(!(distance>0))return false;
+      spotsDistance+=distance;
+      if(spotsDistance<TILE)return false;
+      spotsDistance-=TILE;
+      idle();canonicalValid();
+      // Resolve simultaneously. A healthy companion rolls once, regardless
+      // of carrier count, and first takes damage on the following step.
+      const living=[stats,...activeCharacters()].filter(m=>m.hp>0);
+      const conditions=m=>m===stats?statusEffects:m.statuses;
+      const sick=living.filter(m=>conditions(m).includes('sudden_spots'));
+      if(!sick.length){spotsDistance=0;return false;}
+      const newly=living.filter(m=>!sick.includes(m)&&Math.random()<1/9);
+      for(const m of newly)conditions(m).push('sudden_spots');
+      for(const m of sick)m.hp=Math.max(0,m.hp-10);
+      revision++;
+      if(!living.some(m=>m.hp>0)){
+        spotsDistance=0;
+        this.recover();
+        applyCombatDefeatWorldRecovery();
+        dialogue.pages.unshift(['Sudden Spots has brought the whole party down.']);
+        return true;
+      }
+      if(newly.length)showWorldToast('Sudden Spots spreads to '+newly.map(m=>m===stats?stats.name:PERSISTENT_CHARACTER_DEFINITIONS[m.characterId].name).join(', ')+'.');
+      else if(sick.some(m=>!m.hp))showWorldToast('Sudden Spots — a party member has fallen.');
+      return false;
+    },
     getFieldView(){if(arguments.length)fail();const v=snapshot();return copy({...v,members:v.members.map(fieldMember)});},
     fieldItemTargets(id){if(arguments.length!==1)fail();return copy(fieldTargets(id));},
     previewEquipment(characterId,itemId){
@@ -309,9 +341,9 @@ const persistentParty = (() => {
       characters=[{...profile,statuses:[],equipment:authoredRecruitment?{...profile.equipment}:from(slots.map(k=>[k,null]))}];order=['lely','esla'];revision++;
       return snapshot();
     },
-    resetForNewGame(){if(arguments.length)fail();idle();carriedLight.reset();order=['lely'];characters=[];rewards=[];absences=[];revision++;return snapshot();},
+    resetForNewGame(){if(arguments.length)fail();idle();carriedLight.reset();spotsDistance=0;order=['lely'];characters=[];rewards=[];absences=[];revision++;return snapshot();},
     resetForStoryCheckpoint(){
-      if(arguments.length)fail();order=['lely'];characters=[];rewards=[];absences=[];battle=null;rewardFailure=null;revision++;
+      if(arguments.length)fail();spotsDistance=0;order=['lely'];characters=[];rewards=[];absences=[];battle=null;rewardFailure=null;revision++;
       return snapshot();
     },
     nextCanonicalRewardId(){
@@ -427,7 +459,10 @@ const persistentParty = (() => {
         const gear=end.equipment[i],effect=end.effects[i];
         if(gear.actorId!==m.instanceId||effect.actorId!==m.instanceId)fail();
         const hp=m.hp;
-        return {hp,statuses:statusList(m.statuses).filter(s=>!['burn','dazzled'].includes(s)),
+        const statuses=statusList(m.statuses).filter(s=>!['burn','dazzled'].includes(s));
+        if(canonicalPartyCombat.bittenByRat(m.instanceId)&&
+            !statuses.includes('sudden_spots'))statuses.push('sudden_spots');
+        return {hp,statuses,
           equipment:equipment(from(slots.map(k=>[k,gear[k]]))),slitherSpeed:effect.slither?.speed||1};
       });
       if(Object.hasOwn(end,'gold')&&!safe(end.gold))fail();
@@ -465,7 +500,7 @@ const persistentParty = (() => {
     },
     commitLoad(token){
       const data=loads.get(token);if(!data||battle||data.revision!==revision)fail();loads.delete(token);
-      order=data.p.order;characters=data.p.characters;rewards=data.p.rewards;absences=data.p.absences;rewardFailure=null;slitherSpd=data.sampledSpeed;revision++;
+      spotsDistance=0;order=data.p.order;characters=data.p.characters;rewards=data.p.rewards;absences=data.p.absences;rewardFailure=null;slitherSpd=data.sampledSpeed;revision++;
     },
   });
 })();

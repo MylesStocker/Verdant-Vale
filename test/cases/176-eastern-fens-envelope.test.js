@@ -77,8 +77,8 @@ module.exports = {
     }
     // Totals after increments 3 + 4 + the Great Fen expansion (28 Great Fen
     // chunks: 4 converted entry chunks + 24 fresh, all walkable).
-    assert.equal(g.run('REGIONAL_LAYOUT.overworld.placements.length'), 1692, 'route + infill + scenery + northern water placements + Great Fen');
-    assert.equal(g.run('REGIONAL_LAYOUT.overworld.placements.filter(function(p){return mapPlayerAccessible(p.mapId);}).length'), 489, '477 existing accessible chunks plus 11 Valmere shore chunks and the cave-connected ruin');
+    assert.equal(g.run('REGIONAL_LAYOUT.overworld.placements.length'), 2530, 'route + infill + scenery + northern water placements + Great Fen');
+    assert.equal(g.run('REGIONAL_LAYOUT.overworld.placements.filter(function(p){return mapPlayerAccessible(p.mapId);}).length'), 1402, '489 prior placements plus 913 open country screens');
 
     // THE PERMANENT INVARIANT: zero visible void from every reachable EF tile.
     const voidResult = J(`JSON.stringify((function(){
@@ -123,9 +123,9 @@ module.exports = {
     // Eastern Shore, and Southern Moraine expansions grow the bbox further
     // north, east, and south, which this same assertion now reflects.
     const b = J("JSON.stringify(regionPixelBounds('overworld'))");
-    assert.equal(b.maxChunkX, 34, 'east bbox includes new scenery border');
-    assert.equal(b.maxChunkY, 16, 'south bbox includes new scenery border');
-    assert.equal(b.minChunkY, -19, 'north bbox includes new scenery border');
+    assert.equal(b.maxChunkX, 38, 'east bbox includes new scenery border');
+    assert.equal(b.maxChunkY, 21, 'south bbox includes new scenery border');
+    assert.equal(b.minChunkY, -24, 'north bbox includes new scenery border');
 
     // Resolved spurs: the WIDE_WATER north bridge is now a real seam into the
     // bridge inlet (13,2); the CHANNEL_APPROACH_W south road now ends against the

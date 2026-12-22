@@ -140,9 +140,6 @@ test('templates are capability-driven, independently prepared and balanced below
 test('level-9 Lély and starting Esla win four of the 24 fixed fights on Attack and can focus the Handler with Seed Dart',()=>{
   function fight(useDarts,seed){
     const g=fresh();recruit(g);
-    // Eight average level-ups on the real starter stats. The checkpoint supplies
-    // the Dragon Blade, Shadow Cloak, Mithril Shield and Fen Mask.
-    g.run('Object.assign(stats,{level:9,xp:XP_THRESHOLDS[8],maxHp:110,hp:110,atk:24,def:18,spd:11})');
     place(g);reachBattle(g);
     assert.deepEqual(view(g).party.map(m=>[m.hp,m.effective.atk,m.effective.def,m.effective.spd]),
       [[110,36,32,16],[80,28,21,16]]);

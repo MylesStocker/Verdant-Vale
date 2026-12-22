@@ -40,9 +40,17 @@ const ITEM_REGISTRY = {
   'Shadow Cloak':   { name: 'Shadow Cloak',   type: 'armor',     bonus: 8,  price: 560 },
   'Mithril Shield': { name: 'Mithril Shield', type: 'shield',    bonus: 6,  price: 440 },
   'Wraithband':     { name: 'Wraithband',     type: 'accessory', bonus: 4,  price: 400 },
-  // Mornay work gear improves the early kit without replacing Esla's issued
-  // weapon, coat or shield. The plain bangle trades an equipped poison ward
-  // (or Amethyst Bangle's curse ward) for more speed; it grants no protection.
+  // Mornay expedition kit. Paid armour stops below the Third Lock coat.
+  'Lock Blade': {name:'Lock Blade',type:'weapon',bonus:16,price:520},
+  'Quay Coat': {name:'Quay Coat',type:'armor',bonus:12,price:440},
+  'Towpath Axe': {name:'Towpath Axe',type:'weapon',bonus:24,price:1250},
+  'Rigger’s Mail': {name:'Rigger’s Mail',type:'armor',bonus:17,price:1100},
+  'Pitch Locket': {name:'Pitch Locket',type:'accessory',bonus:6,price:820,preventsCursed:true},
+  'Reed Brooch': {name:'Reed Brooch',type:'accessory',bonus:7,price:850,preventsPoison:true},
+  // Both plain bangles trade any equipped ward for speed. The older budget
+  // cutlass, quilted coat and buckler still sit below Esla's issued set.
+  'Dock Sabre': { name:'Dock Sabre', type:'weapon', bonus:22, price:1050 },
+  'Pilot’s Bangle': { name:'Pilot’s Bangle', type:'accessory', bonus:10, price:900 },
   'Riveted Cutlass': { name:'Riveted Cutlass', type:'weapon', bonus:11, price:420 },
   'Quilted Coat': { name:'Quilted Coat', type:'armor', bonus:7, price:340 },
   'Braced Buckler': { name:'Braced Buckler', type:'shield', bonus:5, price:280 },

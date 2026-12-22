@@ -47,7 +47,7 @@ const fineNeedlework = (() => {
     const polwick=SIMPLE_NPCS.find(n=>n.id==='polwick');
     if(!inSmugglerFort||!here('SMUGGLER_FORT_MAP')||polwick?.map!=='smuggler_fort'||
         !carrying()||!valid()||!Number.isSafeInteger(stats.gold)||stats.gold<0||!Number.isSafeInteger(stats.gold+1500))return false;
-    stats.items.splice(stats.items.findIndex(i=>i.name===parcel),1);stats.gold+=1500;fine_needlework_stage=2;changed();return true;
+    payChapterTwoJob('needlework',1500,5500);stats.items.splice(stats.items.findIndex(i=>i.name===parcel),1);fine_needlework_stage=2;changed();return true;
   };
   const reunite=()=>{
     if(!here(returnMapId)||![2,3].includes(fine_needlework_stage)||!valid())return false;

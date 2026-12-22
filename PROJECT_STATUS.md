@@ -6,6 +6,69 @@ actually fits together.
 
 ## Current state
 
+### Chapter Two progression from Mornay
+
+Sorn Work Gear carries affordable upgrades on arrival. Hesta points to Henric upstairs for heavier gear and a curse ward. Venn carries speed and poison protection. See [the shop and job tables](MORNAY_TOWN_PLAN.md#shops-services-and-institutions). Ordinary wandering encounters and the journey to Mornay retain their budgets. Greybank and Lantern House have stronger local leaders and victory bonuses. Job and investigation payments use the existing party reward receipts, with XP only for present, living members. Existing paid stages stay paid under save version 5. No side job or purchase gates either investigation. MQ7 remains the last implemented main report.
+
+After the Greybank report, the South Upper East board lists **The Third Knock** at Fleck House and **One Bell Short** at West Gate. The Story Checkpoint Lab entry **MQ7 — Missing Practitioner Ready** opens this window. The jobs stay available during and after Lantern House. Both use existing residents, a notebook trail and a guarded fight. Observe hints at the scent that draws the Blackbriar Hound and the Reedbinder’s exposed knot without naming either counter. Players can use either tactic from memory. Mavis and Porrin issue one relevant supply each on acceptance. Venn sells replacements.
+
+### 55 × 46 mainland and visual atlas
+
+The [interactive atlas](Art/qa/claude-visual-atlas/overworld-atlas.html)
+covers columns −16 through 38 and rows −24 through 21. Four new columns on
+each side and five rows at each end extend the fen, western river, wooded
+channels, Valmere shore and southern moraine. The initial expansion added 838
+scenery screens. The subsequent open-country pass connected 913 previously
+scenic screens across the old and new terrain. Ordinary travel reaches 857 of
+these. The remaining 56 extend only the sealed bank of the southern reserve.
+In total 1,402 screens allow placement. The save format remains version 5.
+
+The Great Fen extends to the northern and western edges. Two timber crossings
+in Willow Basin at (−8,−14) and (−8,−12) lead into the western reed beds.
+The regional renderer varies tussocks and wet peat by world tile. The existing
+two approaches, ferry, Rise encounter and Ridgeback toll still govern travel.
+See [the inventory](OVERWORLD_ATLAS.md), [the original bounds test](test/cases/391-outer-mainland.test.js)
+and [the terrain and crossing checks](test/cases/392-open-country.test.js).
+
+The [shore and landmark checks](test/cases/393-visible-banks.test.js) cover
+the next pass. Banks now read as barriers where the neighbouring map is
+scenery. On accessible land, 171 further crossing positions have safe
+two-way landings. Existing story barriers and all old walkable cells remain.
+Wetwoods pools, Reedbank spurs, shore gravel and the northern water divide
+change 1,651 tiles in 65 existing grids. There are 521 revised screen names.
+White cotton grass marks the north timber crossing and purple irises the
+south one. The Peat-Bed Maw clearing lies in the Southern Reed Beds.
+
+The [narrow-bank checks](test/cases/394-narrow-banks.test.js) cover another
+1,269 crossing positions on 603 shared boundaries in both camera modes.
+Seven short reed spits add 42 walkable tiles to the western meadow. The
+channel beyond remains closed. Pools, trees and rock break up the far west
+edge. These changes affect 2,008 cells in 38 grids and preserve all prior
+playable footing, screen permissions and story gates.
+
+The [southern terrain checks](test/cases/395-southern-relief.test.js)
+cover five wooded pools along Pasture Hollows and a winding ridge with
+a wooded saddle in Kettle Country. The 1,528 changed tiles span 39 grids.
+All playable footing, exits and encounter locations are unchanged.
+
+The [waterway checks](test/cases/396-waterway-banks.test.js) cover three
+stretches of shoreline in the Eastern Fens, Southern Mixed Woods and Upper
+Chamberi. The new banks add 50 walkable tiles on existing routes. The
+channel and river still separate their banks, and Mornay Threshold and
+the inlet opposite remain unchanged. The pass edits 398 cells in 17 grids.
+
+### Chapter 2 playtest follow-up
+
+- The notebook follows Voss’s next assignments, Corvin’s dependency on Heddra
+  and Orren’s intake route. The ferry, inns and carts give situational advice.
+- Mornay prioritizes active and timely notices and marks paid errands. Sorn
+  sells a Dock Sabre. Venn sells the Pilot’s Bangle and Bullet Time.
+  Both shops show equipment comparisons.
+- Meat Paw has 720 HP and announces its next strike before commands.
+  Deep South Ruins encounters thin as the party opens coffers. Both use
+  existing progression and save version 5. See `MEAT_PAW_BOUNTY.md`,
+  `SOUTH_RUINS_DEPTHS.md` and `test/cases/388-chapter-two-playtest.test.js`.
+
 ### Chapter 1 playtest 21–30: Dayoff contracts, vendors and lighthouse
 
 - Davan's letter scene now says he speaks quietly while looking at the letter;
@@ -314,7 +377,7 @@ See [locations, exact deltas and review](Art/qa/wilderness-discoveries/README.md
 
 The missing overworld chunk (3,-1) now contains a ruined wooded rise above the
 reservoir. Three traversable cave chambers connect its stair at local (8,4) to
-Willow Basin, chunk (-3,-14), local (7,2). The rise has closed surface borders;
+Blackwater Flats, chunk (-3,-14), local (7,2). The rise has closed surface borders;
 existing early-game routes, cameras and progression barriers stay unchanged.
 Four old terrain cells change at the northern opening; the former opening at
 (3,-9) is restored to its original trees and grass. No new tiles, enemies,
@@ -394,9 +457,9 @@ are unchanged. No geographic audit artifacts require regeneration.
 
 Anric offers a local mistaken-record case at the South Mornay Watchhouse.
 Interview Beck, Perris at the Old Fort, and Varda and Alden at Fen Warehouse;
-return the four accounts to Anric. Beck is released and gives his supply key at
+return the four accounts to Anric for 500 gold and 3,400 XP. Beck is released and gives his supply key at
 the fort. The locked box yields five existing Sapper Charges exactly once.
-Esla contributes only when available; MQ5 and the party record stay unchanged.
+Esla contributes only when available. MQ5 and party membership stay unchanged.
 Two default-zero quest bindings use the existing version-5 save contract.
 See `MORNAY_TWO_JORANS_PLAN.md` for the case, state rules and verification.
 Final checks: 267/267 regression suites, zero validation errors (six unchanged
@@ -467,6 +530,14 @@ These changes introduce no new gameplay content, balance, geographic grids or
 save fields. The combat monolith still contains execution controllers; this pass
 extracts its catalog only. Bespoke art for generic enemies remains deferred.
 
+
+### Five manual save slots
+
+The field menu's Save Game and Load Game commands show five slots. The original
+browser save is Slot 1. Occupied slots require an explicit Yes to overwrite.
+Mercury Lake uses the same slots from its pause screen. Existing save restrictions,
+the Sudden Spots warning and the version-5 payload are unchanged. Test 400 covers
+slot isolation, load and overwrite controls, storage failures and gallery saves.
 
 ### Save and runtime failure hardening
 
@@ -938,36 +1009,30 @@ introduced no art, maps, lore or Chapter One presentation changes.
 
 ### Developer Story Checkpoint Lab
 
-The backtick menu now exposes `DEV: Story Checkpoint Lab`, with two checkpoints:
-`MQ5 — Assignment Ready` and `MQ5 — Campfire Ready`. Selection opens an explicit Apply/Cancel confirmation.
-Apply replaces only the running session, closes the debug UI, installs the selected
-fixture and shows a short confirmation. Assignment Ready places Lely in the
-Calwick office beside the Supervisor; Campfire Ready starts after the ambush. It never
-writes or replaces the stored save; storage changes only through a later normal
-Save, which remains `SAVE_VERSION` 5.
+Open **Story Checkpoint Lab** from the backtick menu and choose **Chapter 2 —
+Ready to Depart**. Apply starts in the Calwick office on day 6 with MQ5
+accepted, the ferry available and the ambush ahead. The party has 1,000g,
+15 Potions, 5 Elixirs, 2 Sapper Charges and 10 Dart Seeds.
 
-The fixture is a reusable developer convenience, not a balance-testing save. It
-installs the canonical pre-assignment MQ5 gates after the Receiver, report,
-dream and Sera/Liora cutaway, with `MainQuest` still 4, Esla absent, the ferry
-absent, and the normal derived journal pointing to the Supervisor. Lely is level
-10 at 18,400 XP, full 120 HP, clean, and deterministically uses maximum legal
-level-growth rolls (35 ATK / 29 DEF / 16 SPD). Lely equips `Dragon Blade`,
-`Shadow Cloak`, `Mithril Shield`, and `Fen Mask`; the shop audit found these to
-be the highest-bonus ordinary pre-MQ5 buyable choices, with Fen Mask also
-providing poison prevention. Production MQ5 recruitment now gives level-11 Esla
-that same ordinary loadout, full HP, and clean statuses through her persistent
-party profile rather than a checkpoint-only patch.
+The departure preset closes twelve Chapter 1 side quests, including Fenmark’s
+delivery, Pek’s house and Polwick’s lighthouse route. Fenna’s father received a
+bottle and the Supervisor filed the Fourteenth File accurately. **The Struck
+Entry** points to Heddra in Sedge Hollow. **The Weight Discrepancy** awaits
+Corvin’s countersignature once the tally is recovered. Chapter 2 quest givers
+can still offer their jobs. Day 6 is deliberate so early Mornay rewards remain
+available alongside this completed quest history.
 
-Shared resources are exactly 1,000 gold plus Potion ×20, Elixir ×10, Reed
-Remedy ×10, Amethyst Dust ×10, Bullet Time ×5, Throwing Knife ×10, Bomb ×5,
-Sapper Charge ×5, Henbane Sprig ×5, Jackbane Vial ×5, and Trollbane ×5. The
-application preflights the entire immutable record, then clears transient combat,
-Receiver, Lab, dialogue, cutscene, input and transition ownership through their
-reset boundaries. Reapplication is deterministic and idempotent. Future
-checkpoints can be added to the same bounded registry without copying its menu,
-confirmation, reset or persistence rules.
+Lély is level 9 with 11,200 XP and 110 HP. Her Dragon Blade, Shadow Cloak,
+Mithril Shield and Fen Mask give her 36 ATK, 32 DEF and 16 SPD with average
+level growth. Esla joins at level 11 through her recruitment profile with a
+Reed Sabre, Waxed Field Coat, Willow Buckler and Charcoal Veil.
 
-The Campfire Ready developer checkpoint uses the same level-10 Lely, shared
+Assignment Ready opens before the Supervisor’s briefing. In that checkpoint
+the seeds arrive with Esla during recruitment. The later Chapter 2 checkpoints
+install the same party and supplies directly. Apply replaces the current
+session. A deliberate Save writes the resulting state to the chosen manual slot.
+
+The Campfire Ready developer checkpoint uses the same level-9 Lély, shared
 inventory, 1,000 gold and day 6 as Assignment Ready. It includes canonical
 level-11 Esla (29,200 XP, 80/80 HP and her production recruitment equipment),
 sets MQ5 to 5 and the ambush victory flag to complete, with no payment receipt
@@ -2761,10 +2826,10 @@ North-shift verification: **274/274 regression suites passed**; 59 JavaScript sy
 ### Mornay job board — 2026-10-29
 
 South Upper East now has a notice board directing players to existing Iset,
-Torlin and Gessa. Iset offers a 250g removal deep in the western Great Fen;
-Torlin offers a 300g removal deep in the eastern Upper River Valley. Both use
+Torlin and Gessa. Iset offers a 1,750g removal deep in the western Great Fen;
+Torlin offers a 2,050g removal deep in the eastern Upper River Valley. Both use
 shared canonical combat with existing monster artwork, explicit engagement and
-ordinary retreat. Gessa's 35g inspection-packet errand goes back and forth through
+ordinary retreat. Gessa's 350g inspection-packet errand goes back and forth through
 Arlis and Maura. All three persist in the notebook, pay once and leave MQ5
 unchanged. No NPC, map grid, camera or route changes. SAVE_VERSION remains 5 with
 three defaulted stage bindings. See `MORNAY_TOWN_PLAN.md` and

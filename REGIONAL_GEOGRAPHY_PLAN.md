@@ -88,7 +88,7 @@ Generated evidence uses `node test/regional-atlas.js --write`, `node test/region
 
 1. From Thornmere's `MAP3` (2,5), confirm the seven-cell water barrier blocks the former southern opening. The southwestern bank remains sealed for this pass; use debug warp to inspect that reserved component and to leave an existing save inside it.
 2. Cross the official ferry normally. Inspect either Zolom approach from the safe creek-bed bar; stop and turn back before the encounter-bearing reeds if avoiding the creature. Check that the original boardwalk remains visible.
-3. Explore north into the Great Fen and branch west to the Willow Basin near (-6,-10), north toward the Peat Fans near (4,-12), and back through the gravel fords. Save/load west of column zero and cross back through column zero in both presentation settings.
+3. Explore north into the Great Fen and branch west through Iris Flats near (-6,-10) to Willow Basin near (-8,-12), north toward the Peat Fans near (4,-12), and back through the gravel fords. Save/load west of column zero and cross back through column zero in both presentation settings.
 4. Complete the ordinary Travellers' Rise ambush and campsite/campfire requirements, then continue toward Mornay. Verify both town gates and familiar services.
 5. Follow the eastern shore into the new mainland. Inspect the separate river mouth near (22,0), cross the lower bridge near (22,3), follow the valley to the moraine gap near (25,8), cross its bridge and return along the other bank. Inspect a sheltered cove, kettle pond and the sparse future-site traces.
 6. Review the shore and fen at 512×480 and 1024×960. Open lake water and outer woodland remain impassable, with no visible camera void. The submitted browser evidence is automated input/Canvas verification plus visual inspection of captures, not a human playthrough.
@@ -177,7 +177,7 @@ unchanged. Existing camera bounds are unchanged because this fills an internal
 hole. The ruin's origin is deliberately unspecified.
 
 A stair at local (8,4) connects to Broken Descent, Still Water and Root Cleft,
-three compressed discrete cave screens. The other mouth is in Willow Basin
+three compressed discrete cave screens. The other mouth is in Blackwater Flats
 at (-3,-14), local (7,2), approached from (7,3). This is a two-way exploration
 branch from the later mainland, not a route through the early reservoir or
 around the ferry/Rise/camp sequence. Cave water stays impassable, with dry loops

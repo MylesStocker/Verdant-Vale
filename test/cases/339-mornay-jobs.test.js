@@ -11,7 +11,7 @@ function encounter(g,i){const b=J(g,`MORNAY_REMOVALS[${i}]`);local(g,b.mapId,b.x
 const snapshot=g=>g.run('JSON.stringify({stats,party:persistentParty.serialize(),location:snapshotLocationState(),player,flags:QUEST_FLAG_BINDINGS.map(b=>b.get())})');
 module.exports={name:'Mornay jobs: board leads, deep optional bosses, authenticated rewards, paper deliveries and atomic saves',run(){
  const g=setup();place(g,'MORNAY_SOUTH_UPPER_EAST_MAP');walk(g,240,192,'job board');
- const before=snapshot(g);g.renderFrame();assert.equal(snapshot(g),before,'board rendering is read-only');g.press(' ');const text=J(g,'dialogue.pages').flat().join(' ');assert.match(text,/Iset/);assert.match(text,/Torlin/);assert.match(text,/Gessa/);dismiss(g);assert.equal(snapshot(g),before,'reading notices creates no quest state');
+ const before=snapshot(g);g.renderFrame();assert.equal(snapshot(g),before,'board rendering is read-only');g.press(' ');const text=J(g,'dialogue.pages').flat().join(' ');assert.match(text,/Iset/);assert.match(text,/Torlin/);assert.match(text,/Gessa/);assert.match(text,/Two Jorans.*500 gold.*Anric/);assert.match(text,/2050 gold/);assert.match(text,/1750 gold/);dismiss(g);assert.equal(snapshot(g),before,'reading notices creates no quest state');
  const d=J(g,'({chunks:_REGIONAL_CHUNK_DEFINITIONS,edges:EDGE_TRANSITIONS,tiles:TILE_PROPERTIES})'),net=graph(d),seen=net.flood('EASTERN_FENS_MORNAY_TOWN_APPROACH_MAP',7,4);
  for(const b of J(g,'MORNAY_REMOVALS')){
   const c=d.chunks.find(c=>c.mapId===b.mapId);assert.ok(c.playerAccessible!==false);assert.ok(seen[net.key(b.mapId,Math.floor(b.x),Math.floor(b.y))],'ordinary wilderness access');
@@ -28,9 +28,9 @@ module.exports={name:'Mornay jobs: board leads, deep optional bosses, authentica
   const gold=v.run('stats.gold');encounter(v,i);assert.throws(()=>v.run("scriptedPartyEncounters.finalize({}, {outcome:'victory',enemies:[]})"));fight(v);
   assert.equal(v.run(b.key),2);assert.equal(v.run('stats.gold'),gold,'fee is paid by giver, not battle');
   assert.ok(v.run('stats.xp')>0);assert.equal(v.run(`scriptedPartyEncounters.start('mornay_removal',${i})`),false);
-  visit(v,b.giver);const pay=v.run('dialogue.callbacks[0]');dismiss(v);pay();assert.equal(v.run('stats.gold'),gold+b.reward);assert.equal(v.run(b.key),3);
+  visit(v,b.giver);const xp=v.run('stats.xp'),pay=v.run('dialogue.callbacks[0]');dismiss(v);pay();assert.equal(v.run('stats.gold'),gold+b.reward);assert.equal(v.run(b.key),3);
   assert.equal(v.run('saveGame()&&loadGame()'),true);v.run('dialogue.open=false');visit(v,b.giver);dismiss(v);pay();assert.equal(v.run('stats.gold'),gold+b.reward);
-  assert.equal(v.run('MainQuest'),5);
+  assert.equal(v.run('stats.xp'),xp+6500);assert.equal(v.run('MainQuest'),5);
  }
  // Escape and defeat leave the accepted contract retryable, never cleared.
  for(const outcome of ['escape','defeat']){
@@ -42,7 +42,7 @@ module.exports={name:'Mornay jobs: board leads, deep optional bosses, authentica
   visit(e,id);const cb=e.run('dialogue.callbacks[0]');if(stage===2)assert.ok(J(e,'dialogue.pageSpeakers').includes('esla'));
   dismiss(e);cb();assert.equal(e.run('mornay_hoist_errand'),stage);assert.equal(e.run('saveGame()&&loadGame()'),true);e.run('dialogue.open=false');
  }
- assert.equal(e.run('stats.gold'),gold+35);assert.equal(e.run("stats.items.some(i=>i.name==='Hoist Inspection Packet')"),false);assert.equal(e.run('MainQuest'),5);
+ assert.equal(e.run('stats.gold'),gold+350);assert.equal(e.run("stats.items.some(i=>i.name==='Hoist Inspection Packet')"),false);assert.equal(e.run('MainQuest'),5);
  // Stale delivery callback cannot advance from a different room.
  const s=setup();accept(s,'mornay_gessa_tarn');visit(s,'mornay_arlis_rook');const stale=s.run('dialogue.callbacks[0]');place(s,'MORNAY_WEST_GATE_MAP');stale();assert.equal(s.run('mornay_hoist_errand'),1);
  assert.equal(s.run('saveGame()'),true);const raw=s.run('localStorage.getItem("verdantVale_save")');

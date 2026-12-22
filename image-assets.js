@@ -5,6 +5,10 @@
 // when a scene requests its bundle. Failed entries settle as errors so callers
 // can use their code-drawn/portrait-free fallback without waiting forever.
 const IMAGE_ASSET_REGISTRY = Object.freeze({
+  // Debug preview only. Lély, then Esla. Each row starts with front, back,
+  // right profile, then sixteen rightward walk frames. Soles at y=152.
+  debug_shore_classic: Object.freeze({path:'assets/previews/Blood-Moon-Classic.png',
+    use:'debug_animation',width:2432,height:320,frameWidth:128,frameHeight:160}),
   // Four debug-only six-pose sheets; crops exclude generated panel dividers.
   debug_pinky_promise_v2_a: Object.freeze({path:'assets/previews/sera-liora/pinky-promise-v2-a.png',
     use:'debug_animation',width:1586,height:992,frameWidth:524,frameHeight:491,
@@ -157,8 +161,11 @@ function imageAssetRuntime(id) {
   return _imageAssetCache[id];
 }
 
-function loadImageAsset(id) {
+function loadImageAsset(id, options) {
   const meta = IMAGE_ASSET_REGISTRY[id];
+  // Explicit retry after a failed or timed-out load. Late callbacks from
+  // the old attempt still reference its detached runtime.
+  if (options?.retry === true && _imageAssetCache[id]?.status !== 'loaded') delete _imageAssetCache[id];
   const runtime = imageAssetRuntime(id);
   if (!meta || !runtime) return Promise.resolve(null);
   if (runtime.status === 'loaded' || runtime.status === 'error') return Promise.resolve(runtime);

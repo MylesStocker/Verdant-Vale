@@ -149,15 +149,16 @@ const ENEMY_TEMPLATE_POOLS = [
   { id: 'pool_sunken_gallery',    label: 'Sunken Gallery',                     templates: SUNKEN_GALLERY_ENEMY_TEMPLATES },
   { id: 'pool_upper_reach',       label: 'Upper Reach',                        templates: UPPER_REACH_ENEMY_TEMPLATES },
   { id: 'pool_mire_vault',        label: "Mirethyst's Vault",                  templates: MIRE_VAULT_ENEMY_TEMPLATES },
+  {id:'pool_fen_loggers',label:'Great Fen — Abandoned Logger’s Hut',templates:FEN_LOGGERS_HUT.pool},
 ];
 const MORNAY_REMOVAL_TEMPLATES = [
   {id:'enemy_peat_bed_maw',name:'Peat-Bed Maw',hp:480,maxHp:480,atk:18,def:12,spd:9,swallowAfterRounds:6,xp:210,goldMin:0,goldMax:0},
   {id:'enemy_ridgeback_snapper',name:'Ridgeback Snapper',hp:330,maxHp:330,atk:40,def:14,spd:12,xp:230,goldMin:0,goldMax:0},
 ];
-const MEAT_PAW_TEMPLATE = {id:'enemy_meat_paw',name:'Meat Paw',hp:1200,maxHp:1200,atk:50,def:18,spd:18,
+const MEAT_PAW_TEMPLATE = {id:'enemy_meat_paw',name:'Meat Paw',hp:720,maxHp:720,atk:50,def:18,spd:18,
   vitalStrikes:true,xp:1200,goldMin:0,goldMax:0};
 Object.defineProperty(MEAT_PAW_TEMPLATE, 'isBoss', {value:true});
-const HOLLOWBACK_TEMPLATE={id:'enemy_hollowback',name:'Hollowback',hp:420,maxHp:420,atk:30,def:14,spd:6,xp:280,goldMin:0,goldMax:0,fenTactic:'shell_cycle'};
+const HOLLOWBACK_TEMPLATE={id:'enemy_hollowback',name:'Hollowback',hp:480,maxHp:480,atk:34,def:18,spd:6,xp:280,goldMin:0,goldMax:0,fenTactic:'shell_cycle'};
 Object.defineProperty(HOLLOWBACK_TEMPLATE,'isBoss',{value:true});
 const ENEMY_SCRIPTED_TEMPLATES = [
   HOLLOWBACK_TEMPLATE,

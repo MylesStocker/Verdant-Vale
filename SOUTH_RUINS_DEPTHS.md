@@ -53,6 +53,10 @@ All three treasures sit away from mandatory transition cells.
 Floors 1–2 use the first three enemies; floors 3–4 mix Inverted Maw,
 Knotted Tendril and Manyfold Seep; floors 5–6 use the final three. Ordinary
 encounter selection, escape, combat, Observe fallback and rewards are reused.
+The deepest opened coffer reduces the encounter chance on its floor and
+all shallower floors to one third of normal. Opening the floor-four coffer
+also reduces the rate on floors five and six to two thirds of normal until
+the vault coffer is taken. Only the existing chest receipts are consulted.
 Original monsters and stats are untouched. The new Seep variants do not inherit
 `splits`: that legacy mechanic creates the original fixed small Seep successor,
 which would undermine the new monsters' endurance and identity.

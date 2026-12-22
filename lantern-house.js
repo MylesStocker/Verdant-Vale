@@ -1,13 +1,13 @@
 'use strict';
 const LANTERN_FEE=175;
 const LANTERN_BATTLES=Object.freeze([
- {id:0,map:'TRACK',x:3.5,y:7.5,requires:0,stage:2,label:'The fallen guest road',enemies:['enemy_hollowreed_choker','enemy_botfly'],text:'A Hollowreed Choker grips the broken handrail. A Botfly circles the only dry bend. The old guest road continues uphill beyond them.'},
- {id:1,map:'GULLY',x:7.5,y:6.5,requires:1,stage:2,label:'Timber in the gully',enemies:['enemy_fen_rootworm','enemy_lantern_moth','enemy_marsh_rat'],text:'A rootworm has undermined the fallen timber. Moths and rats crowd the gap. Beyond it, an orchard lantern is still lit.'},
- {id:2,map:'CHANNEL',x:3.5,y:5.5,requires:3,stage:5,label:'The water steps',enemies:['enemy_mudwrack_snapper','enemy_sparkeel'],text:'A Snapper has claimed the intake path; a Sparkeel flashes in the wet roots beside it. Neris’s float marks the treacherous pull. There is safe ground behind you.'},
- {id:3,map:'INTAKE',x:6.5,y:5.5,requires:7,stage:5,label:'The jammed screen',enemies:['enemy_waspthra','enemy_fen_rootworm','enemy_mire_toad_female'],text:'A Waspthra circles the jammed screen. A rootworm and Mire Toad move beneath it. Clear them before anyone tries to shift the branches. The bank offers a way back.'},
- {id:4,map:'COPSE',x:11.5,y:5.5,requires:7,stage:5,label:'The abandoned store',enemies:['enemy_willow_veiled_stalker','enemy_lantern_moth'],text:'A Stalker and Lantern Moth guard an old carrier’s cache. Its dense bark turns blades; thrown supplies can break through. This detour is optional. Leave it if you need your strength for the intake.'},
- {id:5,map:'CAVE_12',x:7.5,y:5.5,requires:15,stage:5,label:'The deep hollow',enemies:['enemy_hollowback'],text:'A vast pale crustacean lies across the ascending passage. Its claws have scored the rock. There is room to withdraw to the store behind you.'},
-].map(b=>Object.freeze({...b,mapId:'LANTERN_'+b.map+'_MAP',enemies:Object.freeze(b.enemies)})));
+ {id:0,clearXp:1200,map:'TRACK',x:3.5,y:7.5,requires:0,stage:2,label:'The fallen guest road',enemies:['enemy_hollowreed_choker','enemy_botfly'],text:'A Hollowreed Choker grips the broken handrail. A Botfly circles the only dry bend. The old guest road continues uphill beyond them.'},
+ {id:1,clearXp:1600,map:'GULLY',x:7.5,y:6.5,requires:1,stage:2,label:'Timber in the gully',enemies:['enemy_fen_rootworm','enemy_lantern_moth','enemy_marsh_rat'],text:'A rootworm has undermined the fallen timber. Moths and rats crowd the gap. Beyond it, an orchard lantern is still lit.'},
+ {id:2,clearXp:2500,map:'CHANNEL',x:3.5,y:5.5,requires:3,stage:5,label:'The water steps',lead:{hp:170,atk:39,def:22},enemies:['enemy_mudwrack_snapper','enemy_sparkeel'],text:'A Snapper has claimed the intake path; a Sparkeel flashes in the wet roots beside it. Neris’s float marks the treacherous pull. There is safe ground behind you.'},
+ {id:3,clearXp:3200,map:'INTAKE',x:6.5,y:5.5,requires:7,stage:5,label:'The jammed screen',lead:{hp:118,atk:38,def:15},enemies:['enemy_waspthra','enemy_fen_rootworm','enemy_mire_toad_female'],text:'A Waspthra circles the jammed screen. A rootworm and Mire Toad move beneath it. Clear them before anyone tries to shift the branches. The bank offers a way back.'},
+ {id:4,clearXp:1800,map:'COPSE',x:11.5,y:5.5,requires:7,stage:5,label:'The abandoned store',enemies:['enemy_willow_veiled_stalker','enemy_lantern_moth'],text:'A Stalker and Lantern Moth guard an old carrier’s cache. Its dense bark turns blades; thrown supplies can break through. This detour is optional. Leave it if you need your strength for the intake.'},
+ {id:5,clearXp:5200,map:'CAVE_12',x:7.5,y:5.5,requires:15,stage:5,label:'The deep hollow',enemies:['enemy_hollowback'],text:'A vast pale crustacean lies across the ascending passage. Its claws have scored the rock. There is room to withdraw to the store behind you.'},
+].map(b=>Object.freeze({...b,lead:b.lead&&Object.freeze(b.lead),mapId:'LANTERN_'+b.map+'_MAP',enemies:Object.freeze(b.enemies)})));
 const lanternHouse=(()=>{
  let scene=null,generation=0;
  const here=()=>regionalActiveMapId();
@@ -82,7 +82,7 @@ const lanternHouse=(()=>{
     if(!begin('briefing'))return false;
     lantern_stage=1;scene.stage=1;
     say(LANTERN_DIALOGUE.offer,()=>choose('MQ7 — The Missing Practitioner',['Accept — locate Neris','Not yet'],[()=>{if(lantern_stage===1&&greybank_stage===4&&persistentParty.isAvailable('esla')){lantern_stage=2;MainQuest=7;syncQuestFlagsToWindow();}},()=>{}]));
-   }else if(lantern_stage===7)keyScene(LANTERN_DIALOGUE.report,()=>{if(lantern_stage===7){lantern_stage=8;stats.gold+=LANTERN_FEE;}});
+   }else if(lantern_stage===7)keyScene(LANTERN_DIALOGUE.report,()=>{if(lantern_stage===7){payChapterTwoJob('lantern',LANTERN_FEE,6500);lantern_stage=8;}});
    else keyScene([['mornay_marit_voss',lantern_stage===8?'Your report is filed and your fee paid. There is no further assignment yet.':'Find Neris at the Lantern House, off the Shingle Headlands at (20,0). Establish what happened, then report.']]);
    return true;
   }
@@ -92,7 +92,7 @@ const lanternHouse=(()=>{
    else if(lantern_stage===4)keyScene(LANTERN_DIALOGUE.water,()=>{lantern_stage=5;});
    else if(lantern_stage===5&&(lantern_wins&15)===15&&!lantern_passage_clear)keyScene(LANTERN_DIALOGUE.routeRequest);
    else if(lantern_stage===5&&(lantern_wins&15)===15)keyScene(LANTERN_DIALOGUE.resolution,()=>reply('Beside the water steps',['I am still here.','We both cleared it.','Say nothing'],LANTERN_DIALOGUE.politics,()=>{lantern_stage=6;}));
-   else speech([[n.id,lantern_stage<2?'I am Neris. The road is dangerous. You should speak to the regional office before taking its business into your own hands.':lantern_stage===3?'Speak to Orren in the orchard. I will meet you at the water steps, along the east path.':lantern_stage===5?'Clear the steps, follow the reed cut north, then clear the upper intake. Come back to me when the screen is safe.': 'I meant what I said. I am staying. You have your report. Leave our letters where they are.']]);
+   else speech([[n.id,lantern_stage<2?'I am Neris. The road is dangerous. You should speak to the regional office before taking its business into your own hands.':lantern_stage===3?'Speak to Orren in the orchard. I will meet you at the water steps, along the east path.':lantern_stage===5?'Clear the steps, follow the reed cut north, then clear the upper intake. Tell Orren when the screen is safe.': 'I meant what I said. I am staying. You have your report. Leave our letters where they are.']]);
   }else if(n.id==='lantern_orren'&&lantern_stage===3)keyScene(LANTERN_DIALOGUE.history,()=>{lantern_stage=4;});
   else if(n.id==='lantern_orren'&&lantern_stage>=5&&(lantern_wins&15)===15&&!lantern_passage_started)keyScene(LANTERN_DIALOGUE.passage,()=>{lantern_passage_started=true;stats.items.push(...Array.from({length:4},()=>createItem('Torch')));});
   else if(n.id==='lantern_orren'&&lantern_passage_started)speech([['lantern_orren',lantern_passage_clear?'Mara has the route and the letters. Neris is angry that she did not ask permission. That is her anger to live with.':'The western mouth is on the next headland east, at (21,0), beneath its north cliff. Follow the old passage through to the eastern shore. I need to know it comes out safely, not merely that you got inside.']]);
@@ -111,7 +111,10 @@ const lanternHouse=(()=>{
   const supply=SHINGLE_SUPPLIES.find(s=>s.mapId===here()&&near(s.x,s.y));
   if(supply){speech([[null,lantern_cave_supplies&supply.bit?'The dry store is empty.':supply.text]],()=>{if(!(lantern_cave_supplies&supply.bit)){stats.items.push(...supply.items.map(createItem));lantern_cave_supplies|=supply.bit;}});return true;}
   if(here()==='LANTERN_ORCHARD_MAP'&&near(3.5,9.5)&&lantern_stage===6){
-   keyScene(LANTERN_DIALOGUE.private,()=>choose('A quiet moment',['Did the Academy feel like home?','I felt invisible in there.'],[
+   const opening=persistentParty.getActiveMember('esla')?.hp===0
+     ? [[null,'Esla sits down heavily. You wait beside her until she catches her breath.'],...LANTERN_DIALOGUE.private]
+     : LANTERN_DIALOGUE.private;
+   keyScene(opening,()=>choose('A quiet moment',['Did the Academy feel like home?','I felt invisible in there.'],[
     ()=>keyScene([['lely','Did the Academy feel like home?'],['esla','Sometimes. It was a gift and it watched us. I told you at the campfire what protection meant to me. That history is mine to tell, not somebody else’s argument.'],...LANTERN_DIALOGUE.privateAfter],()=>{lantern_stage=7;}),
     ()=>keyScene([['lely','I felt invisible in there.'],['esla','You were not imagining it. I enjoyed being recognised and was slow to notice who was being ignored.'],...LANTERN_DIALOGUE.privateAfter],()=>{lantern_stage=7;}),
    ]));return true;
@@ -145,7 +148,7 @@ const lanternHouse=(()=>{
    'Active MQ7: follow the lantern sign in the Shingle Headlands (20,0). Clear the old guest road and timber gully; speak to Neris in the common room with Esla.',
    'Active MQ7: Neris is alive and left voluntarily. Speak with Orren in the orchard about the house and its blocked water route.',
    'Active MQ7: meet Neris with Esla at the water steps, east of the orchard.',
-   (lantern_wins&15)===15?(lantern_passage_clear?'Active MQ7: the eastern passage is open. Return to Neris at the water steps with Esla.':lantern_passage_started?'Active MQ7: explore the Shingle Underpass at (21,0), east of the house. Trace the passage to its far mouth and establish a safe route for the departing residents.':'Active MQ7: the intake is safe. Speak with Orren in the orchard about a route for the departing residents.'):'Active MQ7: clear the water steps and upper intake through the reed cut. The old store across the bridge is optional. Return to Neris afterward.',
+   (lantern_wins&15)===15?(lantern_passage_clear?'Active MQ7: the eastern passage is open. Return to Neris at the water steps with Esla.':lantern_passage_started?'Active MQ7: explore the Shingle Underpass at (21,0), east of the house. Trace the passage to its far mouth and establish a safe route for the departing residents.':'Active MQ7: the intake is safe. Speak with Orren in the orchard about a route for the departing residents.'):'Active MQ7: clear the water steps and upper intake through the reed cut. The old store across the bridge is optional. After clearing the intake, speak to Orren in the orchard.',
    'Active MQ7: speak privately with Esla at the orchard bench before writing your report.',
    'Active MQ7: report to Voss with Esla. Neris left voluntarily and is Flame-aligned; the house’s residents hold different views. No capture was authorised.',
    'Completed MQ7: Neris located alive; voluntary departure and Flame allegiance reported truthfully. Received 175 gold. No raid, arrest or onward assignment issued.'][lantern_stage];

@@ -85,7 +85,7 @@ test('Fallen temporary actors and canonical HP zero remain independent on defeat
 
 test('Reusable definitions do not start a battle; only the authorized breakfast adapter is a playable caller',()=>{
  const scripts=scriptOrderFromIndexHtml();assert.ok(scripts.includes('story-battle.js'));assert.ok(scripts.includes('sera-liora-battle-profiles.js'));
- for(const file of scripts){if(['story-battle.js','sera-liora-breakfast-battle.js'].includes(file))continue;assert.doesNotMatch(fs.readFileSync(path.join(__dirname,'../..',file),'utf8'),/storyBattle\.(createContext|begin|act|complete)\s*\(/,file);}
+ for(const file of scripts){if(['story-battle.js','sera-liora-breakfast-battle.js','sl2-battle.js'].includes(file))continue;assert.doesNotMatch(fs.readFileSync(path.join(__dirname,'../..',file),'utf8'),/storyBattle\.(createContext|begin|act|complete)\s*\(/,file);}
  assert.doesNotMatch(fs.readFileSync(path.join(__dirname,'../../sera-liora-breakfast.js'),'utf8'),/storyBattle/);const g=fresh();assert.equal(g.run('storyBattle.hasContext()'),false);assert.equal(g.run('combat.mode'),null);assert.equal(g.run('SAVE_VERSION'),5);
 });
 test('Run uses the shared escape policy and completes only after terminal acknowledgement',()=>{

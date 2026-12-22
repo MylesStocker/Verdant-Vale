@@ -2,12 +2,12 @@
 
 const GREYBANK_FEE=150;
 const GREYBANK_BATTLES=Object.freeze([
- {id:0,mapId:'GREYBANK_MAIN_MAP',x:7.5,y:7.5,requires:0,label:'Meal-spattered floor',enemies:['enemy_marsh_rat','enemy_marsh_rat','enemy_marsh_rat'],text:'Rats swarm the meal chute. On a waiting cart: PUBLIC RELIEF GRAIN. Dessa’s unpaid wage slips are pinned beside it.'},
- {id:1,mapId:'GREYBANK_UPPER_MAP',x:6.5,y:6.5,requires:1,label:'Stopped machinery',enemies:['enemy_lantern_moth','enemy_lantern_moth','enemy_marsh_rat'],text:'Lantern Moths have nested in the dry drive belts. The stairs beyond lead down to the locked private store.'},
- {id:2,mapId:'GREYBANK_STORE_MAP',x:8.5,y:6.5,requires:3,label:'Private relief stock',enemies:['enemy_fen_rootworm','enemy_marsh_rat','enemy_marsh_rat'],text:'A rootworm burrows through sealed relief sacks. A short instruction hangs above them: HOLD FOR HIGHER DROUGHT PRICE. Distribution proceeds: Marit Voss, one quarter; operating partners, three quarters. Workers’ wages: deferred.'},
- {id:3,mapId:'GREYBANK_WHEEL_MAP',x:7.5,y:6.5,requires:7,label:'The wheel pit',enemies:['enemy_mudwrack_snapper','enemy_fen_rootworm','enemy_lantern_moth'],text:'A Mudwrack Snapper holds the wheel pit. Roots foul the axle and a moth flickers above it. Clear them and the workers can reach the whole mill again.'},
- {id:4,mapId:'GREYBANK_STORE_MAP',x:11.5,y:10.5,requires:7,label:'The supply recess',enemies:['enemy_lantern_moth','enemy_fen_rootworm'],text:'A moth and a rootworm crowd an abandoned repair chest. This recess is not needed to clear the mill.'},
-].map(b=>Object.freeze({...b,enemies:Object.freeze(b.enemies)})));
+ {id:0,clearXp:700,mapId:'GREYBANK_MAIN_MAP',x:7.5,y:7.5,requires:0,label:'Meal-spattered floor',enemies:['enemy_marsh_rat','enemy_marsh_rat','enemy_marsh_rat'],text:'Rats swarm the meal chute. On a waiting cart: PUBLIC RELIEF GRAIN. Dessa’s unpaid wage slips are pinned beside it.'},
+ {id:1,clearXp:1000,mapId:'GREYBANK_UPPER_MAP',x:6.5,y:6.5,requires:1,label:'Stopped machinery',enemies:['enemy_lantern_moth','enemy_lantern_moth','enemy_marsh_rat'],text:'Lantern Moths have nested in the dry drive belts. The stairs beyond lead down to the locked private store.'},
+ {id:2,clearXp:1600,mapId:'GREYBANK_STORE_MAP',x:8.5,y:6.5,requires:3,label:'Private relief stock',lead:{hp:108,atk:32,def:13},enemies:['enemy_fen_rootworm','enemy_marsh_rat','enemy_marsh_rat'],text:'A rootworm burrows through sealed relief sacks. A short instruction hangs above them: HOLD FOR HIGHER DROUGHT PRICE. Distribution proceeds: Marit Voss, one quarter; operating partners, three quarters. Workers’ wages: deferred.'},
+ {id:3,clearXp:3500,mapId:'GREYBANK_WHEEL_MAP',x:7.5,y:6.5,requires:7,label:'The wheel pit',lead:{hp:180,atk:39,def:22},enemies:['enemy_mudwrack_snapper','enemy_fen_rootworm','enemy_lantern_moth'],text:'A Mudwrack Snapper holds the wheel pit. Roots foul the axle and a moth flickers above it. Clear them and the workers can reach the whole mill again.'},
+ {id:4,clearXp:1200,mapId:'GREYBANK_STORE_MAP',x:11.5,y:10.5,requires:7,label:'The supply recess',enemies:['enemy_lantern_moth','enemy_fen_rootworm'],text:'A moth and a rootworm crowd an abandoned repair chest. This recess is not needed to clear the mill.'},
+].map(b=>Object.freeze({...b,lead:b.lead&&Object.freeze(b.lead),enemies:Object.freeze(b.enemies)})));
 const greybank=(()=>{
  let scene=null,generation=0;
  const here=()=>regionalActiveMapId();
@@ -83,14 +83,14 @@ const greybank=(()=>{
   ['esla','“We have restored your business. We still need help for Calwick and Drenwick.”'],
   ['mornay_marit_voss','“Your request remains on record. I have no deployment to offer you.”'],
   ['esla','“Then our purpose here has not changed.”'],
-  [null,'Commission complete: Greybank Mill. Received 150 gold. No assistance has been assigned.'],
+  [null,'Commission complete: Greybank Mill. Received 150 gold and 4000 XP. No assistance has been assigned.'],
  ];
  function interact(n){
   if(n.map!==currentContentLocationKey()||!near(n.x/TILE,n.y/TILE,TALK_RADIUS)||invariantErrors().length)return false;
   if(n.id==='mornay_marit_voss'){
    if(!mq5_report_delivered||!begin('audience'))return false;
    if(greybank_stage<=1){greybank_stage=1;say(offer,()=>choose('Greybank Mill — 150 gold',['Accept the commission','Not yet'],[()=>{if(greybank_stage===1&&mq5_report_delivered){greybank_stage=2;MainQuest=6;syncQuestFlagsToWindow();}},()=>{}]));}
-   else if(greybank_stage===3&&finished())say(report,()=>{if(greybank_stage===3&&finished()){stats.gold+=GREYBANK_FEE;greybank_stage=4;}});
+   else if(greybank_stage===3&&finished())say(report,()=>{if(greybank_stage===3&&finished()){payChapterTwoJob('greybank',GREYBANK_FEE,4000);greybank_stage=4;}});
    else say([['mornay_marit_voss',greybank_stage===4?'“Your fee has been paid. The request from Calwick remains on record. I have no further answer.”':'“Greybank Mill, in the southern CHAMBERI RIVER valley. Clear the whole works, then report here for your 150 gold.”']]);
    return true;
   }
@@ -138,7 +138,7 @@ const greybank=(()=>{
  }
  function note(){
   if(!greybank_stage)return null;
-  const body=greybank_stage===1?'Offered: Voss proposes 150 gold to clear Greybank Mill in the southern CHAMBERI RIVER valley. Speak to her to accept.':greybank_stage===4?'Completed: cleared Greybank Mill and received 150 gold. Voss defended her share of the withheld relief grain. Workers remain unpaid; no help was promised for Calwick or Drenwick.':greybank_stage===2?'Active MQ6: find Greybank Mill at the southern valley approach (21,7). Its entrance is locked. Search the nearby tent for its occupant.':finished()?'Active MQ6: the mill is clear. Report the withheld relief grain, Voss’s financial interest and the unpaid workers to Voss in Mornay.':'Active MQ6: clear the main floor, upper machinery, grain store and wheelhouse. Brenna has given access. The repair-chest recess is optional.';
+  const body=greybank_stage===1?'Offered: Voss proposes 150 gold to clear Greybank Mill in the southern CHAMBERI RIVER valley. Speak to her to accept.':greybank_stage===4?'Completed: cleared Greybank Mill and received 150 gold. Voss defended her share of the withheld relief grain. Workers remain unpaid; no help was promised for Calwick or Drenwick.'+(lantern_stage===0?' Press Voss at the regional office for an answer about the two towns.':''):greybank_stage===2?'Active MQ6: find Greybank Mill at the southern valley approach (21,7). Its entrance is locked. Search the nearby tent for its occupant.':finished()?'Active MQ6: the mill is clear. Report the withheld relief grain, Voss’s financial interest and the unpaid workers to Voss in Mornay.':'Active MQ6: clear the main floor, upper machinery, grain store and wheelhouse. Brenna has given access. The repair-chest recess is optional.';
   return {title:'MQ6 — The Greybank Mill',body};
  }
  function drawEntry(){

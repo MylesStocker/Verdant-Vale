@@ -96,6 +96,8 @@ const QUEST_FLAG_BINDINGS = [
   lex('mornay_calendar_claims',0,()=>mornay_calendar_claims,v=>{mornay_calendar_claims=v;}),
   lex('mornay_dayoff_music',0,()=>mornay_dayoff_music,v=>{mornay_dayoff_music=v;}),
   lex('fenmark_post_stage',0,()=>fenmark_post_stage,v=>{fenmark_post_stage=v;}),
+  lex('mornay_knock',0,()=>mornay_knock,v=>{mornay_knock=v;}),
+  lex('mornay_bell',0,()=>mornay_bell,v=>{mornay_bell=v;}),
   lex('mornay_hoist_errand',0,()=>mornay_hoist_errand,v=>{mornay_hoist_errand=v;}),
   lex('two_jorans_stage',0,()=>two_jorans_stage,v=>{two_jorans_stage=v;}),
   lex('two_jorans_evidence',0,()=>two_jorans_evidence,v=>{two_jorans_evidence=v;}),
@@ -341,6 +343,7 @@ function validateSaveSchema(data) {
   // Non-quest world fields written by saveGame/loadGame. No inventory limits,
   // map dimensions, registry counts, or authored quest-stage maxima live here.
   const rules = {
+    sl2Trip: value => sl2.validSave(value),
     day: value => nonnegative(value) && value > 0 && Number.isSafeInteger(value + 1),
     basin_pay_slip: value => [0,20,75,150,250].includes(value) && (!value || data.reservoir_report_filed===true),
     warp_town_visits: value => [0,1,2,3].includes(value),
@@ -382,14 +385,24 @@ function rehydrateItem(saved) {
   return { ...definition };
 }
 
+// Slot 1 IS the original save. No migration, index, or duplicate write.
+// Slot numbers are one-based everywhere, including the direct save/load API.
+const MANUAL_SAVE_KEYS = Object.freeze([
+  'verdantVale_save', 'verdantVale_save_02', 'verdantVale_save_03',
+  'verdantVale_save_04', 'verdantVale_save_05',
+]);
+function manualSaveKey(slot) {
+  return Number.isInteger(slot) && slot >= 1 && slot <= MANUAL_SAVE_KEYS.length
+    ? MANUAL_SAVE_KEYS[slot - 1] : null;
+}
+
 // Expected browser storage failures are results, not uncaught UI/loop errors.
-// Reading is side-effect-free, including when used by the Load menu renderer.
 const saveStorage = Object.freeze({
-  read(key = 'verdantVale_save') {
+  read(key = MANUAL_SAVE_KEYS[0]) {
     try { return { ok: true, value: localStorage.getItem(key) }; }
     catch (error) { return { ok: false, error }; }
   },
-  write(value, key = 'verdantVale_save') {
+  write(value, key = MANUAL_SAVE_KEYS[0]) {
     try { localStorage.setItem(key, value); return { ok: true }; }
     catch (error) { return { ok: false, error }; }
   },
@@ -417,9 +430,10 @@ function savedEquipmentDisposition(item) {
 // allowSave: true; only the unmarked chamber and the Sunken Gallery it
 // leads to are actually blocked.
 function canSaveHere() {
+  if (sl2.isActive() && !sl2.canSave()) return false;
   if (mornayReport.isActive() || greybank.isActive() || lanternHouse.isActive() || meatPaw.isActive() || estateChimneyVision.isActive()) return false;
   if (fishing.active) return false; // a paid cast is transient until its result is dismissed
-  if (debugPromisePreview.isOpen()) return false;
+  if (debugPromisePreview.isOpen() || debugShorePreview.isOpen()) return false;
   if (riverWrestling.isActive()) return false;
   if (storyBattle.hasContext() || seraLioraBreakfastBattle.isActive()) return false; // transient resources never enter saves
   if (gameRuntimeFailure.isActive()) return false;
@@ -439,7 +453,9 @@ window.canSaveHere = canSaveHere;
 
 // ─── All mutable game state that must survive a save/load cycle should be
 // ─── included here. Add new persistent variables to both saveGame() and loadGame().
-function saveGame() {
+function saveGame(slot = 1) {
+  const key = manualSaveKey(slot);
+  if (!key) return false;
   if (typeof wildernessDreams!=='undefined' && wildernessDreams.isActive()) return false;
   if (riverWrestling.isActive()) return false;
   if (typeof waterTravelController !== 'undefined' && waterTravelController.blocksSaveLoad()) return false;
@@ -507,6 +523,7 @@ function saveGame() {
   const data = {
     version: SAVE_VERSION,
     party: persistentParty.serialize(),
+    ...(sl2.saveData() ? {sl2Trip:sl2.saveData()} : {}),
     carriedLight: carriedLight.serialize(),
     slitherSpd,
     // ── Player (facing only; position lives in `location`) ────────────────
@@ -567,7 +584,7 @@ function saveGame() {
     console.warn('[saveGame] invalid world/quest values: ' + schema.errors.join(', '));
     return false;
   }
-  const written = saveStorage.write(JSON.stringify(data));
+  const written = saveStorage.write(JSON.stringify(data), key);
   if (!written.ok) {
     console.warn('[saveGame] storage write failed; existing save retained.', written.error);
     menu.saveStatus = 'failed'; menu.saveMessage = 120; menu.screen = 'main';
@@ -641,98 +658,149 @@ function resolveLoadLocation(data) {
   return { ok: errors.length === 0, errors, mapId, map, player: plr, locationState: candidate, regional };
 }
 
-function loadGame() {
-  if (typeof wildernessDreams!=='undefined' && wildernessDreams.isActive()) return false;
-  if (fishing.active) return false;
-  if (debugPromisePreview.isOpen()) return false;
-  if (riverWrestling.isActive()) return false;
-  if (storyBattle.hasContext() || seraLioraBreakfastBattle.isActive()) return false; // explicit discard/checkpoint first
-  if (gameRuntimeFailure.isActive()) return false;
-  if (typeof waterTravelController !== 'undefined' && waterTravelController.blocksSaveLoad()) return false;
-  if (typeof fineNeedlework!=='undefined' && fineNeedlework.isActive()) return false;
-  if (typeof mq5AssignmentCutscene!=='undefined' && (mq5AssignmentCutscene.isActive() || mornayReport.isActive() || greybank.isActive() || lanternHouse.isActive() || meatPaw.isActive() || estateChimneyVision.isActive())) return false;
-  if (typeof travellersRiseAmbush!=='undefined' && travellersRiseAmbush.blocksSaveLoad()) return false;
-  if (typeof travellersRiseCamp!=='undefined' && travellersRiseCamp.isActive()) return false;
-  if (canonicalPartyCombat.isActive() || canonicalPartyCombat.hasPendingHandoff()) return false;
-  if (galleryReceiverEncounter.isLocked()) return false;
-  if (formationCombatLab.isOpen()) return false; // exit first; no live lab restore
-  if (partyCombatLab.isActive()) return false; // headless party Lab owns transient HP/playback
-  if (persistentParty.isCombatPending()) return false;
-  const stored = saveStorage.read();
-  if (!stored.ok) {
-    console.warn('[loadGame] storage read failed; running state retained.', stored.error);
-    menu.loadStatus = 'unavailable'; menu.loadMessage = 120;
-    return false;
-  }
-  const raw = stored.value;
-  if (!raw) return false;
+// Both the slot list and an actual load use the same read-only checks.
+// Return a failure status or a complete candidate. Only loadGameResult commits.
+function prepareSavedGame(raw, warn = message => console.warn(message)) {
+  if (raw === null) return 'nosave';
   let parsed;
   try {
     parsed = JSON.parse(raw);
   } catch (e) {
     // Malformed JSON: leave the stored text exactly as-is — never delete it,
     // never start a new game over it.
-    console.warn('[loadGame] save is not valid JSON — leaving it untouched, not loading.');
-    return false;
+    warn('[loadGame] save is not valid JSON — leaving it untouched, not loading.');
+    return 'invalid';
   }
 
-  // Migrate the parsed payload forward to SAVE_VERSION. migrateSave() never
-  // touches localStorage; on ANY failure (malformed shape, unsupported old
-  // version, future version, missing migration step, migration error) we warn
-  // and return false with the original save left intact on disk. A save is
-  // never silently deleted merely because its version differs.
+  // A recognized version number from another build is distinct from a
+  // malformed save. Neither failure may modify the slot.
   const migration = migrateSave(parsed);
   if (!migration.ok) {
-    console.warn('[loadGame] cannot load save: ' + migration.reason + ' — the existing save is left untouched on disk.');
-    return false;
+    warn('[loadGame] cannot load save: ' + migration.reason + ' — the existing save is left untouched on disk.');
+    return Number.isSafeInteger(parsed?.version) ? 'incompatible' : 'invalid';
   }
   const data = migration.data;
   const schema = validateSaveSchema(data);
   if (!schema.ok) {
-    console.warn('[loadGame] invalid world/quest values: ' + schema.errors.join(', ') + ' — running state and save retained.');
-    return false;
+    warn('[loadGame] invalid world/quest values: ' + schema.errors.join(', ') + ' — running state and save retained.');
+    return 'invalid';
   }
 
   let lightLoad;
   try { lightLoad=carriedLight.prepareLoad(data.carriedLight); }
-  catch(error){console.warn('[loadGame] invalid carried light; state retained');return false;}
+  catch(error){warn('[loadGame] invalid carried light; state retained');return 'invalid';}
   let partyLoad;
   try { partyLoad = persistentParty.prepareLoad(data.party, data.stats, data.statusEffects, data.slitherSpd); }
-  catch (error) { console.warn('[loadGame] invalid version-5 party payload — leaving running state and save untouched.'); return false; }
+  catch (error) { warn('[loadGame] invalid version-5 party payload — leaving running state and save untouched.'); return 'invalid'; }
 
   // Candidate-only quest preflight. Missing lighthouse_quest_stage is the
   // pre-feature default (0), preserving older current-version saves. Invalid
   // route/outcome mixtures reject atomically before any runtime mutation.
-  if(fenmarkPost.invariantErrors(data).length||mornayCalendar.invariantErrors(data).length||mornayJobs.invariantErrors(data).length||twoJorans.invariantErrors(data).length||struckEntry.invariantErrors(data).length)return false;
-  if(toastEstate.invariantErrors(data).length)return false;
-  if(meatPaw.invariantErrors(data).length||mornayReport.invariantErrors(data).length||greybank.invariantErrors(data).length||lanternHouse.invariantErrors(data).length)return false;
-  if(fineNeedlework.invariantErrors(data).length)return false;
+  if(fenmarkPost.invariantErrors(data).length||mornayCalendar.invariantErrors(data).length||mornayJobs.invariantErrors(data).length||twoJorans.invariantErrors(data).length||struckEntry.invariantErrors(data).length)return 'invalid';
+  if(toastEstate.invariantErrors(data).length)return 'invalid';
+  if(meatPaw.invariantErrors(data).length||mornayReport.invariantErrors(data).length||greybank.invariantErrors(data).length||lanternHouse.invariantErrors(data).length)return 'invalid';
+  if(fineNeedlework.invariantErrors(data).length)return 'invalid';
   const lighthouseErrors = lighthouseQuestInvariantErrors(data);
   if (lighthouseErrors.length) {
-    console.warn('[loadGame] refusing to load — invalid lighthouse quest state: ' + lighthouseErrors.join('; ') + ' — the running game and the stored save are left untouched.');
-    return false;
+    warn('[loadGame] refusing to load — invalid lighthouse quest state: ' + lighthouseErrors.join('; ') + ' — the running game and the stored save are left untouched.');
+    return 'invalid';
   }
   const ambushErrors = travellersRiseAmbushInvariantErrors(data);
   if (ambushErrors.length) {
-    console.warn('[loadGame] refusing to load — invalid Travellers\' Rise ambush state: ' + ambushErrors.join('; ') + ' — the running game and the stored save are left untouched.');
-    return false;
+    warn('[loadGame] refusing to load — invalid Travellers\' Rise ambush state: ' + ambushErrors.join('; ') + ' — the running game and the stored save are left untouched.');
+    return 'invalid';
   }
-
 
   // ── PREFLIGHT (no mutation) ───────────────────────────────────────────────
   // Resolve and validate the active map, player placement, and the complete
   // location candidate BEFORE mutating any runtime state (stats, quests, session
-  // markers, or location globals). On any failure, warn and return false with
+  // markers, or location globals). On any failure, warn and reject with
   // BOTH the running game and the stored save left completely untouched.
   const loc = resolveLoadLocation(data);
   if (!loc.ok) {
-    console.warn('[loadGame] refusing to load — invalid saved location/placement: ' + loc.errors.join('; ') + ' — the running game and the stored save are left untouched.');
-    return false;
+    warn('[loadGame] refusing to load — invalid saved location/placement: ' + loc.errors.join('; ') + ' — the running game and the stored save are left untouched.');
+    return 'invalid';
   }
 
   if(Object.hasOwn(ESTATE_CONTENT_KEYS,loc.mapId)&&(!(data.toast_stage>0)||
-      !estateFurniture.placementValid(loc.mapId,loc.player.x,loc.player.y,data.estate_furniture??0)))return false;
-  if(!shingleUnderpass.placementValid(loc.mapId,loc.player.x,loc.player.y,data))return false;
+      !estateFurniture.placementValid(loc.mapId,loc.player.x,loc.player.y,data.estate_furniture??0)))return 'invalid';
+  if(!shingleUnderpass.placementValid(loc.mapId,loc.player.x,loc.player.y,data))return 'invalid';
+
+  return { data, partyLoad, lightLoad, loc };
+}
+
+// The picker holds a snapshot only while open. Never install a preview's
+// candidate or use it later to load. One damaged slot cannot hide the rest.
+function readManualSlot(slot) {
+  const stored = saveStorage.read(manualSaveKey(slot));
+  if (!stored.ok) return { status: 'unavailable' };
+  const raw = stored.value;
+  try {
+    const candidate = prepareSavedGame(raw, () => {});
+    if (typeof candidate === 'string') return { raw, status: candidate };
+    const { data, loc } = candidate;
+    let location = MAP_METADATA[loc.mapId]?.displayName || 'Verdant Vale';
+    if (loc.mapId === 'HOUSE_INTERIOR_MAP') {
+      if (data.currentHouseId === 'player_house') location = 'Calwick — Home';
+      else location = data.currentTownId === 'drenwick' ? 'Drenwick — Residence' : 'Calwick — Residence';
+    }
+    if (data.sl2Trip && data.sl2Trip.stage !== 'complete') {
+      location = 'Mercury Lake — ' + sl2Render.galleryName(data.sl2Trip.stage);
+    }
+    const members = [{ characterId: 'lely', ...data.stats, statuses: data.statusEffects },
+      ...data.party.characters];
+    const party = members.map(m => ({
+      name: PERSISTENT_CHARACTER_DEFINITIONS[m.characterId].name,
+      level: m.level, hp: m.hp, maxHp: m.maxHp,
+      away: !!data.party.absences?.some(a => a.characterId === m.characterId),
+    }));
+    const spots = members.some(m => m.statuses?.includes('sudden_spots'));
+    return { raw, status: 'ready', location, day: data.day, gold: data.stats.gold, party, spots };
+  } catch {
+    return { raw, status: 'invalid' };
+  }
+}
+
+// Preserve the boolean API for direct callers. A rejected candidate must
+// not mutate live state, including the menu. Only storage errors historically
+// displayed a banner even when called outside the confirmation screen.
+function loadGame(slot = 1) {
+  const result = loadGameResult(slot);
+  if (result === 'unavailable') {
+    menu.loadStatus = result;
+    menu.loadMessage = 120;
+  }
+  return result === 'loaded';
+}
+
+function loadGameResult(slot = 1) {
+  const key = manualSaveKey(slot);
+  if (!key) return 'invalid';
+  if (sl2.isActive()) return 'blocked';
+  if (typeof wildernessDreams!=='undefined' && wildernessDreams.isActive()) return 'blocked';
+  if (fishing.active) return 'blocked';
+  if (debugPromisePreview.isOpen() || debugShorePreview.isOpen()) return 'blocked';
+  if (riverWrestling.isActive()) return 'blocked';
+  if (storyBattle.hasContext() || seraLioraBreakfastBattle.isActive()) return 'blocked'; // explicit discard/checkpoint first
+  if (gameRuntimeFailure.isActive()) return 'blocked';
+  if (typeof waterTravelController !== 'undefined' && waterTravelController.blocksSaveLoad()) return 'blocked';
+  if (typeof fineNeedlework!=='undefined' && fineNeedlework.isActive()) return 'blocked';
+  if (typeof mq5AssignmentCutscene!=='undefined' && (mq5AssignmentCutscene.isActive() || mornayReport.isActive() || greybank.isActive() || lanternHouse.isActive() || meatPaw.isActive() || estateChimneyVision.isActive())) return 'blocked';
+  if (typeof travellersRiseAmbush!=='undefined' && travellersRiseAmbush.blocksSaveLoad()) return 'blocked';
+  if (typeof travellersRiseCamp!=='undefined' && travellersRiseCamp.isActive()) return 'blocked';
+  if (canonicalPartyCombat.isActive() || canonicalPartyCombat.hasPendingHandoff()) return 'blocked';
+  if (galleryReceiverEncounter.isLocked()) return 'blocked';
+  if (formationCombatLab.isOpen()) return 'blocked'; // exit first; no live lab restore
+  if (partyCombatLab.isActive()) return 'blocked'; // headless party Lab owns transient HP/playback
+  if (persistentParty.isCombatPending()) return 'blocked';
+  const stored = saveStorage.read(key);
+  if (!stored.ok) {
+    console.warn('[loadGame] storage read failed; running state retained.', stored.error);
+    return 'unavailable';
+  }
+  const candidate = prepareSavedGame(stored.value);
+  if (typeof candidate === 'string') return candidate;
+  const { data, partyLoad, lightLoad, loc } = candidate;
 
   // ── COMMIT (everything below mutates runtime state) ───────────────────────
   persistentParty.commitLoad(partyLoad);
@@ -748,6 +816,7 @@ function loadGame() {
   // the loaded state actually has the player standing on the relevant map.
   window.upper_reach_visit_day    = undefined;
   window.sunken_gallery_visit_day = undefined;
+  occupiedMapTriggers.clear();
 
   // ── Player facing ─────────────────────────────────────────────────────────
   // Position itself is committed at the location block below (via placeAtLocation,
@@ -878,15 +947,9 @@ function loadGame() {
     else resetBridgeGuards();
   }
 
-  // Auto-patrol NPCs (Tobb Wend) carry no saved position — patrol state is
-  // transient. Reset every patrol NPC to its authored home; if the save was
-  // made inside its map (e.g. the brewery), ensureAutoPatrols() re-starts it
-  // from the start position on the next frame. Loading elsewhere leaves it
-  // parked at home, off the active map, so it never initialises or renders.
-  if (typeof resetAllPatrols === 'function') resetAllPatrols();
+  restoreMoversAfterLoad();
   if (typeof travellersRiseAmbush !== 'undefined') travellersRiseAmbush.resetTransient();
   if (typeof travellersRiseCamp !== 'undefined') travellersRiseCamp.resetTransient();
-
-
-  return true;
+  sl2.restore(data.sl2Trip);
+  return 'loaded';
 }

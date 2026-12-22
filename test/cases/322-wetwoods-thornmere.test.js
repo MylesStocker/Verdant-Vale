@@ -1,4 +1,5 @@
 'use strict';
+const {beforeRidgeEdges}=require('../fixtures/world-border-history');
 const {beforeWorldFillChunks}=require('../fixtures/world-map-infill-history');
 const {beforeRockyChunks,beforeRockyTiles}=require('../fixtures/rocky-beach-history');
 const assert=require('assert/strict');
@@ -9,7 +10,7 @@ const {beforeAccessChunks,beforeAccessEdges}=require('../fixtures/valmere-access
 const before=require('../fixtures/wetwoods-invariants.json');
 const {historicalChunks,historicalTiles}=require('../fixtures/mornay-marker-history');
 module.exports={name:'Wetwoods and Thornmere: scenery-only expansion, unchanged ordinary gameplay/cameras, closed starting routes and coherent freshwater basin',run(){
- const g=createContext(),d=J(g,'({chunks:_REGIONAL_CHUNK_DEFINITIONS,edges:EDGE_TRANSITIONS,tiles:TILE_PROPERTIES})'),byId=new Map(d.chunks.map(c=>[c.mapId,c])),net=graph({...d,chunks:historicalChunks(beforeAccessChunks(beforeRockyChunks(beforeWorldFillChunks(d.chunks)))),edges:beforeAccessEdges(d.edges)});
+ const g=createContext(),d=J(g,'({chunks:_REGIONAL_CHUNK_DEFINITIONS,edges:EDGE_TRANSITIONS,tiles:TILE_PROPERTIES})'),byId=new Map(d.chunks.map(c=>[c.mapId,c])),net=graph({...d,chunks:historicalChunks(beforeAccessChunks(beforeRockyChunks(beforeWorldFillChunks(d.chunks)))),edges:beforeAccessEdges(beforeRidgeEdges(d.edges))});
  assert.equal(sha(historicalTiles(beforeRockyTiles(d.tiles))),before.tileRegistrySha256,'preserve every pre-marker tile definition');
  const historicalById=new Map(historicalChunks(beforeAccessChunks(beforeRockyChunks(beforeWorldFillChunks(d.chunks)))).map(c=>[c.mapId,c]));
  // Keep the historical fixture strict while accounting for the later, single

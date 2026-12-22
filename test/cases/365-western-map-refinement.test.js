@@ -8,6 +8,9 @@ const deltas=require('../../Art/qa/western-map-refinement/grid-deltas.json');
 module.exports={name:'Western map: blended scenery, river-connected row-3 canal exit and unchanged placement/state contracts',run(){
  const g=createContext(),J=s=>JSON.parse(g.run('JSON.stringify('+s+')'));
  const defs=beforeWorldBorderChunks(J('_REGIONAL_CHUNK_DEFINITIONS')),byId=new Map(defs.map(c=>[c.mapId,c])),tiles=J('TILE_PROPERTIES');
+ // The old terrain must be tested against the matching pre-opening graph.
+ const {beforeOpenEdges,opened}=require('../fixtures/open-country-history');
+ const live=J('EDGE_TRANSITIONS'),previous=beforeOpenEdges(live);
  const original=new Map(defs.map(c=>[c.mapId,c.map.map(r=>r.slice())]));
  for(const d of deltas){
   const c=byId.get(d.mapId);assert.equal(c.playerAccessible,false,'only scenery changes');
@@ -17,7 +20,8 @@ module.exports={name:'Western map: blended scenery, river-connected row-3 canal 
  for(const [id,fp]of Object.entries(before.fingerprints)){
   assert.equal(sha(original.get(id)),fp,id+' complete original grid recovered');
   const {map,...metadata}=byId.get(id);assert.deepEqual(metadata,before.metadata[id],id+' metadata unchanged');
-  assert.ok(!J('EDGE_TRANSITIONS')[id],'no new structural entrance');
+  assert.ok(!previous[id],'no new structural entrance in the historical pass');
+  assert.equal(!!live[id],opened(id),id+' only the reviewed fen openings have live exits');
  }
  // Original channels and every playable map are retained; the new surface canal
  // lies wholly within the three sealed row-3 scenery chunks.
@@ -52,7 +56,7 @@ module.exports={name:'Western map: blended scenery, river-connected row-3 canal 
  }
  assert.equal(g.run('typeof OUTDOOR_MAP_DECOR.MAINLAND_CN2R3_MAP'),'function');
  const state=g.run('JSON.stringify({world:regionalWorldPosition(),map:mapIdForRef(activeMap),x:player.x,y:player.y})');
- g.run('Math.random=()=>{throw Error("render RNG")};drawNeighbourOutdoorContent({mapId:"MAINLAND_CN2R3_MAP",isActiveChunk:false})');
+ g.run('(()=>{const random=Math.random;try{Math.random=()=>{throw Error("render RNG")};drawNeighbourOutdoorContent({mapId:"MAINLAND_CN2R3_MAP",isActiveChunk:false})}finally{Math.random=random}})()');
  assert.equal(g.run('JSON.stringify({world:regionalWorldPosition(),map:mapIdForRef(activeMap),x:player.x,y:player.y})'),state,'deterministic decoration preserves state');
  assert.equal(g.run('SAVE_VERSION'),5);assert.equal(g.run('validateGameData().errors'),0);
 }};

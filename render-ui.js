@@ -855,7 +855,7 @@ function dialogueVisualRuns(authored, visual, style, options = {}) {
 // Portraits are optional. A missing/failed image returns the untouched legacy
 // geometry; successful portrait pages reserve a consistent 88px side column
 // while retaining the existing box, name, prompt, and vertical measurements.
-function dialoguePortraitLayout(boxX, boxY, boxW, boxH, pad) {
+function dialoguePortraitLayout(boxX, boxY, boxW, boxH, pad, source = dialogue) {
   const legacy = {
     portrait: null,
     portraitX: null,
@@ -863,10 +863,10 @@ function dialoguePortraitLayout(boxX, boxY, boxW, boxH, pad) {
     textX: boxX + pad,
     textW: boxW - pad * 2,
   };
-  if (!dialogue.portraitId || dialogue.presentation === 'white_field') return legacy;
-  const meta = IMAGE_ASSET_REGISTRY[dialogue.portraitId];
-  const image = loadedImageAsset(dialogue.portraitId);
-  const side = dialogue.portraitSide;
+  if (!source.portraitId || source.presentation === 'white_field') return legacy;
+  const meta = IMAGE_ASSET_REGISTRY[source.portraitId];
+  const image = loadedImageAsset(source.portraitId);
+  const side = source.portraitSide;
   if (!meta || meta.use !== 'dialogue_portrait' || !image || (side !== 'left' && side !== 'right')) return legacy;
 
   const reserve = 88;
@@ -882,11 +882,17 @@ window.dialoguePortraitLayout = dialoguePortraitLayout;
 
 // ─── Dialogue Box Drawing ─────────────────────────────────────────────────────
 function drawDialogue() {
+  drawDialogueOn(ctx, dialogue, tick);
+}
+
+// A preview may supply its own speaker pages and clock without borrowing the
+// world's dialogue callbacks, player state or UI cursor.
+function drawDialogueOn(ctx, dialogue, tick) {
   if (!dialogue.open) return;
 
   const BX = 8, BY = 358, BW = 496, BH = 114;
   const PAD = 14;
-  let pagePresentation = dialoguePagePresentation();
+  let pagePresentation = dialoguePagePresentation(dialogue);
   let style = dialogueTextStyle(pagePresentation.styleId);
 
   // The cutaway's first two lines sit directly on the already-white dream
@@ -937,7 +943,7 @@ function drawDialogue() {
   ctx.fillRect(BX + 1,        BY + BH - 3,   2, 2);
   ctx.fillRect(BX + BW - 3,   BY + BH - 3,   2, 2);
 
-  const layout = dialoguePortraitLayout(BX, BY, BW, BH, PAD);
+  const layout = dialoguePortraitLayout(BX, BY, BW, BH, PAD, dialogue);
   if (layout.portrait) ctx.drawImage(layout.portrait, layout.portraitX, layout.portraitY);
 
   // Name plate (omitted for system messages like chest opened)
@@ -1006,7 +1012,7 @@ function drawDialogue() {
       dialogue.pages=pages;dialogueBodyRunCache.set(pages,bodyRuns);
     }
     dialogue._preprocessedFor = dialogue.pages;
-    pagePresentation = dialoguePagePresentation();
+    pagePresentation = dialoguePagePresentation(dialogue);
     style = dialogueTextStyle(pagePresentation.styleId);
     // Measuring later speakers must not leak their font into the current page.
     ctx.font = style.bodyFont;
@@ -1053,12 +1059,99 @@ function drawDialogue() {
 }
 
 // ─── Menu Drawing ────────────────────────────────────────────────────────────
+function loadResultMessage(status) {
+  return {
+    loaded: 'Game Loaded', nosave: 'No Save Found', unavailable: 'Save storage unavailable',
+    incompatible: 'Incompatible save version', invalid: 'Invalid save data',
+  }[status] || 'Cannot load right now';
+}
+
+// Same 512 × 480 panel in the field and on the Mercury Lake pause screen.
+// All storage access and validation happen on input, never in the draw loop.
+function drawManualSlots(c, picker, gallery = false) {
+  const saving = picker.mode === 'save';
+  const gold = '#f5d389', pale = '#dcece0', ice = '#89c9d6', muted = '#88a6ae', warn = '#ffac9a';
+  const rect = (x,y,w,h,color) => { c.fillStyle = color; c.fillRect(x,y,w,h); };
+  const frame = (x,y,w,h,edge,fill) => {
+    rect(x,y,w,h,edge);
+    rect(x+1,y+1,w-2,h-2,fill);
+  };
+  const text = (str,x,y,size,color,width,align = 'left') => {
+    c.font = 'bold ' + size + 'px "Courier New", monospace';
+    c.fillStyle = color;
+    // Align on whole canvas pixels, including condensed long location names.
+    c.textAlign = 'left';
+    const w = Math.min(width, c.measureText(str).width);
+    if (align === 'center') x -= Math.round(w / 2);
+    if (align === 'right') x -= Math.round(w);
+    c.fillText(str,x,y,width);
+  };
+  const center = (str,y,size,color,width = 380) => text(str,256,y,size,color,width,'center');
+  const label = row => row.status === 'ready' ? row.location :
+    row.status === 'nosave' ? 'Empty' : loadResultMessage(row.status);
+  const detail = row => (row.day == null ? '' : 'Day ' + row.day + '   ·   ') + row.gold + ' gold';
+  c.save();
+  c.textBaseline = 'alphabetic';
+  frame(32,20,448,440,'#8ac8d8','#08121e');
+  frame(36,24,440,432,'#2a4e5e','#08121e');
+  rect(53,48,128,1,'#376474');
+  rect(331,48,128,1,'#376474');
+  center(saving ? 'SAVE GAME' : 'LOAD GAME',54,18,gold);
+  picker.rows.forEach((row,i) => {
+    const y = 68 + 66*i, selected = picker.slot === i+1;
+    frame(48,y,416,61,selected ? gold : '#264855',selected ? '#153441' : '#0c1c2a');
+    rect(105,y+7,1,47,selected ? '#957e50' : '#264855');
+    text('SLOT',77,y+22,11,selected ? gold : muted,48,'center');
+    text('0'+(i+1),77,y+45,20,selected ? gold : ice,48,'center');
+    if (row.status !== 'ready') {
+      text(label(row),119,y+36,14,row.status === 'nosave' ? (selected ? pale : muted) : warn,332);
+      return;
+    }
+    text(row.location,117,y+18,14,selected ? gold : pale,336);
+    const members = row.party.map(m => m.name + (m.away ? ' (away)' :
+      ' Lv.' + m.level + '  ' + m.hp + '/' + m.maxHp + ' HP'));
+    text(members.join('    '),117,y+36,12,pale,336);
+    text(detail(row),117,y+52,12,ice,row.spots ? 220 : 336);
+    if (row.spots) text('Sudden Spots',451,y+52,12,warn,108,'right');
+  });
+  if (picker.notice) center(picker.notice,415,13,warn);
+  else if (gallery) center('Resume from the start of this gallery.',415,12,ice);
+  center('↑ ↓  Select     Enter  Choose     Esc / B  Back',439,12,muted,408);
+
+  if (picker.confirming) {
+    const row = picker.rows[picker.slot-1], overwrite = saving && row.status !== 'nosave';
+    const spots = saving && persistentParty.hasSpots(true);
+    rect(37,25,438,430,'rgba(0,0,0,0.72)');
+    frame(62,136,388,208,'#8ac8d8','#08121e');
+    frame(66,140,380,200,'#2a4e5e','#08121e');
+    center('SLOT 0' + picker.slot + '   ·   ' + label(row),169,14,gold,350);
+    if (row.status === 'ready') center(detail(row),190,12,ice);
+    center(!saving ? 'Load saved game?' : overwrite ? 'Overwrite this save?' : 'Save game?',
+      222,17,overwrite ? warn : pale);
+    if (spots) center('Party infected with Sudden Spots',245,13,warn);
+    else if (!saving) center('Unsaved progress will be lost.',245,13,muted);
+    else if (overwrite) center('This will replace the file in Slot ' + picker.slot + '.',245,13,muted);
+    for (const no of [false,true]) {
+      const x = no ? 268 : 156, selected = picker.no === no;
+      frame(x,263,88,33,selected ? gold : '#375966',selected ? '#153441' : '#0c1c2a');
+      text(no ? 'No' : 'Yes',x+44,285,15,selected ? gold : muted,80,'center');
+    }
+    center('← →  Select   Enter  Confirm   Esc / B  Back',323,12,muted,354);
+  }
+  c.restore();
+}
+
 function drawMenu() {
   if (!menu.open) return;
 
   // Dim the world behind the panel
   ctx.fillStyle = 'rgba(0, 0, 0, 0.60)';
   ctx.fillRect(0, 0, 512, 480);
+
+  if (menu.slotPicker) {
+    drawManualSlots(ctx, menu.slotPicker);
+    return;
+  }
 
   // Box widened (392 → 424, kept centred in the 512px canvas) so the notebook's
   // 52-char wrapped body lines sit inside the right border instead of spilling
@@ -1248,6 +1341,11 @@ function drawMenu() {
     drawPartyFieldMenu();
   } else {
   sectionLabel('CHARACTER', BY + 26);
+  if (hasStatusEffect('sudden_spots')) {
+    ctx.fillStyle = '#ffac9a';
+    ctx.font = 'bold 12px "Courier New", monospace';
+    ctx.fillText('Sudden Spots', CX + 160, BY + 26);
+  }
   rule(BY + 31);
 
   // Name + level + gold
@@ -1393,10 +1491,10 @@ function drawMenu() {
   rule(BY + 278);
   sectionLabel('ITEMS', BY + 292);
 
-  const grouped=fieldInventoryGroups(),stored=saveStorage.read(),hasSave=stored.ok&&!!stored.value;
+  const grouped=fieldInventoryGroups();
   const entries=[...grouped.map(g=>({label:g.name,count:g.count,detail:g.name+' '+itemStatParen(g.item)})),
     {label:'[ Save Game ]'},
-    {label:'[ Load Game ]',enabled:hasSave,detail:hasSave?'[ Load Game ]':stored.ok?'No saved game.':'Save storage unavailable.'}];
+    {label:'[ Load Game ]'}];
   drawFieldInventoryGrid(entries,BY+312,437);
 
   // ── Bottom hints ──────────────────────────────────────────────────────────
@@ -1409,7 +1507,7 @@ function drawMenu() {
     ctx.textAlign = 'left';
   }
 
-  } // Common banners/confirmations follow both inventory layouts.
+  } // Common banners follow both inventory layouts.
 
   // ── "Game Saved" banner ───────────────────────────────────────────────────
   if (menu.saveMessage > 0) {
@@ -1456,112 +1554,11 @@ function drawMenu() {
     ctx.fillStyle = isLoaded ? `rgba(120,220,140,${alpha.toFixed(2)})` : `rgba(220,160,80,${alpha.toFixed(2)})`;
     ctx.font = 'bold 14px "Courier New", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(isLoaded ? 'Game Loaded' : (menu.loadStatus === 'unavailable' ? 'Save storage unavailable' : 'No Save Found'), BX + BW / 2, BY + 31);
+    const message = loadResultMessage(menu.loadStatus);
+    ctx.fillText(message, BX + BW / 2, BY + 31);
     ctx.textAlign = 'left';
   }
 
-  // ── Save confirm overlay ──────────────────────────────────────────────────
-  if (menu.screen === 'saveConfirm') {
-    // Dim the menu
-    ctx.fillStyle = 'rgba(0,0,0,0.65)';
-    ctx.fillRect(BX + 4, BY + 4, BW - 8, BH - 8);
-
-    // Dialog box
-    const cbX = BX + 56, cbY = BY + 128, cbW = BW - 112, cbH = 124;
-    ctx.fillStyle = '#08121e';
-    ctx.fillRect(cbX, cbY, cbW, cbH);
-    ctx.strokeStyle = '#5a8a9a'; ctx.lineWidth = 2;
-    ctx.strokeRect(cbX + 1, cbY + 1, cbW - 2, cbH - 2);
-    ctx.strokeStyle = '#2a4e5e'; ctx.lineWidth = 1;
-    ctx.strokeRect(cbX + 4, cbY + 4, cbW - 8, cbH - 8);
-    // Corner accents
-    ctx.fillStyle = '#8ac8d8';
-    [[cbX+1,cbY+1],[cbX+cbW-3,cbY+1],[cbX+1,cbY+cbH-3],[cbX+cbW-3,cbY+cbH-3]]
-      .forEach(([x,y]) => ctx.fillRect(x, y, 2, 2));
-
-    const midX = cbX + Math.floor(cbW / 2);
-    ctx.fillStyle = '#c8dcd4';
-    ctx.font = 'bold 15px "Courier New", monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('Save game?', midX, cbY + 38);
-
-    // Yes / No buttons
-    const btnW = 80, btnH = 32, btnY = cbY + 56;
-    const yesX = midX - 94, noX = midX + 14;
-    const yesSel = menu.saveCursor === 0, noSel = menu.saveCursor === 1;
-
-    ctx.fillStyle   = yesSel ? '#0a2818' : '#080f1a';
-    ctx.fillRect(yesX, btnY, btnW, btnH);
-    ctx.strokeStyle = yesSel ? '#4aaa5a' : '#1e3040'; ctx.lineWidth = 1;
-    ctx.strokeRect(yesX, btnY, btnW, btnH);
-    ctx.fillStyle = yesSel ? '#78e888' : '#2a5040';
-    ctx.font      = yesSel ? 'bold 14px "Courier New", monospace' : '13px "Courier New", monospace';
-    ctx.fillText('Yes', yesX + btnW / 2, btnY + 21);
-
-    ctx.fillStyle   = noSel ? '#280a0a' : '#080f1a';
-    ctx.fillRect(noX, btnY, btnW, btnH);
-    ctx.strokeStyle = noSel ? '#aa4a4a' : '#1e3040'; ctx.lineWidth = 1;
-    ctx.strokeRect(noX, btnY, btnW, btnH);
-    ctx.fillStyle = noSel ? '#e06060' : '#502a2a';
-    ctx.font      = noSel ? 'bold 14px "Courier New", monospace' : '13px "Courier New", monospace';
-    ctx.fillText('No', noX + btnW / 2, btnY + 21);
-
-    ctx.fillStyle = '#2a4858';
-    ctx.font = 'bold 10px "Courier New", monospace';
-    ctx.fillText('\u2190 \u2192 select  \u00b7  enter confirm  \u00b7  B cancel', midX, cbY + cbH - 12);
-    ctx.textAlign = 'left';
-  }
-
-  // ── Load confirm overlay ──────────────────────────────────────────────────
-  if (menu.screen === 'loadConfirm') {
-    ctx.fillStyle = 'rgba(0,0,0,0.65)';
-    ctx.fillRect(BX + 4, BY + 4, BW - 8, BH - 8);
-
-    const cbX = BX + 56, cbY = BY + 108, cbW = BW - 112, cbH = 144;
-    ctx.fillStyle = '#08121e';
-    ctx.fillRect(cbX, cbY, cbW, cbH);
-    ctx.strokeStyle = '#5a8a9a'; ctx.lineWidth = 2;
-    ctx.strokeRect(cbX + 1, cbY + 1, cbW - 2, cbH - 2);
-    ctx.strokeStyle = '#2a4e5e'; ctx.lineWidth = 1;
-    ctx.strokeRect(cbX + 4, cbY + 4, cbW - 8, cbH - 8);
-    ctx.fillStyle = '#8ac8d8';
-    [[cbX+1,cbY+1],[cbX+cbW-3,cbY+1],[cbX+1,cbY+cbH-3],[cbX+cbW-3,cbY+cbH-3]]
-      .forEach(([x,y]) => ctx.fillRect(x, y, 2, 2));
-
-    const midX = cbX + Math.floor(cbW / 2);
-    ctx.fillStyle = '#c8dcd4';
-    ctx.font = 'bold 15px "Courier New", monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('Load saved game?', midX, cbY + 32);
-    ctx.fillStyle = '#5a7878';
-    ctx.font = '11px "Courier New", monospace';
-    ctx.fillText('Unsaved progress will be lost.', midX, cbY + 52);
-
-    const btnW = 80, btnH = 32, btnY = cbY + 68;
-    const yesX = midX - 94, noX = midX + 14;
-    const yesSel = menu.loadCursor === 0, noSel = menu.loadCursor === 1;
-
-    ctx.fillStyle   = yesSel ? '#0a2818' : '#080f1a';
-    ctx.fillRect(yesX, btnY, btnW, btnH);
-    ctx.strokeStyle = yesSel ? '#4aaa5a' : '#1e3040'; ctx.lineWidth = 1;
-    ctx.strokeRect(yesX, btnY, btnW, btnH);
-    ctx.fillStyle = yesSel ? '#78e888' : '#2a5040';
-    ctx.font      = yesSel ? 'bold 14px "Courier New", monospace' : '13px "Courier New", monospace';
-    ctx.fillText('Yes', yesX + btnW / 2, btnY + 21);
-
-    ctx.fillStyle   = noSel ? '#280a0a' : '#080f1a';
-    ctx.fillRect(noX, btnY, btnW, btnH);
-    ctx.strokeStyle = noSel ? '#aa4a4a' : '#1e3040'; ctx.lineWidth = 1;
-    ctx.strokeRect(noX, btnY, btnW, btnH);
-    ctx.fillStyle = noSel ? '#e06060' : '#502a2a';
-    ctx.font      = noSel ? 'bold 14px "Courier New", monospace' : '13px "Courier New", monospace';
-    ctx.fillText('No', noX + btnW / 2, btnY + 21);
-
-    ctx.fillStyle = '#2a4858';
-    ctx.font = 'bold 10px "Courier New", monospace';
-    ctx.fillText('\u2190 \u2192 select  \u00b7  enter confirm  \u00b7  B cancel', midX, cbY + cbH - 12);
-    ctx.textAlign = 'left';
-  }
 }
 
 
@@ -1579,7 +1576,7 @@ function drawDebugMenu() {
   if (formationCombatLab.isMenuOpen()) { drawFormationLabMenu(); return; }
 
   const W = 512, H = 480;
-  const PW = DEBUG_MENU_PANEL_WIDTH, PH = 412;
+  const PW = DEBUG_MENU_PANEL_WIDTH, PH = 436;
   const PX = Math.floor((W - PW) / 2);
   const PY = Math.floor((H - PH) / 2);
 
@@ -1616,6 +1613,7 @@ function drawDebugMenu() {
     { type: 'action', label: '[ DEV: Party Combat Lab ]' },
     { type: 'action', label: '[ DEV: Story Checkpoint Lab ]' },
     { type: 'action', label: '[ Pinky Promise Animation ]' },
+    { type: 'action', label: '[ Blood Moon Shore ]' },
   ];
 
   rows.forEach((row, i) => {
@@ -1652,14 +1650,16 @@ function drawStoryCheckpointLab() {
   ctx.fillText('DEV: STORY CHECKPOINT LAB',PX+16,PY+28);
   ctx.fillStyle='#8aaa98';ctx.font='10px "Courier New", monospace';
   if(view.phase==='list'){
-    ctx.fillText('Deterministic developer fixtures. Not balance saves.',PX+16,PY+48);
+    ctx.fillText('Choose a starting point for playtesting.',PX+16,PY+48);
     view.checkpoints.forEach((entry,i)=>{ctx.fillStyle=i===view.cursor?'#8ac8d8':'#4a7888';
       ctx.font=i===view.cursor?'bold 12px "Courier New", monospace':'12px "Courier New", monospace';
       ctx.fillText((i===view.cursor?'▶ ':'  ')+entry.label,PX+20,PY+88+i*26);});
     ctx.fillStyle='#3a6050';ctx.font='10px "Courier New", monospace';ctx.fillText('↑ ↓ choose · ENTER select · ESC back',PX+16,PY+PH-18);
   }else{
     ctx.fillStyle='#d9c89a';ctx.font='11px "Courier New", monospace';
-    (view.sceneOnly?['Preview the breakfast battle.','Lely’s resources and stored save stay unchanged.','The preview returns to the infirmary afterward.']:
+    (view.checkpoints[view.cursor].id==='sl2_holiday'?
+      ['Preview the holiday from the choice screen.','Returns here without changing the story or save.','Esc pauses the trip.']:
+      view.sceneOnly?['Preview the breakfast battle.','Lely’s resources and stored save stay unchanged.','The preview returns to the infirmary afterward.']:
       ['The current runtime state will be replaced.','Your stored save will not be changed.','Storage changes only if you deliberately Save afterward.'])
       .forEach((line,i)=>ctx.fillText(line,PX+16,PY+58+i*20));
     view.choices.forEach((label,i)=>{const x=PX+94+i*190;ctx.fillStyle=i===view.confirmCursor?'#8ac8d8':'#4a7888';

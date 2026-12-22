@@ -64,10 +64,10 @@ module.exports = {
     const V = {}; for (const e of audit.seamReadiness.edges) V[e.mapId + '|' + e.dir] = e.verdict;
     assert.equal(V['MAP3|north'], 'ALIGNS', 'MAP3.north is now ALIGNS');
     assert.equal(V['MAP3_N1|south'], 'ALIGNS', 'MAP3_N1.south is now ALIGNS');
-    assert.equal(audit.seamReadiness.totals.ALIGNS, 1568, 'ALIGNS including the reciprocal Eastern Fens route');
-    assert.equal(audit.seamReadiness.totals.BLOCKED, 5030, 'BLOCKED including the causeway gap, route-turn contacts, and the scenery perimeter');
-    assert.equal(audit.seamReadiness.totals.BORDER, 166, 'BORDER around the complete 47 by 36 scenery rectangle');
-    assert.equal(g.run('continuousSeamEntries().length'), 1992, '1992 eligible directed segment entries');
+    assert.equal(audit.seamReadiness.totals.ALIGNS, 4968, 'ALIGNS including the reciprocal Eastern Fens route');
+    assert.equal(audit.seamReadiness.totals.BLOCKED, 4946, 'BLOCKED including the causeway gap, route-turn contacts, and the scenery perimeter');
+    assert.equal(audit.seamReadiness.totals.BORDER, 202, 'BORDER around the complete 55 by 46 scenery rectangle');
+    assert.equal(g.run('continuousSeamEntries().length'), 6012, '6012 eligible directed segment entries');
     // the new pair derives as two eligible directed seams
     assert.ok(g.run("!!eligibleContinuousSeam('MAP3','north')"), 'MAP3|north is an eligible seam');
     assert.ok(g.run("!!eligibleContinuousSeam('MAP3_N1','south')"), 'MAP3_N1|south is an eligible seam');

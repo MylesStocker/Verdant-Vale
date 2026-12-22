@@ -1897,6 +1897,10 @@ for (const def of FEN_RUIN_REGIONAL_CHUNK_DEFINITIONS)
   MAP_CATALOG[def.mapId] = _regionalChunkCatalogEntry(def.mapId);
 for(const def of SHINGLE_CAVE_MAPS) MAP_CATALOG[def.id]={id:def.id,map:def.map,displayName:def.name,region:'Shingle Headlands',type:'interior',lightingProfile:'dark',items:[],encounterPool:def.quiet?null:SHINGLE_ENEMY_TEMPLATES,allowRandomEncounters:!def.quiet,allowSave:true,...(!def.optional&&!def.quiet?{encountersUntilFlag:'lantern_passage_clear'}:{})};
 for(const def of LANTERN_MAPS) MAP_CATALOG[def.id]={id:def.id,map:def.map,displayName:def.name,region:'Shingle Headlands',type:def.indoor?'interior':'outdoor',items:[],encounterPool:null,allowRandomEncounters:false,allowSave:true};
+MAP_CATALOG[FEN_LOGGERS_HUT.id]={
+  id:FEN_LOGGERS_HUT.id,map:FEN_LOGGERS_HUT.map,displayName:'Abandoned Logger’s Hut',region:'Great Fen',type:'interior',
+  items:[],encounterPool:FEN_LOGGERS_HUT.pool,allowRandomEncounters:true,allowSave:true
+};
 for(const def of ESTATE_MAPS) MAP_CATALOG[def.id]={
   id:def.id,map:def.map,displayName:def.name,region:'Wetwoods',type:def.key==='DRIVE'?'outdoor':'interior',
   items:[],encounterPool:null,allowRandomEncounters:false,allowSave:true
@@ -2191,7 +2195,11 @@ const PICKUP_REGISTRY_IDS = Object.keys(PICKUP_REGISTRY).sort();
 // it here (one obvious registration path). Nonstandard persistence — the
 // player-house stored-gold container (a value, not opened/closed), dresser
 // `.looted`, sparkle `.taken` — is deliberately NOT here and keeps its own field.
+// The collection chest's lid holds the crossing arm up once it opens.
+const RIDGE_TOLL_CHEST = {id:'chest_ridge_toll',mapId:'MAINLAND_C24R8_MAP',x:464,y:16,opened:false};
+const RIDGE_SUPPLY_CHEST = {id:'chest_ridge_supply',mapId:'MAINLAND_C24R8_MAP',x:240,y:272,opened:false};
 const OPENABLE_CHESTS = [
+  RIDGE_TOLL_CHEST, RIDGE_SUPPLY_CHEST,
   ...SOUTH_DEPTH_CHESTS,
   DUNGEON_CHEST, DUNGEON_ALCOVE_CHEST, SLUICE_CHEST, SLUICE_LEVEL2_CHEST,
   SLUICE_SECRET_CHEST, SLUICE_LEVEL3_CHEST, SLUICE_DEEP_CHEST, CAT_ARMOR_CHEST, MEADOW_CHEST,

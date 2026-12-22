@@ -368,6 +368,8 @@ function formatPartyBattleEvent(view) {
     (event.appliedDamage?`The bomb ticks for ${event.appliedDamage} damage.`:'The bomb fuse burns down.'):
     `${name(event.targetId)} suffers ${event.appliedDamage} burn damage.`;
   if(event.type==='item') {
+    if(event.itemId==='Bait'&&event.before.enemies.some(e=>e.hp>0&&e.fenTactic==='marked_lunge'&&e.unusual.fen.lure==='none'))
+      return `${actor} holds up the Bait. A nose lifts above the briars.`;
     const prefix=`${actor} uses ${event.itemId}${target?` on ${target}`:''}.`;
     if (event.effect === 'escape') return itemAllowsEncounterEscape(event.itemId,event.before.enemies)
       ? 'Serpentsmoke hides your scent. You escape the Fen Zolom!'
@@ -438,7 +440,7 @@ function drawPartyCombatStatusRow(member,row,effect,choosing=false,resonance=nul
   ctx.fillStyle=choosing?'#8ac8d8':'#5a8898';ctx.font='bold 11px "Courier New", monospace';ctx.fillText('HP',76,y);
   for(let i=0;i<segments;i++){ctx.fillStyle=i<filled?(filled<=3?(choosing?'#d0a040':'#a06820'):(choosing?'#78c88a':'#4a9a62')):'#112820';ctx.fillRect(barX+i*12,y-9,10,8);}
   ctx.fillStyle=member.hp===0?'#66756d':'#8aaa98';ctx.font='11px "Courier New", monospace';ctx.fillText(`${member.hp} / ${member.maxHp}`,251,y,68);
-  const tags={poison:'PSN',muddied:'MUD',slither:'SLI',cursed:'CUR',burn:'BURN',dazzled:'DAZ'};
+  const tags={poison:'PSN',muddied:'MUD',slither:'SLI',cursed:'CUR',burn:'BURN',dazzled:'DAZ',sudden_spots:'SPOTS'};
   const badges=[...(member.statuses||[]).map(s=>tags[s]||s.toUpperCase()),...(effect?.corrosion>0?[`COR ${effect.corrosion}`]:[]),...(effect?.evadeTurns>0?[`EVADE ${effect.evadeTurns}`]:[]),...(resonance?.rareBorn?[`Strain ${resonance.strain}`]:[])];
   ctx.fillStyle=member.hp===0?'#9a6868':'#c8a868';ctx.font='bold 9px "Courier New", monospace';ctx.fillText(member.hp===0?['DOWN',...(resonance?.rareBorn?[`Strain ${resonance.strain}`]:[])].join(' '):badges.join(' '),323,y,164);
 }
@@ -492,6 +494,12 @@ function drawPartyBattle(view) {
   drawFenBattleEffects(view,layout);
   drawRuinsEnemyAction(view,layout);
   partyBattleSwallowAnimation.draw(view);
+  if(view.bearIntent){
+    const leap=view.bearIntent==='Pounce';
+    ctx.fillStyle='#161510';ctx.fillRect(12,70,leap?350:185,23);
+    ctx.fillStyle=leap?'#ffa676':'#f1d48c';ctx.font='bold 12px "Courier New", monospace';
+    ctx.fillText(leap?'CROUCHING! Pounce next · use Bullet Time':'Next strike: '+view.bearIntent,20,86);
+  }
   const deadline=view.enemies.find(e=>e.hp>0&&e.swallowAfterRounds);
   if(deadline&&!['victory','defeat','escape'].includes(view.phase)){
     const left=partyBattleSwallowAnimation.isEvent(view)?0:Math.max(0,deadline.swallowAfterRounds-view.completedRounds);
@@ -525,9 +533,10 @@ function drawFenBattleEffects(view,layout) {
   const names=id=>view.party.find(m=>m.instanceId===id)?.name||'';
   for(const [i,e]of view.enemies.entries()){
     const u=e.unusual?.fen;if(!u||e.hp<=0)continue;const p=layout.enemies[i];
-    const label=u.mode==='charge'?(u.partnerId?'CHORUS NEXT ROUND':'DEEP TOLL NEXT ROUND'):
+    const label=e.fenTactic==='reed_snare'&&e.hp<=fenCombat.knotHp(e)?'BARE KNOT':
+      u.lure==='scent'?'LURED':u.mode==='charge'?(u.partnerId?'CHORUS NEXT ROUND':'DEEP TOLL NEXT ROUND'):
       u.mode==='marked'?'LUNGE: '+names(u.targetId):u.mode==='bound'?'BINDING: '+names(u.targetId):
-      u.mode==='watch'?'WATCHING: '+names(u.targetId):u.mode==='swollen'?'SWOLLEN: HIT IT':u.exposed?'TRUE LIGHT':'';
+      u.mode==='watch'?'WATCHING: '+names(u.targetId):u.mode==='swollen'?'SWOLLEN: HIT IT':u.exposed?'TRUE LIGHT':u.lure==='open'?'IN THE OPEN':'';
     if(label){ctx.fillStyle='#e1c77d';ctx.font='bold 10px "Courier New", monospace';ctx.fillText(label,p.x,73,p.width);}
     if(u.mode==='charge'){
       ctx.strokeStyle='#c9d998';ctx.lineWidth=2;const radius=13+Math.floor((Math.sin(view.presentationSeconds*5.4)+1)*8);

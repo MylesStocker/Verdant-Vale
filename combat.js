@@ -768,12 +768,16 @@ const combatPlayerState = (() => {
         }
         return {data,candidates,inventory,loadouts,effects,resonance,handoff};
     };
-    const install = (prepared,enemyData) => {
+    const install = (prepared,enemyData,scripted=false) => {
         const {data,candidates,inventory,loadouts,effects,resonance}=prepared;
         const bossLocked=combat.enemies.some(e=>combatEnemyBossAtCreation.get(e));
         const escape=combat.mode==='formation'&&formationRounds.getView().escapePolicy==='blocked'?'blocked':data.escape;
+        // Only the authenticated bounty forecasts a strike. Generic entry stays RNG-free.
+        const bear=scripted && enemyData.length===1 && enemyData[0].id==='enemy_meat_paw';
+        const bearRoll=bear?Math.random():null;
+        if(bear&&(!Number.isFinite(bearRoll)||bearRoll<0||bearRoll>=1))invalid();
         const view=installMembers(candidates);
-        commandBattle={handoff:prepared.handoff,roster:members,enemies:combat.enemies,inventory,loadouts,effects,bossLocked,escape,enemySeal:JSON.stringify(enemyData),braced:new Set(),accuracyEffects:new Map(),
+        commandBattle={bearRoll,handoff:prepared.handoff,roster:members,enemies:combat.enemies,inventory,loadouts,effects,bossLocked,escape,enemySeal:JSON.stringify(enemyData),braced:new Set(),accuracyEffects:new Map(),
           mechanics:new Map(enemyData.map(e=>[e.instanceId,canonicalEnemyMechanicProfile(ENEMY_TEMPLATE_REGISTRY[e.id])])),
           unusual:new Map(enemyData.map(e=>[e.instanceId,canonicalUnusualEnemySeed(ENEMY_TEMPLATE_REGISTRY[e.id])]).filter(([,state])=>state!==null)),
           gold:enemyData.some(e=>e.stealAndFlee)?(data.gold||0):null,
@@ -881,7 +885,7 @@ const combatPlayerState = (() => {
               fenStep('after',actor.instanceId,{previous:fenBefore});recoverGold();outcome=terminal();if(outcome!=='ongoing')break;continue;
             }
             if(!ally(actor)&&s.mechanics.get(actor.instanceId)?.vital_strikes){
-              const strikeRoll=roll(),evasionRoll=roll(),t=values(target),
+              const strikeRoll=s.bearRoll??roll(),evasionRoll=roll(),t=values(target),
                 chance=resonanceAccuracyEvasion(t.evadeAll?1:Math.max(evadeChance(actor.spd,t.spd,false),
                   s.effects[target.definition.slot].evadeTurns>0?BULLET_TIME_EVADE_RATE:0),s.accuracyEffects.get(actor.instanceId)),
                 move=Math.floor(strikeRoll*3),attackName=['Paw','Claw','Pounce'][move],hpBefore=target.hp,
@@ -1064,7 +1068,7 @@ const combatPlayerState = (() => {
               else if(effect==='stun'&&s.mechanics.get(target.instanceId)?.regeneration){
                 const state=s.unusual.get(target.instanceId);state.healingSuppressed=true;state.suppressedRound=round;
               }
-              // Mismatched reagents/Trollbane still consume; Bait is a no-op.
+              // Bait stays in hand. Its scent is resolved by the Fen reaction below.
               if(consumed)s.inventory.splice(at,1);
               const itemAfter=snapshot();
               events.push({type:effect==='equip'?'equipment':'item',...planned,itemId:action.itemId,effect,consumed,before:itemBefore,after:itemAfter,...(growth?{growth}:{})});
@@ -1077,7 +1081,7 @@ const combatPlayerState = (() => {
               if(['evade','bomb'].includes(effect))events.push({type:'effect',sourceId:actor.instanceId,targetId:target.instanceId,
                 itemId:action.itemId,effectsBefore:itemBefore.effects,effectsAfter:itemAfter.effects});
             }
-            fenStep('after',actor.instanceId,{previous:fenBefore});
+            fenStep('after',actor.instanceId,{previous:fenBefore,action});
             recoverGold();outcome=terminal();if(outcome!=='ongoing')break;
           }
           // End-of-round damage runs only after an ongoing action sequence,
@@ -1148,6 +1152,7 @@ const combatPlayerState = (() => {
           const after=snapshot();
           const result=copyFormationData({round,command:{type:'party-round',allyActions,enemyActions},initiative:plan.initiative,
             order:plan.order,events,outcome,before,after,party:after.party,enemies:after.enemies});
+          if(s.bearRoll!==null && outcome==='ongoing')s.bearRoll=roll();
           roundState.completed=round;roundState.phase=outcome==='ongoing'?'ready':'complete';roundState.outcome=outcome;
           s.enemySeal=JSON.stringify(enemies());
           return result;
@@ -1297,6 +1302,8 @@ const combatPlayerState = (() => {
       const showingItems=s.phase==='item'||s.phase==='targeting'&&s.selection.pendingType==='item';
       const rows=showingItems?itemEntries(s):[],selection=s.selection;
       return copyFormationData({commandSet:'standard',phase:s.phase,nextActorId:actor?.instanceId||null,
+        ...((choosing||s.phase==='ready')&&commandBattle.bearRoll!==null
+          ? {bearIntent:['Paw','Claw','Pounce'][Math.floor(commandBattle.bearRoll*3)]} : {}),
         currentAlly:actor,commands:menuFor(s),selectedCommand:choosing?menuFor(s)[selection.commandCursor]:null,
         commandCursor:selection.commandCursor,pendingCommandType:['item','technique','targeting'].includes(s.phase)?selection.pendingType:null,
         targetSide:s.phase==='targeting'?selection.targetSide:null,selectedTargetInstanceId:s.phase==='targeting'&&!allTargets(s)?selectedTarget(s):null,
@@ -1579,7 +1586,7 @@ const combatPlayerState = (() => {
         if(ids.length===1)combat.enemy=templates[0];
         else installFormationState(templates,{escape:prepared.data.escape});
         combat.enemies.forEach((enemy,i)=>combatCanonicalEnemySources.set(enemy,templates[i]));
-        commandRounds.install(prepared,commandRounds.enemyData());
+        commandRounds.install(prepared,commandRounds.enemyData(),scriptedToken!==null);
         session.begin({commandSet:'standard'});
         const ticket=Object.freeze({});
         owner={ticket,members,enemies:combat.enemies,session:sessionState};
@@ -2077,7 +2084,7 @@ const partyCommandPlayback = (() => {
     theft:['actorId','targetId','round','roll','attemptedGold','amount','goldBefore','goldAfter'],
     gold_recovered:['actorId','amount','goldBefore','goldAfter'],departure:['actorId','round','stolenRound','stolenGold'],
     outcome:['outcome'],round_end:['roundBefore','roundAfter','outcome','effectsBefore','effectsAfter']};
-  const statusList=v=>{list(v,0,6);if(v.some(s=>!FORMATION_PLAYER_STATUSES.includes(s))||new Set(v).size!==v.length)fail();};
+  const statusList=v=>{list(v,0,FORMATION_PLAYER_STATUSES.length);if(v.some(s=>!FORMATION_PLAYER_STATUSES.includes(s))||new Set(v).size!==v.length)fail();};
   const create=source=>{
     const r=detach(source);keys(r,['round','command','initiative','order','events','outcome','before','after','party','enemies']);
     if(!safe(r.round)||!r.round||!['ongoing','victory','defeat','escape'].includes(r.outcome))fail();
@@ -2467,7 +2474,7 @@ const partyCommandPlayback = (() => {
         }
         push(e);
         for(const [i,id]of action.participantIds.entries())strain(id,tech.participants[i].strain,r.round,'application');
-        fenStep('after',actor.instanceId,{previous:fenBefore});recoverGold();continue;
+        fenStep('after',actor.instanceId,{previous:fenBefore,action});recoverGold();continue;
       }
       let curse=null;
       if(p.commandType==='attack'&&!target.braced&&actor.side==='ally'&&actor.statuses.includes('cursed')&&statusApplications[actor.slot].cursed!==r.round){
@@ -2509,8 +2516,8 @@ const partyCommandPlayback = (() => {
         if(e.allowed!==allowed||e.opponentId!==fastest.instanceId||!bool(e.success)||typeof e.chance!=='number'||e.chance<0||e.chance>1||
             (gated?(e.roll!==null||e.chance!==(allowed?1:0)||e.success!==allowed):
               allowed?!roll(e.roll)||e.success!==(e.roll<e.chance):e.roll!==null||e.chance!==0||e.success))fail();escaped=e.success;
-      }else {itemEvent(e,c,actor,target);if(e.effect==='escape'&&itemAllowsEncounterEscape(e.itemId,state.enemies)){escaped=true;continue;}fenStep('after',actor.instanceId,{previous:fenBefore});recoverGold();continue;}
-      push(e);if(e.type==='attack'){enemyEffects(actor,target,e);counter(actor,target);theft(actor,target,e);}fenStep('after',actor.instanceId,{previous:fenBefore});recoverGold();
+      }else {itemEvent(e,c,actor,target);if(e.effect==='escape'&&itemAllowsEncounterEscape(e.itemId,state.enemies)){escaped=true;continue;}fenStep('after',actor.instanceId,{previous:fenBefore,action});recoverGold();continue;}
+      push(e);if(e.type==='attack'){enemyEffects(actor,target,e);counter(actor,target);theft(actor,target,e);}fenStep('after',actor.instanceId,{previous:fenBefore,action});recoverGold();
     }
     // Boundary ticks follow the resolver's stable burn-then-Bomb owner order.
     if(!escaped&&outcome()==='ongoing')for(const m of state.party.filter(m=>m.hp>0&&m.statuses.includes('burn'))){
@@ -3010,7 +3017,7 @@ function validateFormationBasicAttackState(action, extended = false) {
   return {members, target};
 }
 
-const FORMATION_PLAYER_STATUSES = Object.freeze(['poison','cursed','muddied','slither','burn','dazzled']);
+const FORMATION_PLAYER_STATUSES = Object.freeze(['poison','cursed','muddied','slither','burn','dazzled','sudden_spots']);
 const FORMATION_EFFECT_FIELDS = Object.freeze(['evadeTurns','bombFuse','bombDamage','bombIgnoresDef','bombTargetInstanceId','bombJustArmed','tonicAtk','tonicDef','tonicSpd']);
 
 // One authored three-member relationship, not a general enemy-special system.
@@ -3142,6 +3149,12 @@ function acknowledgeFormationRound(playback, frameIndex) { formationRounds.ackno
 function itemAllowsEncounterEscape(itemId, enemies) {
   const living = enemies.filter(e => e.hp > 0 && !e.unusual?.departed);
   return itemId === 'Serpentsmoke' && living.length > 0 && living.every(e => e.id === 'enemy_fen_zolom');
+}
+
+// Player input can land on an empty list or an item another actor
+// reserved. Keep the session's strict command validation for actual calls.
+function canConfirmPartyItem(view) {
+  return view.phase === 'item' && view.items[view.itemCursor]?.usable === true;
 }
 
 // Components remain visible in the inventory and shops, but have no Item action.
@@ -4113,7 +4126,7 @@ if (typeof window !== 'undefined') window.EMPTY_ENCOUNTER_POOL = EMPTY_ENCOUNTER
 function startCombat() {
   if(typeof travellersRiseCamp!=='undefined'&&travellersRiseCamp.blocksInput())return false;
   assertSinglePlayerExecution();
-  if (canonicalPartyCombat.hasMultipleMembers() || currentEncounterPool().some(entry=>
+  if (canonicalPartyCombat.hasMultipleMembers() || currentEncounterPool()===FEN_LOGGERS_HUT.pool || currentEncounterPool().some(entry=>
       (entry.enemies||[entry.id]).some(id=>ENEMY_TEMPLATE_REGISTRY[id]?.fenTactic||ENEMY_TEMPLATE_REGISTRY[id]?.ruinsAction))) return startCanonicalPartyEncounter();
   // Pale Sentry: appears on MAP_N2 once the contract is accepted, until it is killed.
   // Keyed off the CANONICAL physical-map id (the regional authority), not the

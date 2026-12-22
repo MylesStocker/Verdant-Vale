@@ -1,4 +1,5 @@
 'use strict';
+const {beforeRidgeEdges}=require('../fixtures/world-border-history');
 const {beforeWorldFillChunks}=require('../fixtures/world-map-infill-history');
 const {beforeRockyChunks,beforeRockyTiles}=require('../fixtures/rocky-beach-history');
 const assert = require('assert/strict');
@@ -34,7 +35,7 @@ module.exports = {name: 'Valmere shoreline: scenery-only coves preserve Mornay, 
     'all other grids, including every playable grid and all Mornay approaches, are unchanged');
   assert.equal(sha(historical.map(({map, ...rest}) => rest)), before.metadataSha256,
     'identities, coordinates, capabilities, encounters and regional bounds are unchanged');
-  assert.equal(sha(beforeAccessEdges(d.edges)), before.edgesSha256, 'no new crossings or altered transitions');
+  assert.equal(sha(beforeAccessEdges(beforeRidgeEdges(d.edges))), before.edgesSha256, 'no new crossings or altered transitions');
   assert.equal(sha(historicalTiles(beforeRockyTiles(d.tiles))), before.tilesSha256, 'all pre-marker tile/collision definitions remain unchanged');
 
   g.run("storyCheckpointLab.apply('mq5_assignment_ready'); dialogue.open=false");
@@ -44,6 +45,10 @@ module.exports = {name: 'Valmere shoreline: scenery-only coves preserve Mornay, 
     const c = d.chunks.find(c => c.mapId === id);
     assert.ok(c, id + ' is registered');
     if(opened.has(id))continue; // Access and return paths now covered by suite 344.
+    if(require("../fixtures/open-country-history").opened(id)){
+      assert.ok(c.playerAccessible && c.allowRandomEncounters && c.allowSave && d.edges[id],id);
+      continue; // All new bank cells are also flood-tested in 392.
+    }
     assert.equal(c.playerAccessible, false);
     assert.equal(c.allowRandomEncounters, false);
     assert.equal(c.allowSave, false);

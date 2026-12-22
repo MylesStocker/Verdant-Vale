@@ -1,4 +1,6 @@
 'use strict';
+const {opened:nowOpen}=require('../fixtures/open-country-history');
+const {beforeRidgeEdges}=require('../fixtures/world-border-history');
 const assert=require('assert/strict');
 const {createContext}=require('../harness');
 const {sha}=require('../regional-atlas');
@@ -13,7 +15,7 @@ module.exports={name:'World map infill: all 33 voids, scenery-only access, conti
  const liveChunks=d.chunks;d.metadata=beforeWorldBorderMetadata(d.metadata,liveChunks);d.chunks=beforeWorldBorderChunks(liveChunks);
  const ids=new Set(manifest.addedChunks.map(c=>c.mapId)),old=beforeWorldFillChunks(liveChunks),added=d.chunks.filter(c=>ids.has(c.mapId));
  assert.equal(sha(old),before.chunkRecordsSha256,'every original record, including grid and metadata, is byte-identical');
- assert.equal(sha(d.edges),before.edgesSha256,'no structural transition changes');
+ assert.equal(sha(beforeRidgeEdges(d.edges)),before.edgesSha256,'no structural transition changes');
  assert.equal(sha(d.tiles),before.tilesSha256,'no tile properties or IDs changed');
  assert.equal(sha(Object.fromEntries(Object.entries(d.metadata).filter(([id])=>!ids.has(id)))),before.oldMapMetadataSha256,'every existing map metadata entry unchanged');
  assert.deepEqual(added.map(c=>[c.chunkX,c.chunkY]),expectedCoords,'only the precise 33 formerly missing coordinates');
@@ -29,9 +31,11 @@ module.exports={name:'World map infill: all 33 voids, scenery-only access, conti
   assert.equal(g.run(`typeof OUTDOOR_MAP_DECOR['${c.mapId}']`),'undefined','no landmark/decoration content');
   assert.equal(g.run(`typeof MAP_FEATURES['${c.mapId}']`),'undefined','no inspectable/trigger content');
   assert.equal(g.run(`SIMPLE_NPCS.some(n=>n.location==='${c.contentKey}'||n.mapId==='${c.mapId}'||physicalMapIdForNpc(n)==='${c.mapId}')`),false,'no NPC ownership');
-  assert.equal(g.run(`debugDestinationById('outdoor:${c.mapId}').disabled`),true);
+  assert.equal(g.run(`debugDestinationById('outdoor:${c.mapId}').disabled`),nowOpen(c.mapId)?undefined:true);
+  if(!nowOpen(c.mapId)){
   assert.ok(!d.edges[c.mapId]);
   assert.equal(g.run(`continuousSeamEntries().some(e=>e.from==='${c.mapId}'||e.to==='${c.mapId}')`),false);
+  }
   // Match every adjoining pre-existing edge cell exactly, except an unavoidable
   // corner shared by two old neighbors that disagree; that corner matches one.
   for(let r=0;r<15;r++)for(let x=0;x<16;x++)if(r===0||r===14||x===0||x===15){
@@ -62,7 +66,8 @@ module.exports={name:'World map infill: all 33 voids, scenery-only access, conti
  for(const legacy of [false,true]){
   g.run(`storyCheckpointLab.apply('mq5_assignment_ready');dialogue.open=false;forceLegacyRegionalView=${legacy};saveGame()`);
   const original=g.run('JSON.stringify({world:regionalWorldPosition(),map:mapIdForRef(activeMap),x:player.x,y:player.y,facing:player.facing})'),goodSave=g.run("localStorage.getItem('verdantVale_save')");
-  for(const c of added){
+  // Live scenery still rejects placement. Suite 392 exercises the promoted screens.
+  for(const c of added.filter(c=>!nowOpen(c.mapId))){
    const p=c.map.flat().findIndex(t=>d.tiles[t].walkable);assert.ok(p>=0,'each addition has shoreline or scenic ground for capability test');
    const x=(p%16)*32+16,y=Math.floor(p/16)*32+16,wx=c.chunkX*512+x,wy=c.chunkY*480+y;
    assert.equal(g.run(`placeAtLocation('${c.mapId}',${x},${y})`),false);

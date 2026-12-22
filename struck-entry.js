@@ -51,6 +51,7 @@ const struckEntry=(()=>{
   // The cleared walk is compressed to a short transition; no civilians enter
   // the combat roster and this scow never transports the player to Mornay.
   if(!transitionToLocation({mapId:'THIRD_LOCK_COTTAGES_MAP',x:240,y:272,facing:'down',cooldown:true}))return false;
+  payChapterTwoJob('rescue',0,7000);
   stats.items.push(...gifts);struck_entry_stage=3;changed();
   openDialogue('',[[gifts.length?'Received: Third Lock Towpath Tally and Carved Canal Boat.':'Heddra keeps the family papers safe. Corvin’s record has already been restored.',
    'Heddra will stay at Wold’s Gate Inn in Mornay. Belric is bound for Mornay Infirmary. The scow leaves with them; you remain at Sedge Hollow.']],[]);return true;

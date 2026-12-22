@@ -1,4 +1,5 @@
 'use strict';
+const {beforeRidgeEdges}=require('../fixtures/world-border-history');
 const {beforeWorldFillChunks}=require('../fixtures/world-map-infill-history');
 const {beforeWesternChunks}=require('../fixtures/western-map-history');
 const assert=require('assert/strict');
@@ -13,7 +14,7 @@ module.exports={name:'Rocky Beach: exclusive standing-tile encounters, unchanged
  const g=createContext(),d=J(g,'({chunks:_REGIONAL_CHUNK_DEFINITIONS,edges:EDGE_TRANSITIONS,tiles:TILE_PROPERTIES})');
  assert.equal(sha(beforeRockyChunks(beforeWesternChunks(beforeWorldFillChunks(d.chunks)))),before.chunksSha256,'all grids/metadata outside reviewed beach cells unchanged');
  assert.equal(sha(beforeRockyTiles(d.tiles)),before.tilesSha256,'all old terrain properties unchanged');
- assert.equal(sha(d.edges),before.edgesSha256,'every seam and progression boundary unchanged');
+ assert.equal(sha(beforeRidgeEdges(d.edges)),before.edgesSha256,'every seam and progression boundary unchanged');
  assert.equal(g.run('ROCKY_BEACH'),134);assert.equal(g.run('window.ROCKY_BEACH'),134);
  const byId=new Map(d.chunks.map(c=>[c.mapId,c]));
  assert.equal(new Set(cells.map(v=>[v.mapId,v.row,v.col].join(':'))).size,cells.length);

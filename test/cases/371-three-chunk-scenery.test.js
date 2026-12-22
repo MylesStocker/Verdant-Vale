@@ -1,13 +1,15 @@
 'use strict';
+const {opened:nowOpen}=require('../fixtures/open-country-history');
 const assert = require('node:assert/strict');
 const {createContext} = require('../harness');
 const {sha} = require('../regional-atlas');
-const {beforeThreeChunkExpansion} = require('../fixtures/world-border-history');
+const {beforeThreeChunkExpansion,beforeOuterBelt} = require('../fixtures/world-border-history');
 
 module.exports = {name: 'Three-chunk scenery extension preserves old terrain, river branches and access', run() {
   const game = createContext();
-  const chunks = JSON.parse(game.run('JSON.stringify(_REGIONAL_CHUNK_DEFINITIONS)'));
-  const original = beforeThreeChunkExpansion(chunks);
+  const current = JSON.parse(game.run('JSON.stringify(_REGIONAL_CHUNK_DEFINITIONS)'));
+  const chunks = beforeOuterBelt(current);
+  const original = beforeThreeChunkExpansion(current);
   assert.equal(sha(original), 'ed723822294b3ef47dece6972fec9930df743fc2a08c3cef1aabf9651f18e9d2');
   const byPosition = new Map(chunks.map(c => [[c.chunkX, c.chunkY].join(','), c]));
   assert.equal(byPosition.size, 47 * 36);
@@ -19,6 +21,7 @@ module.exports = {name: 'Three-chunk scenery extension preserves old terrain, ri
     assert.equal(c.playerAccessible, false);
     assert.equal(c.allowSave, false);
     assert.equal(c.allowRandomEncounters, false);
+    if (nowOpen(c.mapId)) { assert.ok(game.run('mapPlayerAccessible('+JSON.stringify(c.mapId)+')')); continue; }
     const id = JSON.stringify(c.mapId);
     assert.ok(game.run('!EDGE_TRANSITIONS[' + id + '] && mapEntryForId(' + id + ').items.length === 0'));
     assert.ok(game.run('!validatePlacement({mapId:' + id + ',x:240,y:240}).ok'));

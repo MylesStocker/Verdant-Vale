@@ -127,7 +127,10 @@ test('stale canonical state, substituted runtime members, caller results and Lab
 });
 test('private bridge capability cannot be reclaimed; MQ5/checkpoint recruit and only the canonical encounter owner finalizes',()=>{
  const g=fresh();reject(g,'combatPlayerState.claimPersistentBridge()');
- const scripts=scriptOrderFromIndexHtml();for(const file of scripts){const src=fs.readFileSync(path.join(__dirname,'../..',file),'utf8');assert.equal(/persistentParty\.(beginCombat|commitCombat|awardRewards|awardExperience|recover|resetForNewGame)\s*\(/.test(src),file==='canonical-party-combat.js',file);assert.equal((src.match(/persistentParty\.joinEsla\s*\(/g)||[]).length,['quests.js','story-checkpoint-lab.js'].includes(file)?1:0,file);}
+ const scripts=scriptOrderFromIndexHtml();for(const file of scripts){const src=fs.readFileSync(path.join(__dirname,'../..',file),'utf8');assert.equal(/persistentParty\.(beginCombat|commitCombat|awardExperience|recover|resetForNewGame)\s*\(/.test(src),file==='canonical-party-combat.js',file);
+   // Combat spoils and guarded quest payments each have one canonical writer.
+   assert.equal((src.match(/persistentParty\.awardRewards\s*\(/g)||[]).length,['canonical-party-combat.js','quests.js'].includes(file)?1:0,file);
+   assert.equal((src.match(/persistentParty\.joinEsla\s*\(/g)||[]).length,['quests.js','story-checkpoint-lab.js'].includes(file)?1:0,file);}
  assert.equal(g.run('SAVE_VERSION'),5);
 });
 test('future third-slot capacity uses an authored test fixture, never a production character',()=>{

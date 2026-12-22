@@ -268,26 +268,26 @@ module.exports = {
 
       // Menu-level refusal: banner, no write, dialog closes.
       g.run(`
-        menu.open = true; menu.screen = 'saveConfirm'; menu.saveCursor = 0;
+        menu.open = true; menu.screen = 'main'; menu.itemCursor = fieldInventoryGroups().length;
         menu.saveMessage = 0; menu.saveBlockedMessage = 0;
       `);
-      g.press('Enter'); // confirm "Yes"
+      g.press('Enter'); // select Save on the blocked map
       assert.equal(g.run('menu.saveBlockedMessage > 0'), true,
         `saving on ${mapGlobal} should be refused with the blocked banner`);
       assert.equal(g.run('menu.saveMessage'), 0,
         `no "Game Saved" banner may appear on ${mapGlobal}`);
       assert.equal(g.run(`localStorage.getItem('verdantVale_save')`), savedBlob,
         `the stored save must be untouched after the menu refusal on ${mapGlobal}`);
-      assert.equal(g.run('menu.screen'), 'main', 'the confirm dialog should close back to the main menu');
+      assert.equal(g.run('menu.screen'), 'main', 'a refused save should leave the main menu open');
     }
 
     // The Reach itself: canSaveHere() true, menu succeeds.
     g.run(`
       inBasinChamber = false; inSunkenGallery = false; activeMap = NORTH_BASIN_NW_MAP;
-      menu.screen = 'saveConfirm'; menu.saveCursor = 0; menu.saveMessage = 0; menu.saveBlockedMessage = 0;
+      menu.screen = 'main'; menu.itemCursor = fieldInventoryGroups().length; menu.saveMessage = 0; menu.saveBlockedMessage = 0;
     ; __reconcileCanonicalForTest();`);
     assert.equal(g.run('canSaveHere()'), true, 'canSaveHere() should be true on the outdoor Upper Reach');
-    g.press('Enter');
+    for (const k of ['Enter','Enter','ArrowLeft','Enter']) g.press(k);
     assert.equal(g.run('menu.saveMessage > 0'), true, 'saving on the Upper Reach must succeed via the menu');
     assert.equal(g.run('menu.saveBlockedMessage'), 0, 'no blocked banner on the Reach');
     g.run('menu.open = false;');
@@ -295,9 +295,9 @@ module.exports = {
     // ...and saving still works somewhere ordinary, unrelated to this area.
     g.run(`
       activeMap = MAP; __reconcileCanonicalForTest();
-      menu.open = true; menu.screen = 'saveConfirm'; menu.saveCursor = 0; menu.saveMessage = 0; menu.saveBlockedMessage = 0;
+      menu.open = true; menu.screen = 'main'; menu.itemCursor = fieldInventoryGroups().length; menu.saveMessage = 0; menu.saveBlockedMessage = 0;
     `);
-    g.press('Enter');
+    for (const k of ['Enter','Enter','ArrowLeft','Enter']) g.press(k);
     assert.equal(g.run('menu.saveMessage > 0'), true, 'saving on an ordinary map must still work');
     g.run('menu.open = false;');
   },

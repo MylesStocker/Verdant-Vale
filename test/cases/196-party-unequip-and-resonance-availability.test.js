@@ -33,7 +33,7 @@ function draftLelyObserve(g){
 
 test('multi-member menu replaces Equipment with Unequip while the solo recording remains exact',()=>{
  const solo=createContext();solo.run('dialogue.open=false;menu.open=true;tick=32');record(solo);solo.run('paint=[];ctx.save();drawMenu();ctx.restore()');
- assert.equal(crypto.createHash('sha256').update(solo.run('JSON.stringify(paint)')).digest('hex'),'a60c3616e74f34800ff6e470ef209629547a7a69f1c8b326e77b6c78f5ac77d0');
+ assert.equal(crypto.createHash('sha256').update(solo.run('JSON.stringify(paint)')).digest('hex'),'d4e315fb2c1d2340bfed161fd15a1ee7e31a6585abc96f4607c6f9981458e9f6');
  const g=fresh();open(g);record(g);g.run('paint=[];drawMenu()');const labels=J(g,'paint.filter(c=>c.type==="text").map(c=>c.args[0])');
  assert.ok(labels.includes('[ Unequip ]'));assert.equal(labels.includes('[ Equipment ]'),false);extra(g,2);assert.equal(g.run('menu.screen'),'partyUnequip');
  assert.deepEqual(J(g,'partyFieldMenu.getView().unequipSlots.map(s=>[s.id,s.label,s.enabled])'),[
@@ -75,7 +75,7 @@ test('equipment items still install through explicit Items targeting and save/lo
 test('healthy Esla has Wildspore; seeds also enable Seed Dart while Quickbloom still requires a wound',()=>{
  for(const seeds of [true,false]){
  const g=createContext();g.run(`dialogue.open=false;dialogue.callbacks=null;Math=Object.create(Math);var auditRng=0;Math.random=()=>{auditRng++;throw Error('unexpected RNG')}`);
- recruitFromCheckpoint(g);assert.deepEqual(J(g,'persistentParty.getFieldView().members.map(m=>[m.characterId,m.hp,m.maxHp])'),[['lely',120,120],['esla',80,80]]);
+ recruitFromCheckpoint(g);assert.deepEqual(J(g,'persistentParty.getFieldView().members.map(m=>[m.characterId,m.hp,m.maxHp])'),[['lely',110,110],['esla',80,80]]);
  if(!seeds)g.run("stats.items=stats.items.filter(i=>i.name!=='Dart Seed')");
  geographicBattle(g);let availability=J(g,'canonicalPartyCombat.getView().resonanceAvailability');assert.equal(availability[0].disabledReason,null);
  draftLelyObserve(g);const command=J(g,'canonicalPartyCombat.getView().commandAvailability.find(row=>row.command==="resonance")');

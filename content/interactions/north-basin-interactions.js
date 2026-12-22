@@ -649,6 +649,12 @@ function interactCausewayFerry() {
         '“Regional office. Yes. You’re cleared.”']},
        {speakerId:null,lines:['The scow is little more than a planked deck, a cable drum, and patched side rails.',
         'The notice calling it temporary has six annual renewal stamps beneath it.']}];
+  if (!onEasternBank && !travellers_rise_ambush_complete && persistentParty.getActiveMember('esla')?.hp>0) {
+    const seeds=stats.items.filter(i=>i.name==='Dart Seed').length;
+    const reminder=seeds && persistentParty.getActiveMember('esla').level>=11
+      ? ' I’ve got '+seeds+(seeds===1?' Dart Seed':' Dart Seeds')+' left.' : '';
+    pages.push({speakerId:'esla',lines:['“If we run into trouble, pick the weakest one. We’ll both go for it.'+reminder+'”']});
+  }
   if (onEasternBank) {
     if (persistentParty.getActiveMember('esla')) pages.push({speakerId:'esla',lines:[
       '“You let us cross on official business. Now you charge us to get home? That’s blatant exploitation.”',

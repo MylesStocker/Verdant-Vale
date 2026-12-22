@@ -166,6 +166,7 @@ function lifecycle() {
   assert.equal(g.run('choice.open || canonicalPartyCombat.isActive()'), false,'a paid visit only inspects');
   assert.equal(count(g,cuff.name),1);
   assert.equal(count(g,'Vennick Codicil'),0,'proof remains delivered');
+  party.rewards.push({id:'job_estate',xp:2500,gold:2500,items:[]});
   assert.deepEqual(J(g, 'persistentParty.serialize()'), party, 'no silent reunion, healing or change of roster');
 }
 // Solve with just the cup and with the desk moved, leaving the exposed clue unread.

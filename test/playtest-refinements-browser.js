@@ -13,8 +13,8 @@
   const capture=name=>{render();const out=document.createElement('canvas'),scale=canvas.getBoundingClientRect().width/512;out.width=512*scale;out.height=480*scale;
    const c=out.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(canvas,0,0,out.width,out.height);result.captures.push({name,png:out.toDataURL()});};
   const close=()=>{dialogue.open=false;choice.open=false;menu.open=false;shop.open=false;};
-  const glyphs=draw=>{const rows=[],old=ctx.fillText;ctx.fillText=function(text,x,y,...rest){const m=this.measureText(text),left=this.textAlign==='right'?x-m.width:this.textAlign==='center'?x-m.width/2:x;
-   rows.push({text:String(text),left,right:left+m.width,y,color:this.fillStyle,top:y-m.actualBoundingBoxAscent,bottom:y+m.actualBoundingBoxDescent});return old.call(this,text,x,y,...rest);};
+  const glyphs=draw=>{const rows=[],old=ctx.fillText;ctx.fillText=function(text,x,y,...rest){const m=this.measureText(text),width=Math.min(m.width,rest[0]??Infinity),left=this.textAlign==='right'?x-width:this.textAlign==='center'?x-width/2:x;
+   rows.push({text:String(text),left,right:left+width,y,color:this.fillStyle,top:y-m.actualBoundingBoxAscent,bottom:y+m.actualBoundingBoxDescent});return old.call(this,text,x,y,...rest);};
    try{draw();}finally{ctx.fillText=old;}return rows;};
   const inside=(rows,label)=>check(rows.length>0&&rows.every(r=>r.left>=8&&r.right<=504&&r.top>=358&&r.bottom<=472),'Actual dialogue glyph bounds '+label);
   const fenIds=['enemy_botfly','enemy_waspthra','enemy_sparkeel','enemy_mudwrack_snapper','enemy_fen_rootworm','enemy_willow_veiled_stalker','enemy_hollowreed_choker','enemy_fen_zolom'];
@@ -27,12 +27,14 @@
    hold('w',48);hold('d',32);hold('w',68);
    const merta=NPC_REGISTRY.merta;
    check(Math.hypot(player.x-merta.x,player.y-merta.y)<TALK_RADIUS&&canWalk(player.x,player.y),'Actual controls reach moved Merta @'+scale);
-   stats.hp=8;stats.maxHp=20;tap('Enter');check(choice.open&&choice.title==='Merta','Actual soup interaction @'+scale);capture('merta-soup-choice-'+scale+'x');tap('Enter');
+   stats.hp=8;stats.maxHp=20;tap('Enter');
+   check(dialogue.open&&dialogue.name==='Merta'&&!choice.open&&stats.hp===8,'Merta greets before offering soup @'+scale);
+   tap('Enter');check(choice.open&&choice.title==='Merta','Actual soup interaction @'+scale);capture('merta-soup-choice-'+scale+'x');tap('Enter');
    check(stats.hp===13&&dialogue.open,'Soup heals5 through input @'+scale);close();
    check(transitionToLocation({mapId:'OFFICE_MAP',x:7.5*TILE,y:10.5*TILE,facing:'up',state:{inTown:true,currentTownId:'calwick',townBuilding:'office'}}),'Legal office transition @'+scale);
    setSpeakerDialoguePages([{speakerId:'esla',lines:['“It has never shown much inclination,” Esla says. “I will leave it in order. I am going with her.”']}]);dialogue.open=true;dialogue.page=0;tick=32;
    let painted=glyphs(()=>render());inside(painted.filter(r=>r.y>=358),'Esla mixed @'+scale);
-   check(painted.some(r=>r.text.includes('Esla says.')&&r.color==='#ccd8cc'),'Esla narration neutral @'+scale);
+   check(painted.some(r=>r.text.includes('Esla says.')&&r.color==='#92999f'),'Esla narration neutral @'+scale);
    check(painted.some(r=>r.text.includes('inclination')&&r.color==='#a8e89c'),'Esla speech green @'+scale);
    check(painted.find(r=>r.text==='Esla').color==='#8ac8d8'&&painted.find(r=>r.text==='[ close ]'||r.text==='▼ more').color==='#8ac8d8','Esla chrome neutral @'+scale);capture('esla-words-'+scale+'x');
    const speech='“'+Array(95).fill('Keep walking').join(' ')+'.',ending='the road stays dry.” She folds the map.';
@@ -40,7 +42,7 @@
    render();let continuation=false,narration=false;
    for(let p=0;p<dialogue.pages.length;p++){dialogue.page=p;painted=glyphs(()=>render());inside(painted.filter(r=>r.y>=358),'Esla wrapped'+p+' @'+scale);
     if(p>0&&painted.some(r=>r.y>=410&&r.y<=454&&r.color==='#a8e89c'&&!r.text.includes('“')))continuation=true;
-    if(painted.some(r=>r.text.includes('She folds')&&r.color==='#ccd8cc'))narration=true;
+    if(painted.some(r=>r.text.includes('She folds')&&r.color==='#92999f'))narration=true;
    }
    check(continuation&&narration,'Quote colors survive native wrapping/height pagination @'+scale);close();
    // Derived keepsakes must be selectable through the actual notebook input.
@@ -57,7 +59,7 @@
    check(dialogue.open&&dialogue.name==='Notice Board','Actual board interaction @'+scale);render();
    const hint=dialogue.pages.findIndex(p=>p.join(' ').includes('talk to Pip at the School'));check(hint>=0,'MQ3 child notice present @'+scale);dialogue.page=hint;capture('board-pip-hint-'+scale+'x');close();
    shop.open=true;shop.screen='buy';shop.stock=TRAVELLER_STOCK;shop.cursor=shop.stock.findIndex(i=>i.name==='Fen Mask');shop.title='Travelling Salesman';stats.gold=2000;
-   painted=glyphs(()=>render());const mask=painted.find(r=>r.text.includes('Fen Mask')),price=painted.find(r=>r.y===mask.y&&r.text==='1600 g'),stat=painted.find(r=>r.y===mask.y&&r.text==='SPD +5');
+   painted=glyphs(()=>render());const mask=painted.find(r=>r.text.includes('Fen Mask')),price=painted.find(r=>r.y===mask.y&&r.text==='1600 g'),stat=painted.find(r=>r.y===mask.y&&r.text==='SPD +5 · Poison ward');
    check(mask&&price&&stat&&mask.right<stat.left&&stat.right<price.left&&price.right<=400,'Fen Mask name/stat/price do not overlap @'+scale);capture('fen-mask-shop-'+scale+'x');close();
    for(const id of fenIds)for(const n of [1,2,3]){
     stats.spd=1000;stats.atk=1000000;stats.hp=stats.maxHp=1000000;check(canonicalPartyCombat.enter({enemies:Array(n).fill(id),escape:'fastest_living'}),'Real battle fixture '+id+'x'+n+' @'+scale);

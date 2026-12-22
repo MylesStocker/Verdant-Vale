@@ -32,13 +32,13 @@ module.exports={name:'Field inventory grid: actual keys, row scrolling, removal,
   const h=fresh(multi,['Potion','Potion']);h.run('stats.hp=1');
   for(let i=0;i<2;i++){h.press('Enter');if(multi)h.press('Enter');}
   assert.equal(h.run('groupItems().length'),0);assert.deepEqual(pos(h),[0,0]);
-  h.press('ArrowRight');h.press('Enter');assert.equal(h.run('menu.screen'),'loadConfirm');h.press('b');
-  h.press('ArrowLeft');h.press('Enter');assert.equal(h.run('menu.screen'),'saveConfirm');
+  h.press('ArrowRight');h.press('Enter');assert.equal(h.run('menu.screen'),'loadSlots');h.press('b');
+  h.press('ArrowLeft');h.press('Enter');assert.equal(h.run('menu.screen'),'saveSlots');
   const scrolled=fresh(multi,[...bag.slice(1),'Potion']);
   for(let i=0;i<4;i++)scrolled.press('ArrowDown');assert.deepEqual(pos(scrolled),[8,2]);
   scrolled.press('Enter');if(multi)scrolled.press('Enter');
   assert.equal(scrolled.run('groupItems().some(g=>g.name==="Potion")'),false);
-  assert.deepEqual(pos(scrolled),[8,2]);scrolled.press('Enter');assert.equal(scrolled.run('menu.screen'),'saveConfirm');
+  assert.deepEqual(pos(scrolled),[8,2]);scrolled.press('Enter');assert.equal(scrolled.run('menu.screen'),'saveSlots');
   // All inventory entries and trailing commands can be reached using controls.
   const k=fresh(multi);const seen=new Set([0]);
   for(let i=0;i<7;i++){k.press('ArrowRight');seen.add(pos(k)[0]);k.press('ArrowLeft');k.press('ArrowDown');seen.add(pos(k)[0]);}

@@ -94,8 +94,10 @@ test('carriage refuses reunion; withdrawal removes exactly one parcel, pays noth
 });
 test('existing Polwick interaction delivers once for exactly 1500 gold before ambient companion/lighthouse offers',()=>{
  const g=fresh(),gold=g.run('stats.gold'),mq=g.run('MainQuest');accept(g);place(g,'polwick');
+ const prior=J(g,'[stats.xp,persistentParty.serialize().characters]');
  g.run(`NPC_ACTIONS.polwickConfront(SIMPLE_NPCS.find(n=>n.id==='polwick'))`);
  assert.equal(g.run('fine_needlework_stage'),2);assert.equal(g.run('stats.gold'),gold+1500);assert.equal(count(g),0);
+ assert.deepEqual(J(g,'[stats.xp,persistentParty.serialize().characters]'),[prior[0]+5500,prior[1]],'only active Lély earns the delivery XP');
  assert.equal(g.run('persistentParty.isAvailable("esla")'),false);assert.equal(g.run('polwick_esla_visit_stage'),0);assert.equal(g.run('MainQuest'),mq);
  close(g);const before=state(g);assert.equal(g.run('fineNeedlework.deliver()'),false);assert.equal(state(g),before);
  assert.match(g.run('JSON.stringify(getActiveQuestNotes())'),/Ledger House/);

@@ -15,7 +15,7 @@ function railPushController() {
     const key=[object.mapId,object.x,object.y,sx,sy].join('/');
     if(pressure?.key!==key)pressure={key,time:0};
     pressure.time+=Math.max(0,Math.min(dt,.05));
-    if(pressure.time<.32)return;
+    if(pressure.time<.32)return pressure.time;
     reset();
     const next=object.offset+sx*object.dx+sy*object.dy;
     if(next<0||next>object.max)return;
@@ -42,11 +42,14 @@ const shingleUnderpass=(()=>{
  function update(dx,dy,dt=1/60){
   const c=cart();
   if(!c){push.reset();return;}
-  push.update([c],dx,dy,dt,(obj,next)=>{
+  const held=push.update([c],dx,dy,dt,(obj,next)=>{
    if(obj.flag==='lantern_cart_a')lantern_cart_a=next;
    else if(obj.flag==='lantern_cart_b')lantern_cart_b=next;
    else lantern_cart_c=next;
   });
+  const step=Math.sign(c.dx?dx:dy);
+  if(held && !worldToastTimer && c.offset+step>=0 && c.offset+step<=c.max)
+   showWorldToast('The wheels scrape. Keep pushing.');
  }
  function placementValid(mapId,x,y,flags){return !railObjectOverlaps(cart(mapId,flags),x,y);}
  function invariantErrors(s){

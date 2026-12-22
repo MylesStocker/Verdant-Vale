@@ -8,7 +8,8 @@ const fenCombat = (() => {
   const clone = value => value===null||typeof value!=='object'?value:Array.isArray(value)?[...value].map(clone):
     {...Object.fromEntries(Object.entries(value).map(([key,v])=>[key,clone(v)]))};
   const seed = () => ({mode:'idle',targetId:null,partnerId:null,round:0,hits:0,
-    observed:false,exposed:false,slowTargetId:null,slowUntil:0,cooldown:0});
+    observed:false,exposed:false,lure:'none',slowTargetId:null,slowUntil:0,cooldown:0});
+  const knotHp = e => Math.floor(2*e.maxHp/3);
   const living = m => m.hp>0&&!m.unusual?.departed;
   const f = e => e.unusual?.fen;
   const enabled = state => state.enemies.some(e=>e.fenTactic);
@@ -47,6 +48,7 @@ const fenCombat = (() => {
     const s=seed();if(!u||Object.keys(u).length!==Object.keys(s).length||Object.keys(s).some(k=>!Object.hasOwn(u,k)))throw Error('Invalid fen combat state');
     if(!['idle','charge','rest','marked','bound','watch','swollen'].includes(u.mode)||
       ['round','hits','slowUntil','cooldown'].some(k=>!Number.isSafeInteger(u[k])||u[k]<0)||u.round>maxRound||u.hits>2||
+      !['none','scent','open'].includes(u.lure)||
       typeof u.observed!=='boolean'||typeof u.exposed!=='boolean'||
       ['targetId','slowTargetId'].some(k=>u[k]!==null&&!state.party.some(m=>m.instanceId===u[k]))||
       u.partnerId!==null&&!state.enemies.some(e=>e.instanceId===u.partnerId))throw Error('Invalid fen combat state');
@@ -81,10 +83,15 @@ const fenCombat = (() => {
         else handled=false;
       }else if(role==='marked_lunge'){
         if(u.mode==='marked'){
-          const marked=state.party.find(m=>m.instanceId===u.targetId);
-          hit(actor,marked,Math.floor(actor.atk*1.6),'Hamstring');
-          if(marked&&living(marked)){u.slowTargetId=marked.instanceId;u.slowUntil=round+1;}
-          u.mode='rest';u.targetId=null;
+          if(u.lure==='scent'){
+            u.mode='rest';u.targetId=null;u.lure='open';
+            say('The hound lunges at the scent and misses! It’s out of the briars. Strike now.');
+          }else{
+            const marked=state.party.find(m=>m.instanceId===u.targetId);
+            hit(actor,marked,Math.floor(actor.atk*1.6),'Hamstring');
+            if(marked&&living(marked)){u.slowTargetId=marked.instanceId;u.slowUntil=round+1;}
+            u.mode='rest';u.targetId=null;
+          }
         }else if(u.mode==='rest'){handled=false;u.mode='idle';say('The hound recovers its stance and bites.');}
         else if(target){u.mode='marked';u.targetId=target.instanceId;u.round=round;say(`The Blackbriar Hound singles out ${target.name}. A lunge is coming next round!`);}
       }else if(role==='bell_chorus'){
@@ -117,8 +124,38 @@ const fenCombat = (() => {
         if(e.fenTactic==='false_lights'&&!u.observed&&e.observeCount>old.observeCount){
           u.observed=true;u.exposed=true;say('True Light found! False Lights cease; next hit doubles. Defeat it for +50% XP.');
         }
+        // Bait is held up, not thrown. The scent reaches the whole pack,
+        // but each living hound must commit its own lunge to leave cover.
+        const action=context.action;
+        if(e.fenTactic==='marked_lunge'&&living(e)&&u.lure==='none'&&
+           action?.type==='item'&&action.itemId==='Bait'){
+          u.lure='scent';
+          say('The hound catches the scent. Its next lunge will carry it into the open.');
+        }
         const dealt=old.hp-e.hp;
         if(dealt>0){
+          // Observe supplies clues only. Resolve each hit before checking
+          // for a KO, using the validated action in both live play and replay.
+          if(e.fenTactic==='marked_lunge'&&u.lure!=='open'){
+            hits.push({targetId:e.instanceId,hpBefore:e.hp,hpAfter:old.hp});
+            e.hp=old.hp;
+            say(u.lure==='scent'?'The hound is still in cover. Wait for its lunge.':'Only thorns! The hound is out of reach in the briars.');
+          }
+          if(e.fenTactic==='reed_snare'){
+            const knot=knotHp(e);
+            const pin=action?.targetId===e.instanceId&&(
+              action.type==='item'&&action.itemId==='Throwing Knife'||
+              action.type==='resonance'&&action.techniqueId==='seed_dart');
+            const before=e.hp;
+            if(old.hp<=knot&&pin){
+              e.hp=0;
+              say('The point pins the root knot to the ground. The reeds fall slack.');
+            }else if(e.hp<=knot){
+              e.hp=Math.min(old.hp,knot);
+              say(old.hp>knot?'The outer stalks break away. A small root knot is bare!':'The root slips aside and sprouts again. The knot is still bare.');
+            }else if(pin)say('The point sticks in the outer stalks. The knot is still covered.');
+            if(e.hp!==before)hits.push({targetId:e.instanceId,hpBefore:before,hpAfter:e.hp});
+          }
           if(e.fenTactic==='shell_cycle'){
             const before=e.hp,extra=Math.floor(dealt/2);
             if(u.mode==='charge'&&e.hp>0){e.hp+=extra;say(`The closed shell turns aside ${extra} damage.`);}
@@ -130,7 +167,7 @@ const fenCombat = (() => {
             const before=e.hp;e.hp=Math.max(0,e.hp-50);u.mode='idle';u.targetId=null;u.cooldown=round+2;
             hits.push({targetId:e.instanceId,hpBefore:before,hpAfter:e.hp});say(`The swollen leech ruptures for ${before-e.hp} extra damage!`);
           }
-          if(u.mode==='bound'){u.hits++;if(u.hits>=2){u.mode='idle';u.targetId=null;u.cooldown=round+1;say('The binding reeds are cut!');}}
+          if(u.mode==='bound'&&old.hp>e.hp){u.hits++;if(u.hits>=2){u.mode='idle';u.targetId=null;u.cooldown=round+1;say('The binding reeds are cut!');}}
         }
         if(living(e)&&u.mode==='watch'){
           const m=state.party.find(m=>m.instanceId===u.targetId),oldM=previous.party.find(m=>m.instanceId===u.targetId);
@@ -154,10 +191,11 @@ const fenCombat = (() => {
       for(const e of state.enemies){const u=f(e);if(u){const observed=u.observed;e.unusual.fen=seed();e.unusual.fen.observed=observed;}}
     }
     refresh(state);
-    if(!handled&&JSON.stringify(state)===JSON.stringify(source))return null;
+    // A mistimed pin can leave HP unchanged here but still needs feedback.
+    if(!handled&&!messages.length&&JSON.stringify(state)===JSON.stringify(source))return null;
     return {state,handled,event:{type:'fen_effect',phase,actorId,round,messages,hits,before:clone(source),after:clone(state)}};
   };
-  return Object.freeze({clone,seed,enabled,plan,pairs,penalty,speed,refresh,validate,step});
+  return Object.freeze({clone,seed,knotHp,enabled,plan,pairs,penalty,speed,refresh,validate,step});
 })();
 
 
@@ -168,8 +206,8 @@ const GREAT_FEN_OBSERVATIONS = Object.freeze({
   enemy_glasswing_bat:['Its thin wings shiver like glass. Fast, but fragile.','A clean hit will do more than a long exchange of blows.'],
   enemy_peatback:['A stone-backed brute buried in peat. Slow and durable.','Its companions are usually the more urgent threat.'],
   enemy_drownlight:['Only the dark centre casts a reflection. True Light found!','False Lights cease. Next damaging hit doubles; defeat grants 50% extra XP.'],
-  enemy_blackbriar_hound:['It watches one person, then lunges the following round.','Hamstring hits hard and slows its victim. Heal them or finish the hound first.'],
+  enemy_blackbriar_hound:['A scent familiar to anglers draws its nose past the thorns.'],
   enemy_bell_throated_toad:['The swelling throat gives one round of warning before Deep Toll.','With a Drownlight it prepares Witchlight Chorus. Kill either to break the Tech.'],
-  enemy_reedbinder:['Two damaging hits cut its binding reeds. The trapped person can still act.','The grip slows and squeezes, but loosens after two round ends.'],
+  enemy_reedbinder:['A knot shows as the reeds thin. A fine point might pin it.'],
   enemy_bladder_leech:['It watches one person for healing, then siphons half the restored HP.','Your healing still works. Hit the swollen leech to rupture it for 50 extra damage.'],
 });

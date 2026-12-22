@@ -15,9 +15,12 @@ canonical combat after the warning dialogue. No terrain, seams, camera settings
 or permanent collision barriers change. Before accepting, the passage is safe
 from this scripted boss; ordinary wilderness encounters remain unchanged.
 
-The bear has **1200 HP, 18 Defence, 18 Speed and 1200 XP**. It takes one action per
+The bear has **720 HP, 18 Defence, 18 Speed and 1200 XP**. It takes one action per
 round, selecting equally among three attacks. Each targets one randomly selected
-living party member using the shared targeting authority:
+living party member using the shared targeting authority. The command screen
+shows the upcoming strike before either ally commits. A single draw determines
+that strike. Redrawing the menu cannot change it. Target and evasion still
+resolve during the round. Venn sells Bullet Time for 150g per dose.
 
 | Attack | On a hit |
 |---|---|

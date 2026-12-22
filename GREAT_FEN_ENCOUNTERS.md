@@ -32,7 +32,17 @@ survivor's reserved action. There is no extra ordinary attack or substitute
 partner during that committed round. Already-observed Drownlights will not begin
 new combinations; observing one does not cancel a combination already charged.
 
-Observe bonuses are per enemy instance and cannot be renewed by repeating
+Observe gives clues for two defences. Players can use either counter immediately
+if they already know the trick.
+
+- Show Bait once from the Item menu. Each Blackbriar Hound stays protected
+  until its own next lunge misses. It then stays in the open for the fight.
+  The party keeps the Bait.
+- A Reedbinder holds at two-thirds HP. Once BARE KNOT appears, target it
+  with a Throwing Knife or Esla’s Seed Dart. A point thrown too early hits
+  the stalks. Cutting a binding frees the ally but leaves the knot intact.
+
+Drownlight Observe bonuses are per enemy instance and cannot be renewed by repeating
 Observe. Exposure applies to the next damaging attack, item, delayed Bomb or
 Resonance hit. The XP bonus is paid only through the existing victory reward
 receipt. Retreat pays no observation bonus. No new persistent flags or save

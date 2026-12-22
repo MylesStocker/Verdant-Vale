@@ -4,7 +4,7 @@
 const TWO_JORANS_CONTENT = {
  offer:[
   ['mornay_anric_fell','A small case, if you have the patience. Two men called Joran. Someone copied both complaints onto Beck’s booking sheet. The poorer man was easier to fetch.'],
-  ['mornay_anric_fell','I know the sheet is wrong. I cannot just guess which statements belong to which man. Beck is here for his booking interview. Will you follow the originals?'],
+  ['mornay_anric_fell','I know the sheet is wrong. I cannot just guess which statements belong to which man. Beck is here for his booking interview. The watch can pay 500 gold to sort this out. Will you follow the originals?'],
  ],
  accepted:[
   ['mornay_anric_fell','Talk to Joran Beck here. Perris supervises his stonework at the Old Fort. At Fen Warehouse, ask Varda about the wage complaint and speak to Joran Alden himself. Bring me names, work and the actual statements.'],
@@ -37,7 +37,7 @@ const TWO_JORANS_CONTENT = {
   ['esla','Separate sheets. Full names. Attach the originals. And take “threat to destroy the warehouse” out of the space where someone combined two unrelated sentences.'],
   ['mornay_anric_fell','Agreed. The theft and assault allegations come off Beck’s record. There is no basis to hold him on the storage complaint. I am recording his release. Alden’s case will proceed under Alden’s name.'],
   ['esla','Look at that. The forms work when they describe things that happened.'],
-  ['mornay_anric_fell','I will sign the correction myself. Beck can collect his tools at the Old Fort. Thank you for doing the legwork.'],
+  ['mornay_anric_fell','I will sign the correction myself. Beck can collect his tools at the Old Fort. Five hundred gold for the legwork. This time I’ll check the names on the receipt.'],
  ],
  released:[
   ['two_jorans_beck','Anric let me out. Perris gave me an earful before he gave me my tools. Fair enough. I left him to answer for that box.'],

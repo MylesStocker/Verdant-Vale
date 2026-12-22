@@ -87,7 +87,14 @@ NPC_ACTIONS.mornayService = function(npc) {
   if (isMornayShopClosed(npc.service)) {
     mornayServiceMessage(npc.name,['No trading on Dayoff. Come back tomorrow.']);return true;
   }
-  dialogue.name=npc.name;setNpcDialoguePages(npc);dialogue.page=0;dialogue.open=true;
+  dialogue.name=npc.name;
+  if(Object.hasOwn(MORNAY_INNS,npc.service) && persistentParty.getActiveMember('esla')?.level>=11 &&
+      stats.items.filter(it=>it.name==='Dart Seed').length<5){
+    const timing=isDayOff()?'They open again tomorrow.':(day+1)%5===0?'Buy them before you sleep. Tomorrow’s Dayoff.':'';
+    const tip='Low on Dart Seeds? The apothecary sells them for '+ITEM_REGISTRY['Dart Seed'].price+' gold each. '+timing;
+    setNpcDialoguePages({...npc,dialogue:[...npc.dialogue,[tip.trim()]]});
+  }else setNpcDialoguePages(npc);
+  dialogue.page=0;dialogue.open=true;
   dialogue.callbacks=[()=>{
     if (!inTown || currentTownId !== 'mornay' || npc.map !== currentContentLocationKey() ||
         Math.hypot(player.x-npc.x,player.y-npc.y)>=TALK_RADIUS) return;

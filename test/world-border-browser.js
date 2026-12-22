@@ -17,7 +17,18 @@
    ctx.setTransform(1,0,0,1,0,0);result.captures.push({name,png:canvas.toDataURL()});
   }
   capture('world-before',-144,-240,656,450,.0625,true);
-  capture('world-after',-192,-285,752,540,.0625);
+  capture('world-after',-256,-360,880,690,.0625);
+  capture('fen-crossings',-164,-218,72,83,.375);
+  capture('fen-west',-243,-331,145,110,.25);
+  capture('fen-flats',-114,-231,172,80,.25);
+  capture('new-valmere-inlets',192,-90,43,90,.375);
+  capture('east-ridges',421,8,162,110,.25);
+  capture('south-woodland',87,145,157,145,.25);
+  capture('north-peat-creek',60,-360,100,102,.25);
+  capture('west-willow-pools',-256,-256,90,150,.25);
+  capture('south-channel-pair',-120,230,100,100,.25);
+  capture('kettle-ponds',220,238,85,92,.25);
+  capture('east-cove',537,-55,86,90,.25);
   capture('extended-north-river',-145,-285,55,62,.5);
   capture('extended-south-river',-100,195,85,60,.5);
   capture('extended-east-shore',493,-45,67,65,.5);
@@ -33,7 +44,7 @@
   capture('southern-pastures',-16,165,208,45,.25);
   capture('southern-moraine',192,165,160,45,.25);
   capture('southeastern-valley',352,165,160,45,.25);
-  check(Object.keys(REGIONAL_CHUNK_CATALOG).length===1692,'complete 47 by 36 rectangle');
+  check(Object.keys(REGIONAL_CHUNK_CATALOG).length===2530,'complete 55 by 46 rectangle');
   check(JSON.stringify({world:regionalWorldPosition(),x:player.x,y:player.y,map:mapIdForRef(activeMap)})===original,'scenery renders preserve canonical state');
   for(const legacy of [false,true]){forceLegacyRegionalView=legacy;render();check(JSON.stringify({world:regionalWorldPosition(),x:player.x,y:player.y,map:mapIdForRef(activeMap)})===original,'normal render preserves state in '+(legacy?'legacy':'continuous')+' mode');}
   check(validateGameData().errors===0,'game-data validation');check(result.errors.length===0,'no browser errors');result.ok=true;

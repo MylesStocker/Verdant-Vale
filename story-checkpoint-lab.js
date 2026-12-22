@@ -7,14 +7,12 @@ const STORY_CHECKPOINT_EQUIPMENT = Object.freeze({
   weapon:'Dragon Blade',armor:'Shadow Cloak',shield:'Mithril Shield',accessory:'Fen Mask',
 });
 const STORY_CHECKPOINT_INVENTORY = Object.freeze([
-  ['Potion',20],['Elixir',10],['Reed Remedy',10],['Amethyst Dust',10],['Bullet Time',5],
-  ['Throwing Knife',10],['Bomb',5],['Sapper Charge',5],['Henbane Sprig',5],
-  ['Jackbane Vial',5],['Trollbane',5],
+  ['Potion',15],['Elixir',5],['Sapper Charge',2],
 ].map(entry=>Object.freeze(entry)));
 
 const STORY_CHECKPOINT_ASSIGNMENT = Object.freeze({
-  id:'mq5_assignment_ready',label:'MQ5 — Assignment Ready',party:'solo',level:10,xp:XP_THRESHOLDS[9],
-  stats:Object.freeze({maxHp:120,atk:35,def:29,spd:16}),
+  id:'mq5_assignment_ready',label:'MQ5 — Assignment Ready',party:'solo',level:9,xp:XP_THRESHOLDS[8],
+  stats:Object.freeze({maxHp:110,atk:24,def:18,spd:11}),
   equipment:STORY_CHECKPOINT_EQUIPMENT,inventory:STORY_CHECKPOINT_INVENTORY,gold:1000,day:6,
   flags:Object.freeze({
     sluice_job_started:true,sluice_fixed:true,sluice_pay_ticket_ready:false,sluice_reward_given:true,
@@ -61,7 +59,24 @@ const STORY_CHECKPOINTS = Object.freeze([STORY_CHECKPOINT_ASSIGNMENT,Object.free
     lantern_cart_a:1, lantern_cart_b:1, lantern_cart_c:1}),
   location:Object.freeze({mapId:'MORNAY_SOUTH_UPPER_EAST_MAP',x:7.5*TILE,y:6*TILE,
     facing:'up',state:Object.freeze({inTown:true,currentTownId:'mornay',townBuilding:null})}),
-})]);
+}), Object.freeze({
+  ...STORY_CHECKPOINT_ASSIGNMENT,
+  id:'chapter_two_departure',label:'Chapter 2 — Ready to Depart',party:'mq5',
+  flags:Object.freeze({...STORY_CHECKPOINT_ASSIGNMENT.flags,MainQuest:5,
+    dessa_met:true,letter_quest_stage:7,cat_quest_stage:3,drama_stage:5,
+    warden_quest_started:true,warden_quest_defeated:true,warden_quest_rewarded:true,
+    schilling_quest_started:true,schilling_returned:true,
+    sentry_seen_on_board:true,sentry_quest_started:true,sentry_quest_done:true,sentry_quest_rewarded:true,pale_sentry_hp:0,
+    gridd_rainfish_warned:true,sickle_quest_stage:4,
+    den_wraith_quest_started:true,den_wraith_defeated:true,den_wraith_rewarded:true,
+    wine_quest_started:true,wine_quest_gift:'bottle',wine_quest_delivered:true,wine_quest_rewarded:true,
+    fenmark_post_stage:7,lighthouse_quest_stage:LIGHTHOUSE_QUEST_STAGE.POLWICK_COMPLETED,lighthouse_spider_resolved:true,
+    fourteenth_file_offer_day:5,fourteenth_file_offered:true,fourteenth_file_stage:2,fourteenth_file_outcome:1,
+    ff_clue_skiff:true,ff_clue_ledger:true,ff_clue_dedication:true,
+    // Drenwick's papers lead to Sedge Hollow. Corvin's countersignature still depends on that rescue.
+    corvin_favor_offer_day:5,corvin_favor_offered:true,corvin_favor_started:true,struck_entry_stage:1,weight_quest_stage:2,
+  }),
+}),Object.freeze({id:'sl2_holiday',label:'SL2 — Mercury Lake',scene:'sl2'})]);
 
 const storyCheckpointLab=(()=>{
   let menuState=null,lastError='';
@@ -96,6 +111,7 @@ const storyCheckpointLab=(()=>{
     frozen(definition);
     if(Object.hasOwn(definition,'scene')){
       const value=closed(definition,['id','label','scene']);
+      if(value.id==='sl2_holiday' && value.scene==='sl2' && value.label==='SL2 — Mercury Lake')return {scene:value.scene};
       if(value.id!=='sera_liora_battle_ready'||value.scene!=='breakfast_battle'||typeof value.label!=='string'||!value.label)fail('invalid scene checkpoint');
       return {scene:value.scene};
     }
@@ -128,7 +144,15 @@ const storyCheckpointLab=(()=>{
     if(value.party==='mq5'){
       // Validate the same authored profile used by real MQ5 recruitment before reset.
       persistentParty.eslaRecruitmentProfile(11);
-      if(flags.travellers_rise_ambush_complete!==true||flags.travellers_rise_ambush_paid!==false||
+      if(value.id==='chapter_two_departure'){
+        const office=STORY_CHECKPOINT_ASSIGNMENT.location;
+        if(flags.travellers_rise_ambush_complete||flags.travellers_rise_ambush_paid||
+            flags.travellers_rise_ambush_payment!==0||flags.travellers_rise_camp_stage!==0||
+            flags.mq5_report_delivered||value.location.mapId!==office.mapId||
+            value.location.x!==office.x||value.location.y!==office.y||
+            value.location.state.currentTownId!=='calwick'||value.location.state.townBuilding!=='office'||
+            value.location.state.inTown!==true)fail('invalid Chapter 2 departure');
+      }else if(flags.travellers_rise_ambush_complete!==true||flags.travellers_rise_ambush_paid!==false||
           flags.travellers_rise_ambush_payment!==0||!!flags.mq5_report_delivered!==reportDelivered||
           !(estateReady
             ? flags.travellers_rise_camp_stage===2 && value.location.mapId===MORNAY_JOB_BOARD.mapId &&
@@ -175,7 +199,7 @@ const storyCheckpointLab=(()=>{
     dialogue.pageSpeakers=null;dialogue._speakerPagesFor=null;
     choice.open=false;choice.cursor=0;choice.title='';choice.options=[];choice.callbacks=[];
     shop.open=false;shop.screen='main';shop.cursor=0;menu.open=false;menu.screen='main';menu.itemCursor=0;menu.scrollOffset=0;
-    menu.saveCursor=0;menu.saveStatus='saved';menu.saveMessage=0;menu.saveBlockedMessage=0;menu.loadCursor=0;menu.loadMessage=0;menu.loadStatus=null;
+    menu.slotPicker=null;menu.saveStatus='saved';menu.saveMessage=0;menu.saveBlockedMessage=0;menu.loadMessage=0;menu.loadStatus=null;
     menu.notebookOffset=0;menu.notebookCursor=0;partyFieldMenu.reset();
     warpMenu.open=false;warpMenu.mode='list';warpMenu.cursor=0;warpMenu.scrollOffset=0;warpMenu.destinations=[];
     warpMenu.targetDestId=null;warpMenu.targetCol=8;warpMenu.targetRow=7;warpMenu.playerMode=false;continentMap.open=false;
@@ -192,17 +216,20 @@ const storyCheckpointLab=(()=>{
   };
   const commit=plan=>{
     resetTransient();
+    sl2.restore(undefined);
     for(const binding of QUEST_FLAG_BINDINGS)binding.set(plan.flags[binding.key]);syncQuestFlagsToWindow();
     stats.level=plan.value.level;stats.xp=plan.value.xp;stats.maxHp=plan.growth.maxHp;stats.hp=plan.growth.maxHp;
     stats.atk=plan.growth.atk;stats.def=plan.growth.def;stats.spd=plan.growth.spd;stats.gold=plan.value.gold;
     for(const slot of gearSlots)stats[slot]=createItem(plan.equipment[slot]);
     stats.items=plan.inventory.map(createItem);
-    if(plan.value.party==='mq5')stats.items.push(...Array.from({length:10},()=>createItem('Dart Seed')));statusEffects=[];slitherSpd=1;
+    if(plan.value.party==='mq5')stats.items.push(...Array.from({length:10},()=>createItem('Dart Seed')));
+    statusEffects=[];slitherSpd=1;
     if(plan.value.party==='mq5')persistentParty.joinEsla({level:11});
     day=plan.value.day;travellerPresent=false;dilemma_voss=null;
     applyCollectedPickupIds([]);applyOpenedChestIds([]);HOUSE_DATA.player_house.chest.gold=0;
     HOUSE_DATA.drenwick_apt_c1_u4.dresser.looted=false;HOUSE_DATA.drenwick_apt_c1_u4.sparkle.taken=false;
-    BOSS.defeated=false;BOSS.knockedDown=false;MULHOLLAND.defeated=false;TAKOMO.defeated=false;DEN_WRAITH.defeated=false;
+    BOSS.defeated=plan.flags.schilling_returned;BOSS.knockedDown=false;MULHOLLAND.defeated=false;TAKOMO.defeated=false;
+    DEN_WRAITH.defeated=plan.flags.den_wraith_defeated;
     sailor_brawl_fight_day=-1;window.mirethyst_rewarded=false;
     window.upper_reach_visit_day=undefined;window.sunken_gallery_visit_day=undefined;
     applyLocationState(plan.location.state);placeAtLocation(plan.location.mapId,plan.location.x,plan.location.y);
@@ -212,10 +239,22 @@ const storyCheckpointLab=(()=>{
     return true;
   };
   const apply=id=>{
+    if (sl2.isActive()) fail('holiday in progress');
     const definition=STORY_CHECKPOINTS.find(entry=>entry.id===id);if(!definition)fail('unknown checkpoint');
     const plan=prepare(definition);
     if(plan.scene){
       if(activityOwnership.conflicts(['debug','checkpoint']).length)fail('another activity owns the session');
+      if(plan.scene==='sl2'){
+        const previous=menuState, wasOpen=debugMenu.open;
+        menuState=null;debugMenu.open=false;
+        const back=()=>{
+          debugMenu.open=wasOpen;
+          menuState=previous && {...previous,phase:'list',confirmCursor:0};
+          lastError='';
+        };
+        if(!sl2.preview(back)){back();fail('holiday unavailable');}
+        return true;
+      }
       menuState=null;debugMenu.open=false;
       if(!seraLioraBreakfastBattle.preview())fail('breakfast preview unavailable');return true;
     }
