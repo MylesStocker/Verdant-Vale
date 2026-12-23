@@ -190,6 +190,86 @@ function drawMornayStairs(col, row, up) {
   ctx.fillStyle='#453225';ctx.fillRect(x+2,y+2,2,30);ctx.fillRect(x+28,y+2,2,30);
 }
 
+// Two reliefs set into the existing brickwork. The inspect point is at the sill.
+function drawOldFortMemorial(notice) {
+  const x=notice.x*TILE, y=notice.y*TILE;
+  const cut=(dx,dy,w,h,colour)=>{
+    ctx.fillStyle=colour;
+    ctx.fillRect(x+dx,y+dy,w,h);
+  };
+  const shadow='#393937', dark='#545750', stone='#929183', light='#c2bba1';
+  if(notice.memorial==='wreath'){
+    // A stepped crest and two rolls of names flank a wreath of dried leaves.
+    cut(-31,-25,62,28,shadow);
+    cut(-29,-23,58,23,stone);
+    cut(-31,-25,62,2,light);
+    for(const left of [-27,12]){
+      cut(left,-20,15,18,dark);
+      for(const [i,w] of [9,11,7,10,8].entries()){
+        cut(left+2,-18+i*3,w,1,'#d9d5bc');
+        cut(left+4,-18+i*3,1,1,stone);
+      }
+    }
+    cut(-12,-31,24,32,shadow);
+    cut(-8,-35,16,5,shadow);
+    cut(-5,-37,10,3,shadow);
+    cut(-4,-35,8,3,light);
+    cut(-7,-33,14,5,light);
+    cut(-10,-30,20,30,light);
+    cut(-8,-28,16,28,stone);
+    cut(-8,-23,16,21,dark);
+    cut(-2,-30,4,5,dark);
+    cut(-4,-29,8,3,dark);
+    cut(-2,-29,4,2,'#caa76c');
+    for(const side of [-1,1]){
+      for(const [dx,dy] of [[2,-20],[5,-18],[6,-15],[5,-12],[3,-10]]){
+        cut(side*dx-1,dy,3,3,'#977143');
+        cut(side*dx-1,dy,2,2,'#d2b36e');
+      }
+    }
+    cut(-1,-9,3,4,'#a0573c');
+    cut(-4,-6,2,3,'#ac6749');
+    cut(3,-7,2,4,'#ac6749');
+    cut(-33,-1,66,5,shadow);
+    cut(-32,-1,64,2,light);
+    cut(-30,1,60,2,stone);
+    cut(22,-25,4,2,stone);
+    cut(26,-25,2,4,dark);
+    cut(23,-22,2,4,dark);
+    cut(21,-18,2,2,stone);
+    cut(-27,-20,3,4,stone);
+    cut(-22,-10,5,1,stone);
+    cut(-25,-1,3,2,dark);
+  }else{
+    // Water-stained stone, a chipped corner, and an empty band below the boat.
+    cut(-22,-20,44,23,shadow);
+    cut(-21,-19,41,20,'#78847a');
+    cut(-23,-23,40,5,shadow);
+    cut(-22,-22,38,3,stone);
+    cut(-21,-22,31,1,light);
+    cut(15,-20,4,3,stone);
+    cut(-17,-16,34,13,'#66736b');
+    cut(-13,-15,3,3,light);
+    cut(10,-16,3,4,light);
+    cut(-11,-13,22,2,light);
+    cut(-9,-11,18,2,'#b2b198');
+    cut(-6,-9,12,1,stone);
+    for(const dx of [-13,-4,6])cut(dx,-6,7,1,'#87978a');
+    for(const dx of [-2,4]){
+      cut(dx,-16,2,3,dark);
+      cut(dx-1,-13,2,2,dark);
+      cut(dx-2,-11,2,2,dark);
+      cut(dx-4,-9,3,2,dark);
+    }
+    cut(-20,-1,41,2,stone);
+    for(const [dx,dy] of [[-21,-20],[-18,-17],[-14,-17],[13,-17],[16,-15],[14,-6],[-19,-3]]){
+      cut(dx,dy,5,3,'#556245');
+      cut(dx+1,dy,3,1,'#92975e');
+    }
+  }
+  drawSpaceInteractionHint(x,y-16,!menu.open && nearPlayer(x,y,notice.radius));
+}
+
 function drawMornayContent() {
   if(!inTown||currentTownId!=='mornay')return;
   const id=mapIdForRef(activeMap),room=mornayRoomForMap(id);
@@ -342,6 +422,7 @@ function drawMornayContent() {
       ctx.fillStyle='#e0cca2';ctx.fillText(text,x,y);
     }
     for(const n of MORNAY_NOTICES.filter(n=>n.mapId===id)){
+      if(n.memorial){drawOldFortMemorial(n);continue;}
       const x=n.x*TILE,y=n.y*TILE;ctx.fillStyle='#a59a7c';ctx.fillRect(x-6,y-9,12,14);
       ctx.fillStyle='#4f5051';ctx.fillRect(x-4,y-5,8,1);ctx.fillRect(x-4,y-2,6,1);
       if(n.id==='mornay_whitewash'||n.id==='mornay_back_stair'){
